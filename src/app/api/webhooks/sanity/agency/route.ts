@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 
 import { syncAgentToCrm } from "@/lib/crm/agentSync";
 
@@ -10,14 +11,29 @@ type SanityUserWebhookPayload = {
 };
 
 export async function POST(req: NextRequest) {
-  const secret = req.headers.get("x-sanity-secret");
-  if (!process.env.SANITY_WEBHOOK_SECRET || secret !== process.env.SANITY_WEBHOOK_SECRET) {
+  const secret = process.env.SANITY_WEBHOOK_SECRET;
+  if (!secret) return NextResponse.json({ error: "NOT_CONFIGURED" }, { status: 500 });
+  let rawBody: string;
+  try {
+    rawBody = await req.text();
+  } catch {
+    return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
+  }
+  const signature = req.headers.get(SIGNATURE_HEADER_NAME);
+  if (!signature || !(await isValidSignature(rawBody, signature, secret))) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  }
+  if (
+    req.headers.get("sanity-dataset") !==
+      (process.env.SANITY_USERS_DATASET || "users-production") ||
+    req.headers.get("sanity-project-id") !== (process.env.SANITY_PROJECT_ID || "elggedkx")
+  ) {
+    return NextResponse.json({ error: "WRONG_DATASET" }, { status: 400 });
   }
 
   let payload: SanityUserWebhookPayload;
   try {
-    payload = await req.json();
+    payload = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
   }

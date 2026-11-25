@@ -105,7 +105,24 @@ Next.js-приложение публичного сайта, кабинетов
 
 25 ноября 2026 года из `production` удалён 961 документ: 955 агентов (включая 3 черновика), 2 агентства и 4 документа старых типов; резервная копия хранится у владельца вне репозитория.
 
-После проверки нового dataset нужно добавить для него Sanity webhook на `/api/webhooks/sanity/agency` с заголовком `x-sanity-secret`, совпадающим с `SANITY_WEBHOOK_SECRET`.
+## Webhook синхронизации одобренных агентов
+
+В Sanity Manage настройте webhook для синхронизации агентов:
+
+| Параметр | Значение |
+| --- | --- |
+| URL | `https://<домен-сайта>/api/webhooks/sanity/agency` |
+| Method | `POST` |
+| Dataset | `users-production` (значение `SANITY_USERS_DATASET`) |
+| Events | `Create`, `Update` |
+| Filter | `_type == "agentUser" && isApproved == true && crmLinked != true` |
+| Projection | `{_id, _type, crmLinked, crmSync}` |
+| Secret | Значение серверной переменной сайта `SANITY_WEBHOOK_SECRET` |
+| Drafts | Выключены |
+
+Обработчик проверяет подпись тела `sanity-webhook-signature`, проект и dataset.
+Заголовок `x-sanity-secret` больше не используется. Дублирующий URL
+`/api/webhooks/sanity/user` удалён. Неодобренные агенты не синхронизируются с CRM.
 
 ## Проверки
 

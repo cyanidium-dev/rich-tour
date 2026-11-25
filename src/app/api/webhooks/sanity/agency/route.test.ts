@@ -1,0 +1,61 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { encodeSignatureHeader, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
+import { NextRequest } from "next/server";
+vi.mock("@/lib/crm/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
+import { syncAgentToCrm } from "@/lib/crm/agentSync";
+import { POST } from "./route";
+const secret = "fixture-webhook-secret-for-security-tests";
+const body = JSON.stringify({ _id: "agent.fixture", _type: "agentUser" });
+async function request(overrides: Record<string, string> = {}, signingSecret = secret) {
+  return new NextRequest("https://example.invalid/api/webhooks/sanity/agency", {
+    method: "POST",
+    body,
+    headers: {
+      [SIGNATURE_HEADER_NAME]: await encodeSignatureHeader(body, Date.now(), signingSecret),
+      "sanity-dataset": "users-production",
+      "sanity-project-id": "fixture-project",
+      ...overrides,
+    },
+  });
+}
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.stubEnv("SANITY_WEBHOOK_SECRET", secret);
+  vi.stubEnv("SANITY_PROJECT_ID", "fixture-project");
+  vi.stubEnv("SANITY_USERS_DATASET", "users-production");
+  vi.mocked(syncAgentToCrm).mockResolvedValue({ status: "skipped", reason: "fixture" });
+});
+afterEach(() => vi.unstubAllEnvs());
+it("returns NOT_CONFIGURED without a webhook secret", async () => {
+  vi.stubEnv("SANITY_WEBHOOK_SECRET", "");
+  const response = await POST(await request());
+  expect(response.status).toBe(500);
+  expect(await response.json()).toEqual({ error: "NOT_CONFIGURED" });
+  expect(syncAgentToCrm).not.toHaveBeenCalled();
+});
+it.each(["missing", "invalid", "other-secret"])(
+  "rejects a %s signature, even with the old shared-secret header",
+  async (kind) => {
+    const req = await request(
+      { "x-sanity-secret": secret },
+      kind === "other-secret" ? "fixture-other-secret" : secret,
+    );
+    if (kind === "missing") req.headers.delete(SIGNATURE_HEADER_NAME);
+    if (kind === "invalid") req.headers.set(SIGNATURE_HEADER_NAME, "fixture-invalid-signature");
+    expect((await POST(req)).status).toBe(401);
+    expect(syncAgentToCrm).not.toHaveBeenCalled();
+  },
+);
+it.each([{ "sanity-dataset": "production" }, { "sanity-project-id": "fixture-other-project" }])(
+  "rejects signed events from another dataset or project",
+  async (headers) => {
+    const response = await POST(await request(headers));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "WRONG_DATASET" });
+    expect(syncAgentToCrm).not.toHaveBeenCalled();
+  },
+);
+it("synchronizes the document id from a correctly signed users event", async () => {
+  expect((await POST(await request())).status).toBe(200);
+  expect(syncAgentToCrm).toHaveBeenCalledExactlyOnceWith("agent.fixture");
+});

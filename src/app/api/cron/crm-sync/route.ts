@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
+import { timingSafeEqual } from "node:crypto";
 
 import { AgentSyncResult, findAgentsReadyForSync, syncAgentToCrm } from "@/lib/crm/agentSync";
 
 export async function GET(request: NextRequest) {
   const expectedSecret = process.env.CRON_SECRET;
   const authorization = request.headers.get("authorization");
+  const expected = Buffer.from(`Bearer ${expectedSecret}`);
+  const actual = Buffer.from(authorization ?? "");
 
-  if (!expectedSecret || authorization !== `Bearer ${expectedSecret}`) {
+  if (!expectedSecret || actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   }
 
