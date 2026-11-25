@@ -2,9 +2,9 @@ import { z } from "zod";
 import { emailRegex, phoneRegex, edrpouRegex } from "@/regex/regex";
 const required = "Дане поле обов'язкове до заповнення";
 const text = z.string().min(1, required);
-const email = text.regex(emailRegex, "Введіть валідний email");
+const email = text.regex(emailRegex, "Введіть валідний email").max(254, "Не більше 254 символів");
 const phone = text.regex(phoneRegex, "Вкажіть правильний номер телефону");
-const name = text.min(2, "Має бути не менше 2 символів");
+const name = text.min(2, "Має бути не менше 2 символів").max(200, "Не більше 200 символів");
 // Preserve the profile API's conversion of JSON numbers and booleans to strings.
 function castRequestStrings(value: unknown) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
@@ -20,6 +20,7 @@ export const agentProfileSchema = z.object({
   companyName: name,
   legalCompanyName: z
     .string()
+    .max(200, "Не більше 200 символів")
     .optional()
     .refine((value) => !!value, required)
     .refine((value) => !value || value.length >= 2, "Має бути не менше 2 символів"),
@@ -35,6 +36,7 @@ export const agentProfileSchema = z.object({
   city: name,
   site: z
     .string()
+    .max(300, "Не більше 300 символів")
     .optional()
     .refine(
       (value) => !value || /^(https:\/\/|www\.)/.test(value),
@@ -58,8 +60,9 @@ export const agentProfileRequestSchema = z.preprocess(
 );
 export const agencyProfileSchema = z.object({
   legalAgencyName: name,
-  marketingAgencyName: z.string().optional(),
+  marketingAgencyName: z.string().max(200, "Не більше 200 символів").optional(),
   login: text
+    .max(100, "Не більше 100 символів")
     .min(4, "Логін має містити не менше 4 символів")
     .regex(
       /^[a-zA-Z0-9._-]+$/,
@@ -69,8 +72,8 @@ export const agencyProfileSchema = z.object({
     .string()
     .optional()
     .refine((value) => !value || edrpouRegex.test(value), "ЄДРПОУ має містити від 8 до 10 цифр"),
-  agencyCity: z.string().optional(),
-  agencyLegalAddress: z.string().optional(),
+  agencyCity: z.string().max(200, "Не більше 200 символів").optional(),
+  agencyLegalAddress: z.string().max(300, "Не більше 300 символів").optional(),
   agencyEmail: email,
   agencyPhone: phone,
   mainOfficeEmail: email,
