@@ -53,7 +53,7 @@ export async function resolveCurrencyRate(
     try {
       await saveSale(sale);
     } catch (error) {
-      console.error(`Failed to save PrivatBank ${currency} rate:`, error);
+      console.error(`Failed to save PrivatBank ${currency} rate:`, formatErrorDetails(error));
     }
   }
 
@@ -68,3 +68,4 @@ export function resolveEurRate(
 ): Promise<number> {
   return resolveCurrencyRate("EUR", markup, cachedSale, fetchBankRates, saveSale);
 }
+import { formatErrorDetails } from "@/shared/lib";

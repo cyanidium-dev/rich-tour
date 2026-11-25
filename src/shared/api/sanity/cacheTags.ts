@@ -7,4 +7,5 @@ export const SANITY_CACHE_TAGS = {
   team: "team",
   reviews: "reviews",
   siteSettings: "site-settings",
+  currency: "currency",
 } as const;

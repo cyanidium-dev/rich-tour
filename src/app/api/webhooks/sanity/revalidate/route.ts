@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
 
   // Give a newly published change time to reach the Content Lake read API.
   await new Promise((resolve) => setTimeout(resolve, 3000));
-  revalidateTag(invalidation.tag, { expire: 0 });
+  for (const tag of invalidation.tags) revalidateTag(tag, { expire: 0 });
   for (const { path, type } of invalidation.paths) {
     revalidatePath(path, type);
   }

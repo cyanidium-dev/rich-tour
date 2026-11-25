@@ -41,7 +41,7 @@ afterEach(() => {
 it("maps every public document type to its cached data and routes", () => {
   expect(getInvalidationForType("tour-basic")).toEqual(getInvalidationForType("tour-to-date"));
   expect(getInvalidationForType("tour-basic")).toEqual({
-    tag: "tours",
+    tags: ["tours"],
     paths: [
       { path: "/" },
       { path: "/tours" },
@@ -49,7 +49,7 @@ it("maps every public document type to its cached data and routes", () => {
       { path: "/tours/[slug]", type: "page" },
     ],
   });
-  expect(getInvalidationForType("tour-category")?.tag).toBe("tour-categories");
+  expect(getInvalidationForType("tour-category")?.tags).toEqual(["tour-categories"]);
   expect(getInvalidationForType("country")?.paths).toContainEqual({ path: "/search" });
   expect(getInvalidationForType("faq")?.paths).toEqual([{ path: "/" }]);
   expect(getInvalidationForType("doc")?.paths).toEqual([{ path: "/about" }]);
@@ -62,6 +62,17 @@ it("maps every public document type to its cached data and routes", () => {
   ]);
   expect(getInvalidationForType("agentUser")).toBeUndefined();
   expect(getInvalidationForType("currencyRateCache")).toBeUndefined();
+});
+it("expires both site settings and currency after a signed settings webhook", async () => {
+  expect(getInvalidationForType("siteSettings")).toHaveProperty("tags", [
+    "site-settings",
+    "currency",
+  ]);
+  expect((await POST(await signedRequest(JSON.stringify({ _type: "siteSettings" })))).status).toBe(
+    200,
+  );
+  expect(revalidateTag).toHaveBeenCalledWith("site-settings", { expire: 0 });
+  expect(revalidateTag).toHaveBeenCalledWith("currency", { expire: 0 });
 });
 
 it("rejects unsigned, incorrectly signed and wrong-dataset requests without invalidating", async () => {
