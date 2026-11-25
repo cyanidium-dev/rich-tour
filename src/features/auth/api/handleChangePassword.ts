@@ -3,7 +3,14 @@ import { changePasswordRequestSchema } from "../model/schemas";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
-import { updateAgencyUser, updateAgentUser } from "@/lib/sanity/users/repository";
+import {
+  getAgencyById,
+  getAgentById,
+  updateAgencyUser,
+  updateAgentUser,
+} from "@/lib/sanity/users/repository";
+import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
+import { createAuthResponse } from "./createAuthResponse";
 
 export async function handleChangePassword(req: Request) {
   const user = await getAuthUser();
@@ -24,7 +31,17 @@ export async function handleChangePassword(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "MISSING_PASSWORD" }, { status: 400 });
   }
-  const { password } = parsed.data;
+  const { password, currentPassword } = parsed.data;
+  const current =
+    user.role === "agency" ? await getAgencyById(user.sub) : await getAgentById(user.sub);
+  if (!current) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+  const identity = "email" in current ? current.email : current.login;
+  if (await isAccountRateLimited(req, identity)) {
+    return NextResponse.json({ error: LOGIN_RATE_LIMIT_MESSAGE }, { status: 429 });
+  }
+  if (!current.password?.hash || !(await bcrypt.compare(currentPassword, current.password.hash))) {
+    return NextResponse.json({ error: "Невірний поточний пароль" }, { status: 400 });
+  }
 
   const passwordHash = await bcrypt.hash(password, 10);
   const nextPassword = {
@@ -43,5 +60,7 @@ export async function handleChangePassword(req: Request) {
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
 
-  return NextResponse.json({ success: true });
+  return createAuthResponse({ ...current, password: nextPassword.password }, user.rm === true, {
+    success: true,
+  });
 }

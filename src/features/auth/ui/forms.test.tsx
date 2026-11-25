@@ -101,13 +101,23 @@ it("smoke: matching passwords retain the change-password payload", async () => {
   vi.mocked(axios.post).mockResolvedValue({ data: { success: true } });
   const props = callbacks();
   const { container } = render(<ChangePassword {...props} />);
+  fill(container, "currentPassword", "fixture-current");
+  expect(
+    container.querySelector('[placeholder="Поточний пароль"]')?.getAttribute("autocomplete"),
+  ).toBe("current-password");
+  expect(
+    container.querySelector('[placeholder="Новий пароль"]')?.getAttribute("autocomplete"),
+  ).toBe("new-password");
+  expect(
+    container.querySelector('[placeholder="Повторіть новий пароль"]')?.getAttribute("autocomplete"),
+  ).toBe("new-password");
   fill(container, "password", "new password");
   fill(container, "repeatPassword", "new password");
   submit(container);
   await waitFor(() => expect(props.setIsNotificationShown).toHaveBeenCalledWith(true));
   expect(axios.post).toHaveBeenCalledWith(
     "/api/auth/change-password",
-    { password: "new password" },
+    { currentPassword: "fixture-current", password: "new password" },
     expect.objectContaining({ withCredentials: true }),
   );
 });
@@ -136,6 +146,21 @@ it("smoke: both profiles submit existing payloads", async () => {
     );
     cleanup();
   }
+});
+it.each([
+  [400, { error: "Невірний поточний пароль" }, "Невірний поточний пароль"],
+  [429, "", "Забагато спроб входу. Спробуйте ще раз через 10 хвилин."],
+])("shows password-change errors for status %s", async (status, data, message) => {
+  const guard = vi.spyOn(axios, "isAxiosError").mockReturnValue(true);
+  vi.mocked(axios.post).mockRejectedValue({ response: { status, data } });
+  const props = { ...callbacks(), setErrorMessage: vi.fn() };
+  const { container } = render(<ChangePassword {...props} />);
+  fill(container, "currentPassword", "fixture-current");
+  fill(container, "password", "fixture-new");
+  fill(container, "repeatPassword", "fixture-new");
+  submit(container);
+  await waitFor(() => expect(props.setErrorMessage).toHaveBeenCalledWith(message));
+  guard.mockRestore();
 });
 
 it("retains profile edits on failure, releases loading and allows a retry", async () => {

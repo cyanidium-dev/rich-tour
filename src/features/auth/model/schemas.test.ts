@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { loginSchema, loginRequestSchema, resetPasswordSchema, signUpSchema } from "./schemas";
+import {
+  loginSchema,
+  loginRequestSchema,
+  resetPasswordSchema,
+  signUpSchema,
+  changePasswordSchema,
+  changePasswordRequestSchema,
+} from "./schemas";
 import { agentProfileRequestSchema, agencyProfileSchema } from "@/features/profile-edit";
 export const agent = {
   email: "agent@example.com",
@@ -19,6 +26,41 @@ export const agency = {
   mainOfficeEmail: "office@example.com",
 };
 describe("stage 4 validation", () => {
+  it.each(["x".repeat(72), "я".repeat(36)])(
+    "accepts new passwords of exactly 72 UTF-8 bytes in registration and password changes",
+    (password) => {
+      expect(signUpSchema.safeParse({ ...agent, password }).success).toBe(true);
+      expect(
+        changePasswordRequestSchema.safeParse({ currentPassword: "fixture", password }).success,
+      ).toBe(true);
+    },
+  );
+  it.each(["x".repeat(73), "я".repeat(36) + "x"])(
+    "rejects new passwords of 73 UTF-8 bytes with the shared message",
+    (password) => {
+      for (const result of [
+        signUpSchema.safeParse({ ...agent, password }),
+        changePasswordRequestSchema.safeParse({ currentPassword: "fixture", password }),
+      ]) {
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0].message).toBe("Пароль занадто довгий");
+      }
+    },
+  );
+  it("uses the registration minimum-length message and preserves password confirmation", () => {
+    for (const result of [
+      signUpSchema.safeParse({ ...agent, password: "short" }),
+      changePasswordRequestSchema.safeParse({ currentPassword: "fixture", password: "short" }),
+    ]) {
+      expect(result.error?.issues[0].message).toBe("password must be at least 6 characters");
+    }
+    const result = changePasswordSchema.safeParse({
+      currentPassword: "fixture",
+      password: "fixture-one",
+      repeatPassword: "fixture-two",
+    });
+    expect(result.error?.issues[0].message).toBe("Паролі повинні співпадати");
+  });
   it.each([
     ["email", 254],
     ["password", 200],

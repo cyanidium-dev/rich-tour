@@ -27,7 +27,21 @@ export const resetPasswordSchema = z
     message: "Паролі повинні співпадати",
     path: ["repeatPassword"],
   });
-export const changePasswordRequestSchema = z.object({ password: z.string().min(1) });
+export const newPasswordSchema = z
+  .string()
+  .min(1, signupRequired)
+  .min(6, "password must be at least 6 characters")
+  .refine((value) => new TextEncoder().encode(value).length <= 72, "Пароль занадто довгий");
+export const changePasswordRequestSchema = z.object({
+  currentPassword: z.string().min(1, required),
+  password: newPasswordSchema,
+});
+export const changePasswordSchema = changePasswordRequestSchema
+  .extend({ repeatPassword: z.string().min(1, required) })
+  .refine((value) => value.password === value.repeatPassword, {
+    message: "Паролі повинні співпадати",
+    path: ["repeatPassword"],
+  });
 export const signUpSchema = z.object({
   email: email(signupRequired),
   companyName: z
@@ -47,7 +61,7 @@ export const signUpSchema = z.object({
   taxForm: z.enum(["fop", "tov", "other"], {
     error: "taxForm must be one of the following values: fop, tov, other",
   }),
-  password: z.string().min(1, signupRequired).min(6, "password must be at least 6 characters"),
+  password: newPasswordSchema,
   site: z
     .string()
     .optional()
