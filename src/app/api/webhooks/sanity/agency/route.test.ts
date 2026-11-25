@@ -46,7 +46,11 @@ it.each(["missing", "invalid", "other-secret"])(
     expect(syncAgentToCrm).not.toHaveBeenCalled();
   },
 );
-it.each([{ "sanity-dataset": "production" }, { "sanity-project-id": "fixture-other-project" }])(
+const wrongSourceHeaders: Record<string, string>[] = [
+  { "sanity-dataset": "production" },
+  { "sanity-project-id": "fixture-other-project" },
+];
+it.each(wrongSourceHeaders)(
   "rejects signed events from another dataset or project",
   async (headers) => {
     const response = await POST(await request(headers));
