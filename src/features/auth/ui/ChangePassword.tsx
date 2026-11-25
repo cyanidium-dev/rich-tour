@@ -7,10 +7,6 @@ import { changePasswordSchema } from "../model/schemas";
 import { CustomizedInput } from "@/shared/ui";
 import { SubmitButton } from "@/shared/ui";
 import axios from "axios";
-import {
-  getRememberedCredentials,
-  saveRememberedCredentials,
-} from "@/lib/auth/rememberedCredentials";
 
 export type ValuesChangePasswordFormType = z.input<typeof changePasswordSchema>;
 
@@ -67,8 +63,6 @@ export default function ChangePasswordForm({
         },
       );
 
-      const saved = getRememberedCredentials();
-      if (saved) saveRememberedCredentials({ ...saved, password: values.password });
       reset();
       setIsPopUpShown?.(false);
     } catch (error) {

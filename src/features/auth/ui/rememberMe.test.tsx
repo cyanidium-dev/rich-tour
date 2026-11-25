@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios from "axios";
 import LoginForm from "./LoginForm";
+import ChangePassword from "./ChangePassword";
 import {
   REMEMBERED_CREDENTIALS_KEY,
   getRememberedCredentials,
@@ -52,11 +53,11 @@ it("uses the correct credential field types and toggles password visibility with
   expect(axios.post).not.toHaveBeenCalled();
 });
 
-it("restores remembered credentials and removes them when unchecked", async () => {
-  saveRememberedCredentials({ email: "agent@example.com", password: "saved password" });
+it("restores only the remembered email and removes it when unchecked", async () => {
+  saveRememberedCredentials({ email: "agent@example.com" });
   const { container } = render(<LoginForm {...callbacks()} />);
   await waitFor(() => expect(fields(container).email.value).toBe("agent@example.com"));
-  expect(fields(container).password.value).toBe("saved password");
+  expect(fields(container).password.value).toBe("");
   expect(fields(container).remember.checked).toBe(true);
   fireEvent.click(fields(container).remember);
   expect(getRememberedCredentials()).toBeNull();
@@ -80,10 +81,10 @@ it("does not save credentials after a failed login", async () => {
   expect(window.localStorage.getItem(REMEMBERED_CREDENTIALS_KEY)).toBeNull();
 });
 
-it("saves credentials only after a successful remembered login", async () => {
+it("saves only email after a successful remembered login and restores it on reopening", async () => {
   vi.mocked(axios.post).mockResolvedValue({ data: { role: "agent" } });
   vi.spyOn(console, "error").mockImplementation(() => {});
-  const { container } = render(<LoginForm {...callbacks()} />);
+  const { container, unmount } = render(<LoginForm {...callbacks()} />);
   fireEvent.change(fields(container).email, { target: { value: "agent@example.com" } });
   fireEvent.change(fields(container).password, { target: { value: "secret" } });
   fireEvent.click(fields(container).remember);
@@ -91,9 +92,40 @@ it("saves credentials only after a successful remembered login", async () => {
   await waitFor(() =>
     expect(getRememberedCredentials()).toEqual({
       email: "agent@example.com",
-      password: "secret",
     }),
   );
+  expect(REMEMBERED_CREDENTIALS_KEY).toBe("rich-tour.remembered-email.v1");
+  expect(
+    Object.fromEntries(
+      Object.keys(window.localStorage).map((key) => [key, window.localStorage.getItem(key)]),
+    ),
+  ).toEqual({
+    [REMEMBERED_CREDENTIALS_KEY]: JSON.stringify({ email: "agent@example.com" }),
+  });
+  unmount();
+  const reopened = render(<LoginForm {...callbacks()} />);
+  await waitFor(() => expect(fields(reopened.container).email.value).toBe("agent@example.com"));
+  expect(fields(reopened.container).password.value).toBe("");
+});
+
+it("does not read or write browser storage when changing passwords", async () => {
+  saveRememberedCredentials({ email: "agent@example.com" });
+  const read = vi.spyOn(Storage.prototype, "getItem");
+  const write = vi.spyOn(Storage.prototype, "setItem");
+  vi.mocked(axios.post).mockResolvedValue({ data: { success: true } });
+  const props = callbacks();
+  const { container } = render(<ChangePassword {...props} />);
+  for (const [name, value] of Object.entries({
+    currentPassword: "fixture-current",
+    password: "fixture-next",
+    repeatPassword: "fixture-next",
+  })) {
+    fireEvent.change(container.querySelector(`[name="${name}"]`)!, { target: { value } });
+  }
+  fireEvent.submit(container.querySelector("form")!);
+  await waitFor(() => expect(props.setIsNotificationShown).toHaveBeenCalledWith(true));
+  expect(read).not.toHaveBeenCalled();
+  expect(write).not.toHaveBeenCalled();
 });
 
 it("still accepts input when browser storage is blocked", async () => {

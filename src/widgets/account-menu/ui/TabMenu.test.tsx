@@ -23,15 +23,17 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("removes saved credentials when either account signs out", () => {
+it("removes the remembered email when either account signs out", () => {
   const fetchMock = vi.fn(() => new Promise<Response>(() => {}));
   vi.stubGlobal("fetch", fetchMock);
   for (const variant of ["agent", "agency"] as const) {
-    saveRememberedCredentials({ email: "agent@example.com", password: "secret" });
+    saveRememberedCredentials({ email: "agent@example.com" });
+    expect(getRememberedCredentials()).toEqual({ email: "agent@example.com" });
     const { container, unmount } = render(<TabMenu activeTab="orders" variant={variant} />);
     const buttons = container.querySelectorAll("button");
     fireEvent.click(buttons[buttons.length - 1]);
     expect(getRememberedCredentials()).toBeNull();
+    expect(window.localStorage.length).toBe(0);
     expect(fetchMock).toHaveBeenLastCalledWith("/api/auth/logout", {
       method: "POST",
       credentials: "include",

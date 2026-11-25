@@ -55,7 +55,7 @@ export default function LoginForm({
   useEffect(() => {
     const saved = getRememberedCredentials();
     if (saved) {
-      reset(saved);
+      reset({ email: saved.email, password: "" });
       setRememberMe(true);
     }
   }, [reset]);
@@ -77,7 +77,7 @@ export default function LoginForm({
         data.role === "agent" ? "/agent" : data.role === "agency" ? "/agency" : null;
       if (!destination) throw new Error("UNKNOWN_ROLE");
 
-      if (rememberMe) saveRememberedCredentials(values);
+      if (rememberMe) saveRememberedCredentials({ email: values.email });
       else clearRememberedCredentials();
 
       reset();

@@ -1,8 +1,7 @@
-export const REMEMBERED_CREDENTIALS_KEY = "rich-tour.remembered-credentials.v1";
+export const REMEMBERED_CREDENTIALS_KEY = "rich-tour.remembered-email.v1";
 
 export type RememberedCredentials = {
   email: string;
-  password: string;
 };
 
 export function clearRememberedCredentials() {
@@ -24,11 +23,9 @@ export function getRememberedCredentials(): RememberedCredentials | null {
       typeof parsed === "object" &&
       parsed !== null &&
       "email" in parsed &&
-      typeof parsed.email === "string" &&
-      "password" in parsed &&
-      typeof parsed.password === "string"
+      typeof parsed.email === "string"
     ) {
-      return { email: parsed.email, password: parsed.password };
+      return { email: parsed.email };
     }
     clearRememberedCredentials();
   } catch {
@@ -40,7 +37,10 @@ export function getRememberedCredentials(): RememberedCredentials | null {
 export function saveRememberedCredentials(credentials: RememberedCredentials) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(REMEMBERED_CREDENTIALS_KEY, JSON.stringify(credentials));
+    window.localStorage.setItem(
+      REMEMBERED_CREDENTIALS_KEY,
+      JSON.stringify({ email: credentials.email }),
+    );
   } catch {
     // A blocked or full store must not prevent a successful login.
   }
