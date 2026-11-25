@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { sanityClient } from "@/shared/api/server";
 import { reviewValidation } from "@/schemas/reviewValidation";
 import { formatErrorDetails } from "@/shared/lib";
+import { withBrowserOrigin } from "@/shared/lib/server";
 
-export async function POST(request: Request) {
+async function submitReview(request: Request) {
   let body: unknown;
   try {
     body = await request.json();
@@ -48,3 +49,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Review submission failed" }, { status: 503 });
   }
 }
+export const POST = withBrowserOrigin(submitReview);

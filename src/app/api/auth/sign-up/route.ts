@@ -1,2 +1,3 @@
 import { handleSignUp } from "@/features/auth/server";
-export const POST = handleSignUp;
+import { withBrowserOrigin } from "@/shared/lib/server";
+export const POST = withBrowserOrigin(handleSignUp);

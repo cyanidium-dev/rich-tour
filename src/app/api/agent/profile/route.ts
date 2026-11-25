@@ -1,2 +1,3 @@
 import { handleAgentProfile } from "@/features/profile-edit/server";
-export const PATCH = handleAgentProfile;
+import { withBrowserOrigin } from "@/shared/lib/server";
+export const PATCH = withBrowserOrigin(handleAgentProfile);

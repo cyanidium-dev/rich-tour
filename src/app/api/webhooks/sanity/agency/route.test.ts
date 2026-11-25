@@ -63,3 +63,9 @@ it("synchronizes the document id from a correctly signed users event", async () 
   expect((await POST(await request())).status).toBe(200);
   expect(syncAgentToCrm).toHaveBeenCalledExactlyOnceWith("agent.fixture");
 });
+it("accepts a signed webhook with a foreign Origin", async () => {
+  const req = await request();
+  req.headers.set("origin", "https://studio.example");
+  expect((await POST(req)).status).toBe(200);
+  expect(syncAgentToCrm).toHaveBeenCalledWith("agent.fixture");
+});

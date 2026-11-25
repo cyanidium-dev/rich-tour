@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { withBrowserOrigin } from "@/shared/lib/server";
 
-export async function POST() {
+async function logout() {
   const response = NextResponse.json({ success: true });
 
   response.cookies.set("auth_token", "", {
@@ -13,3 +14,4 @@ export async function POST() {
 
   return response;
 }
+export const POST = withBrowserOrigin(logout);
