@@ -16,6 +16,8 @@
     "test": "vitest run",
     "check:architecture": "node scripts/check-architecture.mts",
     "users:audit": "node --env-file=.env.local scripts/audit-users-dataset.mts",
+    "users:reset-flag:plan": "node --env-file=.env.local scripts/remove-password-reset-flag.mts",
+    "users:reset-flag:apply": "node --env-file=.env.local scripts/remove-password-reset-flag.mts --confirm-remove-13",
     "users:crypto:test": "node scripts/test-user-crypto-compat.mts",
     "typecheck:scripts": "tsc --project tsconfig.scripts.json",
     "test:calendar": "node scripts/test-calendar-dates.mts"

@@ -49,7 +49,6 @@ export async function handleChangePassword(req: Request) {
       plain: password,
       hash: passwordHash,
     },
-    passwordResetRequired: false,
   };
   const updated =
     user.role === "agency"

@@ -6,7 +6,6 @@ export type UserPayload = {
   email?: string;
   login?: string;
   password?: { plain?: string; hash?: string };
-  passwordResetRequired?: boolean;
   crmId?: unknown;
   [key: string]: unknown;
 };

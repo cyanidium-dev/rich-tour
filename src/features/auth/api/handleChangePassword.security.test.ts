@@ -150,6 +150,7 @@ it.each([
     cookie = nextCookie!;
     expect((await getAuthUser())?.sub).toBe(role === "agent" ? agent._id : agency._id);
     const stored = role === "agent" ? agent.password : agency.password;
+    expect(role === "agent" ? agent : agency).not.toHaveProperty("passwordResetRequired");
     expect(stored.plain).toBe("fixture-new-password");
     expect(await bcrypt.compare(stored.plain, stored.hash)).toBe(true);
   },

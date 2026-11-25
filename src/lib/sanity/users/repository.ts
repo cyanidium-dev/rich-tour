@@ -28,7 +28,6 @@ export type AgentUserPayload = {
   crmId?: string | number | null;
   crmLastErrorMessage?: string | null;
   password: PasswordValue;
-  passwordResetRequired?: boolean;
 };
 
 type AgentOpenFields = Pick<
@@ -66,7 +65,6 @@ export type AgencyUserPayload = {
   agencyPhone: string;
   mainOfficeEmail: string;
   password: PasswordValue;
-  passwordResetRequired?: boolean;
 };
 
 export type CrmSyncStatus = "pending" | "processing" | "synced" | "failed" | "manualReview";

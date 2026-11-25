@@ -1,6 +1,6 @@
 import type { UserDocument, UserPayload, CrmSync } from "./lib/user-types.mts";
 import { createClient } from "@sanity/client";
-import bcrypt from "bcryptjs";
+import { hasLegacyPasswordResetFlag } from "./lib/password-reset-flag.mts";
 import { decryptPayload, getIdentityLookup } from "./lib/user-crypto.mts";
 import { getUserDisplayFields } from "../src/shared/lib/user-display.ts";
 
@@ -63,8 +63,7 @@ const report = {
   invalidIdentityLookups: 0,
   missingPasswordPairs: 0,
   invalidBcryptFormats: 0,
-  temporaryPasswords: 0,
-  temporaryPasswordHashMismatches: 0,
+  legacyPasswordResetFlags: 0,
   missingDisplayFields: 0,
   mismatchedDisplayFields: 0,
   invalidDisplaySources: 0,
@@ -144,12 +143,7 @@ for (const document of documents) {
     } else if (!/^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(payload.password.hash)) {
       report.invalidBcryptFormats += 1;
     }
-    if (payload.passwordResetRequired) {
-      report.temporaryPasswords += 1;
-      if (!(await bcrypt.compare(payload.password!.plain!, payload.password!.hash!))) {
-        report.temporaryPasswordHashMismatches += 1;
-      }
-    }
+    if (hasLegacyPasswordResetFlag(payload)) report.legacyPasswordResetFlags += 1;
   } catch {
     report.unreadableEncryptedPayloads += 1;
   }
@@ -163,7 +157,6 @@ const failed =
   report.invalidIdentityLookups > 0 ||
   report.missingPasswordPairs > 0 ||
   report.invalidBcryptFormats > 0 ||
-  report.temporaryPasswordHashMismatches > 0 ||
   report.missingDisplayFields > 0 ||
   report.mismatchedDisplayFields > 0 ||
   report.invalidDisplaySources > 0 ||
