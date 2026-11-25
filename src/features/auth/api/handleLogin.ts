@@ -4,6 +4,11 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { getAgencyByLogin, getAgentByEmail } from "@/lib/sanity/users/repository";
 import { createAuthResponse } from "./createAuthResponse";
+import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
+
+const dummyPasswordHash = bcrypt.hashSync("rich-tour-dummy-login-comparison", 10);
+const invalidCredentials = () =>
+  NextResponse.json({ error: "Невірний email або пароль." }, { status: 401 });
 
 export async function handleLogin(req: Request) {
   let body: unknown;
@@ -20,30 +25,31 @@ export async function handleLogin(req: Request) {
   }
   const { email, password, rememberMe = false } = parsed.data;
 
+  if (await isAccountRateLimited(req, email)) {
+    return NextResponse.json({ error: LOGIN_RATE_LIMIT_MESSAGE }, { status: 429 });
+  }
+
   // ───────────── AGENT ─────────────
   const agentUser = await getAgentByEmail(email);
 
   if (agentUser) {
-    if (!agentUser.isApproved) {
-      return NextResponse.json(
-        {
-          error:
-            "Ваш статус агента має буди схвалений. Зверніться будь ласка до адміністрації сайту",
-        },
-        { status: 401 },
-      );
-    }
-
     const passwordHash = agentUser.password?.hash;
 
     if (!passwordHash) {
-      return NextResponse.json({ error: "PASSWORD_NOT_SET" }, { status: 401 });
+      await bcrypt.compare(password, dummyPasswordHash);
+      return invalidCredentials();
     }
 
     const isValid = await bcrypt.compare(password, passwordHash);
 
     if (!isValid) {
-      return NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 });
+      return invalidCredentials();
+    }
+    if (agentUser.isApproved !== true) {
+      return NextResponse.json(
+        { error: "Зверніться будь ласка до Rich tour щоб вони підтвердили ваш статус агента" },
+        { status: 403 },
+      );
     }
 
     return createAuthResponse(agentUser, rememberMe);
@@ -56,17 +62,19 @@ export async function handleLogin(req: Request) {
     const passwordHash = agencyUser.password?.hash;
 
     if (!passwordHash) {
-      return NextResponse.json({ error: "PASSWORD_NOT_SET" }, { status: 401 });
+      await bcrypt.compare(password, dummyPasswordHash);
+      return invalidCredentials();
     }
 
     const isValid = await bcrypt.compare(password, passwordHash);
 
     if (!isValid) {
-      return NextResponse.json({ error: "Невірний email або пароль." }, { status: 401 });
+      return invalidCredentials();
     }
 
     return createAuthResponse(agencyUser, rememberMe);
   }
 
-  return NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 });
+  await bcrypt.compare(password, dummyPasswordHash);
+  return invalidCredentials();
 }

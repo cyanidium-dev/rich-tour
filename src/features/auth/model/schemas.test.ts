@@ -19,6 +19,16 @@ export const agency = {
   mainOfficeEmail: "office@example.com",
 };
 describe("stage 4 validation", () => {
+  it.each([
+    ["email", 254],
+    ["password", 200],
+  ] as const)("bounds login %s to %s characters in client and API schemas", (field, limit) => {
+    for (const schema of [loginSchema, loginRequestSchema]) {
+      const body = { email: "fixture-agency", password: "fixture-password" };
+      expect(schema.safeParse({ ...body, [field]: "x".repeat(limit) }).success).toBe(true);
+      expect(schema.safeParse({ ...body, [field]: "x".repeat(limit + 1) }).success).toBe(false);
+    }
+  });
   it("preserves agent email and agency login, without imposing client rules on the API", () => {
     expect(loginSchema.safeParse({ email: "agency", password: "x" }).success).toBe(true);
     expect(loginSchema.safeParse({ email: "a b", password: "x" }).success).toBe(false);

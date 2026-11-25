@@ -8,15 +8,16 @@ export const loginSchema = z.object({
   email: z
     .string()
     .min(1, required)
+    .max(254, "Не більше 254 символів")
     .refine(
       (value) => emailRegex.test(value) || /^[a-zA-Z0-9._-]{3,}$/.test(value),
       "Введіть валідний email або login",
     ),
-  password: z.string().min(1, required),
+  password: z.string().min(1, required).max(200, "Не більше 200 символів"),
 });
 export const loginRequestSchema = z.object({
-  email: z.string().trim().toLowerCase().min(1),
-  password: z.string().min(1),
+  email: z.string().trim().toLowerCase().min(1).max(254),
+  password: z.string().min(1).max(200),
   rememberMe: z.boolean().optional(),
 });
 export const forgotPasswordSchema = z.object({ email: email(required) });

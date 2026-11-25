@@ -87,11 +87,13 @@ export default function LoginForm({
       setIsError(true);
       setIsNotificationShown(true);
       const message =
-        axios.isAxiosError(error) && typeof error.response?.data?.error === "string"
-          ? error.response.data.error
-          : error instanceof Error
-            ? error.message
-            : "LOGIN_FAILED";
+        axios.isAxiosError(error) && error.response?.status === 429
+          ? "Забагато спроб входу. Спробуйте ще раз через 10 хвилин."
+          : axios.isAxiosError(error) && typeof error.response?.data?.error === "string"
+            ? error.response.data.error
+            : error instanceof Error
+              ? error.message
+              : "LOGIN_FAILED";
       setErrorMessage?.(message);
     } finally {
       setIsLoading(false);

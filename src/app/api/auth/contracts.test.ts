@@ -1,5 +1,11 @@
 import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
+vi.mock("@vercel/firewall", () => ({
+  checkRateLimit: vi.fn(async () => ({ rateLimited: false })),
+}));
+vi.mock("@/lib/sanity/users/crypto", () => ({
+  getUserIdentityLookup: vi.fn(() => "fixture-hmac"),
+}));
 vi.mock("@/lib/auth/session", () => ({ createSessionToken: vi.fn() }));
 vi.mock("@/lib/crm/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
 vi.mock("@/lib/sanity/users/getAuthUser", () => ({ getAuthUser: vi.fn() }));

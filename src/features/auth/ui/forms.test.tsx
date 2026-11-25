@@ -201,6 +201,21 @@ it("smoke: login API failures preserve notification and backend error text", asy
   expect(props.setErrorMessage).toHaveBeenCalledWith("LOGIN_FAILED");
   expect(props.setIsNotificationShown).toHaveBeenCalledWith(true);
 });
+it("shows the login rate-limit message for a 429 response without JSON", async () => {
+  const guard = vi.spyOn(axios, "isAxiosError").mockReturnValue(true);
+  vi.mocked(axios.post).mockRejectedValue({ response: { status: 429, data: "" } });
+  const props = { ...callbacks(), setErrorMessage: vi.fn() };
+  const { container } = render(<LoginForm {...props} />);
+  fill(container, "email", "fixture-agency");
+  fill(container, "password", "fixture-password");
+  submit(container);
+  await waitFor(() =>
+    expect(props.setErrorMessage).toHaveBeenCalledWith(
+      "Забагато спроб входу. Спробуйте ще раз через 10 хвилин.",
+    ),
+  );
+  guard.mockRestore();
+});
 it("smoke: registration retains request fields and success reset", async () => {
   vi.mocked(axios.post).mockResolvedValue({ data: { success: true } });
   const props = callbacks();
