@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { sanityClient } from "@/shared/api/server";
 import { reviewValidation } from "@/schemas/reviewValidation";
+import { formatErrorDetails } from "@/shared/lib";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -10,6 +11,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
+  if (
+    body &&
+    typeof body === "object" &&
+    "website" in body &&
+    typeof body.website === "string" &&
+    body.website.length > 0
+  ) {
+    return NextResponse.json({ ok: true }, { status: 201 });
+  }
   const parsed = reviewValidation.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid review" }, { status: 400 });
@@ -31,7 +41,10 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
-    console.error("Review submission failed:", error);
+    console.error(
+      "Review submission failed:",
+      formatErrorDetails(error, [parsed.data.name, parsed.data.phone, parsed.data.message]),
+    );
     return NextResponse.json({ error: "Review submission failed" }, { status: 503 });
   }
 }

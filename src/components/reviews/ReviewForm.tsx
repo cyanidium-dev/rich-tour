@@ -16,15 +16,23 @@ interface ReviewFormProps {
 
 export default function ReviewForm({ className }: ReviewFormProps) {
   const [isError, setIsError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(
+    "Спробуйте відправити відгук ще раз або зателефонуйте нам.",
+  );
   const [isNotificationShown, setIsNotificationShown] = useState(false);
 
   const submitReview = async (values: ValuesCallBackFormType) => {
+    setErrorMessage("Спробуйте відправити відгук ще раз або зателефонуйте нам.");
     const response = await fetch("/api/reviews", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
     });
-    if (!response.ok) throw new Error("Failed to submit review");
+    if (!response.ok) {
+      if (response.status === 429)
+        setErrorMessage("Забагато відгуків. Спробуйте ще раз через 10 хвилин.");
+      throw new Error("Failed to submit review");
+    }
   };
 
   return (
@@ -35,6 +43,7 @@ export default function ReviewForm({ className }: ReviewFormProps) {
       >
         <h3 className="mb-7 text-24med xl:text-28med">Залиште відгук</h3>
         <CallBackForm
+          honeypot
           onSubmit={submitReview}
           validationSchema={reviewValidation}
           setIsError={setIsError}
@@ -46,9 +55,7 @@ export default function ReviewForm({ className }: ReviewFormProps) {
       <NotificationPopUp
         title={isError ? "На жаль, щось пішло не так" : "Дякуємо за відгук!"}
         description={
-          isError
-            ? "Спробуйте відправити відгук ще раз або зателефонуйте нам."
-            : "Ваша думка дуже важлива для нас і допомагає ставати ще краще."
+          isError ? errorMessage : "Ваша думка дуже важлива для нас і допомагає ставати ще краще."
         }
         isPopUpShown={isNotificationShown}
         setIsPopUpShown={setIsNotificationShown}

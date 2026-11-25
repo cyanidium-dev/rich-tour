@@ -16,6 +16,7 @@ interface CallBackFormProps {
   fieldsClassName?: string;
   onSubmit?: (values: ValuesCallBackFormType) => Promise<void>;
   validationSchema?: ReturnType<typeof callBackValidation>;
+  honeypot?: boolean;
 }
 
 export default function CallBackForm({
@@ -27,11 +28,12 @@ export default function CallBackForm({
   fieldsClassName = "flex flex-col w-full h-full gap-y-5 mb-[18px]",
   onSubmit,
   validationSchema,
+  honeypot = false,
 }: CallBackFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const methods = useForm<ValuesCallBackFormType>({
+  const methods = useForm<ValuesCallBackFormType & { website?: string }>({
     resolver: zodResolver(validationSchema ?? callBackValidation()),
-    defaultValues: { name: "", phone: "", message: "" },
+    defaultValues: { name: "", phone: "", message: "", ...(honeypot ? { website: "" } : {}) },
     mode: "onChange",
   });
 
@@ -54,6 +56,15 @@ export default function CallBackForm({
   return (
     <FormProvider {...methods}>
       <form className={className} onSubmit={methods.handleSubmit(submitForm)}>
+        {honeypot && (
+          <input
+            {...methods.register("website")}
+            className="absolute -left-[10000px] h-px w-px"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+        )}
         <div className={fieldsClassName}>
           <CustomizedInput fieldName="name" placeholder="Ім’я" />
           <CustomizedInput

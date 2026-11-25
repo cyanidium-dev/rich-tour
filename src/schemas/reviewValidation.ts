@@ -2,6 +2,7 @@ import { z } from "zod";
 import { callBackValidation } from "./callBackFormValidation";
 
 export const reviewValidation = callBackValidation().extend({
+  website: z.string().optional(),
   message: z
     .string()
     .trim()

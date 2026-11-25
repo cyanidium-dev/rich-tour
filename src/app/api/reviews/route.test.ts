@@ -24,6 +24,28 @@ beforeEach(() => {
 
 afterEach(() => {
   delete process.env.SANITY_API_TOKEN;
+  vi.restoreAllMocks();
+});
+it("accepts a review honeypot without creating a document", async () => {
+  const response = await POST(request({ website: "fixture-bot" }));
+  expect(response.status).toBe(201);
+  expect(await response.json()).toEqual({ ok: true });
+  expect(create).not.toHaveBeenCalled();
+  expect(sanityClient.withConfig).not.toHaveBeenCalled();
+});
+it("formats review submission errors without logging raw errors or contact values", async () => {
+  const phone = "+38 (067) 123-45-67";
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  create.mockRejectedValue(
+    new Error(`Fixture failure for ${phone}`, { cause: { token: "fixture-private-token" } }),
+  );
+  expect((await POST(request({ name: "Тест", phone, message: "Вигаданий відгук" }))).status).toBe(
+    503,
+  );
+  expect(log).toHaveBeenCalledOnce();
+  expect(log.mock.calls[0][1]).toEqual(expect.any(String));
+  expect(String(log.mock.calls[0][1])).not.toContain(phone);
+  expect(String(log.mock.calls[0][1])).not.toContain("fixture-private-token");
 });
 
 it("creates a review in Sanity for moderation", async () => {
