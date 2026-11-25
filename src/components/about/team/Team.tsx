@@ -1,4 +1,3 @@
-// import { teamMembers } from "./mockedData";
 import { Container } from "@/shared/ui";
 import TeamInfo from "./TeamInfo";
 import TeamListDesk from "./TeamListDesk";
