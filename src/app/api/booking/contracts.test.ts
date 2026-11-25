@@ -36,6 +36,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-11-15T12:00:00Z"));
   vi.resetAllMocks();
+  vi.spyOn(console, "error").mockImplementation(() => {});
   fetchDeparture.mockResolvedValue({
     _id: "departure",
     crmNumber: "tour",
@@ -43,7 +44,27 @@ beforeEach(() => {
     price: 100,
   });
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+it("accepts a booking honeypot without departure, auth or CRM requests", async () => {
+  const response = await POST(request({ website: "fixture-bot" }));
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ status: "ok" });
+  expect(fetchDeparture).not.toHaveBeenCalled();
+  expect(getAuthUser).not.toHaveBeenCalled();
+  expect(sendTravelersToCrm).not.toHaveBeenCalled();
+  expect(sendOrderToCrm).not.toHaveBeenCalled();
+});
+it("rejects a quantity mismatch before departure checks or CRM requests", async () => {
+  const response = await POST(request({ ...body(), travelersQty: 2 }));
+  expect(response.status).toBe(400);
+  expect((await response.json()).error).toBe("VALIDATION_FAILED");
+  expect(fetchDeparture).not.toHaveBeenCalled();
+  expect(sendTravelersToCrm).not.toHaveBeenCalled();
+  expect(sendOrderToCrm).not.toHaveBeenCalled();
+});
 it("preserves JSON, identifier and validation error responses without CRM calls", async () => {
   const invalid = await POST(new Request("http://localhost", { method: "POST", body: "{" }));
   expect(invalid.status).toBe(400);
@@ -240,7 +261,6 @@ it("preserves CRM failures and does not create an order after a traveler failure
   expect(await response.json()).toEqual({
     error: "CRM_BOOKING_FAILED",
     requestId: "request",
-    details: expect.stringContaining('"message": "CRM"'),
   });
   expect(sendOrderToCrm).not.toHaveBeenCalled();
   vi.mocked(sendTravelersToCrm).mockResolvedValue(["1"]);
@@ -248,7 +268,7 @@ it("preserves CRM failures and does not create an order after a traveler failure
   expect((await POST(request(body()))).status).toBe(502);
 });
 
-it("returns the CRM endpoint, status and rejection text without credentials or traveler data", async () => {
+it("keeps CRM diagnostics in one sanitized server log and returns only requestId and error", async () => {
   const config = {
     url: "order/set/",
     headers: new AxiosHeaders({ token: "private-crm-token" }),
@@ -272,37 +292,49 @@ it("returns the CRM endpoint, status and rejection text without credentials or t
   const response = await POST(request(body()));
   const json = await response.json();
   expect(response.status).toBe(502);
-  expect(json.details).toContain("Створення замовлення у CRM");
-  expect(json.details).toContain("order/set/");
-  expect(json.details).toContain('"status": 422');
-  expect(json.details).toContain("Client does not exist");
-  expect(json.details).not.toContain("private-crm-token");
-  expect(json.details).not.toContain("AB123456");
-  expect(json.details).not.toContain(body().email);
+  expect(json).toEqual({ error: "CRM_BOOKING_FAILED", requestId: "request" });
+  expect(JSON.stringify(json)).not.toContain("order/set/");
+  expect(JSON.stringify(json)).not.toContain("Client does not exist");
+  expect(console.error).toHaveBeenCalledOnce();
+  const details = String(vi.mocked(console.error).mock.calls[0][0]);
+  expect(details).toContain("request");
+  expect(details).toContain("Створення замовлення у CRM");
+  expect(details).toContain("order/set/");
+  expect(details).toContain('"status": 422');
+  expect(details).toContain("Client does not exist");
+  expect(details).not.toContain("private-crm-token");
+  expect(details).not.toContain("AB123456");
+  expect(details).not.toContain(body().email);
 });
 
-it("keeps business errors in successful HTTP responses and includes the failed stage", async () => {
+it("logs failed stages for CRM business errors without returning response details", async () => {
   vi.mocked(sendTravelersToCrm).mockRejectedValue(
     new Error("CRM did not return correct travelers crmIds", {
       cause: { endpoint: "contact/set/", response: { error: "Invalid contact field" } },
     }),
   );
   const json = await (await POST(request(body()))).json();
-  expect(json.details).toContain("Створення туристів у CRM");
-  expect(json.details).toContain("contact/set/");
-  expect(json.details).toContain("Invalid contact field");
+  expect(json).not.toHaveProperty("details");
+  const details = String(vi.mocked(console.error).mock.calls[0][0]);
+  expect(details).toContain("Створення туристів у CRM");
+  expect(details).toContain("contact/set/");
+  expect(details).toContain("Invalid contact field");
   expect(sendOrderToCrm).not.toHaveBeenCalled();
 });
 
-it("returns details for departure and authentication failures", async () => {
+it("logs departure and authentication failures with the request id", async () => {
   fetchDeparture.mockRejectedValueOnce(new Error("Departure service unreachable"));
   const departure = await POST(request(body()));
   expect(departure.status).toBe(502);
-  expect((await departure.json()).details).toContain("Departure service unreachable");
+  expect(await departure.json()).not.toHaveProperty("details");
+  expect(String(vi.mocked(console.error).mock.calls.at(-1)?.[0])).toContain(
+    "Departure service unreachable",
+  );
   vi.mocked(getAuthUser).mockRejectedValueOnce(new Error("Cannot read session"));
   const auth = await POST(request(body()));
   expect(auth.status).toBe(500);
-  expect((await auth.json()).details).toContain("Cannot read session");
+  expect(await auth.json()).not.toHaveProperty("details");
+  expect(String(vi.mocked(console.error).mock.calls.at(-1)?.[0])).toContain("Cannot read session");
   expect(sendTravelersToCrm).not.toHaveBeenCalled();
 });
 

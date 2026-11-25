@@ -13,11 +13,9 @@ import TrashIcon from "@/components/shared/icons/TrashIcon";
 import { type BookingValues } from "../model/schemas";
 import { insuranceCodeNotice, needsInsuranceCode } from "../model/insurance";
 export default function PassengerSection({
-  agent = false,
   fields,
   remove,
 }: {
-  agent?: boolean;
   fields: FieldArrayWithId<BookingValues, "travelers">[];
   remove: UseFieldArrayRemove;
 }) {
@@ -95,22 +93,16 @@ export default function PassengerSection({
                     />
                     <CustomizedInput
                       fieldName={`travelers[${index}].passport`}
-                      placeholder={agent ? "Номер закордонного паспорта" : "AA123456"}
-                      mask={agent ? undefined : "passport"}
+                      placeholder="AA123456"
+                      mask="passport"
                       onFocus={() => setFocusedTravelerIndex(index)}
                       labelClassName="lg:w-[276px]"
                       fieldFontSize="text-10reg lg:text-12reg"
-                      disabled={!agent && values.travelers[index].passportInProgress}
-                      onChange={
-                        agent
-                          ? undefined
-                          : (e) => {
-                              const cleaned = e.target.value
-                                .replace(/[^a-zA-Z0-9]/g, "")
-                                .toUpperCase();
-                              setFieldValue(`travelers[${index}].passport`, cleaned);
-                            }
-                      }
+                      disabled={values.travelers[index].passportInProgress}
+                      onChange={(e) => {
+                        const cleaned = e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+                        setFieldValue(`travelers[${index}].passport`, cleaned);
+                      }}
                     />
                   </div>
                   <div className="flex flex-col lg:flex-row gap-y-4 gap-x-3">
@@ -129,7 +121,7 @@ export default function PassengerSection({
                       onFocus={() => setFocusedTravelerIndex(index)}
                       labelClassName="lg:w-[208px]"
                       fieldFontSize="text-10reg lg:text-12reg"
-                      disabled={!agent && values.travelers[index].passportInProgress}
+                      disabled={values.travelers[index].passportInProgress}
                     />
                     <CustomizedInput
                       fieldName={`travelers[${index}].boardingCity`}
@@ -161,7 +153,7 @@ export default function PassengerSection({
                       isSelected={values.travelers[index].passportInProgress}
                       onChange={(value) => {
                         setFieldValue(`travelers[${index}].passportInProgress`, value);
-                        if (value && !agent) {
+                        if (value) {
                           setFieldValue(`travelers[${index}].passport`, "");
                           setFieldValue(`travelers[${index}].passportExpiration`, "");
                         }
@@ -185,19 +177,13 @@ export default function PassengerSection({
                 </>
               )}
             </div>
-            {(agent || values.travelers.length > 1) && (
+            {values.travelers.length > 1 && (
               <IconButton
                 handleClick={() => {
-                  if (
-                    values.travelers.length <= 1 ||
-                    (agent && typeof values.travelersQty !== "number")
-                  )
-                    return;
+                  if (values.travelers.length <= 1) return;
+                  setFocusedTravelerIndex(null);
                   remove(index);
-                  setFieldValue(
-                    "travelersQty",
-                    typeof values.travelersQty === "number" ? values.travelersQty - 1 : null,
-                  );
+                  setFieldValue("travelersQty", values.travelers.length - 1);
                 }}
                 className="h-[38px]"
               >

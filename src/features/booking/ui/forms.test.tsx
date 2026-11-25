@@ -63,7 +63,6 @@ vi.mock("./BookingFields", () => ({
   ),
 }));
 import BookingForm from "./BookingForm";
-import BookingAgentForm from "./BookingAgentForm";
 import Booking from "@/components/shared/booking/Booking";
 import BookingWithButton from "@/components/shared/booking/BookingWithButton";
 import type { Tour, TourDepartures } from "@/entities/tour";
@@ -109,21 +108,51 @@ function change(container: HTMLElement, name: string, value: string, masked = fa
   const input = container.querySelector(`[name="${name}"]`)!;
   (masked ? fireEvent.input : fireEvent.change)(input, { target: { value } });
 }
-function fillTraveler(container: HTMLElement, agent = false) {
+function fillTraveler(container: HTMLElement) {
   fireEvent.focus(container.querySelector('[name="travelers.0.surname"]')!);
   change(container, "travelers.0.surname", "Smith");
   change(container, "travelers.0.name", "Anna");
   change(container, "travelers.0.phone", "+38 (067) 123-45-67", true);
   change(container, "travelers.0.birthDate", "01.01.2000", true);
   change(container, "travelers.0.boardingCity", "Kyiv");
-  if (agent) {
-    change(container, "travelers.0.passport", "other passport");
-    expect(
-      (container.querySelector('[name="travelers.0.passport"]') as HTMLInputElement).value,
-    ).toBe("other passport");
-    change(container, "travelers.0.passportExpiration", "01.01.2030", true);
-  } else fireEvent.click(container.querySelectorAll('input[type="checkbox"]')[2]);
+  fireEvent.click(container.querySelectorAll('input[type="checkbox"]')[2]);
 }
+it("caps rendered travelers at 50 and shows the limit only above 50", async () => {
+  const { container, getByLabelText, queryByText } = render(<BookingForm {...props()} />);
+  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "51" } });
+  await waitFor(() => expect(queryByText("Не більше 50 туристів в одній заявці")).toBeTruthy());
+  expect(container.querySelectorAll('input[name$=".surname"]')).toHaveLength(50);
+  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[49]);
+  await waitFor(() =>
+    expect((getByLabelText("Кількість туристів") as HTMLInputElement).value).toBe("49"),
+  );
+  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "50" } });
+  await waitFor(() => expect(queryByText("Не більше 50 туристів в одній заявці")).toBeNull());
+});
+it("shows the booking rate-limit message for a 429 response without JSON", async () => {
+  const p = props();
+  const { container, getByLabelText } = render(<BookingForm {...p} />);
+  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "1" } });
+  fillTraveler(container);
+  vi.mocked(axios.post).mockRejectedValue({
+    isAxiosError: true,
+    response: { status: 429, data: "" },
+  });
+  fireEvent.submit(container.querySelector("form")!);
+  await waitFor(() =>
+    expect(p.setErrorText).toHaveBeenCalledWith(
+      "Забагато заявок. Спробуйте ще раз через 10 хвилин.",
+    ),
+  );
+});
+it("keeps the traveler quantity aligned when a passenger is removed", async () => {
+  const { container, getByLabelText } = render(<BookingForm {...props()} />);
+  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "2" } });
+  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]);
+  await waitFor(() =>
+    expect((getByLabelText("Кількість туристів") as HTMLInputElement).value).toBe("1"),
+  );
+});
 
 const bookingTour: Tour = {
   id: "first",
@@ -311,15 +340,17 @@ it("keeps requestId after errors, blocks duplicate requests and rotates after su
   fireEvent.submit(container.querySelector("form")!);
   await waitFor(() =>
     expect(p.setErrorText).toHaveBeenCalledWith(
-      expect.stringContaining(
-        'Етап: Створення замовлення у CRM\n{"message":"Client does not exist"}',
-      ),
+      expect.stringContaining("Не вдалося відправити заявку."),
     ),
   );
-  expect(p.setErrorText).toHaveBeenCalledWith(expect.stringContaining("HTTP сайту: 502"));
   const first = vi.mocked(axios.post).mock.calls[0][1] as {
     requestId: string;
   };
+  expect(p.setErrorText).toHaveBeenCalledWith(
+    `Не вдалося відправити заявку. Спробуйте ще раз або зателефонуйте нам і назвіть номер заявки: ${first.requestId}`,
+  );
+  expect(JSON.stringify(p.setErrorText.mock.calls)).not.toContain("Client does not exist");
+  expect(JSON.stringify(p.setErrorText.mock.calls)).not.toContain("Етап:");
   expect(p.setErrorText).toHaveBeenCalledWith(expect.stringContaining(first.requestId));
   let finish!: (value: unknown) => void;
   vi.mocked(axios.post).mockImplementationOnce(
@@ -358,8 +389,14 @@ it("keeps requestId after errors, blocks duplicate requests and rotates after su
   ).not.toBe(first.requestId);
 });
 it.each([
-  [new AxiosError("Network Error", "ERR_NETWORK"), ["Network Error", "ERR_NETWORK"]],
-  [new TypeError("crypto.randomUUID is not a function"), ["crypto.randomUUID is not a function"]],
+  [
+    new AxiosError("Network Error", "ERR_NETWORK"),
+    ["Не вдалося відправити заявку.", "номер заявки:"],
+  ],
+  [
+    new TypeError("crypto.randomUUID is not a function"),
+    ["Не вдалося відправити заявку.", "номер заявки:"],
+  ],
   [
     {
       isAxiosError: true,
@@ -371,7 +408,7 @@ it.each([
     ["VALIDATION_FAILED", "Перевірте паспорт", "Перевірте дату", "HTTP сайту: 400"],
   ],
 ])(
-  "shows diagnostic details for browser, network and validation failures: %j",
+  "shows safe request-number messages and preserves validation fields: %j",
   async (error, texts) => {
     const p = props();
     const { container, getByLabelText } = render(<BookingForm {...p} />);
@@ -391,66 +428,37 @@ it.each([
   },
 );
 
-it("retains the agent's local submission and empty-submission errors", async () => {
-  const p = callbacks();
-  const { container, getByLabelText } = render(
-    <BookingAgentForm {...p} tourDepartures={departures} />,
-  );
-  fireEvent.submit(container.querySelector("form")!);
-  await waitFor(() => expect(container.querySelectorAll("p.text-red").length).toBeGreaterThan(0));
-  expect(axios.post).not.toHaveBeenCalled();
-  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "1" } });
-  fillTraveler(container, true);
-  change(container, "agency", "Agency");
-  change(container, "manager", "Manager");
-  change(container, "email", "test@example.com");
-  change(container, "phone", "+38 (067) 123-45-67", true);
-  fireEvent.submit(container.querySelector("form")!);
-  await waitFor(() => expect(p.setIsNotificationShown).toHaveBeenCalledWith(true));
-  expect(axios.post).not.toHaveBeenCalled();
-  expect(p.setIsPopUpShown).toHaveBeenCalledWith(false);
+it("shows and clears eligible codes, retaining collapsed values", async () => {
+  const view = render(<BookingForm {...props()} />);
+  const { container, getByLabelText, queryByLabelText, queryByText } = view;
+  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "2" } });
+  fireEvent.focus(container.querySelector('[name="travelers.0.surname"]')!);
+  fireEvent.click(getByLabelText("Страховка"));
+  expect(queryByLabelText("Ідентифікаційний код")).toBeNull();
+  change(container, "travelers.0.birthDate", "01.01.2000", true);
+  expect(getByLabelText("Ідентифікаційний код")).toBeTruthy();
+  expect(queryByText(insuranceCodeNotice)).toBeTruthy();
+  change(container, "travelers.0.identificationCode", "0123456781", true);
+  fireEvent.focus(container.querySelector('[name="travelers.1.surname"]')!);
+  expect(queryByLabelText("Ідентифікаційний код")).toBeNull();
+  fireEvent.focus(container.querySelector('[name="travelers.0.surname"]')!);
+  expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("0123456781");
+  fireEvent.click(getByLabelText("Страховка"));
+  await waitFor(() => expect(queryByLabelText("Ідентифікаційний код")).toBeNull());
+  fireEvent.click(getByLabelText("Страховка"));
+  expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("");
+  change(container, "travelers.0.identificationCode", "0123456781", true);
+  change(container, "travelers.0.birthDate", `01.01.${new Date().getFullYear() - 5}`, true);
+  await waitFor(() => expect(queryByLabelText("Ідентифікаційний код")).toBeNull());
+  expect(queryByText(insuranceCodeNotice)).toBeNull();
+  change(container, "travelers.0.birthDate", "01.01.2000", true);
+  expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("");
+  change(container, "travelers.0.identificationCode", "0123456781", true);
+  change(container, "travelers.0.birthDate", "31.02.2000", true);
+  await waitFor(() => expect(queryByLabelText("Ідентифікаційний код")).toBeNull());
+  change(container, "travelers.0.birthDate", "01.01.2000", true);
+  expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("");
 });
-
-it.each([false, true])(
-  "shows and clears eligible codes, retaining collapsed values (agent: %s)",
-  async (agent) => {
-    const view = render(
-      agent ? (
-        <BookingAgentForm {...callbacks()} tourDepartures={departures} />
-      ) : (
-        <BookingForm {...props()} />
-      ),
-    );
-    const { container, getByLabelText, queryByLabelText, queryByText } = view;
-    fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "2" } });
-    fireEvent.focus(container.querySelector('[name="travelers.0.surname"]')!);
-    fireEvent.click(getByLabelText("Страховка"));
-    expect(queryByLabelText("Ідентифікаційний код")).toBeNull();
-    change(container, "travelers.0.birthDate", "01.01.2000", true);
-    expect(getByLabelText("Ідентифікаційний код")).toBeTruthy();
-    expect(queryByText(insuranceCodeNotice)).toBeTruthy();
-    change(container, "travelers.0.identificationCode", "0123456781", true);
-    fireEvent.focus(container.querySelector('[name="travelers.1.surname"]')!);
-    expect(queryByLabelText("Ідентифікаційний код")).toBeNull();
-    fireEvent.focus(container.querySelector('[name="travelers.0.surname"]')!);
-    expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("0123456781");
-    fireEvent.click(getByLabelText("Страховка"));
-    await waitFor(() => expect(queryByLabelText("Ідентифікаційний код")).toBeNull());
-    fireEvent.click(getByLabelText("Страховка"));
-    expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("");
-    change(container, "travelers.0.identificationCode", "0123456781", true);
-    change(container, "travelers.0.birthDate", `01.01.${new Date().getFullYear() - 5}`, true);
-    await waitFor(() => expect(queryByLabelText("Ідентифікаційний код")).toBeNull());
-    expect(queryByText(insuranceCodeNotice)).toBeNull();
-    change(container, "travelers.0.birthDate", "01.01.2000", true);
-    expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("");
-    change(container, "travelers.0.identificationCode", "0123456781", true);
-    change(container, "travelers.0.birthDate", "31.02.2000", true);
-    await waitFor(() => expect(queryByLabelText("Ідентифікаційний код")).toBeNull());
-    change(container, "travelers.0.birthDate", "01.01.2000", true);
-    expect((getByLabelText("Ідентифікаційний код") as HTMLInputElement).value).toBe("");
-  },
-);
 
 it("blocks missing and invalid codes, then submits a corrected leading-zero code", async () => {
   const { container, getByLabelText, getByRole, queryByRole, getByText } = render(

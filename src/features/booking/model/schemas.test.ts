@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { bookingSchema, bookingAgentSchema, emptyTraveler } from "./schemas";
+import { bookingSchema, emptyTraveler } from "./schemas";
 import { bookingRequestSchema } from "./requestSchema";
 import {
   insuranceCodeChecksumError,
@@ -26,6 +26,41 @@ export const validBooking = () => ({
     },
   ],
 });
+it.each([
+  ["name", 50],
+  ["surname", 50],
+  ["boardingCity", 200],
+  ["email", 254],
+  ["companyName", 200],
+  ["message", 200],
+] as const)("bounds booking %s to %s characters in browser and API schemas", (field, limit) => {
+  const candidate = (size: number) => {
+    const value = validBooking();
+    const text = field === "email" ? "a".repeat(size - 12) + "@example.com" : "A".repeat(size);
+    if (field === "name" || field === "surname" || field === "boardingCity")
+      value.travelers[0][field] = text;
+    else value[field] = text;
+    return { ...value, requestId: "fixture-request", tourId: "fixture-tour" };
+  };
+  for (const schema of [bookingSchema, bookingRequestSchema]) {
+    expect(schema.safeParse(candidate(limit)).success).toBe(true);
+    expect(schema.safeParse(candidate(limit + 1)).success).toBe(false);
+  }
+});
+it("accepts 50 travelers and rejects 51 in browser and API schemas", () => {
+  const value = validBooking();
+  for (const schema of [bookingSchema, bookingRequestSchema]) {
+    const candidate = (qty: number) => ({
+      ...value,
+      travelersQty: qty,
+      travelers: Array.from({ length: qty }, () => ({ ...value.travelers[0] })),
+      requestId: "fixture-request",
+      tourId: "fixture-tour",
+    });
+    expect(schema.safeParse(candidate(50)).success).toBe(true);
+    expect(schema.safeParse(candidate(51)).success).toBe(false);
+  }
+});
 it("validates conditional passport fields and existing date rules", () => {
   const v = validBooking();
   expect(bookingSchema.safeParse(v).success).toBe(true);
@@ -36,14 +71,6 @@ it("validates conditional passport fields and existing date rules", () => {
   expect(bookingSchema.safeParse(v).success).toBe(true);
   v.travelers[0].birthDate = "01.01.2099";
   expect(bookingSchema.safeParse(v).success).toBe(false);
-});
-it("keeps the agent variant's required passport and optional date", () => {
-  const v = { ...validBooking(), agency: "Agency", manager: "Manager", date: "" };
-  v.travelers[0].passport = "other passport";
-  expect(bookingAgentSchema.safeParse(v).success).toBe(true);
-  v.travelers[0].passportInProgress = true;
-  v.travelers[0].passport = "";
-  expect(bookingAgentSchema.safeParse(v).success).toBe(false);
 });
 it("keeps quantity, contact, message and server numeric coercion rules", () => {
   const v = validBooking();
@@ -62,17 +89,16 @@ it("keeps quantity, contact, message and server numeric coercion rules", () => {
   expect(result.extra).toBe("retained");
 });
 
-it("requires one valid insured adult code across browser, agent and server schemas", () => {
+it("requires one valid insured adult code across browser and server schemas", () => {
   const v = {
     ...validBooking(),
-    agency: "Agency",
-    manager: "Manager",
     requestId: "request",
     tourId: "tour",
   };
   v.travelers[0].insurance = true;
   v.travelers.push({ ...v.travelers[0] });
-  for (const schema of [bookingSchema, bookingAgentSchema, bookingRequestSchema]) {
+  v.travelersQty = 2;
+  for (const schema of [bookingSchema, bookingRequestSchema]) {
     const missing = schema.safeParse(v);
     expect(missing.success).toBe(false);
     if (!missing.success)
@@ -84,10 +110,10 @@ it("requires one valid insured adult code across browser, agent and server schem
       );
   }
   v.travelers[1].identificationCode = "0123456781";
-  for (const schema of [bookingSchema, bookingAgentSchema, bookingRequestSchema])
+  for (const schema of [bookingSchema, bookingRequestSchema])
     expect(schema.safeParse(v).success).toBe(true);
   v.travelers[0].identificationCode = "1759013770";
-  for (const schema of [bookingSchema, bookingAgentSchema, bookingRequestSchema]) {
+  for (const schema of [bookingSchema, bookingRequestSchema]) {
     const result = schema.safeParse(v);
     expect(result.success).toBe(false);
     if (!result.success)
@@ -124,6 +150,7 @@ it("allows child-only insurance and strips ineligible codes from server data", (
   v.travelers[0].birthDate = `01.01.${now.getFullYear() - 5}`;
   v.travelers[0].identificationCode = "invalid";
   v.travelers.push({ ...v.travelers[0], insurance: false, birthDate: "01.01.2000" });
+  v.travelersQty = 2;
   expect(bookingSchema.safeParse(v).success).toBe(true);
   const parsed = bookingRequestSchema.parse({ ...v, requestId: "request", tourId: "tour" });
   for (const traveler of parsed.travelers)

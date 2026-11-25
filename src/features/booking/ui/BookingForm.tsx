@@ -56,8 +56,7 @@ export default function BookingForm({
       date: initialDeparture?.key ?? selectOptions[0]?.key ?? "",
       travelersQty: null,
       companyName: companyName,
-      agency: "",
-      manager: "",
+      website: "",
       email: email,
       phone: phone,
       message: "",
@@ -78,6 +77,13 @@ export default function BookingForm({
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(submitForm)} className={`${className}`}>
+        <input
+          {...methods.register("website")}
+          className="absolute -left-[10000px] h-px w-px"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <div className="flex flex-col w-full h-full gap-y-5 mb-[18px]">
           <BookingDateSelect
             options={selectOptions}
@@ -99,7 +105,7 @@ export default function BookingForm({
                 {methods.formState.errors.travelersQty?.message}
               </p>
             )}
-          <PassengerSection fields={fields} remove={remove} agent={false} />
+          <PassengerSection fields={fields} remove={remove} />
 
           <p className="text-10reg xl:text-12reg text-main">
             <span className="text-10semi xl:text-12semi">Передні місця</span> у автобусі (місця з 5

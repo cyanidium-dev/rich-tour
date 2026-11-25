@@ -29,9 +29,7 @@ export const bookingRequestSchema = bookingSchema
     requestId: z.custom<string>((value) => !!value),
     tourId: z.custom<string>((value) => !!value),
     departureId: z.string().min(1).optional(),
-    companyName: z.unknown().optional(),
-    agency: z.unknown().optional(),
-    manager: z.unknown().optional(),
+    companyName: z.preprocess(castString, bookingSchema.shape.companyName),
     date: z.preprocess(castString, bookingSchema.shape.date),
     email: z.preprocess(castString, bookingSchema.shape.email),
     phone: z.preprocess(castString, bookingSchema.shape.phone),
@@ -43,6 +41,16 @@ export const bookingRequestSchema = bookingSchema
     travelers: z
       .array(requestTraveler, { error: "Має бути хоча б один турист" })
       .min(1, "Має бути хоча б один турист")
+      .max(50, "Не більше 50 туристів в одній заявці")
       .superRefine(validateInsuranceTravelers),
   })
-  .passthrough();
+  .passthrough()
+  .superRefine((value, ctx) => {
+    if (value.travelersQty !== null && value.travelersQty !== value.travelers.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["travelersQty"],
+        message: "Кількість туристів повинна відповідати списку туристів",
+      });
+    }
+  });

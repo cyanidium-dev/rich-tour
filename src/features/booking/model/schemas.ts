@@ -12,16 +12,18 @@ export const travelerBase = z.object({
   name: z
     .string({ error: "Вкажіть ім’я" })
     .regex(latinNameRegex, "Ім’я повинне бути латиницею")
-    .min(1, "Вкажіть ім’я"),
+    .min(1, "Вкажіть ім’я")
+    .max(50, "Не більше 50 символів"),
   surname: z
     .string({ error: "Вкажіть прізвище" })
     .regex(latinNameRegex, "Прізвище повинне бути латиницею")
-    .min(1, "Вкажіть прізвище"),
+    .min(1, "Вкажіть прізвище")
+    .max(50, "Не більше 50 символів"),
   phone: z.string().regex(phoneRegex, "Вкажіть правильний номер телефону").nullable().optional(),
   passport: z.string(),
   birthDate: z.string({ error: "Вкажіть дату народження" }),
   passportExpiration: z.string(),
-  boardingCity: required("Вкажіть місто посадки"),
+  boardingCity: required("Вкажіть місто посадки").max(200, "Не більше 200 символів"),
   insurance: z.boolean(),
   identificationCode: z.string({ error: insuranceCodeFormatError }).optional(),
   frontSeats: z.boolean(),
@@ -52,11 +54,6 @@ export function validateTraveler(
   }
 }
 export const travelerSchema = travelerBase.superRefine(validateTraveler);
-const agentTravelerSchema = travelerBase.extend({
-  passport: required("Вкажіть номер паспорта"),
-  birthDate: required("Вкажіть дату народження"),
-  passportExpiration: required("Вкажіть дату закінчення дії паспорта"),
-});
 const common = {
   date: z.string(),
   travelersQty: z
@@ -74,14 +71,15 @@ const common = {
       (v) => v === null || Number.isInteger(v),
       "Кількість туристів повинна бути цілим числом",
     )
-    .refine((v) => v === null || v > 0, "Кількість туристів повинна бути додатньою"),
-  companyName: z.string().optional(),
-  agency: z.string().optional(),
-  manager: z.string().optional(),
+    .refine((v) => v === null || v > 0, "Кількість туристів повинна бути додатньою")
+    .refine((v) => v === null || v <= 50, "Не більше 50 туристів в одній заявці"),
+  companyName: z.string().max(200, "Не більше 200 символів").optional(),
+  website: z.string().optional(),
   email: z
     .string({ error: "Дане поле обов'язкове до заповнення" })
     .regex(emailRegex, "Введіть валідний email")
-    .min(1, "Дане поле обов'язкове до заповнення"),
+    .min(1, "Дане поле обов'язкове до заповнення")
+    .max(254, "Не більше 254 символів"),
   phone: z
     .string({ error: "Дане поле обов'язкове до заповнення" })
     .regex(phoneRegex, "Вкажіть правильний номер телефону")
@@ -95,21 +93,7 @@ export const bookingSchema = z.object({
   travelers: z
     .array(travelerSchema, { error: "Має бути хоча б один турист" })
     .min(1, "Має бути хоча б один турист")
-    .superRefine(validateInsuranceTravelers),
-});
-export const bookingAgentSchema = z.object({
-  ...common,
-  agency: z
-    .string()
-    .optional()
-    .refine((v) => !!v, "Дане поле обов'язкове до заповнення"),
-  manager: z
-    .string()
-    .optional()
-    .refine((v) => !!v, "Дане поле обов'язкове до заповнення"),
-  travelers: z
-    .array(agentTravelerSchema, { error: "Має бути хоча б один турист" })
-    .min(1, "Має бути хоча б один турист")
+    .max(50, "Не більше 50 туристів в одній заявці")
     .superRefine(validateInsuranceTravelers),
 });
 export type BookingValues = z.infer<typeof bookingSchema>;

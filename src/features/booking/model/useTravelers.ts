@@ -11,11 +11,12 @@ export function useTravelers(methods: UseFormReturn<BookingValues>) {
       shouldValidate: true,
     });
     if (!value || !Number.isInteger(value) || value < 1) return;
+    const count = Math.min(value, 50);
     const travelers = methods.getValues("travelers");
-    if (value > travelers.length)
-      append(Array.from({ length: value - travelers.length }, emptyTraveler));
-    else if (value < travelers.length)
-      remove(Array.from({ length: travelers.length - value }, (_, i) => value + i));
+    if (count > travelers.length)
+      append(Array.from({ length: count - travelers.length }, emptyTraveler));
+    else if (count < travelers.length)
+      remove(Array.from({ length: travelers.length - count }, (_, i) => count + i));
   };
   return { fields, remove, values, resizeTravelers };
 }

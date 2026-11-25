@@ -1,7 +1,7 @@
 "use client";
 import { Dispatch, useState, SetStateAction } from "react";
 import Backdrop from "@/components/shared/backdrop/Backdrop";
-import { BookingForm, BookingAgentForm } from "@/features/booking";
+import { BookingForm } from "@/features/booking";
 import BookingFormModal from "@/components/shared/modals/BookingFormModal";
 import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 import { Tour } from "@/entities/tour";
@@ -26,7 +26,6 @@ export default function Booking({
   const [isError, setIsError] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [isNotificationShown, setIsNotificationShown] = useState(false);
-  const isAuthenticated = false;
 
   const { title, tourDepartures } = tour;
 
@@ -39,26 +38,17 @@ export default function Booking({
             {title}
           </h4>
         </div>
-        {isAuthenticated ? (
-          <BookingAgentForm
-            setIsError={setIsError}
-            setIsNotificationShown={setIsNotificationShown}
-            setIsPopUpShown={setIsPopUpShown}
-            tourDepartures={tourDepartures}
-          />
-        ) : (
-          <BookingForm
-            key={`${tour.selectedDepartureId}:${initialDate ?? ""}`}
-            setIsError={setIsError}
-            setIsNotificationShown={setIsNotificationShown}
-            setIsPopUpShown={setIsPopUpShown}
-            tourDepartures={tourDepartures}
-            initialDepartureId={tour.selectedDepartureId}
-            setErrorText={setErrorText}
-            initialDate={initialDate}
-            {...userData}
-          />
-        )}
+        <BookingForm
+          key={`${tour.selectedDepartureId}:${initialDate ?? ""}`}
+          setIsError={setIsError}
+          setIsNotificationShown={setIsNotificationShown}
+          setIsPopUpShown={setIsPopUpShown}
+          tourDepartures={tourDepartures}
+          initialDepartureId={tour.selectedDepartureId}
+          setErrorText={setErrorText}
+          initialDate={initialDate}
+          {...userData}
+        />
       </BookingFormModal>
       <NotificationPopUp
         title={isError ? "На жаль, щось пішло не так" : "Дякуємо за бронювання!"}

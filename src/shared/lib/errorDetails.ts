@@ -24,7 +24,7 @@ export function formatErrorDetails(error: unknown, sensitiveValues: string[] = [
         /\b(token|password|restapipassword|authorization|cookie|secret|api[_-]?key)["']?\s*[=:]\s*("[^"]*"|'[^']*'|[^\s,;<>]+)/gi,
         `$1=${hidden}`,
       )
-      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, hidden);
+      .replace(/[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,253}\.[A-Z]{2,63}/gi, hidden);
   }
 
   function serialize(value: unknown, depth: number): unknown {

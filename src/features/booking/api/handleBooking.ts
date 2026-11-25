@@ -50,6 +50,9 @@ export async function POST(req: Request) {
   if (!rawBody || typeof rawBody !== "object") {
     return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
   }
+  if ("website" in rawBody && typeof rawBody.website === "string" && rawBody.website.length > 0) {
+    return NextResponse.json({ status: "ok" });
+  }
   const candidate = rawBody as Partial<BookingRequest>;
   if (!candidate.requestId || !candidate.tourId) {
     return NextResponse.json({ error: "MISSING_BOOKING_IDENTIFIERS" }, { status: 400 });
@@ -80,15 +83,18 @@ export async function POST(req: Request) {
       /^\d{2}\.\d{2}\.\d{4}$/.test(value) ? value.split(".").reverse().join("-") : value,
       /^\+?[\d\s()-]{10,}$/.test(value) ? value.replace(/\D/g, "") : value,
     ]);
-  const failure = (error: string, stage: string, cause: unknown, status = 502) =>
-    NextResponse.json(
+  const failure = (error: string, stage: string, cause: unknown, status = 502) => {
+    console.error(
+      `Booking ${body.requestId}: Етап: ${stage}\n${formatErrorDetails(cause, sensitiveValues)}`,
+    );
+    return NextResponse.json(
       {
         error,
         requestId: body.requestId,
-        details: `Етап: ${stage}\n${formatErrorDetails(cause, sensitiveValues)}`,
       },
       { status },
     );
+  };
   let departure;
   try {
     departure = await resolveBookingDeparture(body);

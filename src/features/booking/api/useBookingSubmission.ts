@@ -3,7 +3,6 @@ import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import axios from "axios";
 import type { BookingValues } from "../model/schemas";
 import type { BookingDepartureOption } from "@/entities/tour";
-import { formatErrorDetails } from "@/shared/lib";
 type Setter<T> = Dispatch<SetStateAction<T>>;
 export function useBookingSubmission({
   reset,
@@ -12,7 +11,6 @@ export function useBookingSubmission({
   setIsPopUpShown,
   setErrorText,
   resolveDeparture,
-  agent = false,
 }: {
   reset: () => void;
   setIsError: Setter<boolean>;
@@ -20,7 +18,6 @@ export function useBookingSubmission({
   setIsPopUpShown: Setter<boolean>;
   setErrorText?: Setter<string | null>;
   resolveDeparture?: (departureId: string) => BookingDepartureOption | undefined;
-  agent?: boolean;
 }) {
   const requestId = useRef<string | null>(null);
   const pending = useRef(false);
@@ -32,48 +29,44 @@ export function useBookingSubmission({
     setIsError(false);
     setErrorText?.(null);
     try {
-      if (!agent) {
-        const departure = resolveDeparture?.(values.date);
-        if (!departure) throw new Error("BOOKING_DEPARTURE_UNAVAILABLE");
-        requestId.current ??= crypto.randomUUID();
-        // Only the active form's existing fields belong to the HTTP payload.
-        const { agency: _agency, manager: _manager, ...payload } = values;
-        await axios.post("/api/booking", {
-          ...payload,
-          requestId: requestId.current,
-          date: departure.label,
-          departureId: departure.key,
-          tourId: departure.crmNumber,
-        });
-      }
+      const departure = resolveDeparture?.(values.date);
+      if (!departure) throw new Error("BOOKING_DEPARTURE_UNAVAILABLE");
+      requestId.current ??= crypto.randomUUID();
+      await axios.post("/api/booking", {
+        ...values,
+        requestId: requestId.current,
+        date: departure.label,
+        departureId: departure.key,
+        tourId: departure.crmNumber,
+      });
       reset();
       setIsPopUpShown(false);
       setIsNotificationShown(true);
-      if (!agent) requestId.current = crypto.randomUUID();
+      requestId.current = crypto.randomUUID();
     } catch (error) {
       setIsError(true);
       const response = axios.isAxiosError(error) ? error.response : undefined;
       const data: unknown = response?.data;
       const serverError =
         data && typeof data === "object" ? (data as Record<string, unknown>) : null;
-      const lines = [
-        typeof serverError?.error === "string" ? serverError.error : "BOOKING_FAILED",
-        response?.status ? `HTTP сайту: ${response.status}` : null,
-        requestId.current ? `ID бронювання: ${requestId.current}` : null,
-        typeof serverError?.details === "string" ? serverError.details : null,
-        Array.isArray(serverError?.fields) ? serverError.fields.join("\n") : null,
-      ];
-      if (!serverError?.details && !serverError?.fields) {
-        const sensitiveValues = [
-          values.email,
-          values.phone,
-          values.companyName,
-          values.message,
-          ...values.travelers.flatMap((traveler) => Object.values(traveler)),
-        ].filter((value): value is string => typeof value === "string" && value.length > 0);
-        lines.push(formatErrorDetails(error, sensitiveValues));
-      }
-      setErrorText?.(lines.filter(Boolean).join("\n\n"));
+      const id =
+        typeof serverError?.requestId === "string"
+          ? serverError.requestId
+          : (requestId.current ?? "невідомий");
+      const message =
+        response?.status === 429
+          ? "Забагато заявок. Спробуйте ще раз через 10 хвилин."
+          : Array.isArray(serverError?.fields)
+            ? [
+                typeof serverError.error === "string" ? serverError.error : "VALIDATION_FAILED",
+                response?.status ? `HTTP сайту: ${response.status}` : null,
+                `ID бронювання: ${id}`,
+                serverError.fields.join("\n"),
+              ]
+                .filter(Boolean)
+                .join("\n\n")
+            : `Не вдалося відправити заявку. Спробуйте ще раз або зателефонуйте нам і назвіть номер заявки: ${id}`;
+      setErrorText?.(message);
       setIsNotificationShown(true);
       setIsPopUpShown(false);
     } finally {
