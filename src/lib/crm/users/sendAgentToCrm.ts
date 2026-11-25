@@ -4,8 +4,6 @@ interface SendAgentToCrmParams {
   externalId: string;
   fullName: string;
 
-  agencyCrmId?: number;
-
   phone: string;
   email: string;
 
@@ -19,7 +17,6 @@ interface SendAgentToCrmParams {
 export async function sendAgentToCrm({
   externalId,
   fullName,
-  agencyCrmId,
   phone,
   email,
   website,
@@ -36,7 +33,6 @@ export async function sendAgentToCrm({
     emails: string[];
     phones: string[];
     customfields: Record<string, string | undefined>;
-    companys?: number[];
   } = {
     externalid: externalId,
     typesex: "man",
@@ -55,10 +51,6 @@ export async function sendAgentToCrm({
       legalCompanyName,
     },
   };
-
-  if (agencyCrmId) {
-    payloadItem.companys = [agencyCrmId];
-  }
 
   const data = await postToCrm([payloadItem], "contact/set/");
 

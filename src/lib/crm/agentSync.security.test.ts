@@ -1,0 +1,65 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
+const client = vi.hoisted(() => ({ patch: vi.fn(), fetch: vi.fn() }));
+vi.mock("@/shared/api/users-server", () => ({ sanityUsersClient: client }));
+vi.mock("@/lib/sanity/users/repository", () => ({
+  getAgentById: vi.fn(),
+  updateAgentUser: vi.fn(),
+}));
+vi.mock("@/lib/crm/users/findAgentCrmIdByEmail", () => ({
+  findAgentCrmId: vi.fn(),
+  CrmIdentityConflictError: class extends Error {},
+}));
+vi.mock("@/lib/crm/users/sendAgentToCrm", () => ({ sendAgentToCrm: vi.fn() }));
+import { getAgentById, updateAgentUser, type AgentUser } from "@/lib/sanity/users/repository";
+import { findAgentCrmId } from "./users/findAgentCrmIdByEmail";
+import { sendAgentToCrm } from "./users/sendAgentToCrm";
+import { findAgentsReadyForSync, syncAgentToCrm } from "./agentSync";
+const agent: AgentUser = {
+  _id: "agent.fixture",
+  _rev: "fixture",
+  email: "agent@example.invalid",
+  companyName: "Fixture",
+  legalCompanyName: "Fixture",
+  phone: "fixture-phone",
+  edrpou: "fixture",
+  city: "Fixture",
+  taxForm: "fop",
+  password: { plain: "fixture-password", hash: "fixture-hash" },
+  agencyCrmId: "999",
+};
+beforeEach(() => {
+  vi.resetAllMocks();
+  const patch = {
+    ifRevisionId: vi.fn().mockReturnThis(),
+    set: vi.fn().mockReturnThis(),
+    commit: vi.fn().mockResolvedValue({}),
+  };
+  client.patch.mockReturnValue(patch);
+  vi.mocked(getAgentById).mockResolvedValue(agent);
+});
+afterEach(() => vi.restoreAllMocks());
+it.each([false, undefined])(
+  "skips an agent with approval=%s without writes or CRM requests",
+  async (isApproved) => {
+    vi.mocked(getAgentById).mockResolvedValue({ ...agent, isApproved });
+    expect(await syncAgentToCrm(agent._id)).toEqual({ status: "skipped", reason: "NOT_APPROVED" });
+    expect(client.patch).not.toHaveBeenCalled();
+    expect(updateAgentUser).not.toHaveBeenCalled();
+    expect(findAgentCrmId).not.toHaveBeenCalled();
+    expect(sendAgentToCrm).not.toHaveBeenCalled();
+  },
+);
+it("selects only approved agents for synchronization", async () => {
+  client.fetch.mockResolvedValue([]);
+  await findAgentsReadyForSync();
+  expect(client.fetch.mock.calls[0][0]).toMatch(/isApproved\s*==\s*true/);
+});
+it("does not pass a legacy agency CRM id when synchronizing an approved agent", async () => {
+  vi.mocked(getAgentById).mockResolvedValue({ ...agent, isApproved: true });
+  vi.mocked(findAgentCrmId).mockResolvedValue(null);
+  vi.mocked(sendAgentToCrm).mockResolvedValue("fixture-crm-id");
+  vi.mocked(updateAgentUser).mockResolvedValue(agent);
+  expect((await syncAgentToCrm(agent._id)).status).toBe("synced");
+  expect(vi.mocked(sendAgentToCrm).mock.calls[0][0]).not.toHaveProperty("agencyCrmId");
+});

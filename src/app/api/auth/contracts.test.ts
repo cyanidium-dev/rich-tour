@@ -69,7 +69,7 @@ it("keeps the registration contract when optional CRM agency identity is null", 
   expect(syncAgentToCrm).not.toHaveBeenCalled();
 });
 it.each(["synced", "failed"] as const)(
-  "keeps registration status and persistence order when CRM is %s",
+  "creates a pending agent without invoking CRM when the mocked result is %s",
   async (status) => {
     vi.mocked(identityExists).mockResolvedValue(false);
     vi.mocked(createAgentUser).mockResolvedValue({
@@ -104,26 +104,32 @@ it.each(["synced", "failed"] as const)(
           ...agentValues,
           password: "fixture password",
           site: null,
-          agencyCrmId: null,
+          agencyCrmId: "999",
         }),
       ),
     );
-    expect(response.status).toBe(status === "synced" ? 201 : 202);
-    expect(await response.json()).toEqual({ success: true, crmSync: status });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({ success: true });
     const [documentId, payload, publicFields] = vi.mocked(createAgentUser).mock.calls[0];
     expect(documentId).toMatch(/^agent\./);
-    expect(payload).toMatchObject({ ...agentValues, site: undefined, agencyCrmId: undefined });
+    expect(payload).toMatchObject({ ...agentValues, site: undefined });
+    expect(payload).not.toHaveProperty("agencyCrmId");
     expect(await bcrypt.compare("fixture password", payload.password.hash)).toBe(true);
     expect(publicFields).toMatchObject({
       isApproved: false,
       crmSync: { status: "pending", attempts: 0 },
     });
-    expect(syncAgentToCrm).toHaveBeenCalledWith("agent.fixture");
-    expect(vi.mocked(createAgentUser).mock.invocationCallOrder[0]).toBeLessThan(
-      vi.mocked(syncAgentToCrm).mock.invocationCallOrder[0],
-    );
+    expect(syncAgentToCrm).not.toHaveBeenCalled();
   },
 );
+it("accepts the registration honeypot without creating an agent or calling CRM", async () => {
+  const response = await signup(request(JSON.stringify({ website: "fixture-bot" })));
+  expect(response.status).toBe(201);
+  expect(await response.json()).toEqual({ success: true });
+  expect(identityExists).not.toHaveBeenCalled();
+  expect(createAgentUser).not.toHaveBeenCalled();
+  expect(syncAgentToCrm).not.toHaveBeenCalled();
+});
 it("preserves successful login roles and session cookies", async () => {
   const storedPassword = { plain: "test password", hash: await bcrypt.hash("test password", 10) };
   vi.mocked(createSessionToken).mockResolvedValue("test-session");

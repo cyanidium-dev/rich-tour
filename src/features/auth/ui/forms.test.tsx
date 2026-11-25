@@ -263,6 +263,32 @@ it("smoke: registration retains request fields and success reset", async () => {
   );
   expect((container.querySelector('[name="email"]') as HTMLInputElement).value).toBe("");
 });
+it("shows the registration rate-limit message and keeps the honeypot out of keyboard navigation", async () => {
+  const guard = vi.spyOn(axios, "isAxiosError").mockReturnValue(true);
+  vi.mocked(axios.post).mockRejectedValue({ response: { status: 429, data: "" } });
+  const props = { ...callbacks(), setErrorMessage: vi.fn() };
+  const { container } = render(<SignUpForm {...props} />);
+  const trap = container.querySelector('[name="website"]') as HTMLInputElement;
+  expect(trap.tabIndex).toBe(-1);
+  expect(trap.autocomplete).toBe("off");
+  expect(trap.getAttribute("aria-hidden")).toBe("true");
+  expect(trap.type).toBe("text");
+  expect(trap.className).toContain("-left-");
+  for (const [name, value] of Object.entries({ ...agentValues, password: "fixture-password" })) {
+    if (!["taxForm", "phone", "edrpou"].includes(name)) fill(container, name, value);
+  }
+  for (const name of ["phone", "edrpou"] as const)
+    fireEvent.input(container.querySelector(`[name="${name}"]`)!, {
+      target: { value: agentValues[name] },
+    });
+  submit(container);
+  await waitFor(() =>
+    expect(props.setErrorMessage).toHaveBeenCalledWith(
+      "Забагато спроб реєстрації. Спробуйте ще раз через 10 хвилин.",
+    ),
+  );
+  guard.mockRestore();
+});
 it("smoke: reset-password stub never contacts the API", async () => {
   const props = callbacks();
   const { container } = render(<ResetPasswordForm {...props} />);

@@ -8,6 +8,7 @@ import SignUpForm from "../shared/forms/SignUpForm";
 
 export default function SignUpFormWithNotifications() {
   const [isError, setIsError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("Спробуйте відправити форму ще раз");
   const [isNotificationShown, setIsNotificationShown] = useState(false);
 
   return (
@@ -16,11 +17,15 @@ export default function SignUpFormWithNotifications() {
         animation={fadeInAnimation({ y: 30, delay: 0.4 })}
         className="max-w-[489px] md:max-w-[569px] mx-auto"
       >
-        <SignUpForm setIsError={setIsError} setIsNotificationShown={setIsNotificationShown} />
+        <SignUpForm
+          setIsError={setIsError}
+          setIsNotificationShown={setIsNotificationShown}
+          setErrorMessage={setErrorMessage}
+        />
       </AnimatedWrapper>
       <NotificationPopUp
         title={isError ? "На жаль, щось пішло не так" : "Успішно!"}
-        description={isError ? "Спробуйте відправити форму ще раз" : "Дякуємо за реєстрацію!"}
+        description={isError ? errorMessage : "Дякуємо за реєстрацію!"}
         isPopUpShown={isNotificationShown}
         setIsPopUpShown={setIsNotificationShown}
       />

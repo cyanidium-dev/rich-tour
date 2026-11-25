@@ -43,34 +43,41 @@ export const changePasswordSchema = changePasswordRequestSchema
     path: ["repeatPassword"],
   });
 export const signUpSchema = z.object({
-  email: email(signupRequired),
+  email: email(signupRequired).max(254, "Не більше 254 символів"),
   companyName: z
     .string()
     .min(1, signupRequired)
-    .min(2, "companyName must be at least 2 characters"),
+    .min(2, "companyName must be at least 2 characters")
+    .max(200, "Не більше 200 символів"),
   legalCompanyName: z
     .string()
     .min(1, signupRequired)
-    .min(2, "legalCompanyName must be at least 2 characters"),
+    .min(2, "legalCompanyName must be at least 2 characters")
+    .max(200, "Не більше 200 символів"),
   phone: z.string().min(1, signupRequired).regex(phoneRegex, "Некоректний номер"),
   edrpou: z
     .string()
     .min(1, signupRequired)
     .refine((value) => edrpouRegex.test(value.replace(/\D/g, "")), "ЄДРПОУ має містити 8–10 цифр"),
-  city: z.string().min(1, signupRequired).min(2, "city must be at least 2 characters"),
+  city: z
+    .string()
+    .min(1, signupRequired)
+    .min(2, "city must be at least 2 characters")
+    .max(200, "Не більше 200 символів"),
   taxForm: z.enum(["fop", "tov", "other"], {
     error: "taxForm must be one of the following values: fop, tov, other",
   }),
   password: newPasswordSchema,
   site: z
     .string()
+    .max(300, "Не більше 300 символів")
     .optional()
     .refine(
       (value) => !value || /^(https:\/\/|www\.)/.test(value),
       "Посилання має починатися з https:// або www.",
     ),
+  website: z.string().optional(),
 });
 export const signUpRequestSchema = signUpSchema.extend({
   site: signUpSchema.shape.site.nullable(),
-  agencyCrmId: z.string().nullish(),
 });

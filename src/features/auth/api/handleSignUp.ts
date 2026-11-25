@@ -5,7 +5,6 @@ import bcrypt from "bcryptjs";
 import { randomUUID } from "node:crypto";
 import { ZodError } from "zod";
 
-import { syncAgentToCrm } from "@/lib/crm/agentSync";
 import { createAgentUser, identityExists } from "@/lib/sanity/users/repository";
 import { signUpRequestSchema } from "../model/schemas";
 
@@ -21,7 +20,15 @@ export async function handleSignUp(req: Request) {
   }
 
   try {
-    signUpRequestSchema.parse(body);
+    if (
+      body &&
+      typeof body === "object" &&
+      typeof body.website === "string" &&
+      body.website.length > 0
+    ) {
+      return NextResponse.json({ success: true }, { status: 201 });
+    }
+    body = signUpRequestSchema.parse(body);
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json({ error: "VALIDATION_FAILED" }, { status: 400 });
@@ -38,7 +45,6 @@ export async function handleSignUp(req: Request) {
   const taxForm = body.taxForm;
   const password = body.password;
   const site = body.site?.trim() || undefined;
-  const agencyCrmId = body.agencyCrmId?.trim() || undefined;
 
   if (
     !email ||
@@ -62,10 +68,9 @@ export async function handleSignUp(req: Request) {
   const passwordHash = await bcrypt.hash(password, 10);
 
   const documentId = `agent.${randomUUID()}`;
-  let sanityAgent;
 
   try {
-    sanityAgent = await createAgentUser(
+    await createAgentUser(
       documentId,
       {
         email,
@@ -76,7 +81,6 @@ export async function handleSignUp(req: Request) {
         city,
         taxForm,
         site,
-        agencyCrmId,
         password: {
           plain: password,
           hash: passwordHash,
@@ -103,13 +107,5 @@ export async function handleSignUp(req: Request) {
     throw error;
   }
 
-  const syncResult = await syncAgentToCrm(sanityAgent._id);
-
-  return NextResponse.json(
-    {
-      success: true,
-      crmSync: syncResult.status,
-    },
-    { status: syncResult.status === "synced" ? 201 : 202 },
-  );
+  return NextResponse.json({ success: true }, { status: 201 });
 }

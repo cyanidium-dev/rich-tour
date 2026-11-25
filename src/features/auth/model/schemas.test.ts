@@ -26,6 +26,25 @@ export const agency = {
   mainOfficeEmail: "office@example.com",
 };
 describe("stage 4 validation", () => {
+  it.each([
+    ["email", 254],
+    ["companyName", 200],
+    ["legalCompanyName", 200],
+    ["city", 200],
+    ["site", 300],
+  ] as const)("bounds registration %s to %s characters", (field, limit) => {
+    const value = (size: number) =>
+      field === "email"
+        ? "x".repeat(size - 12) + "@example.com"
+        : field === "site"
+          ? "https://example.invalid/" + "x".repeat(size - 24)
+          : "x".repeat(size);
+    const valid = { ...agent, password: "fixture-password", [field]: value(limit) };
+    expect(signUpSchema.safeParse(valid).success).toBe(true);
+    const result = signUpSchema.safeParse({ ...valid, [field]: value(limit + 1) });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe(`Не більше ${limit} символів`);
+  });
   it.each(["x".repeat(72), "я".repeat(36)])(
     "accepts new passwords of exactly 72 UTF-8 bytes in registration and password changes",
     (password) => {

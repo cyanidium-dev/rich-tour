@@ -19,6 +19,7 @@ interface SignUpFormProps {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
+  setErrorMessage?: Dispatch<SetStateAction<string>>;
   className?: string;
   variant?: "red" | "black";
 }
@@ -29,6 +30,7 @@ export default function SignUpForm({
   setIsError,
   setIsNotificationShown,
   setIsPopUpShown,
+  setErrorMessage,
   className = "",
   variant = "red",
 }: SignUpFormProps) {
@@ -45,6 +47,7 @@ export default function SignUpForm({
     taxForm: "fop",
     password: "",
     site: "",
+    website: "",
   };
 
   const methods = useForm<ValuesSignUpFormType>({
@@ -79,8 +82,13 @@ export default function SignUpForm({
         setIsPopUpShown?.(false);
         router.push("/auth/sign-in");
       }, 1500);
-    } catch {
+    } catch (error) {
       setIsError(true);
+      setErrorMessage?.(
+        axios.isAxiosError(error) && error.response?.status === 429
+          ? "Забагато спроб реєстрації. Спробуйте ще раз через 10 хвилин."
+          : "Спробуйте відправити форму ще раз",
+      );
       setIsNotificationShown(true);
     } finally {
       setIsLoading(false);
@@ -90,6 +98,13 @@ export default function SignUpForm({
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(submitForm)} className={className}>
+        <input
+          {...methods.register("website")}
+          className="absolute -left-[10000px] h-px w-px"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-5 xl:gap-x-[45px] mb-6">
           <CustomizedInput
             fieldName="email"

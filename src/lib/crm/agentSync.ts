@@ -58,6 +58,7 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
   const agent = await getAgent(agentId);
 
   if (!agent) return { status: "skipped", reason: "AGENT_NOT_FOUND" };
+  if (agent.isApproved !== true) return { status: "skipped", reason: "NOT_APPROVED" };
   if (agent.crmId) return { status: "skipped", reason: "ALREADY_SYNCED" };
 
   const lockUntil = agent.crmSync?.lockUntil ? new Date(agent.crmSync.lockUntil).getTime() : 0;
@@ -117,7 +118,6 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
       (await sendAgentToCrm({
         externalId: agent._id,
         fullName: agent.companyName,
-        agencyCrmId: agent.agencyCrmId ? Number(agent.agencyCrmId) : undefined,
         phone: agent.phone,
         email: agent.email,
         website: agent.site ?? undefined,
@@ -180,6 +180,7 @@ export async function findAgentsReadyForSync(limit = 20) {
   return usersClient.fetch<Array<{ _id: string }>>(
     `*[
             _type == "agentUser" &&
+            isApproved == true &&
             crmLinked != true &&
             coalesce(crmSync.attempts, 0) < $maxAttempts &&
             (
