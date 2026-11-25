@@ -15,6 +15,7 @@ import {
 } from "@/lib/sanity/users/repository";
 import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
 import { handleLogin } from "./handleLogin";
+import { verifySessionToken } from "@/lib/auth/session";
 
 const agent: AgentUser = {
   _id: "agent.fixture",
@@ -55,6 +56,18 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
   vi.useRealTimers();
+});
+
+it("keeps the agency session role when agency data contains an email key", async () => {
+  vi.mocked(getAgentByEmail).mockResolvedValue(null);
+  const withEmail = { ...agency, email: "fixture-extra@example.invalid" };
+  vi.mocked(getAgencyByLogin).mockResolvedValue(withEmail);
+  const response = await handleLogin(
+    request({ email: agency.login, password: "fixture-password" }),
+  );
+  expect(await response.json()).toEqual({ role: "agency" });
+  const session = await verifySessionToken(response.cookies.get("auth_token")!.value);
+  expect(session).toMatchObject({ sub: agency._id, role: "agency", login: agency.login });
 });
 
 it.each([

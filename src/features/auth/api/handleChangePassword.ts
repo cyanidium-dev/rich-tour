@@ -8,6 +8,8 @@ import {
   getAgentById,
   updateAgencyUser,
   updateAgentUser,
+  type AgentUser,
+  type AgencyUser,
 } from "@/lib/sanity/users/repository";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
 import { createAuthResponse } from "./createAuthResponse";
@@ -35,7 +37,8 @@ export async function handleChangePassword(req: Request) {
   const current =
     user.role === "agency" ? await getAgencyById(user.sub) : await getAgentById(user.sub);
   if (!current) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
-  const identity = "email" in current ? current.email : current.login;
+  const identity =
+    user.role === "agency" ? (current as AgencyUser).login : (current as AgentUser).email;
   if (await isAccountRateLimited(req, identity)) {
     return NextResponse.json({ error: LOGIN_RATE_LIMIT_MESSAGE }, { status: 429 });
   }
@@ -59,7 +62,12 @@ export async function handleChangePassword(req: Request) {
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
 
-  return createAuthResponse({ ...current, password: nextPassword.password }, user.rm === true, {
-    success: true,
-  });
+  return createAuthResponse(
+    { ...current, password: nextPassword.password },
+    user.role,
+    user.rm === true,
+    {
+      success: true,
+    },
+  );
 }

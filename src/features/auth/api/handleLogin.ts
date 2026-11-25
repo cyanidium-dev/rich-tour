@@ -52,7 +52,7 @@ export async function handleLogin(req: Request) {
       );
     }
 
-    return createAuthResponse(agentUser, rememberMe);
+    return createAuthResponse(agentUser, "agent", rememberMe);
   }
 
   // ───────────── AGENCY ─────────────
@@ -72,7 +72,7 @@ export async function handleLogin(req: Request) {
       return invalidCredentials();
     }
 
-    return createAuthResponse(agencyUser, rememberMe);
+    return createAuthResponse(agencyUser, "agency", rememberMe);
   }
 
   await bcrypt.compare(password, dummyPasswordHash);

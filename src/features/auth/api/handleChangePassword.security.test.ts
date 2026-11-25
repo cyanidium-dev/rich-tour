@@ -88,6 +88,17 @@ beforeEach(() => {
   vi.mocked(checkRateLimit).mockResolvedValue({ rateLimited: false });
 });
 afterEach(() => vi.unstubAllEnvs());
+it("preserves agency role and login limiter identity when agency data contains an email key", async () => {
+  agency = { ...agency, ...{ email: "fixture-extra@example.invalid" } };
+  await signIn("agency");
+  const response = await handleChangePassword(request());
+  expect(response.status).toBe(200);
+  const session = await verifySessionToken(response.cookies.get("auth_token")!.value);
+  expect(session).toMatchObject({ sub: agency._id, role: "agency", login: agency.login });
+  expect(vi.mocked(checkRateLimit).mock.calls[0][1]?.rateLimitKey).toBe(
+    getUserIdentityLookup(agency.login),
+  );
+});
 it.each(["agent", "agency"] as const)(
   "does not change the %s password when the current password is wrong",
   async (role) => {
