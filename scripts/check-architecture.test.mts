@@ -29,6 +29,10 @@ describe("imports throughout src", () => {
   });
 
   it("checks legacy sources and targets by their logical layer", () => {
+    expect(checkImport(source("lib/sanity/users/getAuthUser.ts"), "./repository")).toBeNull();
+    expect(checkImport(source("shared/ui/Button.tsx"), "@/lib/sanity/users/getAuthUser")).toMatch(
+      /upward/,
+    );
     expect(
       checkImport(source("widgets/header/ui/Header.tsx"), "@/components/shared/icons/IconCross"),
     ).toBeNull();

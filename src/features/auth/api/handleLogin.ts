@@ -2,28 +2,8 @@ import "server-only";
 import { loginRequestSchema } from "../model/schemas";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { AuthUser, createSessionToken } from "@/lib/auth/session";
 import { getAgencyByLogin, getAgentByEmail } from "@/lib/sanity/users/repository";
-
-async function createAuthResponse(
-  payload: AuthUser,
-  body: Record<string, unknown>,
-  rememberMe: boolean,
-) {
-  const token = await createSessionToken(payload);
-
-  const response = NextResponse.json(body);
-
-  response.cookies.set("auth_token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    ...(rememberMe ? { maxAge: 60 * 60 * 24 * 7 } : {}),
-  });
-
-  return response;
-}
+import { createAuthResponse } from "./createAuthResponse";
 
 export async function handleLogin(req: Request) {
   let body: unknown;
@@ -66,16 +46,7 @@ export async function handleLogin(req: Request) {
       return NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 });
     }
 
-    return createAuthResponse(
-      {
-        sub: agentUser._id,
-        role: "agent",
-        email: agentUser.email,
-        crmId: agentUser.crmId,
-      },
-      { role: "agent" },
-      rememberMe,
-    );
+    return createAuthResponse(agentUser, rememberMe);
   }
 
   // ───────────── AGENCY ─────────────
@@ -94,15 +65,7 @@ export async function handleLogin(req: Request) {
       return NextResponse.json({ error: "Невірний email або пароль." }, { status: 401 });
     }
 
-    return createAuthResponse(
-      {
-        sub: agencyUser._id,
-        role: "agency",
-        login: agencyUser.login,
-      },
-      { role: "agency" },
-      rememberMe,
-    );
+    return createAuthResponse(agencyUser, rememberMe);
   }
 
   return NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 });

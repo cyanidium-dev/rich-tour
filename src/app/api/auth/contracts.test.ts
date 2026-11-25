@@ -149,11 +149,15 @@ it("preserves successful login roles and session cookies", async () => {
   );
   expect(await agencyResponse.json()).toEqual({ role: "agency" });
   expect(agencyResponse.headers.get("set-cookie")).not.toContain("Max-Age");
-  expect(createSessionToken).toHaveBeenLastCalledWith({
-    sub: "agency.test",
-    role: "agency",
-    login: "agency",
-  });
+  expect(createSessionToken).toHaveBeenLastCalledWith(
+    {
+      sub: "agency.test",
+      role: "agency",
+      login: "agency",
+    },
+    storedPassword.hash,
+    false,
+  );
 });
 it.each(["agent", "agency"] as const)(
   "keeps %s signed in for seven days when remembered",

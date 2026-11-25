@@ -38,7 +38,7 @@ function location(file: string) {
     layer = "features";
     slice = `legacy-${parts[0]}`;
   } else if (parts[0] === "lib") {
-    if (/^lib\/sanity\/users\/getAuth.*Profile/.test(relativePath)) {
+    if (/^lib\/sanity\/users\/getAuth(User|.*Profile)/.test(relativePath)) {
       layer = "features";
       slice = "auth";
     } else if (relativePath.startsWith("lib/sanity/users/repository")) {
