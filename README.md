@@ -133,8 +133,10 @@ npm run typecheck:scripts
 npm run format:check
 npm run lint
 npm run check:architecture
+npm run check:server-only
 npm run test
 npm run build
+npm run check:client-secrets
 npm audit --omit=dev
 npm outdated
 npm run test:calendar

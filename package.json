@@ -15,6 +15,8 @@
     "typecheck": "tsc --noEmit && npm run typecheck:scripts",
     "test": "vitest run",
     "check:architecture": "node scripts/check-architecture.mts",
+    "check:server-only": "node scripts/check-server-only.mts",
+    "check:client-secrets": "node --env-file=.env.local scripts/check-client-secrets.mts",
     "users:audit": "node --env-file=.env.local scripts/audit-users-dataset.mts",
     "users:reset-flag:plan": "node --env-file=.env.local scripts/remove-password-reset-flag.mts",
     "users:reset-flag:apply": "node --env-file=.env.local scripts/remove-password-reset-flag.mts --confirm-remove-13",
