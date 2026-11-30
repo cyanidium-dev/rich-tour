@@ -1,11 +1,13 @@
 import "server-only";
-import type { z } from "zod";
-import { NextResponse } from "next/server";
-import bcrypt from "bcryptjs";
+
 import { randomUUID } from "node:crypto";
+import bcrypt from "bcryptjs";
+import { NextResponse } from "next/server";
+import type { z } from "zod";
 import { ZodError } from "zod";
 
 import { createAgentUser, identityExists } from "@/lib/sanity/users/repository";
+
 import { signUpRequestSchema } from "../model/schemas";
 
 type SignUpBody = z.input<typeof signUpRequestSchema>;

@@ -1,5 +1,6 @@
-export type { EncryptedUserPayload as EncryptedPayload } from "../../src/shared/lib/user-encryption.ts";
 import type { EncryptedUserPayload as EncryptedPayload } from "../../src/shared/lib/user-encryption.ts";
+
+export type { EncryptedUserPayload as EncryptedPayload } from "../../src/shared/lib/user-encryption.ts";
 
 // Fields read by the operational scripts; other profile fields are copied verbatim.
 export type UserPayload = {

@@ -1,6 +1,7 @@
-import { Dispatch, SetStateAction } from "react";
-import NotificationModal from "../modals/NotificationModal";
 import Image from "next/image";
+import { Dispatch, SetStateAction } from "react";
+
+import NotificationModal from "../modals/NotificationModal";
 
 interface NotificationPopUpProps {
   title: string;

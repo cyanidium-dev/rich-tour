@@ -1,21 +1,24 @@
+import { checkRateLimit } from "@vercel/firewall";
+import bcrypt from "bcryptjs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { verifySessionToken } from "@/lib/auth/session";
+import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
+import {
+  getAgencyByLogin,
+  getAgentByEmail,
+  type AgencyUser,
+  type AgentUser,
+} from "@/lib/sanity/users/repository";
+
+import { handleLogin } from "./handleLogin";
+
 vi.mock("server-only", () => ({}));
 vi.mock("@vercel/firewall", () => ({ checkRateLimit: vi.fn() }));
 vi.mock("@/lib/sanity/users/repository", () => ({
   getAgentByEmail: vi.fn(),
   getAgencyByLogin: vi.fn(),
 }));
-import bcrypt from "bcryptjs";
-import { checkRateLimit } from "@vercel/firewall";
-import {
-  getAgentByEmail,
-  getAgencyByLogin,
-  type AgentUser,
-  type AgencyUser,
-} from "@/lib/sanity/users/repository";
-import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
-import { handleLogin } from "./handleLogin";
-import { verifySessionToken } from "@/lib/auth/session";
 
 const agent: AgentUser = {
   _id: "agent.fixture",

@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import BookingForm from "./BookingForm";
+
 import type { TourDepartures } from "@/entities/tour";
+
+import BookingForm from "./BookingForm";
 
 const departures: TourDepartures = {
   "2026-12": [15, 20].map((day) => ({

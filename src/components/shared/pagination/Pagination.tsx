@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { ReactNode, useEffect, useState } from "react";
+
+import AnimatedWrapper from "../animation/AnimatedWrapper";
 import { fadeInAnimation } from "../animation/animationVariants";
 import ArrowInCircleIcon from "../icons/ArrowInCircleIcon";
-import AnimatedWrapper from "../animation/AnimatedWrapper";
 
 interface PaginationProps<T> {
   items: T[];

@@ -1,7 +1,9 @@
 import "server-only";
+
 import { NextResponse } from "next/server";
+
 import { createSessionToken } from "@/lib/auth/session";
-import type { AgentUser, AgencyUser } from "@/lib/sanity/users/repository";
+import type { AgencyUser, AgentUser } from "@/lib/sanity/users/repository";
 
 export async function createAuthResponse(
   user: AgentUser | AgencyUser,

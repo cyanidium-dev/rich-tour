@@ -3,15 +3,17 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { StrictMode, useState, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import {
   hotelDescriptionVideos,
   type HotelVideoFileBlock,
   type HotelYoutubeBlock,
 } from "@/entities/tour";
-import HotelVideo from "./HotelVideo";
+
 import HotelContent from "./HotelContent";
 import HotelModal from "./HotelModal";
 import HotelModalContent from "./HotelModalContent";
+import HotelVideo from "./HotelVideo";
 
 vi.mock("next/image", () => ({
   default: ({ alt }: { alt: string }) => <span role="img" aria-label={alt} />,

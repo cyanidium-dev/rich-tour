@@ -1,8 +1,12 @@
 "use client";
-import { useRef, useState, type Dispatch, type SetStateAction } from "react";
+
 import axios from "axios";
-import type { BookingValues } from "../model/schemas";
+import { useRef, useState, type Dispatch, type SetStateAction } from "react";
+
 import type { BookingDepartureOption } from "@/entities/tour";
+
+import type { BookingValues } from "../model/schemas";
+
 type Setter<T> = Dispatch<SetStateAction<T>>;
 export function useBookingSubmission({
   reset,

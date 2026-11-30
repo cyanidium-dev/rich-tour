@@ -1,10 +1,12 @@
 import { expect, it } from "vitest";
+
 import {
-  agentProfileSchema,
-  agentProfileRequestSchema,
-  agencyProfileSchema,
   agencyProfileRequestSchema,
+  agencyProfileSchema,
+  agentProfileRequestSchema,
+  agentProfileSchema,
 } from "./schemas";
+
 const agent = {
   email: "fixture@example.com",
   companyName: "Fixture",

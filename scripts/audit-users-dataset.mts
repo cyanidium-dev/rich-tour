@@ -1,8 +1,9 @@
-import type { UserDocument, UserPayload, CrmSync } from "./lib/user-types.mts";
 import { createClient } from "@sanity/client";
+
+import { getUserDisplayFields } from "../src/shared/lib/user-display.ts";
 import { hasLegacyPasswordResetFlag } from "./lib/password-reset-flag.mts";
 import { decryptPayload, getIdentityLookup } from "./lib/user-crypto.mts";
-import { getUserDisplayFields } from "../src/shared/lib/user-display.ts";
+import type { CrmSync, UserDocument, UserPayload } from "./lib/user-types.mts";
 
 const projectId = process.env.SANITY_PROJECT_ID;
 const dataset = process.env.SANITY_USERS_DATASET || "users-production";

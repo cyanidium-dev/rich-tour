@@ -1,16 +1,19 @@
 import "server-only";
-import { changePasswordRequestSchema } from "../model/schemas";
-import { NextResponse } from "next/server";
+
 import bcrypt from "bcryptjs";
+import { NextResponse } from "next/server";
+
 import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 import {
   getAgencyById,
   getAgentById,
   updateAgencyUser,
   updateAgentUser,
-  type AgentUser,
   type AgencyUser,
+  type AgentUser,
 } from "@/lib/sanity/users/repository";
+
+import { changePasswordRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
 import { createAuthResponse } from "./createAuthResponse";
 

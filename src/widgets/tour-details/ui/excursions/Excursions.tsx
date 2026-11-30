@@ -1,7 +1,8 @@
-import { Tour } from "@/entities/tour/index";
-import ExcursionsTitle from "./ExcursionsTitle";
 import { Container } from "@/shared/ui/index";
+import { Tour } from "@/entities/tour/index";
+
 import ExcursionsList from "./ExcursionsList";
+import ExcursionsTitle from "./ExcursionsTitle";
 
 interface ProgramProps {
   tour: Tour;

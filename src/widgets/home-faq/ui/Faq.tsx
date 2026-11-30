@@ -1,12 +1,12 @@
 import { connection } from "next/server";
 
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui/index";
-import FaqList from "./FaqList";
-
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { allFaqQuery } from "@/lib/sanity/queries";
+
+import FaqList from "./FaqList";
 
 const SECTION_ID = "faq";
 

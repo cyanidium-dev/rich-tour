@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import TabMenuItem from "./TabMenuItem";
 
 export type TourCategory = { _id: string; title: string };

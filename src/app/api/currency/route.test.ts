@@ -1,4 +1,8 @@
+import { revalidateTag } from "next/cache";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { GET } from "./route";
+
 vi.mock("server-only", () => ({}));
 const state = vi.hoisted(() => ({
   cached: undefined as Promise<unknown> | undefined,
@@ -19,8 +23,7 @@ vi.mock("@/shared/api/server", () => ({
   sanityClient: { withConfig: () => ({ fetch: state.fetch, createOrReplace: state.save }) },
   SANITY_CACHE_TAGS: { currency: "currency" },
 }));
-import { revalidateTag } from "next/cache";
-import { GET } from "./route";
+
 let documents = {
   settings: { eurMarkupUah: 1, usdMarkupUah: 2 },
   eurCache: { rate: 50 },

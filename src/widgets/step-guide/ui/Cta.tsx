@@ -1,8 +1,8 @@
 // import Image from "next/image";
-import { STEP_URL } from "@/constants/constants";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { MainButton } from "@/shared/ui/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { STEP_URL } from "@/constants/constants";
 
 export default function Cta() {
   return (

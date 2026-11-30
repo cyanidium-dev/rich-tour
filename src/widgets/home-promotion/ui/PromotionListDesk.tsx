@@ -1,12 +1,13 @@
 "use client";
+
 import { Suspense } from "react";
-import { usePromotionItemsPerPage } from "@/hooks/usePromotionItemsPerPage";
+
+import { TourCard, TourShortInfo } from "@/entities/tour/index";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import { TourCard } from "@/entities/tour/index";
 import Loader from "@/components/shared/loader/Loader";
 import Pagination from "@/components/shared/pagination/Pagination";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { TourShortInfo } from "@/entities/tour/index";
+import { usePromotionItemsPerPage } from "@/hooks/usePromotionItemsPerPage";
 
 const SECTION_ID = "promotion-tours-list";
 

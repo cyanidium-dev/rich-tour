@@ -2,9 +2,11 @@
 
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+
 import type { Tour } from "@/entities/tour";
-import Hero from "./hero/Hero";
+
 import Benefits from "./benefits/Benefits";
+import Hero from "./hero/Hero";
 import TourCost from "./tourCost/TourCost";
 
 vi.mock("next/image", () => ({

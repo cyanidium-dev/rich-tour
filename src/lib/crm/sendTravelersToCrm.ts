@@ -1,5 +1,6 @@
 import { postToCrm } from "@/shared/api/crm-server";
 import { TravelerInfo } from "@/contracts/booking";
+
 import { mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
 
 export async function sendTravelersToCrm(

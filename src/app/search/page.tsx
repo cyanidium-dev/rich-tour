@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { TourShortInfo } from "@/entities/tour";
+import { searchToursQuery } from "@/entities/tour/server";
 import Search from "@/components/search/Search";
 import Loader from "@/components/shared/loader/Loader";
-
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
-import { searchToursQuery } from "@/entities/tour/server";
 import { allCountriesQuery } from "@/lib/sanity/queries";
-import { TourShortInfo } from "@/entities/tour";
 
 export default async function SearchPage({
   searchParams,

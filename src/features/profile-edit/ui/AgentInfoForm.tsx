@@ -1,15 +1,14 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import { Dispatch, SetStateAction, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import axios from "axios";
+
+import { CustomizedInput, SubmitButton } from "@/shared/ui";
 
 import { agentProfileSchema } from "../model/schemas";
-
-import { CustomizedInput } from "@/shared/ui";
-import { SubmitButton } from "@/shared/ui";
 
 export type ValuesAgentInfoFormType = z.input<typeof agentProfileSchema>;
 

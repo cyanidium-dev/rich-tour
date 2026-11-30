@@ -1,9 +1,10 @@
-import Link from "next/link";
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import Link from "next/link";
+
+import { Container, MainButton } from "@/shared/ui/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { MainButton } from "@/shared/ui/index";
-import { Container } from "@/shared/ui/index";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrow from "./AnimatedArrow";
 
 export default function CorporateService() {

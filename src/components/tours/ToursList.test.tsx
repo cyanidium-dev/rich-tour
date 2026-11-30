@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import type { TourShortInfo } from "@/entities/tour";
+
 import ToursList from "./ToursList";
 
 vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({

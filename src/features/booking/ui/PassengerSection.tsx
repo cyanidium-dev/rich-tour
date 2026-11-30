@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import {
   useFormContext,
@@ -6,12 +7,15 @@ import {
   type FieldArrayWithId,
   type UseFieldArrayRemove,
 } from "react-hook-form";
-import { BookingCheckbox } from "./BookingFields";
-import CustomizedInput from "./BookingInput";
+
 import IconButton from "@/components/shared/buttons/IconButton";
 import TrashIcon from "@/components/shared/icons/TrashIcon";
-import { type BookingValues } from "../model/schemas";
+
 import { insuranceCodeNotice, needsInsuranceCode } from "../model/insurance";
+import { type BookingValues } from "../model/schemas";
+import { BookingCheckbox } from "./BookingFields";
+import CustomizedInput from "./BookingInput";
+
 export default function PassengerSection({
   fields,
   remove,

@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { CalendarDay } from "react-day-picker";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import DayButton from "./DayButton";
 import { DepartureTooltipProvider } from "./DepartureTooltip";
 

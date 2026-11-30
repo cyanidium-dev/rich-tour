@@ -1,6 +1,7 @@
 import type { OrderTableRow } from "@/entities/order";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import OrderItem from "./OrderItem";
 
 interface CategoryProps {

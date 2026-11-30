@@ -1,9 +1,10 @@
 import "server-only";
-// lib/getAuthAgentProfile.ts
-import { getAuthUser } from "./getAuthUser";
-import { getAgentProfileById } from "@/entities/user/server";
 
 import { type AgentProfile } from "@/entities/user";
+import { getAgentProfileById } from "@/entities/user/server";
+
+// lib/getAuthAgentProfile.ts
+import { getAuthUser } from "./getAuthUser";
 
 export async function getAuthAgentProfile(): Promise<AgentProfile | null> {
   const auth = await getAuthUser();

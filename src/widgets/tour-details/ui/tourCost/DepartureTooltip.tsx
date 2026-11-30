@@ -12,8 +12,9 @@ import {
   type ReactNode,
 } from "react";
 import { Tooltip, TooltipTrigger } from "react-aria-components";
-import { calendarStatuses } from "./calendarStatuses";
+
 import { formatCalendarPrice, type DeparturePricing } from "./calendarPricing";
+import { calendarStatuses } from "./calendarStatuses";
 import styles from "./DepartureTooltip.module.css";
 
 type Details = {

@@ -1,11 +1,13 @@
 import Image from "next/image";
+
 import { InspirationItem } from "@/entities/tour/index";
-import { listVariants } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { listVariants } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrowOneDesk from "./AnimatedArrowOneDesk";
-import AnimatedArrowTwoDesk from "./AnimatedArrowTwoDesk";
 import AnimatedArrowThreeDesk from "./AnimatedArrowThreeDesk";
+import AnimatedArrowTwoDesk from "./AnimatedArrowTwoDesk";
 
 interface InspirationListDeskProps {
   inspiration: InspirationItem[];

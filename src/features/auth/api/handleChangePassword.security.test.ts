@@ -1,4 +1,22 @@
+import { checkRateLimit } from "@vercel/firewall";
+import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { createSessionToken, verifySessionToken } from "@/lib/auth/session";
+import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
+import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+import {
+  getAgencyById,
+  getAgentById,
+  updateAgencyUser,
+  updateAgentUser,
+  type AgencyUser,
+  type AgentUser,
+} from "@/lib/sanity/users/repository";
+
+import { handleChangePassword } from "./handleChangePassword";
+
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("@vercel/firewall", () => ({ checkRateLimit: vi.fn() }));
@@ -8,21 +26,6 @@ vi.mock("@/lib/sanity/users/repository", () => ({
   updateAgentUser: vi.fn(),
   updateAgencyUser: vi.fn(),
 }));
-import bcrypt from "bcryptjs";
-import { cookies } from "next/headers";
-import { checkRateLimit } from "@vercel/firewall";
-import { createSessionToken, verifySessionToken } from "@/lib/auth/session";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
-import {
-  getAgentById,
-  getAgencyById,
-  updateAgentUser,
-  updateAgencyUser,
-  type AgentUser,
-  type AgencyUser,
-} from "@/lib/sanity/users/repository";
-import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
-import { handleChangePassword } from "./handleChangePassword";
 
 const password = { plain: "fixture-current", hash: bcrypt.hashSync("fixture-current", 10) };
 const agentFixture: AgentUser = {

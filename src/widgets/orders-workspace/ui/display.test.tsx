@@ -1,8 +1,11 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+
+import { parseCrmOrders, transformOrders } from "@/entities/order";
+
 import OrderItem from "./OrderItem";
-import { transformOrders, parseCrmOrders } from "@/entities/order";
+
 it.each([
   ["120", "120 €"],
   ["0", "0 €"],

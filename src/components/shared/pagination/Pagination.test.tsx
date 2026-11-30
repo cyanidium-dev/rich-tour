@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { type ReactNode, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useState, type ReactNode } from "react";
+import { afterEach, expect, it, vi } from "vitest";
+
+import useOrdersPerPage from "@/hooks/useOrdersPerPage";
+import { usePromotionItemsPerPage } from "@/hooks/usePromotionItemsPerPage";
 import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";
 import { useToursItemsPerPage } from "@/hooks/useToursItemsPerPage";
-import { usePromotionItemsPerPage } from "@/hooks/usePromotionItemsPerPage";
-import useOrdersPerPage from "@/hooks/useOrdersPerPage";
+
 import Pagination from "./Pagination";
 
 vi.mock("next/navigation", () => {

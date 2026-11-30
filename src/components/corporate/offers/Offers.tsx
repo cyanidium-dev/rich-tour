@@ -1,7 +1,8 @@
 import { Container } from "@/shared/ui";
+
+import OffersListDesk from "./OffersListDesk";
 import OffersListMob from "./OffersListMob";
 import OffersTitle from "./OffersTitle";
-import OffersListDesk from "./OffersListDesk";
 
 export default function Offers() {
   return (

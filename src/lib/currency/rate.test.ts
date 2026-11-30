@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { parsePrivatEurSale, parsePrivatSale, resolveCurrencyRate, resolveEurRate } from "./rate";
+
 it("formats currency persistence failures without exposing secrets", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   const save = vi

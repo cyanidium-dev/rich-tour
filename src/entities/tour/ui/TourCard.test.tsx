@@ -2,6 +2,7 @@
 
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+
 import type { TourShortInfo } from "../model/types";
 import TourCard from "./TourCard";
 

@@ -1,6 +1,7 @@
 import { transformOrders } from "./mapOrders";
 import type { CrmOrder } from "./schema";
 import type { OrderTableRow } from "./types";
+
 export type OrdersMode = "active" | "archive" | "all";
 
 const archiveOrderStatusList: unknown[] = ["42", "48", "84"];

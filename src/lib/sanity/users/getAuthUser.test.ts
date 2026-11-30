@@ -1,12 +1,14 @@
 import { createHmac } from "node:crypto";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SignJWT } from "jose";
+import { cookies } from "next/headers";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { getAuthUser } from "./getAuthUser";
+import { getAgencyById, getAgentById, type AgencyUser, type AgentUser } from "./repository";
+
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("./repository", () => ({ getAgentById: vi.fn(), getAgencyById: vi.fn() }));
-import { cookies } from "next/headers";
-import { getAgentById, getAgencyById, type AgentUser, type AgencyUser } from "./repository";
-import { getAuthUser } from "./getAuthUser";
 
 const fixtureSecret = "fixture-session-key-for-security-tests-only";
 const fixtureHash = "fixture-bcrypt-hash";

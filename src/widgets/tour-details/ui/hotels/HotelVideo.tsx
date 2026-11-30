@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 import { isHotelVideoBlock, type HotelVideoBlock } from "@/entities/tour";
 
 export default function HotelVideo({ value }: { value: HotelVideoBlock }) {

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
-import { Header } from "@/widgets/site-header/server";
+
 import { Footer } from "@/widgets/site-footer";
+import { Header } from "@/widgets/site-header/server";
+
 import "./globals.css";
+
 import Providers from "./providers";
 import ScrollToTopOnNavigation from "./ScrollToTopOnNavigation";
 

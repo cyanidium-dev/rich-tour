@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import HotelContent from "./HotelContent";
+
 import type { TourHotel } from "@/entities/tour";
+
+import HotelContent from "./HotelContent";
 
 it("keeps hotel paragraphs and list markup", () => {
   const value: TourHotel["fullDescription"] = [

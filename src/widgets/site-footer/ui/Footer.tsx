@@ -1,12 +1,13 @@
+import { getSiteContacts } from "@/shared/api/server";
 import { Container } from "@/shared/ui";
-import LogoLink from "@/components/shared/logoLink/LogoLink";
 import CallBack from "@/widgets/site-footer/ui/CallBack";
 import Contacts from "@/widgets/site-footer/ui/Contacts";
+import FooterAnimation from "@/widgets/site-footer/ui/FooterAnimation";
 import Map from "@/widgets/site-footer/ui/Map";
 import Schedule from "@/widgets/site-footer/ui/Schedule";
+import LogoLink from "@/components/shared/logoLink/LogoLink";
+
 import Socials from "./Socials";
-import FooterAnimation from "@/widgets/site-footer/ui/FooterAnimation";
-import { getSiteContacts } from "@/shared/api/server";
 
 export default async function Footer() {
   const contacts = await getSiteContacts();

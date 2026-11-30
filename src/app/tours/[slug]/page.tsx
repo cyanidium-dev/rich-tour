@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 
-import AdditionalInfo from "./_components/AdditionalInfo";
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { mapTourPage, RawTourPage, tourPageQuery } from "@/entities/tour/server";
 import { TourDetails } from "@/widgets/tour-details";
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
-import { tourPageQuery } from "@/entities/tour/server";
 import { getAuthAgentProfile } from "@/lib/sanity/users/getAuthUserProfile";
-import { mapTourPage, RawTourPage } from "@/entities/tour/server";
+
+import AdditionalInfo from "./_components/AdditionalInfo";
 
 interface TourPageProps {
   params: Promise<{ slug: string }>;

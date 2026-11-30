@@ -1,9 +1,10 @@
-import type { AgencyProfile } from "@/entities/user";
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+
 import { Container } from "@/shared/ui/index";
+import type { AgencyProfile } from "@/entities/user";
 import AgencyInfoSection from "@/widgets/account-menu/ui/agency/AgencyInfoSection";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 export default function AgencySettingsContent({ user }: { user: AgencyProfile }) {
   return (

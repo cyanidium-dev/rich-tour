@@ -1,11 +1,11 @@
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui/index";
-import PromotionTitle from "./PromotionTitle";
-import PromotionSwiperMob from "./PromotionSwiperMob";
-import PromotionListDesk from "./PromotionListDesk";
-
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
-import { allBasicToursWithPromotionQuery } from "@/entities/tour/server";
 import { TourShortInfo } from "@/entities/tour/index";
+import { allBasicToursWithPromotionQuery } from "@/entities/tour/server";
+
+import PromotionListDesk from "./PromotionListDesk";
+import PromotionSwiperMob from "./PromotionSwiperMob";
+import PromotionTitle from "./PromotionTitle";
 
 const SECTION_ID = "promotion-tours-list";
 

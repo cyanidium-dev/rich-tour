@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
 import axios from "axios";
+import { useEffect, useState } from "react";
+
 import {
   parseOrdersResponse,
   prepareOrders,
-  type OrderTableRow,
   type OrdersMode,
+  type OrderTableRow,
 } from "@/entities/order";
 import type { AgentFilterOption } from "@/features/order-filters";
+
 type LoadError = "crm-id-missing" | "fetch-failed";
 type SkippedAgent = { id: string; name: string };
 

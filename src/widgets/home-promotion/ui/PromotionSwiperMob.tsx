@@ -1,14 +1,16 @@
 "use client";
+
 import "swiper/css";
 import "swiper/css/navigation";
+
+import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import { TourCard } from "@/entities/tour/index";
-import { Suspense } from "react";
-import Loader from "@/components/shared/loader/Loader";
+
+import { TourCard, TourShortInfo } from "@/entities/tour/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { TourShortInfo } from "@/entities/tour/index";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import Loader from "@/components/shared/loader/Loader";
 
 export default function PromotionSwiperMob({ tours }: { tours: TourShortInfo[] }) {
   if (!tours.length) {

@@ -1,8 +1,10 @@
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, expect, it } from "vitest";
+
 import { checkServerOnly } from "./check-server-only.mts";
+
 const parent = path.resolve(tmpdir());
 const roots: string[] = [];
 async function fixture(files: Record<string, string>) {
