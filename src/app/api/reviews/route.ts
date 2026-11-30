@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { sanityClient } from "@/shared/api/server";
 import { formatErrorDetails } from "@/shared/lib";
 import { withBrowserOrigin } from "@/shared/lib/server";
-import { reviewValidation } from "@/schemas/reviewValidation";
+import { reviewValidation } from "@/features/review-form";
 
 async function submitReview(request: Request) {
   let body: unknown;

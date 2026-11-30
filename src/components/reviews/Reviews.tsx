@@ -1,8 +1,8 @@
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
+import { ReviewForm } from "@/features/review-form";
 
 import AnimatedArrow from "./AnimatedArrow";
-import ReviewForm from "./ReviewForm";
 import ReviewsList from "./ReviewsList";
 
 export default async function Reviews() {

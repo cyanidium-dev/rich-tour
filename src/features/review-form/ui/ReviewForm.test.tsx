@@ -8,11 +8,11 @@ import ReviewForm from "./ReviewForm";
 vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
-vi.mock("../../shared/ui/notification-popup/NotificationPopUp", () => ({
+vi.mock("../../../shared/ui/notification-popup/NotificationPopUp", () => ({
   default: ({ isPopUpShown, description }: { isPopUpShown: boolean; description: string }) =>
     isPopUpShown ? <p role="alert">{description}</p> : null,
 }));
-vi.mock("../../shared/ui/backdrop/Backdrop", () => ({ default: () => null }));
+vi.mock("../../../shared/ui/backdrop/Backdrop", () => ({ default: () => null }));
 
 afterEach(() => {
   cleanup();

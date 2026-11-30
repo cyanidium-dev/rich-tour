@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
-import type { ValuesCallBackFormType } from "@/features/callback-request";
-import { CallBackForm } from "@/features/callback-request";
-import { reviewValidation } from "@/schemas/reviewValidation";
 
+import type { ValuesReviewFormType } from "../model/schema";
+import { reviewValidation } from "../model/schema";
+import ReviewFieldsForm from "./ReviewFieldsForm";
 import styles from "./ReviewForm.module.css";
 
 interface ReviewFormProps {
@@ -20,7 +20,7 @@ export default function ReviewForm({ className }: ReviewFormProps) {
   );
   const [isNotificationShown, setIsNotificationShown] = useState(false);
 
-  const submitReview = async (values: ValuesCallBackFormType) => {
+  const submitReview = async (values: ValuesReviewFormType) => {
     setErrorMessage("Спробуйте відправити відгук ще раз або зателефонуйте нам.");
     const response = await fetch("/api/reviews", {
       method: "POST",
@@ -41,7 +41,7 @@ export default function ReviewForm({ className }: ReviewFormProps) {
         className="md:min-w-[23.67%]"
       >
         <h3 className="mb-7 text-24med xl:text-28med">Залиште відгук</h3>
-        <CallBackForm
+        <ReviewFieldsForm
           honeypot
           onSubmit={submitReview}
           validationSchema={reviewValidation}
