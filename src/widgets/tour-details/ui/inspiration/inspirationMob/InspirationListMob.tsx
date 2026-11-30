@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { InspirationItem } from "@/entities/tour/index";
+import type { InspirationItem } from "@/entities/tour/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 

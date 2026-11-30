@@ -4,7 +4,7 @@ import InstagramIcon from "@/components/shared/icons/InstagramIcon";
 import TelegramIcon from "@/components/shared/icons/TelegramIcon";
 import TiktokIcon from "@/components/shared/icons/TiktokIcon";
 
-import { TeamMember } from "./types";
+import type { TeamMember } from "./types";
 
 interface TeamCardProps {
   teamMember: TeamMember;

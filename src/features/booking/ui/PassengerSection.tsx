@@ -5,6 +5,7 @@ import {
   useFormContext,
   useWatch,
   type FieldArrayWithId,
+  type FieldPath,
   type UseFieldArrayRemove,
 } from "react-hook-form";
 
@@ -37,11 +38,10 @@ export default function PassengerSection({
   const insuranceError = formState.errors.travelers?.root?.message;
   const [focusedTravelerIndex, setFocusedTravelerIndex] = useState<number | null>(null);
   const setFieldValue = (name: string, value: unknown) =>
-    setValue(
-      name.replace(/\[(\d+)\]/g, ".$1") as import("react-hook-form").FieldPath<BookingValues>,
-      value as never,
-      { shouldDirty: true, shouldValidate: true },
-    );
+    setValue(name.replace(/\[(\d+)\]/g, ".$1") as FieldPath<BookingValues>, value as never, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
   return (
     <>
       {" "}

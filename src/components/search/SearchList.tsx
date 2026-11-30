@@ -2,7 +2,8 @@
 
 import { Suspense } from "react";
 
-import { TourCard, TourShortInfo } from "@/entities/tour";
+import type { TourShortInfo } from "@/entities/tour";
+import { TourCard } from "@/entities/tour";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import Loader from "@/components/shared/loader/Loader";

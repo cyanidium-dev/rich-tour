@@ -70,7 +70,7 @@ export async function getCrmOrdersByClientId(clientId: string | number) {
     if (!Array.isArray(chunk) || chunk.length === 0) {
       break;
     }
-    for (const order of chunk as CrmOrder[]) {
+    for (const order of chunk) {
       const id = String(order.id);
       if (!seenIds.has(id)) {
         seenIds.add(id);

@@ -5,12 +5,11 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { sanityClient } from "@/shared/api/server";
+import type { RawPreviewDeparture, RawTourPage } from "@/entities/tour/server";
 import {
   mapTourPreview,
   previewTourDepartureQuery,
   publishedTourDepartureExistsQuery,
-  RawPreviewDeparture,
-  RawTourPage,
   tourDatesQuery,
 } from "@/entities/tour/server";
 import { TourDetails } from "@/widgets/tour-details";

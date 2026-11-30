@@ -3,7 +3,8 @@ import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
 
-import { AuthUser, passwordFingerprint, verifySessionToken } from "@/lib/auth/session";
+import type { AuthUser } from "@/lib/auth/session";
+import { passwordFingerprint, verifySessionToken } from "@/lib/auth/session";
 
 import { getAgencyById, getAgentById } from "./repository";
 

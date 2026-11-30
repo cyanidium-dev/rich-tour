@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 
 import { Container, MainButton } from "@/shared/ui/index";
-import { TourHotel } from "@/entities/tour/index";
+import type { TourHotel } from "@/entities/tour/index";
 import AnimatedSwitch from "@/widgets/tour-details/ui/hotels/AnimatedSwitch";
 import HotelContent from "@/widgets/tour-details/ui/hotels/HotelContent";
 import HotelModalContent from "@/widgets/tour-details/ui/hotels/HotelModalContent";

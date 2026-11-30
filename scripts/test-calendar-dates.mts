@@ -4,6 +4,8 @@ import { test } from "node:test";
 import { TZDate } from "react-day-picker";
 import ts from "typescript";
 
+import type * as CalendarDates from "../src/widgets/tour-details/ui/tourCost/calendarDates.ts";
+
 const source = await readFile(
   new URL("../src/widgets/tour-details/ui/tourCost/calendarDates.ts", import.meta.url),
   "utf8",
@@ -11,7 +13,7 @@ const source = await readFile(
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-type CalendarModule = typeof import("../src/widgets/tour-details/ui/tourCost/calendarDates.ts");
+type CalendarModule = typeof CalendarDates;
 const { getDayData, isBookableDay, formatBookingDate } = (await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 )) as CalendarModule;
@@ -43,7 +45,7 @@ const departures: Parameters<CalendarModule["getDayData"]>[1] = {
 };
 
 for (const zone of ["Europe/Kyiv", "Europe/Berlin", "Pacific/Honolulu", "Asia/Tokyo"]) {
-  test(`calendar dates in ${zone}`, () => {
+  void test(`calendar dates in ${zone}`, () => {
     const date = (month: number, day: number) => new TZDate(2026, month - 1, day, zone);
     const today = date(10, 27);
     assert.equal(isBookableDay(date(10, 26), departures, today), false);

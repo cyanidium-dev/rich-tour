@@ -1,6 +1,6 @@
 import type { PortableTextBlock } from "@/shared/lib";
 
-import { Category } from "./category";
+import type { Category } from "./category";
 import type { TourImageSource } from "./tourImageUrl";
 
 export type { PortableTextBlock } from "@/shared/lib";

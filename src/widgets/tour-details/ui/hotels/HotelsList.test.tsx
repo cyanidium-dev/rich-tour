@@ -8,7 +8,7 @@ import type { TourHotel } from "@/entities/tour";
 import Hotels from "./Hotels";
 import HotelsList from "./HotelsList";
 
-const currency = vi.hoisted(() => ({ selected: "EUR" as "EUR" | "USD" }));
+const currency = vi.hoisted(() => ({ selected: "EUR" }));
 const scrollIntoView = vi.fn();
 
 vi.mock("next/image", () => ({

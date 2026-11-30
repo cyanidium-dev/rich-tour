@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios, { AxiosError } from "axios";
-import React from "react";
+import type * as AxiosModule from "axios";
+import type React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import type { Tour, TourDepartures } from "@/entities/tour";
@@ -16,7 +17,7 @@ import {
 import BookingForm from "./BookingForm";
 
 vi.mock("axios", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("axios")>();
+  const actual = await importOriginal<typeof AxiosModule>();
   return { ...actual, default: { ...actual.default, post: vi.fn() } };
 });
 vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({

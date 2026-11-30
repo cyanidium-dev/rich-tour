@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 import AnimatedWrapper from "../animation/AnimatedWrapper";
 import { fadeInAnimation } from "../animation/animationVariants";

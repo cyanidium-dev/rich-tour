@@ -3,7 +3,7 @@ import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { listVariants } from "@/components/shared/animation/animationVariants";
 
 import TeamCard from "./TeamCard";
-import { TeamMember } from "./types";
+import type { TeamMember } from "./types";
 
 interface TeamListDeskProps {
   teamMembers: TeamMember[];

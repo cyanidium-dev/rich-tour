@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
-import { ElementType, PropsWithChildren, useMemo } from "react";
+import type { Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import type { ElementType, PropsWithChildren } from "react";
+import { useMemo } from "react";
 
 import { fadeInAnimation } from "./animationVariants";
 

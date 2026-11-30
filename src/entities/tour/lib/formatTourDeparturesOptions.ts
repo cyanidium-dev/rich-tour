@@ -1,4 +1,4 @@
-import { TourDepartures } from "../model/types";
+import type { TourDepartures } from "../model/types";
 
 export interface DateOption {
   key: string;

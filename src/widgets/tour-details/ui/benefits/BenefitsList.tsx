@@ -1,4 +1,4 @@
-import { TourBenefitListItem } from "@/entities/tour/index";
+import type { TourBenefitListItem } from "@/entities/tour/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { listVariants } from "@/components/shared/animation/animationVariants";
 

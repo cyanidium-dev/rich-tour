@@ -47,7 +47,7 @@ export function useOrders(apiUrl: string, mode: OrdersMode) {
       }
     };
 
-    fetchTours();
+    void fetchTours();
   }, [apiUrl, mode, retryKey]);
 
   return {

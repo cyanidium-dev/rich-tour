@@ -52,7 +52,7 @@ function getAgentOpenFields(payload: AgentUserPayload): Partial<AgentOpenFields>
     agentOpenFieldNames
       .filter((name) => payload[name] !== undefined)
       .map((name) => [name, payload[name]]),
-  ) as Partial<AgentOpenFields>;
+  );
 }
 
 export type AgencyUserPayload = {

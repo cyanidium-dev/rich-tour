@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
-import { TourShortInfo } from "@/entities/tour";
+import type { TourShortInfo } from "@/entities/tour";
 import { searchToursQuery } from "@/entities/tour/server";
 import Search from "@/components/search/Search";
 import Loader from "@/components/shared/loader/Loader";

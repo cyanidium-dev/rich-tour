@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import type * as CryptoModule from "node:crypto";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
@@ -7,7 +8,7 @@ import { findAgentsReadyForSync } from "@/lib/crm/agentSync";
 import { GET } from "./route";
 
 vi.mock("node:crypto", async (original) => {
-  const actual = await original<typeof import("node:crypto")>();
+  const actual = await original<typeof CryptoModule>();
   return { ...actual, timingSafeEqual: vi.fn(actual.timingSafeEqual) };
 });
 vi.mock("@/lib/crm/agentSync", () => ({

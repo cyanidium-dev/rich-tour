@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 import { Container } from "@/shared/ui";
 import AnimatedArrow from "@/widgets/site-header/ui/AnimatedArrow";
