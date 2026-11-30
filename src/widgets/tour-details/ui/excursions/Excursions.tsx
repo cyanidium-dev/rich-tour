@@ -15,7 +15,6 @@ export default function Excursions({ tour }: ProgramProps) {
     <section className="mb-[125px] xl:mb-[180px]">
       <Container>
         <ExcursionsTitle />
-        {/*  @ts-expect-error*/}
         <ExcursionsList programList={excursions?.list} />
       </Container>
     </section>

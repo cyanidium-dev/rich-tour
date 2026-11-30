@@ -43,7 +43,7 @@ export default function ResetPasswordForm({
     reset,
     formState: { errors, touchedFields: touched, isDirty: dirty, isValid },
   } = methods;
-  const submitForm = async (values: ValuesResetPasswordFormType) => {
+  const submitForm = async (_values: ValuesResetPasswordFormType) => {
     try {
       setIsLoading(true);
       reset();
