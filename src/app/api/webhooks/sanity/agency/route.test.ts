@@ -2,11 +2,12 @@ import { encodeSignatureHeader, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { syncAgentToCrm } from "@/lib/crm/agentSync";
+import { syncAgentToCrm } from "@/features/agent-crm-sync/server";
 
 import { POST } from "./route";
 
-vi.mock("@/lib/crm/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
+vi.mock("server-only", () => ({}));
+vi.mock("@/features/agent-crm-sync/api/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
 
 const secret = "fixture-webhook-secret-for-security-tests";
 const body = JSON.stringify({ _id: "agent.fixture", _type: "agentUser" });

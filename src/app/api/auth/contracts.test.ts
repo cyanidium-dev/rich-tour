@@ -11,12 +11,12 @@ import {
   updateAgencyUser,
   updateAgentUser,
 } from "@/entities/user/server";
+import { syncAgentToCrm } from "@/features/agent-crm-sync/server";
 import { PATCH as agency } from "@/app/api/agency/profile/route";
 import { PATCH as agent } from "@/app/api/agent/profile/route";
 import { POST as password } from "@/app/api/auth/change-password/route";
 import { POST as login } from "@/app/api/auth/login/route";
 import { POST as signup } from "@/app/api/auth/sign-up/route";
-import { syncAgentToCrm } from "@/lib/crm/agentSync";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@vercel/firewall", () => ({
@@ -26,7 +26,7 @@ vi.mock("@/entities/user/api/crypto", () => ({
   getUserIdentityLookup: vi.fn(() => "fixture-hmac"),
 }));
 vi.mock("@/entities/session/model/token", () => ({ createSessionToken: vi.fn() }));
-vi.mock("@/lib/crm/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
+vi.mock("@/features/agent-crm-sync/api/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
 vi.mock("@/entities/session/api/getAuthUser", () => ({ getAuthUser: vi.fn() }));
 vi.mock("@/entities/user/api/repository", () => ({
   getAgencyByLogin: vi.fn(),

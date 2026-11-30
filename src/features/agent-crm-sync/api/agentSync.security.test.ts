@@ -3,8 +3,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { getAgentById, updateAgentUser, type AgentUser } from "@/entities/user/server";
 
 import { findAgentsReadyForSync, syncAgentToCrm } from "./agentSync";
-import { findAgentCrmId } from "./users/findAgentCrmIdByEmail";
-import { sendAgentToCrm } from "./users/sendAgentToCrm";
+import { findAgentCrmId } from "./findAgentCrmIdByEmail";
+import { sendAgentToCrm } from "./sendAgentToCrm";
 
 vi.mock("server-only", () => ({}));
 const client = vi.hoisted(() => ({ patch: vi.fn(), fetch: vi.fn() }));
@@ -13,11 +13,11 @@ vi.mock("@/entities/user/api/repository", () => ({
   getAgentById: vi.fn(),
   updateAgentUser: vi.fn(),
 }));
-vi.mock("@/lib/crm/users/findAgentCrmIdByEmail", () => ({
+vi.mock("@/features/agent-crm-sync/api/findAgentCrmIdByEmail", () => ({
   findAgentCrmId: vi.fn(),
   CrmIdentityConflictError: class extends Error {},
 }));
-vi.mock("@/lib/crm/users/sendAgentToCrm", () => ({ sendAgentToCrm: vi.fn() }));
+vi.mock("@/features/agent-crm-sync/api/sendAgentToCrm", () => ({ sendAgentToCrm: vi.fn() }));
 
 const agent: AgentUser = {
   _id: "agent.fixture",

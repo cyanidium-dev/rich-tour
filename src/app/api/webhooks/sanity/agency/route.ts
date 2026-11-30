@@ -2,7 +2,7 @@ import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import { syncAgentToCrm } from "@/lib/crm/agentSync";
+import { syncAgentToCrm } from "@/features/agent-crm-sync/server";
 
 type SanityUserWebhookPayload = {
   _id?: string;

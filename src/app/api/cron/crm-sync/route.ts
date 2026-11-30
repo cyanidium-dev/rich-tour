@@ -2,8 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import type { AgentSyncResult } from "@/lib/crm/agentSync";
-import { findAgentsReadyForSync, syncAgentToCrm } from "@/lib/crm/agentSync";
+import type { AgentSyncResult } from "@/features/agent-crm-sync/server";
+import { findAgentsReadyForSync, syncAgentToCrm } from "@/features/agent-crm-sync/server";
 
 export async function GET(request: NextRequest) {
   const expectedSecret = process.env.CRON_SECRET;
