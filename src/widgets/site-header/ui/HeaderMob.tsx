@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Container, LogoLink, MainButton } from "@/shared/ui";
+import { CurrencyRate } from "@/features/currency-switch";
 import BurgerMenu from "@/widgets/site-header/ui/BurgerMenu";
 import BurgerMenuButton from "@/widgets/site-header/ui/BurgerMenuButton";
-import CurrencyRate from "@/widgets/site-header/ui/currencyRate/CurrencyRate";
 
 interface HeaderMobProps {
   isAuthenticated: boolean;

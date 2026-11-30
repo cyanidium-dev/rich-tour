@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Container, LogoLink, MainButton } from "@/shared/ui";
-import CurrencyRate from "@/widgets/site-header/ui/currencyRate/CurrencyRate";
+import { CurrencyRate } from "@/features/currency-switch";
 import NavMenu from "@/widgets/site-header/ui/navMenu/NavMenu";
 
 interface HeaderDeskProps {
