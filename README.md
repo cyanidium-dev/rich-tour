@@ -183,6 +183,11 @@ npm run users:reset-flag:apply
 `check:client-secrets` после build проверяет все статические файлы и предсобранные
 HTML/RSC/BODY, отдаваемые браузеру; для него обязателен `.env.local`.
 
+При коммите Husky и lint-staged форматируют добавленные в индекс файлы через Prettier.
+Перед push хуки запускают `npm run format:check` и `npm run lint` без изменения файлов.
+Если push отклонён, выполните `npm run format` или исправьте замечания линтера,
+затем создайте новый коммит. Не отключайте хуки и не используйте `--no-verify`.
+
 ```bash
 npm ci
 npm run typecheck
