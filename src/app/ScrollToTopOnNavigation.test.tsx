@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import ScrollToTopOnNavigation from "./ScrollToTopOnNavigation";
 
 const navigation = vi.hoisted(() => ({ pathname: "/about" }));

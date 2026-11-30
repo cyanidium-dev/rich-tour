@@ -1,7 +1,9 @@
 "use client";
-import { Dispatch, SetStateAction } from "react";
-import Link from "next/link";
+
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { Dispatch, SetStateAction } from "react";
+
 import { listItemVariants } from "@/components/shared/animation/animationVariants";
 
 interface NavMenuItemProps {

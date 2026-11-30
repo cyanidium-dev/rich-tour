@@ -1,4 +1,5 @@
 import type { AgentProfile } from "@/entities/user";
+
 import Hero from "./agent/Hero";
 import AgentContract from "./contract/AgentContract";
 

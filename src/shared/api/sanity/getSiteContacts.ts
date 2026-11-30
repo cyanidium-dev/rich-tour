@@ -1,10 +1,11 @@
 import "server-only";
 
-import { siteContactsQuery } from "@/lib/sanity/queries";
 import type { SiteContacts } from "@/shared/config";
-import client from "./client";
+import { siteContactsQuery } from "@/lib/sanity/queries";
+
 import { sanityFetchOptions } from "./cacheOptions";
 import { SANITY_CACHE_TAGS } from "./cacheTags";
+import client from "./client";
 
 export function getSiteContacts() {
   return client.fetch<SiteContacts | null>(

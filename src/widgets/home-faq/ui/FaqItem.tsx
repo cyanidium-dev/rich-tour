@@ -1,7 +1,9 @@
 "use client";
+
 import { useState } from "react";
-import ArrowInCircleIcon from "@/components/shared/icons/ArrowInCircleIcon";
+
 import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
+import ArrowInCircleIcon from "@/components/shared/icons/ArrowInCircleIcon";
 
 interface FaqItemProps {
   faqItem: {

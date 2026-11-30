@@ -1,15 +1,19 @@
 "use client";
-import type { Dispatch, SetStateAction } from "react";
-import { useForm, FormProvider } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Dispatch, SetStateAction } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+
+import { SubmitButton } from "@/shared/ui";
+import { getBookingDepartureOptions, type TourDepartures } from "@/entities/tour";
+
+import { useBookingSubmission } from "../api/useBookingSubmission";
+import { bookingSchema, emptyTraveler, type BookingValues } from "../model/schemas";
+import { useTravelers } from "../model/useTravelers";
 import { BookingDateSelect, BookingTravelerCount } from "./BookingFields";
 import CustomizedInput from "./BookingInput";
 import PassengerSection from "./PassengerSection";
-import { SubmitButton } from "@/shared/ui";
-import { getBookingDepartureOptions, type TourDepartures } from "@/entities/tour";
-import { bookingSchema, emptyTraveler, type BookingValues } from "../model/schemas";
-import { useTravelers } from "../model/useTravelers";
-import { useBookingSubmission } from "../api/useBookingSubmission";
+
 export type { TravelerInfo } from "../model/schemas";
 export type ValuesBookingFormType = BookingValues;
 interface BookingFormProps {

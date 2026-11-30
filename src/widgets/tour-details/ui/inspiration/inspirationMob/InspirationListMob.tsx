@@ -1,7 +1,9 @@
 import Image from "next/image";
+
 import { InspirationItem } from "@/entities/tour/index";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrowOneMob from "./AnimatedArrowOneMob";
 import AnimatedArrowThreeMob from "./AnimatedArrowThreeMob";
 import AnimatedArrowTwoMob from "./AnimatedArrowTwoMob";

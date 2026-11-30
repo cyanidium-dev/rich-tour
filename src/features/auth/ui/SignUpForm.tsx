@@ -1,17 +1,16 @@
 "use client";
 
-import { Dispatch, SetStateAction, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Dispatch, SetStateAction, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import axios from "axios";
+
+import { CustomizedInput, SubmitButton } from "@/shared/ui";
 
 import { signUpSchema } from "../model/schemas";
-
-import { CustomizedInput } from "@/shared/ui";
-import { SubmitButton } from "@/shared/ui";
 
 export type ValuesSignUpFormType = z.input<typeof signUpSchema>;
 

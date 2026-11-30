@@ -1,7 +1,7 @@
 import { fixupConfigRules } from "@eslint/compat";
-import { defineConfig } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTypeScript from "eslint-config-next/typescript";
+import { defineConfig } from "eslint/config";
 
 export default defineConfig([
   ...fixupConfigRules([...nextVitals, ...nextTypeScript]),

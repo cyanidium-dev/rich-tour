@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import BlockContent from "./BlockContent";
+
 import type { PortableTextBlock } from "@/shared/lib";
+
+import BlockContent from "./BlockContent";
 
 const paragraph = (text: string, style = "normal"): PortableTextBlock => ({
   _type: "block",

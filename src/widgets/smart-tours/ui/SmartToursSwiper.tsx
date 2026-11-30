@@ -1,14 +1,17 @@
 "use client";
+
 import "swiper/css";
 import "swiper/css/navigation";
+
 import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 // import { toursList } from "../promotion/mockedData";
 import { TourCard, type TourShortInfo } from "@/entities/tour/index";
-import Loader from "@/components/shared/loader/Loader";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import Loader from "@/components/shared/loader/Loader";
 
 export default function SmartToursSwiper({
   toursList,

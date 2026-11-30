@@ -1,5 +1,7 @@
-import type { TourHotel } from "@/entities/tour";
 import { PortableText } from "@portabletext/react";
+
+import type { TourHotel } from "@/entities/tour";
+
 import HotelVideo from "./HotelVideo";
 
 export default function HotelContent({ value }: { value: TourHotel["fullDescription"] }) {

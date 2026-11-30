@@ -1,7 +1,7 @@
 "use client";
 
-import { ElementType, PropsWithChildren, useMemo } from "react";
 import { motion, Variants } from "framer-motion";
+import { ElementType, PropsWithChildren, useMemo } from "react";
 
 interface AnimatedSwitchProps extends PropsWithChildren {
   as?: ElementType;

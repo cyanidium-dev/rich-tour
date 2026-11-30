@@ -1,7 +1,11 @@
 import "server-only";
-import { parseCrmOrdersResponse } from "../model/schema";
+
 import axios from "axios";
+
 import { getCrmToken } from "@/shared/api/crm-server";
+
+import { parseCrmOrdersResponse } from "../model/schema";
+
 const url = `${process.env.CRM_API_URL}order/get/`;
 export async function getAgentOrdersFromCrm(payload: unknown) {
   const token = await getCrmToken();

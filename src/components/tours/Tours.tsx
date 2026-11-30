@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { Container } from "@/shared/ui";
 import { TourShortInfo } from "@/entities/tour";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import TabMenu, { TourCategory } from "./TabMenu";
 import ToursList from "./ToursList";
 

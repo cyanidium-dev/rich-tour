@@ -1,20 +1,18 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useState } from "react";
 
-import { Container } from "@/shared/ui/index";
-import HotelsTitle from "@/widgets/tour-details/ui/hotels/HotelsTitle";
-import { MainButton } from "@/shared/ui/index";
-
-import HotelContent from "@/widgets/tour-details/ui/hotels/HotelContent";
-import HotelModal from "./HotelModal";
-import HotelModalContent from "@/widgets/tour-details/ui/hotels/HotelModalContent";
-import AnimatedSwitch from "@/widgets/tour-details/ui/hotels/AnimatedSwitch";
-import { AnimatePresence } from "framer-motion";
-
-import { useCurrency } from "@/context/CurrencyContext";
+import { Container, MainButton } from "@/shared/ui/index";
 import { TourHotel } from "@/entities/tour/index";
+import AnimatedSwitch from "@/widgets/tour-details/ui/hotels/AnimatedSwitch";
+import HotelContent from "@/widgets/tour-details/ui/hotels/HotelContent";
+import HotelModalContent from "@/widgets/tour-details/ui/hotels/HotelModalContent";
+import HotelsTitle from "@/widgets/tour-details/ui/hotels/HotelsTitle";
+import { useCurrency } from "@/context/CurrencyContext";
+
+import HotelModal from "./HotelModal";
 
 export default function Hotels({
   title,

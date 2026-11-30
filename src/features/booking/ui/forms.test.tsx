@@ -1,8 +1,20 @@
 // @vitest-environment jsdom
-import React from "react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios, { AxiosError } from "axios";
+import React from "react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import type { Tour, TourDepartures } from "@/entities/tour";
+import Booking from "@/components/shared/booking/Booking";
+import BookingWithButton from "@/components/shared/booking/BookingWithButton";
+
+import {
+  insuranceCodeChecksumError,
+  insuranceCodeNotice,
+  insuranceCodeRequired,
+} from "../model/insurance";
+import BookingForm from "./BookingForm";
+
 vi.mock("axios", async (importOriginal) => {
   const actual = await importOriginal<typeof import("axios")>();
   return { ...actual, default: { ...actual.default, post: vi.fn() } };
@@ -62,15 +74,7 @@ vi.mock("./BookingFields", () => ({
     </label>
   ),
 }));
-import BookingForm from "./BookingForm";
-import Booking from "@/components/shared/booking/Booking";
-import BookingWithButton from "@/components/shared/booking/BookingWithButton";
-import type { Tour, TourDepartures } from "@/entities/tour";
-import {
-  insuranceCodeChecksumError,
-  insuranceCodeNotice,
-  insuranceCodeRequired,
-} from "../model/insurance";
+
 const departures: TourDepartures = {
   "2026-12": [15, 20].map((day) => ({
     day,

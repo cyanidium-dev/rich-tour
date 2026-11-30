@@ -1,10 +1,13 @@
 import "server-only";
-import { loginRequestSchema } from "../model/schemas";
-import { NextResponse } from "next/server";
+
 import bcrypt from "bcryptjs";
+import { NextResponse } from "next/server";
+
 import { getAgencyByLogin, getAgentByEmail } from "@/lib/sanity/users/repository";
-import { createAuthResponse } from "./createAuthResponse";
+
+import { loginRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
+import { createAuthResponse } from "./createAuthResponse";
 
 const dummyPasswordHash = bcrypt.hashSync("rich-tour-dummy-login-comparison", 10);
 const invalidCredentials = () =>

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+
+import Backdrop from "@/components/shared/backdrop/Backdrop";
 import CallBackForm from "@/components/shared/forms/CallBackForm";
 import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
+
 import styles from "./CallBack.module.css";
 
 interface CallBackProps {

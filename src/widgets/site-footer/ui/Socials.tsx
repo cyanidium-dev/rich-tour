@@ -1,7 +1,7 @@
 import type { SiteContacts } from "@/shared/config";
-import InstagramIcon from "@/components/shared/icons/InstagramIcon";
-import FacebookIcon from "@/components/shared/icons/FacebookIcon";
 import SocialItem from "@/widgets/site-footer/ui/SocialItem";
+import FacebookIcon from "@/components/shared/icons/FacebookIcon";
+import InstagramIcon from "@/components/shared/icons/InstagramIcon";
 
 interface SocialsProps {
   contacts: SiteContacts | null;

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
-import type { Tour } from "@/entities/tour";
+
 import { Container } from "@/shared/ui";
+import type { Tour } from "@/entities/tour";
+
 import Benefits from "./benefits/Benefits";
 import Excursions from "./excursions/Excursions";
 import Hero from "./hero/Hero";

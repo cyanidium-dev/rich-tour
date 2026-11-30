@@ -1,10 +1,11 @@
 // import { reviewsList } from "./mockedData";
-import { listVariants } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import Loader from "@/components/shared/loader/Loader";
-import { ReviewCard, type Review } from "@/entities/review";
 import { Suspense } from "react";
+
+import { ReviewCard, type Review } from "@/entities/review";
 import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { listVariants } from "@/components/shared/animation/animationVariants";
+import Loader from "@/components/shared/loader/Loader";
 
 // import client from "../../../lib/sanity";
 // import {lastReviewsQuery} from "@/lib/queries";

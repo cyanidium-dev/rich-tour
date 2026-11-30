@@ -1,8 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { Lottie } from "lottie-react";
+
 import animationData from "./lottieLogoAnimation.json";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface LottieSplashScreenProps {
   visible: boolean;

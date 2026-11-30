@@ -1,10 +1,13 @@
 "use client";
+
 import { useState } from "react";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import Backdrop from "../shared/backdrop/Backdrop";
 import LoginForm from "../shared/forms/LoginForm";
 import NotificationPopUp from "../shared/pop-ups/NotificationPopUp";
-import Backdrop from "../shared/backdrop/Backdrop";
 
 export default function LoginFormWithNotifications() {
   const [isError, setIsError] = useState(false);

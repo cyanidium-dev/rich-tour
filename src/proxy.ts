@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+
 import { verifySessionToken } from "@/lib/auth/session";
 
 export async function proxy(req: NextRequest) {

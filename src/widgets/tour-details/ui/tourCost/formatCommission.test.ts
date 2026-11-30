@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { formatCommission } from "./formatCommission";
 
 describe("agent commission display", () => {

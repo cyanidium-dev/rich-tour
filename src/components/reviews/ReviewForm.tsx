@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import type { ValuesCallBackFormType } from "@/schemas/callBackFormValidation";
+import { reviewValidation } from "@/schemas/reviewValidation";
+
+import Backdrop from "../shared/backdrop/Backdrop";
 import CallBackForm from "../shared/forms/CallBackForm";
 import NotificationPopUp from "../shared/pop-ups/NotificationPopUp";
-import Backdrop from "../shared/backdrop/Backdrop";
 import styles from "./ReviewForm.module.css";
-import { reviewValidation } from "@/schemas/reviewValidation";
-import type { ValuesCallBackFormType } from "@/schemas/callBackFormValidation";
 
 interface ReviewFormProps {
   className?: string;

@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+
 import { Container } from "@/shared/ui";
-import AnimatedArrowMob from "./AnimatedArrowMob";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
+import AnimatedArrowMob from "./AnimatedArrowMob";
 
 export default function Hero() {
   return (

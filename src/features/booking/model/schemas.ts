@@ -1,12 +1,15 @@
 import { z } from "zod";
-import { insuranceCodeFormatError, validateInsuranceTravelers } from "./insurance";
+
 import {
-  latinNameRegex,
-  phoneRegex,
   emailRegex,
   isValidBirthDate,
   isValidPassportExpirationDate,
+  latinNameRegex,
+  phoneRegex,
 } from "@/regex/regex";
+
+import { insuranceCodeFormatError, validateInsuranceTravelers } from "./insurance";
+
 const required = (message: string) => z.string({ error: message }).min(1, message);
 export const travelerBase = z.object({
   name: z

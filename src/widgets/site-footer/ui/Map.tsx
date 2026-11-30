@@ -1,5 +1,6 @@
-import type { SiteContacts } from "@/shared/config";
 import Image from "next/image";
+
+import type { SiteContacts } from "@/shared/config";
 
 export default function Map({ contacts }: { contacts: SiteContacts | null }) {
   if (!contacts?.map) {

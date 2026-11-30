@@ -4,7 +4,9 @@ import {
   type PortableTextMarkComponentProps,
 } from "@portabletext/react";
 import type { ReactNode } from "react";
+
 import type { PortableTextBlock } from "@/shared/lib";
+
 import styles from "./BlockContent.module.css";
 
 function renderHeader(children: ReactNode, largeBullet = false) {

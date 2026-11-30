@@ -1,4 +1,5 @@
 import type { TravelerInfo } from "@/features/booking";
+
 export type { TravelerInfo } from "@/features/booking";
 
 export interface BookingRequest {

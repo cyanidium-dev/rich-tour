@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { parseCrmOrdersResponse, parseOrdersResponse } from "./schema";
 
 it("preserves the empty-list fallback of CRM and account APIs", () => {

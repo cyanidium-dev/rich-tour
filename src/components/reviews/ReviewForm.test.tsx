@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+
+import CallBackForm from "../shared/forms/CallBackForm";
+import ReviewForm from "./ReviewForm";
+
 vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
@@ -10,8 +14,7 @@ vi.mock("../shared/pop-ups/NotificationPopUp", () => ({
     isPopUpShown ? <p role="alert">{description}</p> : null,
 }));
 vi.mock("../shared/backdrop/Backdrop", () => ({ default: () => null }));
-import ReviewForm from "./ReviewForm";
-import CallBackForm from "../shared/forms/CallBackForm";
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { connection } from "next/server";
 
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import SmartToursSwiper from "./SmartToursSwiper";
-import AnimatedArrow from "./AnimatedArrow";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-
 import { getSmartTours } from "@/entities/tour/server";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import AnimatedArrow from "./AnimatedArrow";
+import SmartToursSwiper from "./SmartToursSwiper";
 
 const SECTION_ID = "smart-tours";
 

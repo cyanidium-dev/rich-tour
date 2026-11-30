@@ -1,10 +1,12 @@
 "use client";
-import { Dispatch, useState, SetStateAction } from "react";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
+
+import { Dispatch, SetStateAction, useState } from "react";
+
+import { Tour } from "@/entities/tour";
 import { BookingForm } from "@/features/booking";
+import Backdrop from "@/components/shared/backdrop/Backdrop";
 import BookingFormModal from "@/components/shared/modals/BookingFormModal";
 import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
-import { Tour } from "@/entities/tour";
 
 interface BookingProps {
   tour: Tour;

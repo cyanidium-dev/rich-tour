@@ -1,4 +1,12 @@
+import { cookies } from "next/headers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { createSessionToken } from "@/lib/auth/session";
+import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
+import { getAgentById } from "@/lib/sanity/users/repository";
+
+import { POST } from "./route";
+
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("@/lib/sanity/users/repository", () => ({ getAgentById: vi.fn(), getAgencyById: vi.fn() }));
@@ -16,11 +24,7 @@ vi.mock("@/shared/api/server", () => ({
     })),
   },
 }));
-import { cookies } from "next/headers";
-import { createSessionToken } from "@/lib/auth/session";
-import { getAgentById } from "@/lib/sanity/users/repository";
-import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
-import { POST } from "./route";
+
 const hash = "fixture-stored-hash";
 beforeEach(() => {
   vi.clearAllMocks();

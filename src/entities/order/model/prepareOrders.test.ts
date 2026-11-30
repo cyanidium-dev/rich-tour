@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { parseCrmOrders } from "./schema";
+
 import { prepareOrders, sortOrdersByIdDesc } from "./prepareOrders";
+import { parseCrmOrders } from "./schema";
 
 afterEach(() => vi.useRealTimers());
 

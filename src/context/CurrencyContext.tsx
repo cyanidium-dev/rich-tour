@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
+
 import { CURRENCY_REFRESH_MS, isValidRate } from "@/lib/currency/rate";
 
 type Currency = "EUR" | "USD";

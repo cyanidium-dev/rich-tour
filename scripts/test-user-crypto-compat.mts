@@ -1,6 +1,7 @@
-import type { EncryptedPayload } from "./lib/user-types.mts";
-import { randomBytes } from "node:crypto";
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
+
+import type { EncryptedPayload } from "./lib/user-types.mts";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();

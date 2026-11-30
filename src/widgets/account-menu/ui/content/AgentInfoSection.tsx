@@ -1,4 +1,5 @@
 import type { AgentProfile } from "@/entities/user";
+
 import AgentInfoFormWithNotifications from "./AgentInfoFormWithNotifications";
 
 export default function AgentInfoSection({ user }: { user: AgentProfile }) {

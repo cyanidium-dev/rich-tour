@@ -1,11 +1,13 @@
 import { expect, it } from "vitest";
-import { bookingSchema, emptyTraveler } from "./schemas";
-import { bookingRequestSchema } from "./requestSchema";
+
 import {
   insuranceCodeChecksumError,
   insuranceCodeFormatError,
   insuranceCodeRequired,
 } from "./insurance";
+import { bookingRequestSchema } from "./requestSchema";
+import { bookingSchema, emptyTraveler } from "./schemas";
+
 export const validBooking = () => ({
   date: "15.12.2026",
   travelersQty: 1,

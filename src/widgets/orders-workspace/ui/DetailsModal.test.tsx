@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+
 import { parseCrmOrders, transformOrders } from "@/entities/order";
+
 import DetailsModal from "./DetailsModal";
 
 afterEach(cleanup);

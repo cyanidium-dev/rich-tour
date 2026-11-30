@@ -1,8 +1,11 @@
 import "server-only";
-import { cache } from "react";
+
 import { cookies } from "next/headers";
+import { cache } from "react";
+
 import { AuthUser, passwordFingerprint, verifySessionToken } from "@/lib/auth/session";
-import { getAgentById, getAgencyById } from "./repository";
+
+import { getAgencyById, getAgentById } from "./repository";
 
 export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
   const cookieStore = await cookies();

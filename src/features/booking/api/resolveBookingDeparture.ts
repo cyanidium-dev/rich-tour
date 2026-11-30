@@ -1,7 +1,8 @@
 import "server-only";
+
 import { sanityClient } from "@/shared/api/server";
-import { bookingDepartureQuery } from "@/entities/tour/server";
 import { isBookableDeparture } from "@/entities/tour";
+import { bookingDepartureQuery } from "@/entities/tour/server";
 
 interface BookingDeparture {
   _id: string;

@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 
-import Tours from "@/components/tours/Tours";
-import Loader from "@/components/shared/loader/Loader";
-
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
-import { allActiveTourCategoriesQuery, basicToursQuery } from "@/entities/tour/server";
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { TourShortInfo } from "@/entities/tour";
+import { allActiveTourCategoriesQuery, basicToursQuery } from "@/entities/tour/server";
+import Loader from "@/components/shared/loader/Loader";
 import { TourCategory } from "@/components/tours/TabMenu";
+import Tours from "@/components/tours/Tours";
 
 export default async function ToursPage() {
   const [tourCategories, tours] = await Promise.all([

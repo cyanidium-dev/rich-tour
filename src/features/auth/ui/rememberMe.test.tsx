@@ -1,15 +1,17 @@
 // @vitest-environment jsdom
-import React from "react";
-import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios from "axios";
-import LoginForm from "./LoginForm";
-import ChangePassword from "./ChangePassword";
+import React from "react";
+import { afterEach, expect, it, vi } from "vitest";
+
 import {
-  REMEMBERED_CREDENTIALS_KEY,
   getRememberedCredentials,
+  REMEMBERED_CREDENTIALS_KEY,
   saveRememberedCredentials,
 } from "@/lib/auth/rememberedCredentials";
+
+import ChangePassword from "./ChangePassword";
+import LoginForm from "./LoginForm";
 
 vi.mock("axios", () => ({ default: { post: vi.fn(), isAxiosError: () => false } }));
 

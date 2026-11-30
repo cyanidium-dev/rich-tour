@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, InputHTMLAttributes, forwardRef, useCallback } from "react";
+import { ChangeEvent, forwardRef, InputHTMLAttributes, useCallback } from "react";
 import { IMaskInput } from "react-imask";
 
 export type InputMask = "phone" | "date" | "passport" | "edrpou" | "identificationCode";

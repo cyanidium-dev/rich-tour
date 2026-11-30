@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
+import { sanityClient } from "@/shared/api/server";
+
+import { POST } from "./route";
+
 vi.mock("server-only", () => ({}));
 vi.mock("@/shared/api/server", () => ({
   sanityClient: { withConfig: vi.fn() },
 }));
-
-import { POST } from "./route";
-import { sanityClient } from "@/shared/api/server";
 
 const create = vi.fn();
 const request = (value: unknown) =>

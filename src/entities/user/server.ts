@@ -1,6 +1,9 @@
 import "server-only";
-import { getAgentById, getAgencyById } from "@/lib/sanity/users/repository";
-import { mapAgentProfile, mapAgencyProfile } from "./model/profiles";
+
+import { getAgencyById, getAgentById } from "@/lib/sanity/users/repository";
+
+import { mapAgencyProfile, mapAgentProfile } from "./model/profiles";
+
 export async function getAgentProfileById(id: string) {
   const user = await getAgentById(id);
   return user ? mapAgentProfile(user) : null;
