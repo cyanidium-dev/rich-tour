@@ -1,4 +1,4 @@
-import type { TourDepartureDay } from "@/entities/tour";
+import type { TourDepartureDay } from "./types";
 
 const kyivDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Kyiv" });
 
@@ -62,11 +62,3 @@ export function getDeparturePricing(departure: TourDepartureDay, now = new Date(
 }
 
 export type DeparturePricing = ReturnType<typeof getDeparturePricing>;
-
-export function formatCalendarPrice(
-  price: number,
-  currency: "EUR" | "USD",
-  convert: (price: number) => number,
-) {
-  return `${Math.ceil(convert(price))}${currency === "EUR" ? "€" : "$"}`;
-}

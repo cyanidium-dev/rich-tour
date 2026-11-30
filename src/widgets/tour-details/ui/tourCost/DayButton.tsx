@@ -2,13 +2,14 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { DayButton as DefaultDayButton, type DayButtonProps } from "react-day-picker";
 
+import { getDeparturePricing } from "@/entities/tour";
 import type { TourDepartures } from "@/entities/tour/index";
 
 import { formatBookingDate, getDayData } from "./calendarDates";
-import { formatCalendarPrice, getDeparturePricing } from "./calendarPricing";
 import { calendarStatuses } from "./calendarStatuses";
 import styles from "./DayButton.module.css";
 import { useDepartureTooltip } from "./DepartureTooltip";
+import { formatCalendarPrice } from "./formatCalendarPrice";
 import { formatCommission } from "./formatCommission";
 
 type BtnProps = DayButtonProps & {

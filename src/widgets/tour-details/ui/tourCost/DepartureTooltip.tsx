@@ -13,9 +13,11 @@ import {
 } from "react";
 import { Tooltip, TooltipTrigger } from "react-aria-components";
 
-import { formatCalendarPrice, type DeparturePricing } from "./calendarPricing";
+import { type DeparturePricing } from "@/entities/tour";
+
 import { calendarStatuses } from "./calendarStatuses";
 import styles from "./DepartureTooltip.module.css";
+import { formatCalendarPrice } from "./formatCalendarPrice";
 
 type Details = {
   anchor: HTMLButtonElement;

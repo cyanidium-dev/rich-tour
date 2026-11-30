@@ -23,3 +23,5 @@ export { default as TourCard } from "./ui/TourCard";
 export { tourImageUrl } from "./model/tourImageUrl";
 export { isHotelVideoBlock, hotelDescriptionVideos } from "./model/hotelVideo";
 export type { TourImageSource } from "./model/tourImageUrl";
+export { getDeparturePricing } from "./model/departurePricing";
+export type { DeparturePricing } from "./model/departurePricing";
