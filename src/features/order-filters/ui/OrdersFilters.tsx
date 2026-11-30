@@ -15,6 +15,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch, type FieldPath, type FieldPathValue } from "react-hook-form";
 
 import { SelectIcon } from "@/shared/ui";
+import { orderStatusFilterOptions } from "@/entities/order";
 
 import { ordersFiltersSchema, type OrdersFiltersState } from "../model/ordersFiltersModel";
 import SearchInput from "./SearchInput";
@@ -42,20 +43,7 @@ interface OrdersFiltersProps {
   statusOptions?: OptionItem[];
 }
 
-const defaultStatusOptions: OptionItem[] = [
-  { key: "Нова заявка", label: "Нова заявка" },
-  { key: "В роботі", label: "В роботі" },
-  { key: "Дані внесено", label: "Дані внесено" },
-  { key: "Відправлено на підтвердження", label: "Відправлено на підтвердження" },
-  { key: "Відмова від заявки", label: "Відмова від заявки" },
-  { key: "Підтверджено. Чекаю оплату завдатку", label: "Підтверджено. Чекаю оплату завдатку" },
-  { key: "Оплачено завдаток", label: "Оплачено завдаток" },
-  { key: "Оплата залишкової вартості туру", label: "Оплата залишкової вартості туру" },
-  { key: "Відправлено на оплату", label: "Відправлено на оплату" },
-  { key: "Повна оплата", label: "Повна оплата" },
-  { key: "Тур завершено", label: "Тур завершено" },
-  { key: "Кошти повернуто", label: "Кошти повернуто" },
-];
+const defaultStatusOptions: OptionItem[] = orderStatusFilterOptions;
 
 const debtOptions: OptionItem[] = [
   { key: "так", label: "Так" },

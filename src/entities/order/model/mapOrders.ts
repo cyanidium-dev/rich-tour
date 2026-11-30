@@ -1,4 +1,5 @@
 import type { CrmOrder, CrmOrderProduct } from "./schema";
+import { getOrderStatusName } from "./statuses";
 import type { OrderTableRow } from "./types";
 
 function parseAmount(value: string | number | null | undefined): number | null {
@@ -30,20 +31,7 @@ function getDaysQuantity(start: string, end: string): number {
   const diffDays = diffTime / (1000 * 60 * 60 * 24);
   return diffDays + 1;
 }
-const statusList: Record<string, string> = {
-  "36": "Нова заявка",
-  "39": "В роботі",
-  "40": "Дані внесено",
-  "41": "Відправлено на підтвердження",
-  "42": "Відмова від заявки",
-  "43": "Підтверджено. Чекаю оплату завдатку",
-  "44": "Оплачено завдаток",
-  "45": "Оплата залишкової вартості туру",
-  "46": "Відправлено на оплату",
-  "47": "Повна оплата",
-  "48": "Тур завершено",
-  "84": "Кошти повернуто",
-};
+
 const formatDate = (dateStr?: string | null): string => {
   if (!dateStr) return "—";
   if (dateStr.includes(".")) {
@@ -56,15 +44,8 @@ const formatDate = (dateStr?: string | null): string => {
   return dateStr;
 };
 function getStatusLabel(item: CrmOrder): string {
-  if (item.statusname) {
-    return item.statusname;
-  }
-  if (item.statusid && statusList[item.statusid]) {
-    return statusList[item.statusid];
-  }
-  if (item.statusid) {
-    return `Статус CRM #${item.statusid}`;
-  }
+  if (item.statusname) return item.statusname;
+  if (item.statusid) return getOrderStatusName(item.statusid);
   return "Невідомий статус";
 }
 export const transformOrders = (result: CrmOrder[]): OrderTableRow[] => {
