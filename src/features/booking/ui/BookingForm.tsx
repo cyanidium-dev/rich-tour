@@ -69,7 +69,7 @@ export default function BookingForm({
   });
   const { fields, remove, values, resizeTravelers } = useTravelers(methods);
   const setFieldValue = (name: "date" | "travelersQty", value: string | number | null) =>
-    methods.setValue(name, value as never, { shouldDirty: true, shouldValidate: true });
+    methods.setValue(name, value, { shouldDirty: true, shouldValidate: true });
   const { submitForm, isLoading } = useBookingSubmission({
     reset: () => methods.reset(),
     setIsError,

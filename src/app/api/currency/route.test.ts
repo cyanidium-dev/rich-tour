@@ -1,12 +1,17 @@
 import { revalidateTag } from "next/cache";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi, type Mock } from "vitest";
 
 import { GET } from "./route";
 
 vi.mock("server-only", () => ({}));
-const state = vi.hoisted(() => ({
-  cached: undefined as Promise<unknown> | undefined,
-  options: undefined as unknown,
+const state = vi.hoisted<{
+  cached: Promise<unknown> | undefined;
+  options: unknown;
+  fetch: Mock<(...args: unknown[]) => Promise<unknown>>;
+  save: Mock<(value: { _id: string; rate: number }) => Promise<unknown>>;
+}>(() => ({
+  cached: undefined,
+  options: undefined,
   fetch: vi.fn(),
   save: vi.fn(),
 }));

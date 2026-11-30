@@ -1,9 +1,11 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import type { ReactNode } from "react";
+import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
-import MaskedInput, { InputMask } from "./MaskedInput";
+import type { InputMask } from "./MaskedInput";
+import MaskedInput from "./MaskedInput";
 
 interface Props {
   fieldName: string;

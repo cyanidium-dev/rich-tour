@@ -1,8 +1,9 @@
 "use client";
 
-import { Dispatch, SetStateAction, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
 
-import { Tour } from "@/entities/tour";
+import type { Tour } from "@/entities/tour";
 import { BookingForm } from "@/features/booking";
 import Backdrop from "@/components/shared/backdrop/Backdrop";
 import BookingFormModal from "@/components/shared/modals/BookingFormModal";

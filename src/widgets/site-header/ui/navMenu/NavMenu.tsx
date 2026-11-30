@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 import NavMenuItem from "@/widgets/site-header/ui/navMenu/NavMenuItem";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";

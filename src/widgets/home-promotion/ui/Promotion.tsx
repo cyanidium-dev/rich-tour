@@ -1,6 +1,6 @@
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui/index";
-import { TourShortInfo } from "@/entities/tour/index";
+import type { TourShortInfo } from "@/entities/tour/index";
 import { allBasicToursWithPromotionQuery } from "@/entities/tour/server";
 
 import PromotionListDesk from "./PromotionListDesk";

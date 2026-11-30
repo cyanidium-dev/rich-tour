@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import type { OrderTableRow } from "@/entities/order";
 import type { OrdersFiltersState } from "@/features/order-filters";
+import type * as OrderFiltersModule from "@/features/order-filters";
 
 import OrdersContent from "./OrdersContent";
 
@@ -15,7 +16,7 @@ vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
 }));
 vi.mock("@/components/shared/loader/Loader", () => ({ default: () => <p>Loading</p> }));
 vi.mock("@/features/order-filters", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/order-filters")>()),
+  ...(await importOriginal<typeof OrderFiltersModule>()),
   OrdersFilters: ({
     filters,
     onChange,

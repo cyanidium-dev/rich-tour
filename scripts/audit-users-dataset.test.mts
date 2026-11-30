@@ -1,6 +1,9 @@
 import { afterEach, expect, it, vi } from "vitest";
 
-const fixture = vi.hoisted(() => ({ flag: true as unknown, hasFlag: true }));
+const fixture = vi.hoisted<{ flag: unknown; hasFlag: boolean }>(() => ({
+  flag: true,
+  hasFlag: true,
+}));
 vi.mock("@sanity/client", () => ({
   createClient: () => ({
     fetch: async () => [

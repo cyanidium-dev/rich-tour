@@ -1,4 +1,4 @@
-import { Dispatch, ReactNode, SetStateAction } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 import IconButton from "../buttons/IconButton";
 import CrossInCircleIcon from "../icons/CrossInCircleIcon";

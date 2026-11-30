@@ -74,7 +74,7 @@ const tour: Tour = {
   },
 };
 
-it("opens the June 4 departure details after navigating the real calendar", () => {
+it("opens the June 4 departure details after navigating the real calendar", async () => {
   render(
     <Calendar
       tour={tour}
@@ -85,7 +85,7 @@ it("opens the June 4 departure details after navigating the real calendar", () =
     />,
   );
   fireEvent.click(screen.getByRole("button", { name: /наступного місяця/i }));
-  act(() => vi.advanceTimersByTime(500));
+  await act(() => vi.advanceTimersByTime(500));
   const button = screen.getByRole("button", { name: /4-е Червня.*389/i });
   expect(button.hasAttribute("disabled")).toBe(false);
   fireEvent.mouseEnter(button);

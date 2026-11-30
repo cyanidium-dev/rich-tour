@@ -4,7 +4,8 @@ import { useState } from "react";
 
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import Backdrop from "@/components/shared/backdrop/Backdrop";
-import AgencyInfoForm, { ValuesAgencyInfoFormType } from "@/components/shared/forms/AgencyInfoForm";
+import type { ValuesAgencyInfoFormType } from "@/components/shared/forms/AgencyInfoForm";
+import AgencyInfoForm from "@/components/shared/forms/AgencyInfoForm";
 import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 
 interface Props {

@@ -1,4 +1,4 @@
-import { Category } from "@/entities/tour";
+import type { Category } from "@/entities/tour";
 
 interface TabMenuItemProps {
   category: Category;

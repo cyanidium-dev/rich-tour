@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { MainButton } from "@/shared/ui";
-import { Tour } from "@/entities/tour";
+import type { Tour } from "@/entities/tour";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { Container } from "@/shared/ui/index";
-import { Tour } from "@/entities/tour/index";
+import type { Tour } from "@/entities/tour/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
 import ArrowHeadIcon from "@/components/shared/icons/ArrowHeadIcon";

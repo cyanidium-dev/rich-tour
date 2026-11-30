@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
-import React from "react";
+import type React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import CallBackForm from "../shared/forms/CallBackForm";

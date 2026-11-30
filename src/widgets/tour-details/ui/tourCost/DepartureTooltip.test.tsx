@@ -24,8 +24,12 @@ afterEach(() => {
 
 function fixture({
   preview = false,
-  currency = "EUR" as "EUR" | "USD",
+  currency = "EUR",
   status = ["available", "guaranteed", "discount", "hot"],
+}: {
+  preview?: boolean;
+  currency?: "EUR" | "USD";
+  status?: string[];
 } = {}) {
   const book = vi.fn();
   function CalendarFixture() {
@@ -105,36 +109,36 @@ it("shows separate status explanations and hotel prices on hover, with no bookin
   expect(book).not.toHaveBeenCalled();
 });
 
-it("keeps the tooltip open when the pointer moves into it, then closes on leaving", () => {
+it("keeps the tooltip open when the pointer moves into it, then closes on leaving", async () => {
   const { first } = fixture();
   fireEvent.mouseEnter(first);
   const tooltip = screen.getByRole("tooltip");
   fireEvent.mouseLeave(first);
   fireEvent.mouseEnter(tooltip);
-  act(() => vi.advanceTimersByTime(300));
+  await act(() => vi.advanceTimersByTime(300));
   expect(screen.getByRole("tooltip")).toBeTruthy();
   fireEvent.mouseLeave(tooltip);
-  act(() => vi.advanceTimersByTime(300));
+  await act(() => vi.advanceTimersByTime(300));
   expect(screen.queryByRole("tooltip")).toBeNull();
 });
 
-it("keeps hovered details visible when the page emits a scroll event", () => {
+it("keeps hovered details visible when the page emits a scroll event", async () => {
   const { first } = fixture();
   fireEvent.mouseEnter(first);
   fireEvent.scroll(document);
-  act(() => vi.advanceTimersByTime(600));
+  await act(() => vi.advanceTimersByTime(600));
   expect(screen.getByRole("tooltip")).toBeTruthy();
   fireEvent.mouseLeave(first);
-  act(() => vi.advanceTimersByTime(300));
+  await act(() => vi.advanceTimersByTime(300));
   expect(screen.queryByRole("tooltip")).toBeNull();
 });
 
-it("supports focus, blur, Escape and only one open tooltip", () => {
+it("supports focus, blur, Escape and only one open tooltip", async () => {
   const { first, second } = fixture();
   fireEvent.focus(first);
   expect(screen.getByRole("tooltip")).toBeTruthy();
   fireEvent.blur(first);
-  act(() => vi.advanceTimersByTime(300));
+  await act(() => vi.advanceTimersByTime(300));
   expect(screen.queryByRole("tooltip")).toBeNull();
   fireEvent.mouseEnter(first);
   fireEvent.mouseEnter(second);

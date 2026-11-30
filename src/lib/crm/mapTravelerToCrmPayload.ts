@@ -1,5 +1,5 @@
 import { needsInsuranceCode } from "@/features/booking/model/insurance";
-import { TravelerInfo } from "@/contracts/booking";
+import type { TravelerInfo } from "@/contracts/booking";
 
 import { yesNo } from "./utils/helpers";
 

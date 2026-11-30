@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
-import { TourShortInfo } from "@/entities/tour";
+import type { TourShortInfo } from "@/entities/tour";
 import { allActiveTourCategoriesQuery, basicToursQuery } from "@/entities/tour/server";
 import Loader from "@/components/shared/loader/Loader";
-import { TourCategory } from "@/components/tours/TabMenu";
+import type { TourCategory } from "@/components/tours/TabMenu";
 import Tours from "@/components/tours/Tours";
 
 export default async function ToursPage() {

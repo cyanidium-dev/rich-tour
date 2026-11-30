@@ -6,18 +6,13 @@ import ts from "typescript";
 const codeExtensions = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"];
 async function walk(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
-  return (
-    await Promise.all(
-      entries.map((entry) => {
-        const file = path.join(directory, entry.name);
-        return entry.isDirectory()
-          ? walk(file)
-          : codeExtensions.includes(path.extname(file))
-            ? [file]
-            : [];
-      }),
-    )
-  ).flat();
+  const files: string[] = [];
+  for (const entry of entries) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(file)));
+    else if (codeExtensions.includes(path.extname(file))) files.push(file);
+  }
+  return files;
 }
 function envName(node: ts.Node): string | undefined {
   const parent =

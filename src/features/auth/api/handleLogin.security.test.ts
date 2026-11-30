@@ -52,7 +52,7 @@ beforeEach(() => {
   vi.mocked(getAgentByEmail).mockResolvedValue(agent);
   vi.mocked(getAgencyByLogin).mockResolvedValue(null);
   vi.mocked(checkRateLimit).mockResolvedValue({ rateLimited: false });
-  vi.spyOn(bcrypt, "compare").mockImplementation(async () => true);
+  vi.spyOn(bcrypt, "compare").mockImplementation(() => true);
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 afterEach(() => {
@@ -89,7 +89,7 @@ it.each([
       ...agency,
       password: kind.endsWith("without-hash") ? { plain: "", hash: "" } : agency.password,
     });
-  vi.mocked(bcrypt.compare).mockImplementation(async () => false);
+  vi.mocked(bcrypt.compare).mockImplementation(() => false);
   const response = await handleLogin(request());
   expect(response.status).toBe(401);
   expect(await response.json()).toEqual({ error: "Невірний email або пароль." });
@@ -99,7 +99,7 @@ it.each([
 });
 it.each([true, false])("checks approval only after password validity=%s", async (valid) => {
   vi.mocked(getAgentByEmail).mockResolvedValue({ ...agent, isApproved: false });
-  vi.mocked(bcrypt.compare).mockImplementation(async () => valid);
+  vi.mocked(bcrypt.compare).mockImplementation(() => valid);
   const response = await handleLogin(request());
   expect(response.status).toBe(valid ? 403 : 401);
   expect(await response.json()).toEqual({

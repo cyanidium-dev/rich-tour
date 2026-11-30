@@ -5,14 +5,13 @@ import { fileURLToPath } from "node:url";
 
 async function walk(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
-  return (
-    await Promise.all(
-      entries.map((entry) => {
-        const file = path.join(dir, entry.name);
-        return entry.isDirectory() ? walk(file) : [file];
-      }),
-    )
-  ).flat();
+  const files: string[] = [];
+  for (const entry of entries) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(file)));
+    else files.push(file);
+  }
+  return files;
 }
 
 // Environment values are never returned or included in diagnostics.

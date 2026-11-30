@@ -91,6 +91,7 @@ export function decryptUserPayload<T extends object>(
   envelope: EncryptedUserPayload,
 ): T {
   if (envelope.version !== USER_PAYLOAD_VERSION) {
+    // eslint-disable-next-line @typescript-eslint/restrict-template-expressions -- недостижимая ветка, текст ошибки сохраняется как есть
     throw new Error(`Unsupported encrypted user payload version: ${envelope.version}`);
   }
 

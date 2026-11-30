@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface SocialItemProps {
   social: { link: string; icon: ReactNode };

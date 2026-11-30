@@ -12,7 +12,7 @@ import { fadeInAnimation } from "@/components/shared/animation/animationVariants
 import Loader from "@/components/shared/loader/Loader";
 
 import TeamCard from "./TeamCard";
-import { TeamMember } from "./types";
+import type { TeamMember } from "./types";
 
 interface TeamSwiperMobProps {
   teamMembers: TeamMember[];

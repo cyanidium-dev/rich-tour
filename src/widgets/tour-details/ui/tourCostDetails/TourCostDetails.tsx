@@ -1,5 +1,5 @@
 import { Container } from "@/shared/ui/index";
-import { Tour } from "@/entities/tour/index";
+import type { Tour } from "@/entities/tour/index";
 
 import IncludedList from "./IncludedList";
 import NotIncludedList from "./NotIncludedList";

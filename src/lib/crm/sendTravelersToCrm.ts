@@ -1,5 +1,5 @@
 import { postToCrm } from "@/shared/api/crm-server";
-import { TravelerInfo } from "@/contracts/booking";
+import type { TravelerInfo } from "@/contracts/booking";
 
 import { mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
 

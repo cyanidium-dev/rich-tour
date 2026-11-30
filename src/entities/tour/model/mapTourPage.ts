@@ -1,5 +1,5 @@
 import { tourImageUrl, type TourImageSource } from "./tourImageUrl";
-import {
+import type {
   HotelDescriptionBlock,
   InspirationItem,
   PortableTextBlock,
