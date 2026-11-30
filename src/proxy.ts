@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { verifySessionToken } from "@/lib/auth/session";
+import { verifySessionToken } from "@/entities/session/token";
 
 export async function proxy(req: NextRequest) {
   const token = req.cookies.get("auth_token")?.value;

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { createSessionToken } from "@/lib/auth/session";
+import { createSessionToken } from "@/entities/session/token";
 import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
 import { getAgentById } from "@/lib/sanity/users/repository";
 

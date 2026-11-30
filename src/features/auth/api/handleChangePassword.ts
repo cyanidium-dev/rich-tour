@@ -3,7 +3,7 @@ import "server-only";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+import { getAuthUser } from "@/entities/session/server";
 import {
   getAgencyById,
   getAgentById,

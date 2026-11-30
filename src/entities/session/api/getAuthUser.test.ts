@@ -3,12 +3,20 @@ import { SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  getAgencyById,
+  getAgentById,
+  type AgencyUser,
+  type AgentUser,
+} from "../../../lib/sanity/users/repository";
 import { getAuthUser } from "./getAuthUser";
-import { getAgencyById, getAgentById, type AgencyUser, type AgentUser } from "./repository";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
-vi.mock("./repository", () => ({ getAgentById: vi.fn(), getAgencyById: vi.fn() }));
+vi.mock("../../../lib/sanity/users/repository", () => ({
+  getAgentById: vi.fn(),
+  getAgencyById: vi.fn(),
+}));
 
 const fixtureSecret = "fixture-session-key-for-security-tests-only";
 const fixtureHash = "fixture-bcrypt-hash";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getAgencyOrders } from "@/entities/order/server";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+import { getAuthUser } from "@/entities/session/server";
 
 export async function GET() {
   const user = await getAuthUser();

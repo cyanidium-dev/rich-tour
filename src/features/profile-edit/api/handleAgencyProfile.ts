@@ -3,7 +3,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+import { getAuthUser } from "@/entities/session/server";
 import { identityExists, updateAgencyUser } from "@/lib/sanity/users/repository";
 
 import { agencyProfileRequestSchema } from "../model/schemas";

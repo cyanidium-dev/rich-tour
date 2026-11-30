@@ -3,10 +3,9 @@ import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
 
-import type { AuthUser } from "@/lib/auth/session";
-import { passwordFingerprint, verifySessionToken } from "@/lib/auth/session";
-
-import { getAgencyById, getAgentById } from "./repository";
+import { getAgencyById, getAgentById } from "../../../lib/sanity/users/repository";
+import type { AuthUser } from "../model/token";
+import { passwordFingerprint, verifySessionToken } from "../model/token";
 
 export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
   const cookieStore = await cookies();

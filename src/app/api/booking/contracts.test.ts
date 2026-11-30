@@ -1,10 +1,10 @@
 import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
+import { getAuthUser } from "@/entities/session/server";
 import { emptyTraveler } from "@/features/booking";
 import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
 import { sendTravelersToCrm } from "@/lib/crm/sendTravelersToCrm";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 
 import { POST } from "./route";
 
@@ -12,7 +12,13 @@ const { fetchDeparture } = vi.hoisted(() => ({ fetchDeparture: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/crm/sendTravelersToCrm", () => ({ sendTravelersToCrm: vi.fn() }));
 vi.mock("@/lib/crm/sendOrderToCrm", () => ({ sendOrderToCrm: vi.fn() }));
-vi.mock("@/lib/sanity/users/getAuthUser", () => ({ getAuthUser: vi.fn() }));
+vi.mock("@/entities/session/api/getAuthUser", () => ({ getAuthUser: vi.fn() }));
+vi.mock("@/entities/session/api/getAuthAgentProfile", () => ({
+  getAuthAgentProfile: vi.fn(),
+}));
+vi.mock("@/entities/session/api/getAuthAgencyProfile", () => ({
+  getAuthAgencyProfile: vi.fn(),
+}));
 vi.mock("@/shared/api/server", () => ({ sanityClient: { fetch: fetchDeparture } }));
 
 const body = () => ({

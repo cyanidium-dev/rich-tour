@@ -3,9 +3,9 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { createSessionToken, verifySessionToken } from "@/lib/auth/session";
+import { getAuthUser } from "@/entities/session/server";
+import { createSessionToken, verifySessionToken } from "@/entities/session/token";
 import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 import {
   getAgencyById,
   getAgentById,

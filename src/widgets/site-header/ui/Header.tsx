@@ -1,8 +1,8 @@
 import { AnimatedWrapper } from "@/shared/ui";
+import { getAuthUser } from "@/entities/session/server";
 import { hasSmartTours } from "@/entities/tour/server";
 import HeaderDesk from "@/widgets/site-header/ui/HeaderDesk";
 import HeaderMob from "@/widgets/site-header/ui/HeaderMob";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 
 export default async function Header() {
   const [user, showSmartTours] = await Promise.all([getAuthUser(), hasSmartTours()]);

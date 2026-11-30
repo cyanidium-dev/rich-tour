@@ -1,14 +1,14 @@
 import bcrypt from "bcryptjs";
 import { beforeEach, expect, it, vi } from "vitest";
 
+import { getAuthUser } from "@/entities/session/server";
+import { createSessionToken } from "@/entities/session/token";
 import { PATCH as agency } from "@/app/api/agency/profile/route";
 import { PATCH as agent } from "@/app/api/agent/profile/route";
 import { POST as password } from "@/app/api/auth/change-password/route";
 import { POST as login } from "@/app/api/auth/login/route";
 import { POST as signup } from "@/app/api/auth/sign-up/route";
-import { createSessionToken } from "@/lib/auth/session";
 import { syncAgentToCrm } from "@/lib/crm/agentSync";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 import {
   createAgentUser,
   getAgencyByLogin,
@@ -25,9 +25,9 @@ vi.mock("@vercel/firewall", () => ({
 vi.mock("@/lib/sanity/users/crypto", () => ({
   getUserIdentityLookup: vi.fn(() => "fixture-hmac"),
 }));
-vi.mock("@/lib/auth/session", () => ({ createSessionToken: vi.fn() }));
+vi.mock("@/entities/session/model/token", () => ({ createSessionToken: vi.fn() }));
 vi.mock("@/lib/crm/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
-vi.mock("@/lib/sanity/users/getAuthUser", () => ({ getAuthUser: vi.fn() }));
+vi.mock("@/entities/session/api/getAuthUser", () => ({ getAuthUser: vi.fn() }));
 vi.mock("@/lib/sanity/users/repository", () => ({
   getAgencyByLogin: vi.fn(),
   getAgentByEmail: vi.fn(),

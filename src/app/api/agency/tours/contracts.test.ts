@@ -1,14 +1,14 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 import { getCrmOrdersByClientId } from "@/entities/order/server";
+import { getAuthUser } from "@/entities/session/server";
 import { getAgentsByAgency } from "@/entities/user/server";
 import { GET as agentGET } from "@/app/api/agent/tours/route";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 
 import { GET } from "./route";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/sanity/users/getAuthUser", () => ({ getAuthUser: vi.fn() }));
+vi.mock("@/entities/session/api/getAuthUser", () => ({ getAuthUser: vi.fn() }));
 vi.mock("@/entities/user/server", () => ({ getAgentsByAgency: vi.fn() }));
 vi.mock("@/entities/order/api/getCrmOrdersByClientId", () => ({ getCrmOrdersByClientId: vi.fn() }));
 

@@ -5,10 +5,10 @@ import "server-only";
 import type { ZodIssue } from "zod";
 
 import { formatErrorDetails } from "@/shared/lib";
+import { getAuthUser } from "@/entities/session/server";
 import type { BookingRequest } from "@/contracts/booking";
 import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
 import { sendTravelersToCrm } from "@/lib/crm/sendTravelersToCrm";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 
 import { bookingRequestSchema } from "../model/requestSchema";
 import { resolveBookingDeparture } from "./resolveBookingDeparture";

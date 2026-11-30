@@ -2,7 +2,7 @@ import { checkRateLimit } from "@vercel/firewall";
 import bcrypt from "bcryptjs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { verifySessionToken } from "@/lib/auth/session";
+import { verifySessionToken } from "@/entities/session/token";
 import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
 import {
   getAgencyByLogin,

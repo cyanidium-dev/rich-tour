@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { getAuthAgentProfile } from "@/entities/session/server";
 import type { RawTourPage } from "@/entities/tour/server";
 import { mapTourPage, tourPageQuery } from "@/entities/tour/server";
 import { TourDetails } from "@/widgets/tour-details";
-import { getAuthAgentProfile } from "@/lib/sanity/users/getAuthUserProfile";
 
 import AdditionalInfo from "./_components/AdditionalInfo";
 
