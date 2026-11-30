@@ -5,9 +5,10 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { CustomizedInput, SubmitButton } from "@/shared/ui";
-import { callBackValidation, type ValuesCallBackFormType } from "@/schemas/callBackFormValidation";
 
-export type { ValuesCallBackFormType } from "@/schemas/callBackFormValidation";
+import { callBackValidation, type ValuesCallBackFormType } from "../model/schema";
+
+export type { ValuesCallBackFormType } from "../model/schema";
 
 interface CallBackFormProps {
   setIsError: Dispatch<SetStateAction<boolean>>;

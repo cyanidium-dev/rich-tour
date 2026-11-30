@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { callBackValidation } from "./callBackFormValidation";
+import { callBackValidation } from "@/features/callback-request";
 
 export const reviewValidation = callBackValidation().extend({
   website: z.string().optional(),

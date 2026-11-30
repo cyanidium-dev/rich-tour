@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Backdrop, NotificationPopUp } from "@/shared/ui";
-import CallBackForm from "@/components/shared/forms/CallBackForm";
+import { CallBackForm } from "@/features/callback-request";
 
 import styles from "./CallBack.module.css";
 

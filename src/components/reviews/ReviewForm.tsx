@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
-import type { ValuesCallBackFormType } from "@/schemas/callBackFormValidation";
+import type { ValuesCallBackFormType } from "@/features/callback-request";
+import { CallBackForm } from "@/features/callback-request";
 import { reviewValidation } from "@/schemas/reviewValidation";
 
-import CallBackForm from "../shared/forms/CallBackForm";
 import styles from "./ReviewForm.module.css";
 
 interface ReviewFormProps {

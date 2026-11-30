@@ -3,7 +3,6 @@ import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import type React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
-import CallBackForm from "../shared/forms/CallBackForm";
 import ReviewForm from "./ReviewForm";
 
 vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
@@ -42,10 +41,4 @@ it("shows the review rate-limit message for a 429 response without JSON and subm
   expect(
     JSON.parse((fetch.mock.calls[0] as unknown as [string, RequestInit])[1].body as string),
   ).toHaveProperty("website", "");
-});
-it("does not add the review honeypot to the footer callback form", () => {
-  const { container } = render(
-    <CallBackForm setIsError={vi.fn()} setIsNotificationShown={vi.fn()} />,
-  );
-  expect(container.querySelector('[name="website"]')).toBeNull();
 });

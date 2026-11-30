@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { callBackValidation } from "./callBackFormValidation";
+import { callBackValidation } from "./schema";
 
 const schema = callBackValidation();
 
