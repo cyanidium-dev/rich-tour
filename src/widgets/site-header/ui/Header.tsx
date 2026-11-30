@@ -4,8 +4,6 @@ import HeaderMob from "@/widgets/site-header/ui/HeaderMob";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 
-export const dynamic = "force-dynamic";
-
 export default async function Header() {
   const [user, showSmartTours] = await Promise.all([getAuthUser(), hasSmartTours()]);
 

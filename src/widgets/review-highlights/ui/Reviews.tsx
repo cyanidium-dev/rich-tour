@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { connection } from "next/server";
 
 import { Container, MainButton } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
@@ -10,7 +9,6 @@ import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 export default async function Reviews() {
-  await connection();
   const reviews = await getReviews(true);
 
   return (

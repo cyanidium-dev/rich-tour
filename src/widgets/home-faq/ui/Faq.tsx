@@ -1,5 +1,3 @@
-import { connection } from "next/server";
-
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
@@ -11,7 +9,6 @@ import FaqList from "./FaqList";
 const SECTION_ID = "faq";
 
 export default async function Faq() {
-  await connection();
   const faqItems = await client.fetch(
     allFaqQuery,
     {},

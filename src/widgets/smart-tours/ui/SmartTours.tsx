@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { connection } from "next/server";
 
 import { getSmartTours } from "@/entities/tour/server";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
@@ -11,7 +10,6 @@ import SmartToursSwiper from "./SmartToursSwiper";
 const SECTION_ID = "smart-tours";
 
 export default async function SmartTours() {
-  await connection();
   const tours = await getSmartTours();
   if (!tours.length) return null;
 

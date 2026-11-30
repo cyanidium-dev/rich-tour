@@ -1,5 +1,3 @@
-import { connection } from "next/server";
-
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container, MainButton } from "@/shared/ui";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
@@ -12,7 +10,6 @@ import { allDocumentsUrl } from "./mockedData";
 import type { RawDocument } from "./types";
 
 export default async function Documents() {
-  await connection();
   const documents = await client.fetch<RawDocument[] | null>(
     allDocQuery,
     {},

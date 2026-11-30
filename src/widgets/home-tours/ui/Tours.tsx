@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { connection } from "next/server";
 
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui/index";
@@ -15,7 +14,6 @@ import AnimatedArrowMob from "./AnimatedArrowMob";
 import ToursListMob from "./ToursListMob";
 
 export default async function Tours() {
-  await connection();
   const mainTourCategories = await client.fetch<HomeTourCategory[] | null>(
     mainTourCategoriesQuery,
     {},

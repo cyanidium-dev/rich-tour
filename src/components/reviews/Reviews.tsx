@@ -1,5 +1,3 @@
-import { connection } from "next/server";
-
 import { Container } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
@@ -10,7 +8,6 @@ import ReviewForm from "./ReviewForm";
 import ReviewsList from "./ReviewsList";
 
 export default async function Reviews() {
-  await connection();
   const reviews = await getReviews();
 
   return (
