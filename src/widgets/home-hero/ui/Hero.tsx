@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container } from "@/shared/ui/index";
+import { SearchForm } from "@/features/tour-search";
+import type { SearchOption } from "@/features/tour-search";
 
-import SearchForm from "../../../components/shared/search/SearchForm";
-import type { SearchOption } from "../../../components/shared/search/SearchForm";
 import AnimatedArrow from "./AnimatedArrow";
 
 export default function Hero({ countries }: { countries: SearchOption[] }) {

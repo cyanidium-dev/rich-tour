@@ -1,8 +1,8 @@
 import { AnimatedWrapper, ArrowHeadIcon, Container, fadeInAnimation } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
+import { SearchForm } from "@/features/tour-search";
+import type { SearchOption } from "@/features/tour-search";
 
-import SearchForm from "../shared/search/SearchForm";
-import type { SearchOption } from "../shared/search/SearchForm";
 import SearchList from "./SearchList";
 
 export default function Search({

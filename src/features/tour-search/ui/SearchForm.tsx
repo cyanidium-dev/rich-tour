@@ -8,7 +8,7 @@ import { useForm, useWatch } from "react-hook-form";
 
 import { AnimatedWrapper, fadeInAnimation, SearchIcon, SelectIcon } from "@/shared/ui";
 
-import { months, searchHref, type SearchValues } from "./searchModel";
+import { months, searchHref, type SearchValues } from "../model/searchModel";
 
 interface SearchFormProps {
   variant?: "red" | "black";
