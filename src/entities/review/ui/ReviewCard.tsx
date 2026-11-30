@@ -1,5 +1,7 @@
-import { Review } from "../model/types";
 import { formatDate } from "@/shared/lib";
+
+import { Review } from "../model/types";
+
 interface ReviewCardProps {
   review: Review;
 }

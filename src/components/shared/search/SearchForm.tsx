@@ -1,14 +1,16 @@
 "use client";
 
+import { ComboBox, Input, Label, ListBox } from "@heroui/react";
+import { useFilter } from "@react-aria/i18n";
+import Link from "next/link";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { useFilter } from "@react-aria/i18n";
-import { ComboBox, Input, Label, ListBox } from "@heroui/react";
-import Link from "next/link";
+
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import SearchIcon from "@/components/shared/icons/SearchIcon";
 import SelectIcon from "@/components/shared/icons/SelectIcon";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+
 import { months, searchHref, type SearchValues } from "./searchModel";
 
 interface SearchFormProps {

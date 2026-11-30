@@ -1,19 +1,21 @@
 import "server-only";
+
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
+import { sanityClient } from "@/shared/api/server";
 import {
-  RawPreviewDeparture,
-  RawTourPage,
   mapTourPreview,
   previewTourDepartureQuery,
   publishedTourDepartureExistsQuery,
+  RawPreviewDeparture,
+  RawTourPage,
   tourDatesQuery,
 } from "@/entities/tour/server";
-import { sanityClient } from "@/shared/api/server";
-import { TOUR_PREVIEW_COOKIE, verifyTourPreviewSession } from "@/lib/tour-preview/session";
 import { TourDetails } from "@/widgets/tour-details";
+import { TOUR_PREVIEW_COOKIE, verifyTourPreviewSession } from "@/lib/tour-preview/session";
+
 import AdditionalInfo from "../../[slug]/_components/AdditionalInfo";
 
 export const dynamic = "force-dynamic";

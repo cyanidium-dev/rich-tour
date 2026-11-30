@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import Backdrop from "@/components/shared/backdrop/Backdrop";
 import ChangePasswordForm from "@/components/shared/forms/ChangePassword";
+import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 
 interface CallBackProps {
   className?: string;

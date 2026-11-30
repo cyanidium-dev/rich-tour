@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
-import React, { type ReactNode } from "react";
-import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import axios from "axios";
+import React, { type ReactNode } from "react";
+import { afterEach, expect, it, vi } from "vitest";
+
 import type { OrderTableRow } from "@/entities/order";
 import type { OrdersFiltersState } from "@/features/order-filters";
+
+import OrdersContent from "./OrdersContent";
+
 vi.mock("axios", () => ({ default: { get: vi.fn(), isAxiosError: vi.fn(() => false) } }));
 vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -36,7 +40,6 @@ vi.mock("@/components/shared/pagination/Pagination", () => ({
     renderItems: (items: OrderTableRow[]) => ReactNode;
   }) => renderItems(items),
 }));
-import OrdersContent from "./OrdersContent";
 
 afterEach(() => {
   cleanup();

@@ -1,10 +1,10 @@
-import { NextResponse } from "next/server";
 import { revalidateTag, unstable_cache } from "next/cache";
+import { NextResponse } from "next/server";
 
-import { sanityClient, SANITY_CACHE_TAGS } from "@/shared/api/server";
+import { SANITY_CACHE_TAGS, sanityClient } from "@/shared/api/server";
 import { formatErrorDetails } from "@/shared/lib";
-import { currencySettingsQuery } from "@/lib/sanity/queries";
 import { CURRENCY_REFRESH_MS, resolveCurrencyRate } from "@/lib/currency/rate";
+import { currencySettingsQuery } from "@/lib/sanity/queries";
 
 type CurrencyDocuments = {
   settings: { eurMarkupUah?: number; usdMarkupUah?: number } | null;

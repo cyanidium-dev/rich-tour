@@ -1,24 +1,30 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ComponentProps } from "react";
+
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { createContext, useContext, useEffect, useState, type ComponentProps } from "react";
 import {
   DayPicker,
+  getDefaultClassNames,
   TZDate,
   type ClassNames,
-  type Locale,
   type DayButtonProps,
-  getDefaultClassNames,
+  type Locale,
 } from "react-day-picker";
 import { uk } from "react-day-picker/locale";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import Legend from "./Legend";
-import DayButton from "./DayButton";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import BookingWithButton from "../../../../components/shared/booking/BookingWithButton";
+import DayButton from "./DayButton";
+import Legend from "./Legend";
+
 import "react-day-picker/style.css";
+
 import { Tour } from "@/entities/tour/index";
 // import {tourDepartures} from "@/widgets/tour-details/ui/tourCost/mockedData";
 import { useCurrency } from "@/context/CurrencyContext";
+
 import { isBookableDay } from "./calendarDates";
 import { DepartureTooltipProvider } from "./DepartureTooltip";
 

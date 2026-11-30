@@ -1,6 +1,8 @@
-import { expect, it } from "vitest";
 import { AxiosError, AxiosHeaders } from "axios";
+import { expect, it } from "vitest";
+
 import { formatErrorDetails } from "./errorDetails";
+
 it("formats a 30000-character string without an email address in under 100 ms", () => {
   const start = performance.now();
   formatErrorDetails("a".repeat(30000));

@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { emailRegex, phoneRegex, edrpouRegex } from "@/regex/regex";
+
+import { edrpouRegex, emailRegex, phoneRegex } from "@/regex/regex";
+
 const required = "Дане поле обов'язкове до заповнення";
 const text = z.string().min(1, required);
 const email = text.regex(emailRegex, "Введіть валідний email").max(254, "Не більше 254 символів");

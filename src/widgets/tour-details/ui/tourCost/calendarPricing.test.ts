@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+
 import type { TourDepartureDay } from "@/entities/tour";
+
 import { formatCalendarPrice, getDeparturePricing } from "./calendarPricing";
 
 const departure: TourDepartureDay = {

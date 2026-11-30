@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+
 import { withBrowserOrigin } from "@/shared/lib/server";
 
 async function logout() {

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 export default function OffersListDesk() {
   return (

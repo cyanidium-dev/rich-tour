@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
+
 import { parseReviews } from "./parseReviews";
+
 it("retains Sanity review order and displayed values", () => {
   const input = [
     { _id: "b", name: "Б", text: "Другий", _createdAt: "2026-09-30" },

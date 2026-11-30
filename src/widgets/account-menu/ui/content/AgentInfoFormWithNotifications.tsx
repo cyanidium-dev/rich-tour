@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 import Backdrop from "@/components/shared/backdrop/Backdrop";
 import AgentInfoForm, { ValuesAgentInfoFormType } from "@/components/shared/forms/AgentInfoForm";
+import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 
 interface Props {
   initialData: ValuesAgentInfoFormType;

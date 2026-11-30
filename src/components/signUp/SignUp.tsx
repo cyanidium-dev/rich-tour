@@ -1,6 +1,7 @@
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { Container } from "@/shared/ui";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import SignUpFormWithNotifications from "./SignUpFormWithNotifications";
 
 export default function SignUp() {

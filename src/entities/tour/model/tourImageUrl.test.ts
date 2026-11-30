@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { tourImageUrl } from "./tourImageUrl";
 
 const original = "https://cdn.sanity.io/images/project/production/example-2400x1200.jpg";

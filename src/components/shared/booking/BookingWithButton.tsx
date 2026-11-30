@@ -1,10 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+
+import { useEffect, useState } from "react";
+
 import { MainButton } from "@/shared/ui";
-import Booking from "./Booking";
 import { Tour } from "@/entities/tour";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import Booking from "./Booking";
 
 interface BookingWithButtonProps {
   buttonStyles?: string;

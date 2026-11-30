@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import { calendarStatuses } from "./calendarStatuses";
 
 export default function Legend() {

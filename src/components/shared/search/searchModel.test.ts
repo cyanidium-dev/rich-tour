@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { searchHref, searchSchema } from "./searchModel";
 
 describe("tour search parameters", () => {

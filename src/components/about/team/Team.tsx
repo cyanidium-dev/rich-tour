@@ -1,11 +1,11 @@
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui";
+import { allTeamQuery } from "@/lib/sanity/queries";
+
 import TeamInfo from "./TeamInfo";
 import TeamListDesk from "./TeamListDesk";
 import TeamSwiperMob from "./TeamSwiperMob";
-
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
 import type { RawTeamMember } from "./types";
-import { allTeamQuery } from "@/lib/sanity/queries";
 
 export default async function Team() {
   const team = await client.fetch<RawTeamMember[] | null>(

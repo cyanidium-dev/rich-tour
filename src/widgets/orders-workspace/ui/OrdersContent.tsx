@@ -1,17 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { sortOrdersByIdDesc, type OrderTableRow } from "@/entities/order";
-import { useOrders } from "../api/useOrders";
 
-import Loader from "@/components/shared/loader/Loader";
-import Category from "./Category";
-import { OrdersFilters, filterOrders, type OrdersFiltersState } from "@/features/order-filters";
+import { sortOrdersByIdDesc, type OrderTableRow } from "@/entities/order";
+import { filterOrders, OrdersFilters, type OrdersFiltersState } from "@/features/order-filters";
 import DetailsModal from "@/widgets/orders-workspace/ui/DetailsModal";
 import Backdrop from "@/components/shared/backdrop/Backdrop";
-
+import Loader from "@/components/shared/loader/Loader";
 import Pagination from "@/components/shared/pagination/Pagination";
 import useOrdersPerPage from "@/hooks/useOrdersPerPage";
+
+import { useOrders } from "../api/useOrders";
+import Category from "./Category";
 
 type OrdersContentProps = {
   mode?: "active" | "archive" | "all";

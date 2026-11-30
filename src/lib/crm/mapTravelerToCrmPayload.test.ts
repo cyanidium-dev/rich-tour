@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
+
 import { emptyTraveler } from "@/features/booking/model/schemas";
+
 import { CRM_IDENTIFICATION_CODE_FIELD, mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
 
 it("maps the leading-zero code to the insured adult's contact", () => {

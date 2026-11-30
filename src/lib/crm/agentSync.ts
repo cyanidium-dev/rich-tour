@@ -3,9 +3,9 @@ import "server-only";
 import { isAxiosError } from "axios";
 
 import { sanityUsersClient as usersClient } from "@/shared/api/users-server";
-import { getAgentById, updateAgentUser } from "@/lib/sanity/users/repository";
 import { CrmIdentityConflictError, findAgentCrmId } from "@/lib/crm/users/findAgentCrmIdByEmail";
 import { sendAgentToCrm } from "@/lib/crm/users/sendAgentToCrm";
+import { getAgentById, updateAgentUser } from "@/lib/sanity/users/repository";
 
 export type CrmSyncStatus = "pending" | "processing" | "synced" | "failed" | "manualReview";
 

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Tour } from "@/entities/tour/index";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { MainButton } from "@/shared/ui/index";
-import { Container } from "@/shared/ui/index";
 
-import InspirationListMob from "./inspirationMob/InspirationListMob";
-import InspirationListDesk from "./inspirationDesk/InspirationListDesk";
+import { Container, MainButton } from "@/shared/ui/index";
+import { Tour } from "@/entities/tour/index";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrow from "./AnimatedArrow";
+import InspirationListDesk from "./inspirationDesk/InspirationListDesk";
+import InspirationListMob from "./inspirationMob/InspirationListMob";
 
 interface InspirationProps {
   tour: Tour;

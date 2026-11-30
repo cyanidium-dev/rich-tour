@@ -1,8 +1,12 @@
 "use client";
+
 import type { ChangeEvent, FocusEvent, InputHTMLAttributes } from "react";
 import { Controller, useFormContext, type FieldPath } from "react-hook-form";
+
 import { MaskedInput, type InputMask } from "@/shared/ui";
+
 import type { BookingValues } from "../model/schemas";
+
 interface Props {
   fieldName: string;
   placeholder?: string;

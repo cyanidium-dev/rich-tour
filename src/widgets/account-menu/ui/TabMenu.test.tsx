@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render } from "@testing-library/react";
-import TabMenu from "./TabMenu";
+
 import {
   getRememberedCredentials,
   saveRememberedCredentials,
 } from "@/lib/auth/rememberedCredentials";
+
+import TabMenu from "./TabMenu";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/agent",

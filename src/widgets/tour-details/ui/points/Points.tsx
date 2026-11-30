@@ -1,10 +1,12 @@
-import { Tour } from "@/entities/tour/index";
-import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { Container } from "@/shared/ui/index";
-import PointItem from "./PointItem";
 import Image from "next/image";
+
+import { Container } from "@/shared/ui/index";
+import { Tour } from "@/entities/tour/index";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
 import ArrowHeadIcon from "@/components/shared/icons/ArrowHeadIcon";
+
+import PointItem from "./PointItem";
 
 interface PointsProps {
   tour: Tour;

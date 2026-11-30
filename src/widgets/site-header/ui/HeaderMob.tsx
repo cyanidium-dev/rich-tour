@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { MainButton } from "@/shared/ui";
-import LogoLink from "@/components/shared/logoLink/LogoLink";
-import { Container } from "@/shared/ui";
-import CurrencyRate from "@/widgets/site-header/ui/currencyRate/CurrencyRate";
-import BurgerMenuButton from "@/widgets/site-header/ui/BurgerMenuButton";
+import { useState } from "react";
+
+import { Container, MainButton } from "@/shared/ui";
 import BurgerMenu from "@/widgets/site-header/ui/BurgerMenu";
+import BurgerMenuButton from "@/widgets/site-header/ui/BurgerMenuButton";
+import CurrencyRate from "@/widgets/site-header/ui/currencyRate/CurrencyRate";
+import LogoLink from "@/components/shared/logoLink/LogoLink";
 
 interface HeaderMobProps {
   isAuthenticated: boolean;

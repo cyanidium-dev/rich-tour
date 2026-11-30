@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/shared/ui/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import styles from "./AdditionalInfo.module.css";
 
 export default function AdditionalInfo({ text }: { text: string }) {

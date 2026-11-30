@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
+
+import { agencyProfileSchema, agentProfileRequestSchema } from "@/features/profile-edit";
+
 import {
-  loginSchema,
+  changePasswordRequestSchema,
+  changePasswordSchema,
   loginRequestSchema,
+  loginSchema,
   resetPasswordSchema,
   signUpSchema,
-  changePasswordSchema,
-  changePasswordRequestSchema,
 } from "./schemas";
-import { agentProfileRequestSchema, agencyProfileSchema } from "@/features/profile-edit";
+
 export const agent = {
   email: "agent@example.com",
   companyName: "Company",

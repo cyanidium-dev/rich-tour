@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useFilter } from "@react-aria/i18n";
-import { CalendarDate } from "@internationalized/date";
 import {
   ComboBox,
   DateField,
@@ -12,11 +9,15 @@ import {
   ListBox,
   RangeCalendar,
 } from "@heroui/react";
+import { CalendarDate } from "@internationalized/date";
+import { useFilter } from "@react-aria/i18n";
+import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch, type FieldPath, type FieldPathValue } from "react-hook-form";
 
-import SearchInput from "./SearchInput";
 import SelectIcon from "@/components/shared/icons/SelectIcon";
+
 import { ordersFiltersSchema, type OrdersFiltersState } from "../model/ordersFiltersModel";
+import SearchInput from "./SearchInput";
 
 export type StatusFilter = string | null;
 export type PaidFilter = "так" | "ні" | null;

@@ -1,7 +1,8 @@
+import { Container } from "@/shared/ui/index";
 import { Tour } from "@/entities/tour/index";
+
 import IncludedList from "./IncludedList";
 import NotIncludedList from "./NotIncludedList";
-import { Container } from "@/shared/ui/index";
 
 interface TourCostDetailsProps {
   tour: Tour;

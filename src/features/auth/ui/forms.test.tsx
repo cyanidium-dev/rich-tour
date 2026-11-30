@@ -1,18 +1,21 @@
 // @vitest-environment jsdom
-import React from "react";
-import { afterEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios from "axios";
+import React from "react";
+import { afterEach, expect, it, vi } from "vitest";
+
+import {
+  ChangePassword,
+  ForgotPasswordForm,
+  LoginForm,
+  ResetPasswordForm,
+  SignUpForm,
+} from "@/features/auth";
+import { AgencyInfoForm, AgentInfoForm } from "@/features/profile-edit";
+
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("axios", () => ({ default: { post: vi.fn(), patch: vi.fn(), isAxiosError: () => false } }));
-import {
-  LoginForm,
-  SignUpForm,
-  ForgotPasswordForm,
-  ResetPasswordForm,
-  ChangePassword,
-} from "@/features/auth";
-import { AgentInfoForm, AgencyInfoForm } from "@/features/profile-edit";
+
 const callbacks = () => ({ setIsError: vi.fn(), setIsNotificationShown: vi.fn() });
 const agentValues = {
   email: "agent@example.com",

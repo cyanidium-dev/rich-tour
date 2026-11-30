@@ -1,6 +1,7 @@
-import { TravelerInfo } from "@/contracts/booking";
-import { yesNo } from "./utils/helpers";
 import { needsInsuranceCode } from "@/features/booking/model/insurance";
+import { TravelerInfo } from "@/contracts/booking";
+
+import { yesNo } from "./utils/helpers";
 
 export const CRM_IDENTIFICATION_CODE_FIELD = "Identifikatsiiniikod";
 

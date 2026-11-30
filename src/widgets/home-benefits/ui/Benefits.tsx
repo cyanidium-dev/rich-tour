@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import { Container } from "@/shared/ui/index";
-import BenefitsList from "./BenefitsList";
-import AnimatedArrow from "./AnimatedArrow";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import AnimatedArrow from "./AnimatedArrow";
+import BenefitsList from "./BenefitsList";
 
 export default function Benefits() {
   return (

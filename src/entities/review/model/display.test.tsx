@@ -1,8 +1,10 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+
 import ReviewCard from "../ui/ReviewCard";
 import { parseReviews } from "./parseReviews";
+
 it("renders review names, dates and text in source order", () => {
   const reviews = parseReviews([
     { _id: "b", name: "Другий", text: "Чудовий тур", _createdAt: "2026-09-30" },

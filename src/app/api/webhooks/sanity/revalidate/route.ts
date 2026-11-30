@@ -1,6 +1,6 @@
+import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
-import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 
 import { getInvalidationForType } from "./invalidation";
 

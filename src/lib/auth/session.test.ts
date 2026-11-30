@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { decodeJwt, SignJWT } from "jose";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { createSessionToken, verifySessionToken } from "./session";
 
 const fixtureSecret = "fixture-session-key-for-security-tests-only";

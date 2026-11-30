@@ -1,6 +1,7 @@
 import { TourBenefitListItem } from "@/entities/tour/index";
-import { listVariants } from "@/components/shared/animation/animationVariants";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { listVariants } from "@/components/shared/animation/animationVariants";
+
 import BenefitsListItem from "./BenefitsListItem";
 
 interface BenefitsListProps {

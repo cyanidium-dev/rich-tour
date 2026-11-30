@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+
 import { getDayWord } from "@/shared/lib";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import type { TourShortInfo } from "../model/types";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { SecondaryButton } from "@/shared/ui";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import { tourImageUrl } from "../model/tourImageUrl";
+import type { TourShortInfo } from "../model/types";
 
 interface TourCardProps {
   tour: TourShortInfo;

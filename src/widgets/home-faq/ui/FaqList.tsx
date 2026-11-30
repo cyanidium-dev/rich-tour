@@ -1,7 +1,9 @@
 // import { faqList } from "./mockedData";
-import { listVariants } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import type { ComponentProps } from "react";
+
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { listVariants } from "@/components/shared/animation/animationVariants";
+
 import FaqItem from "./FaqItem";
 
 export default function FaqList({

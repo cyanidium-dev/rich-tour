@@ -1,13 +1,15 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { DayButton as DefaultDayButton, type DayButtonProps } from "react-day-picker";
+
 import type { TourDepartures } from "@/entities/tour/index";
+
 import { formatBookingDate, getDayData } from "./calendarDates";
-import { formatCommission } from "./formatCommission";
-import { calendarStatuses } from "./calendarStatuses";
 import { formatCalendarPrice, getDeparturePricing } from "./calendarPricing";
-import { useDepartureTooltip } from "./DepartureTooltip";
+import { calendarStatuses } from "./calendarStatuses";
 import styles from "./DayButton.module.css";
+import { useDepartureTooltip } from "./DepartureTooltip";
+import { formatCommission } from "./formatCommission";
 
 type BtnProps = DayButtonProps & {
   isLogin: boolean;

@@ -1,10 +1,9 @@
 // import Image from "next/image";
 // import { email } from "@/components/shared/footer/mockedData";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { Container, MainButton } from "@/shared/ui/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { Container } from "@/shared/ui/index";
-import { MainButton } from "@/shared/ui/index";
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { siteSettingsQuery } from "@/lib/sanity/queries";
 
 type SiteSettings = {

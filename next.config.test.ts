@@ -1,5 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
+
 import config from "./next.config";
+
 afterEach(() => vi.unstubAllEnvs());
 it.each(["production", "development"])(
   "sets the exact security policy and headers for all paths in %s",

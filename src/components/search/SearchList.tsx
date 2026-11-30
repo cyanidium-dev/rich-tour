@@ -1,12 +1,13 @@
 "use client";
+
 import { Suspense } from "react";
-import { useToursItemsPerPage } from "@/hooks/useToursItemsPerPage";
+
+import { TourCard, TourShortInfo } from "@/entities/tour";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import { TourCard } from "@/entities/tour";
 import Loader from "@/components/shared/loader/Loader";
 import Pagination from "@/components/shared/pagination/Pagination";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { TourShortInfo } from "@/entities/tour";
+import { useToursItemsPerPage } from "@/hooks/useToursItemsPerPage";
 
 const SECTION_ID = "search-page-search-list";
 

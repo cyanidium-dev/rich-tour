@@ -1,13 +1,15 @@
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { Container } from "@/shared/ui";
-import Address from "./Address";
-import Phones from "./Phones";
-import Email from "./Email";
-import SocialList from "./SocialList";
-import AnimatedArrow from "./AnimatedArrow";
+
 import type { SiteContacts } from "@/shared/config";
+import { Container } from "@/shared/ui";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import Address from "./Address";
+import AnimatedArrow from "./AnimatedArrow";
+import Email from "./Email";
+import Phones from "./Phones";
+import SocialList from "./SocialList";
 
 export default function ContactsInfo({ contacts }: { contacts: SiteContacts | null }) {
   return (

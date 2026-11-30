@@ -1,8 +1,9 @@
-import { TeamMember } from "./types";
-import { listVariants } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import TeamCard from "./TeamCard";
 import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { listVariants } from "@/components/shared/animation/animationVariants";
+
+import TeamCard from "./TeamCard";
+import { TeamMember } from "./types";
 
 interface TeamListDeskProps {
   teamMembers: TeamMember[];

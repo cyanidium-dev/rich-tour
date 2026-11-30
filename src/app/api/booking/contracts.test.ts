@@ -1,16 +1,20 @@
+import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { emptyTraveler } from "@/features/booking";
+import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
+import { sendTravelersToCrm } from "@/lib/crm/sendTravelersToCrm";
+import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+
+import { POST } from "./route";
+
 const { fetchDeparture } = vi.hoisted(() => ({ fetchDeparture: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/crm/sendTravelersToCrm", () => ({ sendTravelersToCrm: vi.fn() }));
 vi.mock("@/lib/crm/sendOrderToCrm", () => ({ sendOrderToCrm: vi.fn() }));
 vi.mock("@/lib/sanity/users/getAuthUser", () => ({ getAuthUser: vi.fn() }));
 vi.mock("@/shared/api/server", () => ({ sanityClient: { fetch: fetchDeparture } }));
-import { POST } from "./route";
-import { sendTravelersToCrm } from "@/lib/crm/sendTravelersToCrm";
-import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
-import { emptyTraveler } from "@/features/booking";
-import { AxiosError, AxiosHeaders } from "axios";
+
 const body = () => ({
   requestId: "request",
   tourId: "tour",

@@ -1,4 +1,23 @@
+import bcrypt from "bcryptjs";
 import { beforeEach, expect, it, vi } from "vitest";
+
+import { PATCH as agency } from "@/app/api/agency/profile/route";
+import { PATCH as agent } from "@/app/api/agent/profile/route";
+import { POST as password } from "@/app/api/auth/change-password/route";
+import { POST as login } from "@/app/api/auth/login/route";
+import { POST as signup } from "@/app/api/auth/sign-up/route";
+import { createSessionToken } from "@/lib/auth/session";
+import { syncAgentToCrm } from "@/lib/crm/agentSync";
+import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+import {
+  createAgentUser,
+  getAgencyByLogin,
+  getAgentByEmail,
+  identityExists,
+  updateAgencyUser,
+  updateAgentUser,
+} from "@/lib/sanity/users/repository";
+
 vi.mock("server-only", () => ({}));
 vi.mock("@vercel/firewall", () => ({
   checkRateLimit: vi.fn(async () => ({ rateLimited: false })),
@@ -17,23 +36,7 @@ vi.mock("@/lib/sanity/users/repository", () => ({
   updateAgencyUser: vi.fn(),
   updateAgentUser: vi.fn(),
 }));
-import { POST as login } from "@/app/api/auth/login/route";
-import { POST as signup } from "@/app/api/auth/sign-up/route";
-import { POST as password } from "@/app/api/auth/change-password/route";
-import { PATCH as agent } from "@/app/api/agent/profile/route";
-import { PATCH as agency } from "@/app/api/agency/profile/route";
-import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
-import {
-  getAgentByEmail,
-  getAgencyByLogin,
-  identityExists,
-  updateAgentUser,
-  updateAgencyUser,
-  createAgentUser,
-} from "@/lib/sanity/users/repository";
-import { syncAgentToCrm } from "@/lib/crm/agentSync";
-import { createSessionToken } from "@/lib/auth/session";
-import bcrypt from "bcryptjs";
+
 const request = (body: string) => new Request("http://localhost/api", { method: "POST", body });
 async function check(response: Response, status: number, error: string) {
   expect(response.status).toBe(status);

@@ -1,11 +1,13 @@
 "use client";
-import type { AccountMenuProps } from "../../model/types";
 
 import { useSearchParams } from "next/navigation";
-import { OrdersWorkspace as OrdersContent } from "@/widgets/orders-workspace";
-import SettingsContent from "./SettingsContent";
-import ChangePasswordContent from "./ChangePasswordContent";
+
 import AgencySettingsContent from "@/widgets/account-menu/ui/agency/AgencySettingsContent";
+import { OrdersWorkspace as OrdersContent } from "@/widgets/orders-workspace";
+
+import type { AccountMenuProps } from "../../model/types";
+import ChangePasswordContent from "./ChangePasswordContent";
+import SettingsContent from "./SettingsContent";
 
 export default function MenuContent(props: AccountMenuProps) {
   const variant = props.variant ?? "agent";

@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { emailRegex, phoneRegex, edrpouRegex } from "@/regex/regex";
+
+import { edrpouRegex, emailRegex, phoneRegex } from "@/regex/regex";
+
 const required = "Дане поле обов'язкове до заповнення";
 const signupRequired = "Обовʼязкове поле";
 const email = (message: string) =>

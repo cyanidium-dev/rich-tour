@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import { TourBenefitListItem } from "@/entities/tour/index";
 import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { TourBenefitListItem } from "@/entities/tour/index";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 interface BenefitsListItemProps {
   listItem: TourBenefitListItem;

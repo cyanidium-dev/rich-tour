@@ -2,6 +2,7 @@
 
 import { Dropdown, Label } from "@heroui/react";
 import Image from "next/image";
+
 import { useCurrency } from "@/context/CurrencyContext";
 
 export default function CurrencyToggle() {

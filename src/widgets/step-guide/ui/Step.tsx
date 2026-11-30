@@ -1,8 +1,9 @@
 import { Container } from "@/shared/ui/index";
 import StepHeader from "@/widgets/step-guide/ui/StepHeader";
+
+import AnimatedArrowTop from "./AnimatedArrowTop";
 import Cta from "./Cta";
 import NewHorizons from "./NewHorizons";
-import AnimatedArrowTop from "./AnimatedArrowTop";
 
 const SECTION_ID = "step";
 

@@ -1,6 +1,7 @@
+import { tourImageUrl, type TourImageSource } from "./tourImageUrl";
 import {
-  InspirationItem,
   HotelDescriptionBlock,
+  InspirationItem,
   PortableTextBlock,
   Tour,
   TourBenefitListItem,
@@ -8,7 +9,6 @@ import {
   TourHotel,
   TourProgramListItem,
 } from "./types";
-import { tourImageUrl, type TourImageSource } from "./tourImageUrl";
 
 type RawTextBlock = Partial<PortableTextBlock>;
 
