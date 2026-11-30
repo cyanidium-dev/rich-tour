@@ -103,7 +103,7 @@ export default function LoginForm({
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(submitForm)} className={className}>
-        <div className="flex flex-col w-full gap-y-5 mb-[18px]">
+        <div className="mb-[18px] flex w-full flex-col gap-y-5">
           <CustomizedInput
             fieldName="email"
             inputType="text"
@@ -132,7 +132,7 @@ export default function LoginForm({
           Запам’ятати мене
         </label>
 
-        <p className="mb-4 text-12reg text-center">
+        <p className="mb-4 text-center text-12reg">
           Забули пароль?{" "}
           <Link href="/auth/forgot-password" className="hover:text-main">
             Відновити
@@ -147,8 +147,8 @@ export default function LoginForm({
           variant={variant}
         />
 
-        <div className="mt-4 pt-4 border-t border-black">
-          <Link href="/auth/sign-up" className="block text-12reg text-center hover:text-main">
+        <div className="mt-4 border-t border-black pt-4">
+          <Link href="/auth/sign-up" className="block text-center text-12reg hover:text-main">
             Створити новий доступ
           </Link>
         </div>

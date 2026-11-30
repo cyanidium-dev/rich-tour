@@ -26,9 +26,9 @@ export default function Hero({
   const hasLowerImages = Boolean(heroImages.left || heroImages.right);
 
   return (
-    <section className="mb-[148px] xl:mb-[180px] pt-6 xl:pt-[18px]">
+    <section className="mb-[148px] pt-6 xl:mb-[180px] xl:pt-[18px]">
       <Container>
-        <div className="flex flex-col md:flex-row md:justify-between md:items-stretch gap-y-8 gap-x-5">
+        <div className="flex flex-col gap-x-5 gap-y-8 md:flex-row md:items-stretch md:justify-between">
           <div
             className={`flex flex-col justify-between ${heroImages.main ? "md:w-[40.6%]" : "w-full"}`}
           >
@@ -36,7 +36,7 @@ export default function Hero({
               <AnimatedWrapper
                 as="h1"
                 animation={fadeInAnimation({ y: 30 })}
-                className="mb-[9px] xl:mb-[18px] text-24bold xl:text-40bold"
+                className="mb-[9px] text-24bold xl:mb-[18px] xl:text-40bold"
               >
                 {title}
               </AnimatedWrapper>
@@ -54,7 +54,7 @@ export default function Hero({
                 )}
               </AnimatedWrapper>
             </div>
-            <div className="flex flex-col xl:flex-row gap-2 md:mb-6">
+            <div className="flex flex-col gap-2 md:mb-6 xl:flex-row">
               {!preview && (
                 <BookingWithButton
                   {...userData}
@@ -71,7 +71,7 @@ export default function Hero({
                   >
                     <MainButton
                       variant="ghost black"
-                      className="w-full xl:w-[249px] h-12 text-14med"
+                      className="h-12 w-full text-14med xl:w-[249px]"
                     >
                       Завантажити програму туру
                     </MainButton>
@@ -83,7 +83,7 @@ export default function Hero({
           {heroImages.main && (
             <AnimatedWrapper
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
-              className="relative w-full md:w-[57.6%] h-[184px] md:h-auto md:flex-1 rounded-[12px] overflow-hidden"
+              className="relative h-[184px] w-full overflow-hidden rounded-[12px] md:h-auto md:w-[57.6%] md:flex-1"
             >
               <picture>
                 <source
@@ -95,18 +95,18 @@ export default function Hero({
                   alt={heroImages.main.alt}
                   fill
                   sizes="100vw"
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover"
                 />
               </picture>
             </AnimatedWrapper>
           )}
         </div>
         {hasLowerImages && (
-          <div className="flex flex-col md:flex-row gap-y-4 md:gap-x-5 mt-4 md:mt-5">
+          <div className="mt-4 flex flex-col gap-y-4 md:mt-5 md:flex-row md:gap-x-5">
             {heroImages.left && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ x: -30, delay: 0.8 })}
-                className={`relative w-full ${heroImages.right ? "md:w-[40.6%]" : "md:w-full"} h-[184px] md:h-[244px] rounded-[12px] overflow-hidden`}
+                className={`relative w-full ${heroImages.right ? "md:w-[40.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-[12px] md:h-[244px]`}
               >
                 <picture>
                   <source
@@ -118,7 +118,7 @@ export default function Hero({
                     alt={heroImages.left.alt}
                     fill
                     sizes="100vw"
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </picture>
               </AnimatedWrapper>
@@ -126,7 +126,7 @@ export default function Hero({
             {heroImages.right && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ x: 30, delay: 0.8 })}
-                className={`relative w-full ${heroImages.left ? "md:w-[57.6%]" : "md:w-full"} h-[184px] md:h-[244px] rounded-[12px] overflow-hidden`}
+                className={`relative w-full ${heroImages.left ? "md:w-[57.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-[12px] md:h-[244px]`}
               >
                 <picture>
                   <source
@@ -138,7 +138,7 @@ export default function Hero({
                     alt={heroImages.right.alt}
                     fill
                     sizes="100vw"
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </picture>
               </AnimatedWrapper>

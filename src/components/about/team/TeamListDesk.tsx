@@ -32,12 +32,12 @@ export default function TeamListDesk({ teamMembers }: TeamListDeskProps) {
     <AnimatedWrapper
       as="ul"
       animation={listVariants({ staggerChildren: 0.5, delayChildren: 0.4 })}
-      className="hidden md:grid md:grid-cols-12 md:auto-rows-fr md:gap-y-5 lg:gap-y-8 mt-16"
+      className="mt-16 hidden md:grid md:auto-rows-fr md:grid-cols-12 md:gap-y-5 lg:gap-y-8"
     >
       {membersWithSpans.map(({ teamMember, columnSpan, columnStart }, idx) => (
         <AnimatedListItem
           key={`${teamMember.name}-${idx}`}
-          className={`h-full min-w-0 flex justify-center px-2.5 ${teamMembers.length === 1 ? "md:col-span-12" : "md:col-span-6"} ${columnSpan} ${columnStart} ${teamMembers.length > 1 && teamMembers.length % 2 === 1 && idx === teamMembers.length - 1 ? "md:col-start-4 lg:col-start-auto" : ""}`}
+          className={`flex h-full min-w-0 justify-center px-2.5 ${teamMembers.length === 1 ? "md:col-span-12" : "md:col-span-6"} ${columnSpan} ${columnStart} ${teamMembers.length > 1 && teamMembers.length % 2 === 1 && idx === teamMembers.length - 1 ? "md:col-start-4 lg:col-start-auto" : ""}`}
         >
           <TeamCard teamMember={teamMember} />
         </AnimatedListItem>

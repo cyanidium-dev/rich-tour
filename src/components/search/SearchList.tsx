@@ -21,14 +21,14 @@ export default function SearchList({ tours }: { tours: TourShortInfo[] }) {
 
   return (
     <Suspense fallback={<Loader />}>
-      <div className="flex flex-col items-center justify-center mt-[70px] xl:mt-[82px]">
+      <div className="mt-[70px] flex flex-col items-center justify-center xl:mt-[82px]">
         <Pagination
           items={tours}
           scrollTargetId={SECTION_ID}
           useItemsPerPage={useToursItemsPerPage}
           className="w-full max-w-[325px] sm:max-w-[440px] md:max-w-[718px] lg:max-w-[974px] xl:max-w-[1120px]"
           renderItems={(currentItems) => (
-            <ul id={SECTION_ID} className="flex flex-col sm:flex-row sm:flex-wrap flex-wrap gap-5">
+            <ul id={SECTION_ID} className="flex flex-col flex-wrap gap-5 sm:flex-row sm:flex-wrap">
               {currentItems.map((tour) => (
                 <AnimatedWrapper
                   as="li"

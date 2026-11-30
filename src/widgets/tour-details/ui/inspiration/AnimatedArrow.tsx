@@ -10,7 +10,7 @@ export default function AnimatedArrow() {
       height="204"
       viewBox="0 0 196 204"
       fill="none"
-      className="hidden lg:block absolute bottom-[-124px] left-[-58px] w-[196px] h-[204px]"
+      className="absolute bottom-[-124px] left-[-58px] hidden h-[204px] w-[196px] lg:block"
     >
       {/* Основна лінія */}
       <motion.path

@@ -105,7 +105,7 @@ export default function SignUpForm({
           autoComplete="off"
           aria-hidden="true"
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-5 xl:gap-x-[45px] mb-6">
+        <div className="mb-6 grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2 xl:gap-x-[45px]">
           <CustomizedInput
             fieldName="email"
             inputType="email"
@@ -164,7 +164,7 @@ export default function SignUpForm({
             <option value="other">Інше</option>
           </CustomizedInput>
 
-          <div className="md:col-start-2 flex flex-col gap-3">
+          <div className="flex flex-col gap-3 md:col-start-2">
             <SubmitButton
               dirty={dirty}
               isValid={isValid}
@@ -174,7 +174,7 @@ export default function SignUpForm({
               className="w-full"
             />
 
-            <p className="text-12reg text-center">
+            <p className="text-center text-12reg">
               Уже маєте аккаунт?{" "}
               <Link href="/auth/sign-in" className="underline hover:text-main">
                 Вхід

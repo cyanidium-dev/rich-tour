@@ -10,10 +10,10 @@ export default function Step() {
   return (
     <section
       id={SECTION_ID}
-      className="mb-[148px] xl:mb-[180px] scroll-mt-[68px] lg:scroll-mt-[157px] xl:scroll-mt-[179px]"
+      className="mb-[148px] scroll-mt-[68px] lg:scroll-mt-[157px] xl:mb-[180px] xl:scroll-mt-[179px]"
     >
       <StepHeader />
-      <Container className="relative flex flex-col md:flex-row gap-y-10 gap-x-5 ">
+      <Container className="relative flex flex-col gap-x-5 gap-y-10 md:flex-row">
         <AnimatedArrowTop />
         <Cta />
         <NewHorizons />

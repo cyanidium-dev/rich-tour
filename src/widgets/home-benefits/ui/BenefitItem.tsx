@@ -34,13 +34,13 @@ export default function BenefitItem({ benefit }: BenefitItemProps) {
     <motion.li
       ref={ref}
       variants={listItemVariants}
-      className="sm:w-[calc(33%-13.3px)] md:w-[calc(33%-10.6px)] xl:w-[calc(33%-13.3px)] p-[30px] sm:px-5 rounded-[12px] bg-main text-white"
+      className="rounded-[12px] bg-main p-[30px] text-white sm:w-[calc(33%-13.3px)] sm:px-5 md:w-[calc(33%-10.6px)] xl:w-[calc(33%-13.3px)]"
     >
-      <p className="mb-2 text-64semi sm:text-52semi md:text-32semi xl:text-64semi text-center">
+      <p className="mb-2 text-center text-64semi sm:text-52semi md:text-32semi xl:text-64semi">
         <motion.span>{rounded}</motion.span>
         {suffix}
       </p>
-      <p className="text-16semi sm:text-12semi xl:text-16semi text-center">{description}</p>
+      <p className="text-center text-16semi sm:text-12semi xl:text-16semi">{description}</p>
     </motion.li>
   );
 }

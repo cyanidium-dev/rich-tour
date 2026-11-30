@@ -59,7 +59,7 @@ export default function ForgotPasswordForm({
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(submitForm)} className={`${className}`}>
-        <div className="flex flex-col w-full h-full gap-y-5 mb-[18px]">
+        <div className="mb-[18px] flex h-full w-full flex-col gap-y-5">
           <CustomizedInput
             fieldName="email"
             inputType="email"
@@ -75,10 +75,10 @@ export default function ForgotPasswordForm({
           text="Відновити пароль"
           variant={variant}
         />
-        <div className="mt-4 pt-4 border-t border-black">
+        <div className="mt-4 border-t border-black pt-4">
           <Link
             href="/auth/sign-up"
-            className="block text-12reg text-center xl:hover:text-main focus-visible:text-main transition duration-300 ease-in-out"
+            className="block text-center text-12reg transition duration-300 ease-in-out focus-visible:text-main xl:hover:text-main"
           >
             Створити новий доступ
           </Link>

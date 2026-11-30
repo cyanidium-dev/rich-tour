@@ -23,7 +23,7 @@ export default async function ReviewsListDesk({ items }: { items: Review[] }) {
       <AnimatedWrapper
         as="ul"
         animation={listVariants({ staggerChildren: 0.5, delayChildren: 0.4 })}
-        className="hidden lg:flex gap-x-5 mt-10"
+        className="mt-10 hidden gap-x-5 lg:flex"
       >
         {items.map((review, idx) => (
           <AnimatedListItem key={idx} className="max-w-[325px] xl:max-w-[360px]">

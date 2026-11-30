@@ -12,12 +12,12 @@ export default function IncludedList({ includedInCost, fullWidth }: IncludedList
 
   return (
     <div
-      className={fullWidth ? "w-full" : "md:w-1/2 md:pr-10 xl:pr-[102px] md:border-r border-black"}
+      className={fullWidth ? "w-full" : "border-black md:w-1/2 md:border-r md:pr-10 xl:pr-[102px]"}
     >
       <AnimatedWrapper
         as="h2"
         animation={fadeInAnimation({ y: 30 })}
-        className="mb-7 xl:mb-8 text-24med xl:text-32med"
+        className="mb-7 text-24med xl:mb-8 xl:text-32med"
       >
         У вартість туру включено
       </AnimatedWrapper>

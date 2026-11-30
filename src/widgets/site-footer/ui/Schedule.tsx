@@ -8,7 +8,7 @@ export default function Schedule({ contacts }: { contacts: SiteContacts | null }
   const { working, weekend } = contacts;
 
   return (
-    <div className="max-w-[246px] md:max-w-full mx-auto md:mx-0 mb-8 text-white">
+    <div className="mx-auto mb-8 max-w-[246px] text-white md:mx-0 md:max-w-full">
       <h3 className="mb-3 text-16med xl:text-20med">Графік роботи</h3>
       <p className="max-w-[246px] text-14reg">{working}</p>
       <p className="max-w-[246px] text-14reg">{weekend}</p>

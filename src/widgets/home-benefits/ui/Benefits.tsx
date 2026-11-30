@@ -9,7 +9,7 @@ export default function Benefits() {
   return (
     <section className="relative mb-[148px] xl:mb-[180px]">
       <AnimatedArrow />
-      <Container className="md:flex gap-x-5">
+      <Container className="gap-x-5 md:flex">
         <div className="mb-10 md:mb-0 md:w-[40.6%]">
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30 })}
@@ -25,36 +25,36 @@ export default function Benefits() {
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
             as="h2"
-            className="max-w-[269px] xl:max-w-[389px] mb-[14px] xl:mb-5 text-36med xl:text-48med"
+            className="mb-[14px] max-w-[269px] text-36med xl:mb-5 xl:max-w-[389px] xl:text-48med"
           >
             Чому обирають нас
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
             as="p"
-            className="max-w-[269px] xl:max-w-[455px] text-14reg xl:text-20reg"
+            className="max-w-[269px] text-14reg xl:max-w-[455px] xl:text-20reg"
           >
             Обираючи нас, ви обираєте якісний сервіс, комфорт та незабутні враження!
           </AnimatedWrapper>
         </div>
-        <div className=" md:w-[57.6%]">
+        <div className="md:w-[57.6%]">
           <BenefitsList />
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-            className="p-5 xl:py-[22px] rounded-[12px] shadow-benefits"
+            className="rounded-[12px] p-5 shadow-benefits xl:py-[22px]"
           >
-            <div className="md:flex gap-5 items-center">
-              <div className="mb-5 md:mb-0 w-full md:w-[56px] lg:w-[146px] h-[94px] md:min-h-full rounded-[6px] overflow-hidden">
+            <div className="items-center gap-5 md:flex">
+              <div className="mb-5 h-[94px] w-full overflow-hidden rounded-[6px] md:mb-0 md:min-h-full md:w-[56px] lg:w-[146px]">
                 <Image
                   src="/images/home/benefits/imageSecond.webp"
                   alt="sea"
                   width={570}
                   height={188}
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
-              <div className="w-[calc(100%-76px)] lg:w-[calc(100%-166px]">
-                <h3 className="mb-2 text-20med xl:text-24med text-main">Експертність у туризмі</h3>
+              <div className="lg:w-[calc(100%-166px] w-[calc(100%-76px)]">
+                <h3 className="mb-2 text-20med text-main xl:text-24med">Експертність у туризмі</h3>
                 <p className="text-14light">
                   Наші досвідчені фахівці розробляють унікальні маршрути, враховуючи всі ваші
                   побажання та інтереси. Ми знаємо, як зробити вашу подорож незабутньою!
@@ -64,7 +64,7 @@ export default function Benefits() {
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 1.2 })}
-            className="hidden md:block mt-5"
+            className="mt-5 hidden md:block"
           >
             <Image
               src="/images/home/benefits/imageThird.webp"

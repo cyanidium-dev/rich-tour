@@ -14,17 +14,17 @@ export default async function Reviews() {
   const reviews = await getReviews();
 
   return (
-    <section className="pt-9 md:pt-16 mb-[148px] xl:mb-[180px]">
+    <section className="mb-[148px] pt-9 md:pt-16 xl:mb-[180px]">
       <Container className="relative">
         <AnimatedWrapper
           as="h1"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-[78px] xl:mb-[53px] text-36med xl:text-48med text-center"
+          className="mb-[78px] text-center text-36med xl:mb-[53px] xl:text-48med"
         >
           Відгуки
         </AnimatedWrapper>
         <AnimatedArrow />
-        <div className="flex flex-col md:flex-row-reverse md:justify-between gap-y-16 md:gap-x-8 xl:gap-x-[115px]">
+        <div className="flex flex-col gap-y-16 md:flex-row-reverse md:justify-between md:gap-x-8 xl:gap-x-[115px]">
           <ReviewForm />
           <ReviewsList items={reviews} />
         </div>

@@ -20,7 +20,7 @@ export default function SmartToursSwiper({
   }
 
   return (
-    <Suspense fallback={<Loader className="w-full h-[406px] xl:h-[486px]" />}>
+    <Suspense fallback={<Loader className="h-[406px] w-full xl:h-[486px]" />}>
       <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })}>
         <Swiper
           slidesPerView={"auto"}

@@ -17,11 +17,11 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-[60px] xl:mb-10 text-36med xl:text-40med text-center"
+          className="mb-[60px] text-center text-36med xl:mb-10 xl:text-40med"
         >
           Наші контакти
         </AnimatedWrapper>
-        <div className="flex flex-col lg:flex-row gap-5">
+        <div className="flex flex-col gap-5 lg:flex-row">
           <AnimatedWrapper
             animation={fadeInAnimation({ x: -30, delay: 0.4 })}
             className="flex flex-col gap-y-5 lg:w-[calc(25%-15px)]"
@@ -31,7 +31,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ scale: 0.95, delay: 0.4 })}
-            className="relative w-full lg:w-[calc(25%-15px)] h-[229px] lg:h-auto lg:aspect-[265/398] rounded-[12px] overflow-hidden"
+            className="relative h-[229px] w-full overflow-hidden rounded-[12px] lg:aspect-[265/398] lg:h-auto lg:w-[calc(25%-15px)]"
           >
             <Image
               src="/images/contacts/contactsInfo/imageOne.webp"
@@ -45,7 +45,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
             className="flex flex-col gap-y-5 lg:w-[calc(33.5%-15px)]"
           >
-            <div className="hidden lg:block relative lg:aspect-[311/253] xl:aspect-[360/253] rounded-[12px] overflow-hidden">
+            <div className="relative hidden overflow-hidden rounded-[12px] lg:block lg:aspect-[311/253] xl:aspect-[360/253]">
               <Image
                 src="/images/contacts/contactsInfo/imageThree.webp"
                 alt="mountains"
@@ -61,7 +61,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             className="relative flex flex-col justify-end gap-y-5 lg:w-[calc(16.5%-15px)]"
           >
             <SocialList contacts={contacts} />
-            <div className="relative w-full h-[229px] lg:h-[209px] rounded-[12px] overflow-hidden">
+            <div className="relative h-[229px] w-full overflow-hidden rounded-[12px] lg:h-[209px]">
               <Image
                 src="/images/contacts/contactsInfo/imageTwo.webp"
                 alt="european town"

@@ -48,8 +48,8 @@ function HotelCard({
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
         />
       </div>
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-5">
-        <h3 className="text-[20px] font-semibold leading-tight text-black">
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-5">
+        <h3 className="text-[20px] leading-tight font-semibold text-black">
           {hotel.title}
           {hotel.stars != null && <> {hotel.stars}★</>}
         </h3>
@@ -145,7 +145,7 @@ export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
         <div
           ref={cardsRef}
           aria-live="polite"
-          className="grid scroll-mt-24 touch-pan-y grid-cols-1 gap-5 md:touch-auto md:grid-cols-2 xl:grid-cols-4"
+          className="grid touch-pan-y scroll-mt-24 grid-cols-1 gap-5 md:touch-auto md:grid-cols-2 xl:grid-cols-4"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -179,7 +179,7 @@ export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
               aria-label="Попередня сторінка готелів"
               disabled={safePage === 1}
               onClick={() => changePage(safePage - 1)}
-              className="flex size-[42px] items-center justify-center rounded-lg bg-main text-white shadow-pagination transition-colors enabled:cursor-pointer enabled:hover:brightness-110 disabled:bg-white disabled:text-black disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-main"
+              className="flex size-[42px] items-center justify-center rounded-lg bg-main text-white shadow-pagination transition-colors focus-visible:outline-2 focus-visible:outline-main enabled:cursor-pointer enabled:hover:brightness-110 disabled:bg-white disabled:text-black disabled:opacity-50"
             >
               <ArrowInCircleIcon className="size-6 rotate-180" />
             </button>
@@ -202,7 +202,7 @@ export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
               aria-label="Наступна сторінка готелів"
               disabled={safePage === totalPages}
               onClick={() => changePage(safePage + 1)}
-              className="flex size-[42px] items-center justify-center rounded-lg bg-main text-white shadow-pagination transition-colors enabled:cursor-pointer enabled:hover:brightness-110 disabled:bg-white disabled:text-black disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-main"
+              className="flex size-[42px] items-center justify-center rounded-lg bg-main text-white shadow-pagination transition-colors focus-visible:outline-2 focus-visible:outline-main enabled:cursor-pointer enabled:hover:brightness-110 disabled:bg-white disabled:text-black disabled:opacity-50"
             >
               <ArrowInCircleIcon className="size-6" />
             </button>

@@ -31,7 +31,7 @@ export default function TourCost({
       <Container
         className={`md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] ${tallImage ? "lg:grid-cols-3" : ""} items-stretch gap-x-5 xl:gap-x-10`}
       >
-        <div className="hidden md:flex flex-col justify-between min-w-0">
+        <div className="hidden min-w-0 flex-col justify-between md:flex">
           <AnimatedWrapper
             as="h2"
             animation={fadeInAnimation({ y: 30 })}
@@ -49,7 +49,7 @@ export default function TourCost({
           {costImages.short && (
             <AnimatedWrapper
               animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-              className="relative h-[544px] rounded-[12px] overflow-hidden"
+              className="relative h-[544px] overflow-hidden rounded-[12px]"
             >
               <Image
                 src={costImages.short.url}
@@ -69,12 +69,12 @@ export default function TourCost({
           <Calendar isLogin={isLogin} tour={tour} preview={preview} {...userData} />
         )}
         {tallImage && (
-          <div className="hidden lg:block relative min-w-0 h-[702px]">
+          <div className="relative hidden h-[702px] min-w-0 lg:block">
             <AnimatedArrowDesk />
             <AnimatedWrapper
               animation={fadeInAnimation({ y: 30, delay: 0.4 })}
               viewport={{ once: true, amount: 0.4 }}
-              className="relative h-[702px] rounded-[12px] overflow-hidden"
+              className="relative h-[702px] overflow-hidden rounded-[12px]"
             >
               <Image
                 src={tallImage.url}

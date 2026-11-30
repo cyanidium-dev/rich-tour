@@ -12,23 +12,23 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
     <AnimatedWrapper
       as="ul"
       animation={listVariants({ staggerChildren: 0.5, delayChildren: 0.4 })}
-      className="flex md:hidden flex-col gap-5 text-white text-28med"
+      className="flex flex-col gap-5 text-28med text-white md:hidden"
     >
       {categories[0] && (
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[0].title}&page=1`}
-            className="flex items-end relative aspect-[325/178] px-[18px] py-5 rounded-[12px] overflow-hidden"
+            className="relative flex aspect-[325/178] items-end overflow-hidden rounded-[12px] px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[0].image, "mobile") || ""}
               alt="background"
               width={650}
               height={356}
-              className="absolute top-0 left-0 -z-20 w-full h-full object-cover"
+              className="absolute top-0 left-0 -z-20 h-full w-full object-cover"
             />
             <p className="max-w-[162px] text-24med">{categories[0].title}</p>
-            <div className="absolute -z-10 bottom-[-190px] left-[-92px] w-[320px] aspect-[1/1] bg-main rounded-full"></div>
+            <div className="absolute bottom-[-190px] left-[-92px] -z-10 aspect-[1/1] w-[320px] rounded-full bg-main"></div>
           </Link>
         </AnimatedListItem>
       )}
@@ -36,14 +36,14 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[1].title}&page=1`}
-            className="flex items-end justify-end relative aspect-[325/178] px-[18px] py-5 rounded-[12px] overflow-hidden"
+            className="relative flex aspect-[325/178] items-end justify-end overflow-hidden rounded-[12px] px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[1].image, "mobile") || ""}
               alt="background"
               width={650}
               height={356}
-              className="absolute top-0 left-0 -z-10 w-full h-full object-cover"
+              className="absolute top-0 left-0 -z-10 h-full w-full object-cover"
             />
             <p className="max-w-[164px] text-right text-24med">{categories[1].title}</p>
           </Link>
@@ -53,14 +53,14 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[2].title}&page=1`}
-            className="block relative aspect-[325/178] px-[18px] py-5 rounded-[12px] overflow-hidden"
+            className="relative block aspect-[325/178] overflow-hidden rounded-[12px] px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[2].image, "mobile") || ""}
               alt="background"
               width={650}
               height={356}
-              className="absolute top-0 left-0 -z-10 w-full h-full object-cover"
+              className="absolute top-0 left-0 -z-10 h-full w-full object-cover"
             />
             <p className="max-w-[143px] text-24med">{categories[2].title}</p>
           </Link>
@@ -70,17 +70,17 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[3].title}&page=1`}
-            className="block relative aspect-[325/178] px-[18px] py-5 rounded-[12px] overflow-hidden"
+            className="relative block aspect-[325/178] overflow-hidden rounded-[12px] px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[3].image, "mobile") || ""}
               alt="background"
               width={650}
               height={356}
-              className="absolute top-0 left-0 -z-10 w-full h-full object-cover"
+              className="absolute top-0 left-0 -z-10 h-full w-full object-cover"
             />
             <p className="max-w-[143px] text-24med">{categories[3].title}</p>
-            <div className="absolute -z-10 top-[-186px] left-[-110px] w-[320px] aspect-[1/1] bg-main rounded-full"></div>
+            <div className="absolute top-[-186px] left-[-110px] -z-10 aspect-[1/1] w-[320px] rounded-full bg-main"></div>
           </Link>
         </AnimatedListItem>
       )}
@@ -88,14 +88,14 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[4].title}&page=1`}
-            className="flex items-end relative aspect-[325/178] px-[18px] py-5 rounded-[12px] overflow-hidden"
+            className="relative flex aspect-[325/178] items-end overflow-hidden rounded-[12px] px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[4].image, "mobile") || ""}
               alt="background"
               width={650}
               height={356}
-              className="absolute top-0 left-0 -z-10 w-full h-full object-cover"
+              className="absolute top-0 left-0 -z-10 h-full w-full object-cover"
             />
             <p className="max-w-[261px] text-24med">{categories[4].title}</p>
           </Link>

@@ -10,7 +10,7 @@ export default function AnimatedArrow() {
       height="119"
       viewBox="0 0 154 119"
       fill="none"
-      className="absolute top-[14px] md:top-[-33px] right-[calc(50%-179px)] md:right-[calc(50%-279px)] w-[154px] h-auto"
+      className="absolute top-[14px] right-[calc(50%-179px)] h-auto w-[154px] md:top-[-33px] md:right-[calc(50%-279px)]"
     >
       {/* Основна крива */}
       <motion.path

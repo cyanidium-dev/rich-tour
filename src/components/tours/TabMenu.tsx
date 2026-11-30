@@ -38,7 +38,7 @@ export default function TabMenu({
     <AnimatedWrapper
       as="ul"
       animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-      className="flex flex-col md:flex-row md:flex-wrap gap-y-[15px] gap-x-[14px] max-w-[325px] sm:max-w-[440px] md:max-w-full mx-auto md:mx-0"
+      className="mx-auto flex max-w-[325px] flex-col gap-x-[14px] gap-y-[15px] sm:max-w-[440px] md:mx-0 md:max-w-full md:flex-row md:flex-wrap"
     >
       {items.map((item) => (
         <TabMenuItem

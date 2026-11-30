@@ -8,7 +8,7 @@ export default function HotelsTitle({ listMode = false }: { listMode?: boolean }
       <AnimatedWrapper
         as="h2"
         animation={fadeInAnimation({ x: -30 })}
-        className="mb-10 xl:mb-[72px] text-24med xl:text-40med text-black"
+        className="mb-10 text-24med text-black xl:mb-[72px] xl:text-40med"
       >
         Інформація про готелі
       </AnimatedWrapper>
@@ -17,7 +17,7 @@ export default function HotelsTitle({ listMode = false }: { listMode?: boolean }
         className={`absolute top-[6px] w-screen text-black xl:top-5 xl:left-[530px] ${listMode ? "hidden md:left-[350px] md:flex" : "left-[220px] flex"}`}
       >
         <ArrowHeadIcon />
-        <div className="absolute w-full h-[3px] top-[9.5px] left-[2px] bg-black"></div>
+        <div className="absolute top-[9.5px] left-[2px] h-[3px] w-full bg-black"></div>
       </AnimatedWrapper>
     </div>
   );

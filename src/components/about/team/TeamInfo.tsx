@@ -7,7 +7,7 @@ export default function TeamInfo() {
   return (
     <AnimatedWrapper
       animation={fadeInAnimation({ y: 30 })}
-      className="relative  pt-[156px] pb-[156px] md:py-[85px] overflow-hidden"
+      className="relative overflow-hidden pt-[156px] pb-[156px] md:py-[85px]"
     >
       <Image
         src="/images/about/team/bgImage.webp"
@@ -19,21 +19,20 @@ export default function TeamInfo() {
       />
       <AnimatedWrapper
         animation={fadeInAnimation({ delay: 0.4 })}
-        className="absolute top-[116px] md:top-[-131px] xl:top-[-226px] md:left-[calc(50%-339px)] left-0 xl:left-[calc(50%-394px)]
- -z-10 w-full h-[calc(100%-232px)] md:size-[677px] xl:size-[788px] py-10 md:py-[85px] md:mx-auto  bg-main md:rounded-full"
+        className="absolute top-[116px] left-0 -z-10 h-[calc(100%-232px)] w-full bg-main py-10 md:top-[-131px] md:left-[calc(50%-339px)] md:mx-auto md:size-[677px] md:rounded-full md:py-[85px] xl:top-[-226px] xl:left-[calc(50%-394px)] xl:size-[788px]"
       ></AnimatedWrapper>
       <Container>
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-          className="mb-6 text-36med xl:text-40med text-center text-white"
+          className="mb-6 text-center text-36med text-white xl:text-40med"
         >
           Наша команда
         </AnimatedWrapper>
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ y: 30, delay: 1.2 })}
-          className="max-w-[327px] xl:max-w-[516px] mx-auto text-16reg text-center text-white"
+          className="mx-auto max-w-[327px] text-center text-16reg text-white xl:max-w-[516px]"
         >
           Наша команда складається з професіоналів з багаторічним досвідом у сфері туризму, які щиро
           закохані у свою справу. Ми ретельно підбираємо маршрути, щоб ви могли насолоджуватися

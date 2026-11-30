@@ -10,7 +10,7 @@ export default function AnimatedArrowOneDesk() {
       viewBox="0 0 196 286"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="absolute z-20 right-[-103px] bottom-[-16px] w-[196px] h-[286px]"
+      className="absolute right-[-103px] bottom-[-16px] z-20 h-[286px] w-[196px]"
     >
       {/* Основна крива */}
       <motion.path

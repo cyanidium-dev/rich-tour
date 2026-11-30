@@ -21,7 +21,7 @@ export default function Socials({ contacts, className }: SocialsProps) {
   ];
 
   return (
-    <ul className={`flex gap-x-[14px] items-center  ${className}`}>
+    <ul className={`flex items-center gap-x-[14px] ${className}`}>
       {socialList
         .filter((social) => social.link)
         .map((social, idx) => (

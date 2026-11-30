@@ -24,10 +24,10 @@ export default function HeaderMob({ isAuthenticated, role, showSmartTours }: Hea
 
   return (
     <>
-      <Container className="flex lg:hidden items-center justify-between py-4">
-        <LogoLink className="w-[44px] xl:w-[75px] h-auto" />
+      <Container className="flex items-center justify-between py-4 lg:hidden">
+        <LogoLink className="h-auto w-[44px] xl:w-[75px]" />
 
-        <div className="flex gap-x-2 items-center">
+        <div className="flex items-center gap-x-2">
           <CurrencyRate />
 
           {isAuthenticated ? (

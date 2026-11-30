@@ -18,16 +18,14 @@ export default async function SmartTours() {
   return (
     <section
       id={SECTION_ID}
-      className="relative mb-[148px] xl:mb-[180px] scroll-mt-[68px] lg:scroll-mt-[77px] xl:scroll-mt-[99px]"
+      className="relative mb-[148px] scroll-mt-[68px] lg:scroll-mt-[77px] xl:mb-[180px] xl:scroll-mt-[99px]"
     >
       <div
-        className={`w-dvw md:flex mb-10 md:mb-0 px-4 xs:px-[25px] md:pr-0 xl:pl-[80px] sm:max-w-[640px] md:max-w-full
-        sm:mx-[calc((100vw-640px)/2)] md:mr-0 md:ml-[calc((100vw-768px)/2)] lg:ml-[calc((100vw-1024px)/2)] xl:ml-[calc((100vw-1280px)/2)]`}
+        className={`mb-10 w-dvw px-4 xs:px-[25px] sm:mx-[calc((100vw-640px)/2)] sm:max-w-[640px] md:mr-0 md:mb-0 md:ml-[calc((100vw-768px)/2)] md:flex md:max-w-full md:pr-0 lg:ml-[calc((100vw-1024px)/2)] xl:ml-[calc((100vw-1280px)/2)] xl:pl-[80px]`}
       >
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30 })}
-          className="relative w-full md:w-[325px] xl:w-[455px] h-[408px] md:h-[332px] xl:h-[408px] py-9 md:mr-5 rounded-[12px]
-        text-white overflow-hidden"
+          className="relative h-[408px] w-full overflow-hidden rounded-[12px] py-9 text-white md:mr-5 md:h-[332px] md:w-[325px] xl:h-[408px] xl:w-[455px]"
         >
           <Image
             src="/images/home/smart/smartBg.webp"
@@ -37,11 +35,11 @@ export default async function SmartTours() {
             className="absolute top-0 left-0 -z-20 object-cover object-left"
           />
 
-          <div className="absolute -z-10 top-[-164px] xl:top-[-214px] left-[calc(50%-163px)] xl:left-[calc(50%-227.5px)] w-[326px] h-[341px] xl:w-[455px] xl:h-[455px] rounded-full bg-main"></div>
-          <h2 className="max-w-[143px] xl:max-w-[257px] mx-auto mb-[147px] md:mb-[73px] xl:mb-[119px] text-36med xl:text-48med text-center">
+          <div className="absolute top-[-164px] left-[calc(50%-163px)] -z-10 h-[341px] w-[326px] rounded-full bg-main xl:top-[-214px] xl:left-[calc(50%-227.5px)] xl:h-[455px] xl:w-[455px]"></div>
+          <h2 className="mx-auto mb-[147px] max-w-[143px] text-center text-36med md:mb-[73px] xl:mb-[119px] xl:max-w-[257px] xl:text-48med">
             SMART тури
           </h2>
-          <p className="max-w-[221px] xl:max-w-[342px] mx-auto text-16reg xl:text-20reg text-center">
+          <p className="mx-auto max-w-[221px] text-center text-16reg xl:max-w-[342px] xl:text-20reg">
             це концепція сучасного туризму, поєднує інноваційний підхід, індивідуальний сервіс та
             вигідні умови.
           </p>

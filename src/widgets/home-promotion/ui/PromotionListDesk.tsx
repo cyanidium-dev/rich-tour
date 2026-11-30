@@ -23,7 +23,7 @@ export default function PromotionListDesk({ tours }: { tours: TourShortInfo[] })
           scrollTargetId={SECTION_ID}
           useItemsPerPage={usePromotionItemsPerPage}
           renderItems={(currentItems) => (
-            <ul id={SECTION_ID} className="hidden md:flex flex-wrap gap-5">
+            <ul id={SECTION_ID} className="hidden flex-wrap gap-5 md:flex">
               {currentItems.map((tour: TourShortInfo) => (
                 <AnimatedWrapper
                   as="li"

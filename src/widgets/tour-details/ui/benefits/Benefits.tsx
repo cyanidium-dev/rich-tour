@@ -27,7 +27,7 @@ export default function Benefits({ tour }: BenefitsProps) {
           <AnimatedWrapper
             as="h2"
             animation={fadeInAnimation({ y: 30 })}
-            className="mb-5 xl:mb-8 text-24med xl:text-40med"
+            className="mb-5 text-24med xl:mb-8 xl:text-40med"
           >
             Переваги туру:
           </AnimatedWrapper>
@@ -36,7 +36,7 @@ export default function Benefits({ tour }: BenefitsProps) {
         {image && (
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-            className="relative w-full md:w-[48.4%] h-[234px] md:h-auto md:flex-1 rounded-[12px] overflow-hidden"
+            className="relative h-[234px] w-full overflow-hidden rounded-[12px] md:h-auto md:w-[48.4%] md:flex-1"
           >
             <picture>
               <source media="(max-width: 767px)" srcSet={image.mobileUrl || image.url} />

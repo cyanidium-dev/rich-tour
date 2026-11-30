@@ -9,9 +9,9 @@ import styles from "./BlockContent.module.css";
 
 function renderHeader(children: ReactNode, largeBullet = false) {
   return (
-    <div className="flex gap-x-5 mb-4">
+    <div className="mb-4 flex gap-x-5">
       <div
-        className={`${largeBullet ? "size-6" : "size-[18px]"} shrink-0 bg-main rounded-full mt-[4px]`}
+        className={`${largeBullet ? "size-6" : "size-[18px]"} mt-[4px] shrink-0 rounded-full bg-main`}
         style={{
           opacity: 1,
           transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1)",
@@ -21,7 +21,7 @@ function renderHeader(children: ReactNode, largeBullet = false) {
       <p
         className={
           largeBullet
-            ? "min-w-0 flex-1 text-[20px] font-semibold leading-[1.23]"
+            ? "min-w-0 flex-1 text-[20px] leading-[1.23] font-semibold"
             : "min-w-0 flex-1 text-20med font-normal"
         }
       >
@@ -33,7 +33,7 @@ function renderHeader(children: ReactNode, largeBullet = false) {
 
 const blockComponents: NonNullable<PortableTextComponents["block"]> = {
   normal: ({ children }) => (
-    <p className="mb-3 xl:mb-3 ml-10 text-14reg xl:text-16reg">{children}</p>
+    <p className="mb-3 ml-10 text-14reg xl:mb-3 xl:text-16reg">{children}</p>
   ),
 
   h1: ({ children }) => renderHeader(children),
@@ -42,7 +42,7 @@ const blockComponents: NonNullable<PortableTextComponents["block"]> = {
   h4: ({ children }) => renderHeader(children),
 
   blockquote: ({ children }) => (
-    <blockquote className="border-l-4 border-gray-400 pl-4 italic my-4 text-gray-600">
+    <blockquote className="my-4 border-l-4 border-gray-400 pl-4 text-gray-600 italic">
       {children}
     </blockquote>
   ),
@@ -113,7 +113,7 @@ const components: Partial<PortableTextComponents> = {
   block: blockComponents,
 
   list: {
-    bullet: ({ children }) => <ul className="list-disc ml-6 space-y-2">{children}</ul>,
+    bullet: ({ children }) => <ul className="ml-6 list-disc space-y-2">{children}</ul>,
   },
 };
 

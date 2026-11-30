@@ -10,7 +10,7 @@ export default function AnimatedArrowDesk() {
       viewBox="0 0 246 132"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="hidden md:block absolute top-[-78px] lg:top-[-104px] left-[calc(50%-222px)] lg:left-[calc(50%-322px)] md:w-[182px] lg:w-[246px] h-auto"
+      className="absolute top-[-78px] left-[calc(50%-222px)] hidden h-auto md:block md:w-[182px] lg:top-[-104px] lg:left-[calc(50%-322px)] lg:w-[246px]"
     >
       {/* Перша лінія */}
       <motion.path

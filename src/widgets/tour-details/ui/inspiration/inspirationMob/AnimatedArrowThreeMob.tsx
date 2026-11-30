@@ -10,7 +10,7 @@ export default function AnimatedArrowThreeMob() {
       height="231"
       viewBox="0 0 212 231"
       fill="none"
-      className="absolute z-20 top-[-77px] left-[-70px] w-[212px] h-[231px]"
+      className="absolute top-[-77px] left-[-70px] z-20 h-[231px] w-[212px]"
     >
       {/* Основна крива */}
       <motion.path

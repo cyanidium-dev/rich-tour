@@ -10,13 +10,13 @@ export default function DocumentCard({ document }: DocumentCardProps) {
 
   return (
     <a href={image?.url || ""} target="_blank" rel="noopener noreferrer nofollow">
-      <div className="relative w-[265px] h-[377px]">
+      <div className="relative h-[377px] w-[265px]">
         <Image
           src={image?.url}
           alt={image?.alt}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="w-full h-auto object-contain object-top"
+          className="h-auto w-full object-contain object-top"
         />
       </div>
     </a>

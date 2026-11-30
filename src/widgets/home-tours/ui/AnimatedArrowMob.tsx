@@ -10,7 +10,7 @@ export default function AnimatedArrowMob() {
       viewBox="0 0 179 156"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="md:hidden absolute top-[-72px] left-[136px] w-[170px] h-auto"
+      className="absolute top-[-72px] left-[136px] h-auto w-[170px] md:hidden"
     >
       {/* Основна дуга */}
       <motion.path

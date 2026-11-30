@@ -57,10 +57,7 @@ export default function TabMenu({ activeTab, variant = "agent" }: TabMenuProps) 
     <AnimatedWrapper
       as="ul"
       animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-      className="flex gap-x-[14px] mb-6 xl:mb-[40px] px-4 xs:px-[25px] md:pr-0 xl:pl-[80px] sm:max-w-[640px] md:max-w-full
-      sm:mx-[calc((100vw-640px)/2)] md:mr-0 md:ml-[calc((100vw-768px)/2)] lg:ml-[calc((100vw-1024px)/2)] xl:ml-[calc((100vw-1280px)/2)]
-       overflow-x-auto scrollbar scrollbar-h-[2.5px] scrollbar-thumb-rounded-full scrollbar-track-rounded-full scrollbar-thumb-transparent
-       scrollbar-track-transparent menu-scroll"
+      className="menu-scroll mb-6 scrollbar flex scrollbar-thumb-transparent scrollbar-track-transparent gap-x-[14px] overflow-x-auto px-4 scrollbar-h-[2.5px] scrollbar-thumb-rounded-full scrollbar-track-rounded-full xs:px-[25px] sm:mx-[calc((100vw-640px)/2)] sm:max-w-[640px] md:mr-0 md:ml-[calc((100vw-768px)/2)] md:max-w-full md:pr-0 lg:ml-[calc((100vw-1024px)/2)] xl:mb-[40px] xl:ml-[calc((100vw-1280px)/2)] xl:pl-[80px]"
     >
       {menuList.map((menuItem, idx) => (
         <TabMenuItem

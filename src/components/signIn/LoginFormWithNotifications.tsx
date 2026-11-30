@@ -14,7 +14,7 @@ export default function LoginFormWithNotifications() {
     <>
       <AnimatedWrapper
         animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-        className="max-w-[385px] sm:max-w-[280px] mx-auto"
+        className="mx-auto max-w-[385px] sm:max-w-[280px]"
       >
         <LoginForm
           setIsError={setIsError}

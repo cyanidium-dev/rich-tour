@@ -22,7 +22,7 @@ export default function Inspiration({ tour }: InspirationProps) {
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-10 xl:mb-12 text-36med xl:text-40med text-center"
+          className="mb-10 text-center text-36med xl:mb-12 xl:text-40med"
         >
           Натхнення
         </AnimatedWrapper>
@@ -32,11 +32,11 @@ export default function Inspiration({ tour }: InspirationProps) {
       <Container>
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30 })}
-          className="relative w-full max-w-[346px] mx-auto"
+          className="relative mx-auto w-full max-w-[346px]"
         >
           <AnimatedArrow />
           <Link href={programUpload?.url || ""}>
-            <MainButton variant="black" className="w-full max-w-[346px] h-16 mx-auto">
+            <MainButton variant="black" className="mx-auto h-16 w-full max-w-[346px]">
               Завантажити програму туру
             </MainButton>
           </Link>

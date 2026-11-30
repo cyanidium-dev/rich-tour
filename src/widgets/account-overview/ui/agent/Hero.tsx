@@ -23,12 +23,12 @@ export default function Hero({ existProperties }: { existProperties: string[] })
         setIsPopUpShown={setIsNotificationShown}
       />
       <Backdrop isVisible={isNotificationShown} onClick={() => setIsNotificationShown(false)} />
-      <Container className="relative pt-[40px] xl:pt-[40px] pb-[100px] xl:pb-[86px]">
-        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_480px] items-center gap-y-[32px] lg:gap-x-10">
+      <Container className="relative pt-[40px] pb-[100px] xl:pt-[40px] xl:pb-[86px]">
+        <div className="relative grid grid-cols-1 items-center gap-y-[32px] lg:grid-cols-[1fr_480px] lg:gap-x-10">
           <AnimatedWrapper
             as="h1"
             animation={fadeInAnimation({ x: -30 })}
-            className="text-32med xl:text-48med uppercase text-left"
+            className="text-left text-32med uppercase xl:text-48med"
           >
             Кабінет агента
           </AnimatedWrapper>
@@ -37,7 +37,7 @@ export default function Hero({ existProperties }: { existProperties: string[] })
           <AnimatedWrapper
             as="p"
             animation={fadeInAnimation({ x: 30, delay: 0.4 })}
-            className="text-left justify-self-end"
+            className="justify-self-end text-left"
           >
             Шановні партнери, тут вказана коротка інформація про наші тури та Вашу комісію. Обирайте
             тур, який зацікавив Вас та Ваших клієнтів, щоб детальніше ознайомитись з описом і

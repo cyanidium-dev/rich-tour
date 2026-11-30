@@ -12,20 +12,20 @@ export default function AdditionalInfo({ text }: { text: string }) {
     .filter(Boolean);
 
   return (
-    <section className="mb-[148px] xl:mb-[180px] relative">
+    <section className="relative mb-[148px] xl:mb-[180px]">
       <Container className="md:flex md:justify-end">
         <Image
           alt="additional info arrow"
           width={648}
           height={173}
-          className="hidden md:block absolute top-[-35px] left-[-12px] z-20 w-[648px] h-[173px]"
+          className="absolute top-[-35px] left-[-12px] z-20 hidden h-[173px] w-[648px] md:block"
           src="/images/addional-info-arrow-desk.svg"
         />
         <Image
           alt="additional info arrow"
           width={152}
           height={222}
-          className="md:hidden absolute top-[-30px] right-[0px] z-20"
+          className="absolute top-[-30px] right-[0px] z-20 md:hidden"
           src="/images/addional-info-arrow-mob.svg"
         />
         {/*<AnimatedArrowDesk />*/}

@@ -31,7 +31,7 @@ export default async function Documents() {
 
   return (
     <section className="mb-[148px] xl:mb-[180px]">
-      <div className="pt-[65px] xl:pt-12 pb-[55px] xl:pb-[73px] mb-10 xl:mb-6 bg-black">
+      <div className="mb-10 bg-black pt-[65px] pb-[55px] xl:mb-6 xl:pt-12 xl:pb-[73px]">
         <DocumentsTitle />
         <Container>
           <DocumentsSwiper items={items} />
@@ -43,9 +43,9 @@ export default async function Documents() {
             href={allDocumentsUrl || ""}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="block w-full max-w-[346px] mx-auto"
+            className="mx-auto block w-full max-w-[346px]"
           >
-            <MainButton variant="black" className="w-full h-[62px] text-16med">
+            <MainButton variant="black" className="h-[62px] w-full text-16med">
               Завантажити документи
             </MainButton>
           </a>

@@ -19,7 +19,7 @@ export default function FaqItem({ faqItem }: FaqItemProps) {
   return (
     <AnimatedListItem
       onClick={toggleShowMore}
-      className="cursor-pointer px-[27px] lg:px-10 py-[18px] laptop:px-[50px] rounded-[8px] shadow-card"
+      className="laptop:px-[50px] cursor-pointer rounded-[8px] px-[27px] py-[18px] shadow-card lg:px-10"
     >
       <div className={`flex items-center`}>
         <h3 className="max-w-[calc(100%-38px-12px)] text-14semi xl:text-20semi">{title}</h3>
@@ -27,7 +27,7 @@ export default function FaqItem({ faqItem }: FaqItemProps) {
           isShownMore={isShownMore}
           className={`${
             isShownMore ? "text-main" : "text-black"
-          } block size-[38px] ml-auto xl:hover:text-main focus-visible:text-main transition duration-500 ease-in-out will-change-transform backface-hidden origin-center`}
+          } ml-auto block size-[38px] origin-center transition duration-500 ease-in-out will-change-transform backface-hidden focus-visible:text-main xl:hover:text-main`}
         />
       </div>
       <div
@@ -36,7 +36,7 @@ export default function FaqItem({ faqItem }: FaqItemProps) {
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="whitespace-pre-line pt-[18px] xl:pt-6">{text}</p>
+          <p className="pt-[18px] whitespace-pre-line xl:pt-6">{text}</p>
         </div>
       </div>
     </AnimatedListItem>

@@ -40,8 +40,7 @@ export default function BurgerMenu({
           variants={burgerMenuVariants}
           className={`${
             isHeaderMenuOpened ? "no-doc-scroll" : ""
-          } lg:hidden absolute z-50 top-[68px] right-0 w-[100vw] h-[calc(100dvh-68px)] py-4 sm:py-10 bg-white
-       overflow-y-auto`}
+          } absolute top-[68px] right-0 z-50 h-[calc(100dvh-68px)] w-[100vw] overflow-y-auto bg-white py-4 sm:py-10 lg:hidden`}
         >
           <Container>
             <NavMenu

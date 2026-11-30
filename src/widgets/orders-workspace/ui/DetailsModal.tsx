@@ -61,7 +61,7 @@ const costHeaders = [
 function TableHeader({ headers }: { headers: string[] }) {
   return (
     <thead>
-      <tr className="bg-main text-white uppercase text-[12px]">
+      <tr className="bg-main text-[12px] text-white uppercase">
         {headers.map((header) => (
           <th
             key={header}
@@ -106,12 +106,12 @@ export default function DetailsModal({
       inert={!isPopUpShown}
       className={`${
         isPopUpShown
-          ? "-translate-y-1/2 opacity-100 scale-100"
-          : "pointer-events-none -translate-y-1/2 opacity-0 scale-90"
-      } fixed left-1/2 top-1/2 -translate-x-1/2 z-[60] flex flex-col w-[92%] max-w-[1100px] max-h-[calc(100dvh-32px)] sm:max-h-[calc(100dvh-80px)] border border-main bg-white rounded-[16px] p-4 sm:p-[25px] xl:p-[40px] transition duration-[600ms] ease-out ${className}`}
+          ? "-translate-y-1/2 scale-100 opacity-100"
+          : "pointer-events-none -translate-y-1/2 scale-90 opacity-0"
+      } fixed top-1/2 left-1/2 z-[60] flex max-h-[calc(100dvh-32px)] w-[92%] max-w-[1100px] -translate-x-1/2 flex-col rounded-[16px] border border-main bg-white p-4 transition duration-[600ms] ease-out sm:max-h-[calc(100dvh-80px)] sm:p-[25px] xl:p-[40px] ${className}`}
     >
-      <div className="flex shrink-0 justify-between items-start gap-4">
-        <h3 id={titleId} className="text-24semi xl:text-32semi text-[#18181B]">
+      <div className="flex shrink-0 items-start justify-between gap-4">
+        <h3 id={titleId} className="text-24semi text-[#18181B] xl:text-32semi">
           Інформація про заявку
         </h3>
         <button
@@ -128,7 +128,7 @@ export default function DetailsModal({
           href={confirmationUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex min-h-11 shrink-0 self-start items-center gap-2 rounded-md py-2 text-14med text-main underline decoration-main/40 underline-offset-4 transition-colors hover:decoration-main focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-main"
+          className="mt-2 inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-md py-2 text-14med text-main underline decoration-main/40 underline-offset-4 transition-colors hover:decoration-main focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-main"
         >
           <svg
             aria-hidden="true"
@@ -147,22 +147,22 @@ export default function DetailsModal({
           <span>Завантажити підтвердження заявки</span>
         </a>
       )}
-      <div className="min-h-0 overflow-y-auto overscroll-contain pt-6 pr-1 scrollbar scrollbar-w-[3px] scrollbar-thumb-rounded-full scrollbar-thumb-main scrollbar-track-transparent popup-scroll">
+      <div className="popup-scroll scrollbar min-h-0 scrollbar-thumb-main scrollbar-track-transparent overflow-y-auto overscroll-contain pt-6 pr-1 scrollbar-thumb-rounded-full scrollbar-w-[3px]">
         {comment && (
           <div className="mb-7">
-            <p className="text-16med xl:text-20med text-[#18181B]">Коментар</p>
-            <p className="mt-2 whitespace-pre-wrap break-words">{comment}</p>
+            <p className="text-16med text-[#18181B] xl:text-20med">Коментар</p>
+            <p className="mt-2 break-words whitespace-pre-wrap">{comment}</p>
           </div>
         )}
 
-        <h4 id={touristsId} className="text-16med xl:text-20med mb-4">
+        <h4 id={touristsId} className="mb-4 text-16med xl:text-20med">
           Інформація про туристів
         </h4>
         <div
           role="region"
           aria-labelledby={touristsId}
           tabIndex={0}
-          className="w-full overflow-x-auto scrollbar scrollbar-h-[3px] scrollbar-thumb-main"
+          className="scrollbar w-full scrollbar-thumb-main overflow-x-auto scrollbar-h-[3px]"
         >
           <table aria-labelledby={touristsId} className="w-full min-w-[850px] border-collapse">
             <TableHeader headers={touristHeaders} />
@@ -195,22 +195,22 @@ export default function DetailsModal({
           </table>
         </div>
 
-        <h4 id={costId} className="text-16med xl:text-20med mt-8 mb-4">
+        <h4 id={costId} className="mt-8 mb-4 text-16med xl:text-20med">
           Деталізація вартості
         </h4>
-        <p className="text-14reg mb-4">Тип харчування: {mealType || "—"}</p>
+        <p className="mb-4 text-14reg">Тип харчування: {mealType || "—"}</p>
         <div
           role="region"
           aria-labelledby={costId}
           tabIndex={0}
-          className="w-full overflow-x-auto scrollbar scrollbar-h-[3px] scrollbar-thumb-main"
+          className="scrollbar w-full scrollbar-thumb-main overflow-x-auto scrollbar-h-[3px]"
         >
           <table aria-labelledby={costId} className="w-full min-w-[1500px] border-collapse">
             <TableHeader headers={costHeaders} />
             <tbody>
               {details.map((item) => (
                 <tr key={item.index} className="border-b border-gray-200 text-14semi">
-                  <th scope="row" className="px-3 py-5 text-left min-w-[180px] font-semibold">
+                  <th scope="row" className="min-w-[180px] px-3 py-5 text-left font-semibold">
                     {item.pib || "—"}
                   </th>
                   {[

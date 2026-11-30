@@ -4,23 +4,23 @@ import ArrowHeadIcon from "@/components/shared/icons/ArrowHeadIcon";
 
 export default function OffersTitle() {
   return (
-    <div className="mb-16 xl:mb-[43px] flex justify-center items-center gap-x-7 xl:gap-x-12 w-screen">
+    <div className="mb-16 flex w-screen items-center justify-center gap-x-7 xl:mb-[43px] xl:gap-x-12">
       <AnimatedWrapper
         animation={fadeInAnimation({ x: -30, delay: 0.4 })}
-        className="relative w-[calc(50%-142px)] xl:w-[calc(50%-267px)] h-[3px] bg-black"
+        className="relative h-[3px] w-[calc(50%-142px)] bg-black xl:w-[calc(50%-267px)]"
       >
         <ArrowHeadIcon className="absolute top-[-10px] right-[-4px] rotate-180" />
       </AnimatedWrapper>
       <AnimatedWrapper
         as="h2"
         animation={fadeInAnimation({ y: 30 })}
-        className="max-w-[228px] xl:max-w-[438px] text-32med xl:text-40med text-center"
+        className="max-w-[228px] text-center text-32med xl:max-w-[438px] xl:text-40med"
       >
         Що ми пропонуємо?
       </AnimatedWrapper>
       <AnimatedWrapper
         animation={fadeInAnimation({ x: 30, delay: 0.4 })}
-        className="relative w-[calc(50%-142px)] xl:w-[calc(50%-267px)] h-[3px] bg-black"
+        className="relative h-[3px] w-[calc(50%-142px)] bg-black xl:w-[calc(50%-267px)]"
       >
         <ArrowHeadIcon className="absolute top-[-10px] left-[-4px]" />
       </AnimatedWrapper>

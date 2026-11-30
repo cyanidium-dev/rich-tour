@@ -84,7 +84,7 @@ export default function ChangePasswordForm({
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(submitForm)} className={`${className}`}>
-        <div className="flex flex-col w-full h-full gap-y-5 mb-[18px]">
+        <div className="mb-[18px] flex h-full w-full flex-col gap-y-5">
           <CustomizedInput
             fieldName="currentPassword"
             inputType="password"

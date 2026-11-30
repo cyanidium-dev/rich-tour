@@ -13,7 +13,7 @@ export default function BenefitsList() {
     <AnimatedWrapper
       as="ul"
       animation={listVariants({ staggerChildren: 0.5, delayChildren: 0.4 })}
-      className="flex flex-col sm:flex-row gap-5 md:gap-4 xl:gap-5 mb-10 md:mb-5"
+      className="mb-10 flex flex-col gap-5 sm:flex-row md:mb-5 md:gap-4 xl:gap-5"
     >
       {benefitsList.map((benefit, idx) => (
         <BenefitItem key={idx} benefit={benefit} />

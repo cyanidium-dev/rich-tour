@@ -13,7 +13,7 @@ import DocumentCard from "./DocumentCard";
 
 export default function DocumentsSwiper({ items }: { items: Document[] }) {
   return (
-    <Suspense fallback={<Loader className="w-full h-[451px] xl:h-[455px]" />}>
+    <Suspense fallback={<Loader className="h-[451px] w-full xl:h-[455px]" />}>
       <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.8 })}>
         <Swiper
           slidesPerView={"auto"}

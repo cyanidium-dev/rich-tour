@@ -22,8 +22,8 @@ export default function Backdrop({ isVisible = false, onClick }: BackdropProps) 
 
   return (
     <div
-      className={`fixed z-[50] inset-0 w-dvw h-dvh bg-black bg-opacity-40 transition duration-[1000ms] ease-in-out ${
-        isVisible ? "opacity-100 no-doc-scroll" : "opacity-0 pointer-events-none"
+      className={`bg-opacity-40 fixed inset-0 z-[50] h-dvh w-dvw bg-black transition duration-[1000ms] ease-in-out ${
+        isVisible ? "no-doc-scroll opacity-100" : "pointer-events-none opacity-0"
       }`}
       onClick={onClick}
     />

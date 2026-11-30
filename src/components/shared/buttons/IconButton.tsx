@@ -12,10 +12,7 @@ export default function IconButton({ handleClick, children, className = "" }: Ic
       type="button"
       aria-label="icon button"
       onClick={handleClick}
-      className={`outline-none before:content-[''] before:absolute before:-z-10 before:top-0 before:left-0 before:rounded-full before:size-full 
-                        before:bg-main before:blur-[4px] supports-[backdrop-filter]:before:blur-[4px] will-change-transform before:opacity-0
-                         before:transition before:duration-300 before:ease-out active:before:opacity-20 
-                        focus-visible:before:opacity-20 lg:hover:before:opacity-20 ${className}`}
+      className={`will-change-transform outline-none before:absolute before:top-0 before:left-0 before:-z-10 before:size-full before:rounded-full before:bg-main before:opacity-0 before:blur-[4px] before:transition before:duration-300 before:ease-out before:content-[''] focus-visible:before:opacity-20 active:before:opacity-20 supports-[backdrop-filter]:before:blur-[4px] lg:hover:before:opacity-20 ${className}`}
     >
       {children}
     </button>

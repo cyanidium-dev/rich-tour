@@ -19,26 +19,22 @@ export default function BookingFormModal({
     <div
       className={`${
         isPopUpShown
-          ? " -translate-y-[calc(50dvh-50%)] opacity-100 scale-100"
-          : "pointer-events-none opacity-0 scale-90"
-      } fixed left-1/2 bottom-0 transform -translate-x-1/2 transition duration-[600ms] ease-out z-[60] w-[87.8%] max-w-[740px] max-h-[calc(100dvh-80px)] 
-         xl:max-h-[calc(100dvh-80px)] bg-white rounded-[16px] ${className}`}
+          ? "-translate-y-[calc(50dvh-50%)] scale-100 opacity-100"
+          : "pointer-events-none scale-90 opacity-0"
+      } fixed bottom-0 left-1/2 z-[60] max-h-[calc(100dvh-80px)] w-[87.8%] max-w-[740px] -translate-x-1/2 transform rounded-[16px] bg-white transition duration-[600ms] ease-out xl:max-h-[calc(100dvh-80px)] ${className}`}
     >
-      <div className="relative w-full py-[21px] xl:py-[27px] px-6 bg-main rounded-[16px]">
-        <h3 className="text-16semi xl:text-24semi text-white md:text-center">
+      <div className="relative w-full rounded-[16px] bg-main px-6 py-[21px] xl:py-[27px]">
+        <h3 className="text-16semi text-white md:text-center xl:text-24semi">
           Форма бронювання туру
         </h3>
         <IconButton
           handleClick={() => setIsPopUpShown(false)}
-          className="absolute top-[15px] xl:top-[19px] right-[9px] xl:right-[21px] size-8 xl:size-[46px]"
+          className="absolute top-[15px] right-[9px] size-8 xl:top-[19px] xl:right-[21px] xl:size-[46px]"
         >
           {<CrossInCircleIcon className="size-full" />}
         </IconButton>
       </div>
-      <div
-        className="max-h-[calc(100dvh-80px-62px)] xl:max-h-[calc(100dvh-80px-84px)] px-6 lg:px-9 pt-[33px] lg:pt-7 pb-5 lg:pb-8 overflow-y-auto scrollbar scrollbar-w-[3px] scrollbar-thumb-rounded-full 
-         scrollbar-track-rounded-full scrollbar-thumb-main scrollbar-track-transparent popup-scroll"
-      >
+      <div className="popup-scroll scrollbar max-h-[calc(100dvh-80px-62px)] scrollbar-thumb-main scrollbar-track-transparent overflow-y-auto px-6 pt-[33px] pb-5 scrollbar-thumb-rounded-full scrollbar-track-rounded-full scrollbar-w-[3px] lg:px-9 lg:pt-7 lg:pb-8 xl:max-h-[calc(100dvh-80px-84px)]">
         {children}
       </div>
     </div>

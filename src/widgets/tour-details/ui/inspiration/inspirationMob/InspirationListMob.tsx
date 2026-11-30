@@ -14,13 +14,13 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
   if (!inspiration || !inspiration.length) return null;
 
   return (
-    <div className="lg:hidden mb-[42px] xl:mb-16 text-white text-14semi md:text-20semi">
+    <div className="mb-[42px] text-14semi text-white md:text-20semi lg:hidden xl:mb-16">
       {/* Перший рядок */}
       <AnimatedWrapper
         animation={fadeInAnimation({ y: 30 })}
         className="flex items-center justify-center"
       >
-        <div className="relative w-1/2 h-[422px]">
+        <div className="relative h-[422px] w-1/2">
           <div className="absolute inset-0 z-10 bg-inspiration"></div>
           {inspiration[0]?.images?.[0] && (
             <Image
@@ -31,10 +31,10 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
             />
           )}
         </div>
-        <div className="relative w-1/2 h-[422px]">
+        <div className="relative h-[422px] w-1/2">
           <AnimatedArrowOneMob />
-          <p className="h-[296px] p-[26px] bg-main">{inspiration[1]?.text}</p>
-          <p className="flex items-end h-[126px] p-[26px] bg-black">{inspiration[0]?.text}</p>
+          <p className="h-[296px] bg-main p-[26px]">{inspiration[1]?.text}</p>
+          <p className="flex h-[126px] items-end bg-black p-[26px]">{inspiration[0]?.text}</p>
         </div>
       </AnimatedWrapper>
       {/* Другий рядок */}
@@ -42,11 +42,11 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
         animation={fadeInAnimation({ y: 30 })}
         className="flex items-center justify-center"
       >
-        <div className="relative flex items-end w-1/2 h-[366px] p-[26px] bg-black">
+        <div className="relative flex h-[366px] w-1/2 items-end bg-black p-[26px]">
           {inspiration[2]?.text}
           <AnimatedArrowTwoMob />
         </div>
-        <div className="w-1/2 h-[366px]">
+        <div className="h-[366px] w-1/2">
           <div className="relative h-[187px]">
             <div className="absolute inset-0 z-10 bg-inspiration"></div>
             {inspiration[2]?.images?.[1] && (
@@ -76,7 +76,7 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
         animation={fadeInAnimation({ y: 30 })}
         className="flex items-center justify-center"
       >
-        <div className="relative w-1/2 h-[268px]">
+        <div className="relative h-[268px] w-1/2">
           <div className="absolute inset-0 z-10 bg-inspiration"></div>
           {inspiration[4]?.images?.[0] && (
             <Image
@@ -87,14 +87,14 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
             />
           )}
         </div>
-        <div className="flex items-end w-1/2 h-[268px] bg-main p-[26px]">
+        <div className="flex h-[268px] w-1/2 items-end bg-main p-[26px]">
           {inspiration[3]?.text}
         </div>
       </AnimatedWrapper>
       {/* Четвертий рядок */}
       <AnimatedWrapper
         animation={fadeInAnimation({ y: 30 })}
-        className="flex items-end h-[133px] p-[26px] bg-black"
+        className="flex h-[133px] items-end bg-black p-[26px]"
       >
         <p className="max-w-[40%]">{inspiration[4]?.text}</p>
       </AnimatedWrapper>
@@ -103,10 +103,10 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
         animation={fadeInAnimation({ y: 30 })}
         className="flex items-center justify-center"
       >
-        <div className="flex items-end w-1/2 h-[244px] p-[26px] bg-main">
+        <div className="flex h-[244px] w-1/2 items-end bg-main p-[26px]">
           {inspiration[5]?.text}
         </div>
-        <div className="relative w-1/2 h-[244px]">
+        <div className="relative h-[244px] w-1/2">
           <AnimatedArrowThreeMob />
           <div className="absolute inset-0 z-10 bg-inspiration"></div>
           {inspiration[6]?.images?.[0] && (
@@ -122,7 +122,7 @@ export default function InspirationListMob({ inspiration }: InspirationListMobPr
       {/* Шостий рядок */}
       <AnimatedWrapper
         animation={fadeInAnimation({ y: 30 })}
-        className="flex items-end justify-end h-[133px] p-[26px] bg-black text-right"
+        className="flex h-[133px] items-end justify-end bg-black p-[26px] text-right"
       >
         <p className="max-w-[40%]">{inspiration[6]?.text}</p>
       </AnimatedWrapper>

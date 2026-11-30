@@ -42,22 +42,22 @@ export default function Hotels({
             gallery={galleryVariants?.map((item) => item.modal) ?? gallery}
           />
         </HotelModal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="flex flex-col justify-between">
             <div>
-              <h2 className="text-2xl font-bold mb-4">
+              <h2 className="mb-4 text-2xl font-bold">
                 {title}
                 {stars != null && <> {stars}★</>}
               </h2>
 
               <HotelContent value={shortDescription} />
-              <MainButton onClick={togglePopUp} className="xl:w-[325px] h-12 text-14med">
+              <MainButton onClick={togglePopUp} className="h-12 text-14med xl:w-[325px]">
                 Дізнатися більше
               </MainButton>
             </div>
           </div>
 
-          <div className="relative overflow-hidden aspect-[645/307] rounded-3xl">
+          <div className="relative aspect-[645/307] overflow-hidden rounded-3xl">
             {/*<Image fill alt={title} className="w-full object-cover" src={gallery[0]} />*/}
             <AnimatePresence mode="wait">
               <AnimatedSwitch key={gallery[activeIndex]} className="absolute inset-0">
@@ -71,8 +71,8 @@ export default function Hotels({
                 />
               </AnimatedSwitch>
             </AnimatePresence>
-            <div className="text-white z-10 absolute top-[-232px] lg:top-[-100px] right-[-150px] lg:right-[-30px] w-[257px] aspect-[1.15/1] bg-main rounded-full">
-              <p className="absolute lg:right-[40px] bottom-[50px] text-[22px] font-medium">
+            <div className="absolute top-[-232px] right-[-150px] z-10 aspect-[1.15/1] w-[257px] rounded-full bg-main text-white lg:top-[-100px] lg:right-[-30px]">
+              <p className="absolute bottom-[50px] text-[22px] font-medium lg:right-[40px]">
                 {" "}
                 від {convert(price)} {currency === "EUR" ? "€" : "$"}
               </p>
@@ -80,7 +80,7 @@ export default function Hotels({
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 overflow-hidden max-h-32">
+        <div className="mt-6 grid max-h-32 grid-cols-2 gap-4 overflow-hidden md:grid-cols-4">
           {/*{gallery.slice(1, 5).map((url, i) => <Image key={i} width={265} height={161} alt={title}  className="rounded-2xl object-cover w-full h-32" src={url} />)}*/}
           {gallery.slice(0, 4).map((url, i) => {
             const isActive = i === activeIndex;
@@ -90,9 +90,7 @@ export default function Hotels({
                 key={url}
                 type="button"
                 onClick={() => setActiveIndex(i)}
-                className={`relative w-full h-32 rounded-2xl overflow-hidden transition
-          ${isActive ? "ring-2 ring-main scale-[0.97]" : "hover:scale-[0.98]"}
-        `}
+                className={`relative h-32 w-full overflow-hidden rounded-2xl transition ${isActive ? "scale-[0.97] ring-2 ring-main" : "hover:scale-[0.98]"} `}
               >
                 <Image
                   src={galleryVariants?.[i]?.thumb ?? url}

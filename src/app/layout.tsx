@@ -27,11 +27,11 @@ export default function RootLayout({
   return (
     <html lang="uk" className="scroll-smooth" data-scroll-behavior="smooth">
       <body
-        className={`${montserrat.variable} isolate flex min-h-screen flex-col antialiased text-14light lg:text-16light`}
+        className={`${montserrat.variable} isolate flex min-h-screen flex-col text-14light antialiased lg:text-16light`}
       >
         <ScrollToTopOnNavigation />
         <Providers>
-          <div className="flex flex-col min-h-screen">
+          <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1 pt-[68px] lg:pt-[77px] xl:pt-[99px]">{children}</main>
             <Footer />

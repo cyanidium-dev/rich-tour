@@ -15,10 +15,10 @@ export default function ExcursionsListItem({
 
   return (
     <AnimatedWrapper as="li" animation={fadeInAnimation({ y: 30 })}>
-      <div className="flex gap-x-5 mb-4">
+      <div className="mb-4 flex gap-x-5">
         <AnimatedWrapper
           animation={fadeInAnimation({ scale: 0.9, delay: 0.8 })}
-          className="size-[18px] bg-main rounded-full  mt-[4px]"
+          className="mt-[4px] size-[18px] rounded-full bg-main"
         ></AnimatedWrapper>
         <p className="min-w-0 flex-1 text-20semi">{title}</p>
       </div>
