@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
 import { getAuthUser } from "@/entities/session/server";
-import { identityExists, updateAgentUser } from "@/lib/sanity/users/repository";
+import { identityExists, updateAgentUser } from "@/entities/user/server";
 
 import { agentProfileRequestSchema } from "../model/schemas";
 

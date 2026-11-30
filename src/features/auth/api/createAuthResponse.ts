@@ -3,7 +3,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 
 import { createSessionToken } from "@/entities/session/token";
-import type { AgencyUser, AgentUser } from "@/lib/sanity/users/repository";
+import type { AgencyUser, AgentUser } from "@/entities/user/server";
 
 export async function createAuthResponse(
   user: AgentUser | AgencyUser,

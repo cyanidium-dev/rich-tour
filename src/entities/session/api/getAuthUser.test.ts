@@ -8,12 +8,13 @@ import {
   getAgentById,
   type AgencyUser,
   type AgentUser,
-} from "../../../lib/sanity/users/repository";
+} from "@/entities/user/server";
+
 import { getAuthUser } from "./getAuthUser";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
-vi.mock("../../../lib/sanity/users/repository", () => ({
+vi.mock("../../user/api/repository", () => ({
   getAgentById: vi.fn(),
   getAgencyById: vi.fn(),
 }));

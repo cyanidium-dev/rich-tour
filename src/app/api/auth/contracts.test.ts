@@ -3,12 +3,6 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 import { getAuthUser } from "@/entities/session/server";
 import { createSessionToken } from "@/entities/session/token";
-import { PATCH as agency } from "@/app/api/agency/profile/route";
-import { PATCH as agent } from "@/app/api/agent/profile/route";
-import { POST as password } from "@/app/api/auth/change-password/route";
-import { POST as login } from "@/app/api/auth/login/route";
-import { POST as signup } from "@/app/api/auth/sign-up/route";
-import { syncAgentToCrm } from "@/lib/crm/agentSync";
 import {
   createAgentUser,
   getAgencyByLogin,
@@ -16,19 +10,25 @@ import {
   identityExists,
   updateAgencyUser,
   updateAgentUser,
-} from "@/lib/sanity/users/repository";
+} from "@/entities/user/server";
+import { PATCH as agency } from "@/app/api/agency/profile/route";
+import { PATCH as agent } from "@/app/api/agent/profile/route";
+import { POST as password } from "@/app/api/auth/change-password/route";
+import { POST as login } from "@/app/api/auth/login/route";
+import { POST as signup } from "@/app/api/auth/sign-up/route";
+import { syncAgentToCrm } from "@/lib/crm/agentSync";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@vercel/firewall", () => ({
   checkRateLimit: vi.fn(async () => ({ rateLimited: false })),
 }));
-vi.mock("@/lib/sanity/users/crypto", () => ({
+vi.mock("@/entities/user/api/crypto", () => ({
   getUserIdentityLookup: vi.fn(() => "fixture-hmac"),
 }));
 vi.mock("@/entities/session/model/token", () => ({ createSessionToken: vi.fn() }));
 vi.mock("@/lib/crm/agentSync", () => ({ syncAgentToCrm: vi.fn() }));
 vi.mock("@/entities/session/api/getAuthUser", () => ({ getAuthUser: vi.fn() }));
-vi.mock("@/lib/sanity/users/repository", () => ({
+vi.mock("@/entities/user/api/repository", () => ({
   getAgencyByLogin: vi.fn(),
   getAgentByEmail: vi.fn(),
   identityExists: vi.fn(),

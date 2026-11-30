@@ -11,7 +11,7 @@ import {
   updateAgentUser,
   type AgencyUser,
   type AgentUser,
-} from "@/lib/sanity/users/repository";
+} from "@/entities/user/server";
 
 import { changePasswordRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";

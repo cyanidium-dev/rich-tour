@@ -3,7 +3,8 @@ import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
 
-import { getAgencyById, getAgentById } from "../../../lib/sanity/users/repository";
+import { getAgencyById, getAgentById } from "@/entities/user/server";
+
 import type { AuthUser } from "../model/token";
 import { passwordFingerprint, verifySessionToken } from "../model/token";
 

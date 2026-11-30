@@ -3,19 +3,19 @@ import bcrypt from "bcryptjs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { verifySessionToken } from "@/entities/session/token";
-import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
 import {
   getAgencyByLogin,
   getAgentByEmail,
+  getUserIdentityLookup,
   type AgencyUser,
   type AgentUser,
-} from "@/lib/sanity/users/repository";
+} from "@/entities/user/server";
 
 import { handleLogin } from "./handleLogin";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@vercel/firewall", () => ({ checkRateLimit: vi.fn() }));
-vi.mock("@/lib/sanity/users/repository", () => ({
+vi.mock("@/entities/user/api/repository", () => ({
   getAgentByEmail: vi.fn(),
   getAgencyByLogin: vi.fn(),
 }));

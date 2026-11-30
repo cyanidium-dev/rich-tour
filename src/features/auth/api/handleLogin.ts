@@ -3,7 +3,7 @@ import "server-only";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
-import { getAgencyByLogin, getAgentByEmail } from "@/lib/sanity/users/repository";
+import { getAgencyByLogin, getAgentByEmail } from "@/entities/user/server";
 
 import { loginRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { getAgentById, updateAgentUser, type AgentUser } from "@/lib/sanity/users/repository";
+import { getAgentById, updateAgentUser, type AgentUser } from "@/entities/user/server";
 
 import { findAgentsReadyForSync, syncAgentToCrm } from "./agentSync";
 import { findAgentCrmId } from "./users/findAgentCrmIdByEmail";
@@ -9,7 +9,7 @@ import { sendAgentToCrm } from "./users/sendAgentToCrm";
 vi.mock("server-only", () => ({}));
 const client = vi.hoisted(() => ({ patch: vi.fn(), fetch: vi.fn() }));
 vi.mock("@/shared/api/users-server", () => ({ sanityUsersClient: client }));
-vi.mock("@/lib/sanity/users/repository", () => ({
+vi.mock("@/entities/user/api/repository", () => ({
   getAgentById: vi.fn(),
   updateAgentUser: vi.fn(),
 }));

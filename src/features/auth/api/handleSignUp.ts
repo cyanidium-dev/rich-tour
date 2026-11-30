@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 import type { z } from "zod";
 import { ZodError } from "zod";
 
-import { createAgentUser, identityExists } from "@/lib/sanity/users/repository";
+import { createAgentUser, identityExists } from "@/entities/user/server";
 
 import { signUpRequestSchema } from "../model/schemas";
 

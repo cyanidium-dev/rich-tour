@@ -5,22 +5,22 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { getAuthUser } from "@/entities/session/server";
 import { createSessionToken, verifySessionToken } from "@/entities/session/token";
-import { getUserIdentityLookup } from "@/lib/sanity/users/crypto";
 import {
   getAgencyById,
   getAgentById,
+  getUserIdentityLookup,
   updateAgencyUser,
   updateAgentUser,
   type AgencyUser,
   type AgentUser,
-} from "@/lib/sanity/users/repository";
+} from "@/entities/user/server";
 
 import { handleChangePassword } from "./handleChangePassword";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("@vercel/firewall", () => ({ checkRateLimit: vi.fn() }));
-vi.mock("@/lib/sanity/users/repository", () => ({
+vi.mock("@/entities/user/api/repository", () => ({
   getAgentById: vi.fn(),
   getAgencyById: vi.fn(),
   updateAgentUser: vi.fn(),
