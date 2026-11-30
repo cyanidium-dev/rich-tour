@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,8 +98,7 @@ export function checkImport(sourceFile: string, specifier: string) {
   const tail = target.parts.slice(2);
   const entry =
     tail.length === 0 ||
-    (tail.length === 1 &&
-      ["index", "server", "users-server", "crm-server"].includes(tail[0].replace(/\.[^.]+$/, "")));
+    (tail.length === 1 && /^(index|server|token|.+-server)$/.test(tail[0].replace(/\.[^.]+$/, "")));
   if (!entry) return `import through a private file of ${target.layer}/${target.slice}`;
   return null;
 }
@@ -131,6 +131,55 @@ function moduleSpecifiers(node: ts.Node, found: Array<{ specifier: string; start
   ts.forEachChild(node, (child) => moduleSpecifiers(child, found));
 }
 
+export function checkMockTargets(sourceFile: string, source: string, sourceRoot = srcRoot) {
+  const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
+  const violations: string[] = [];
+  let checked = 0;
+  const methods = new Set(["mock", "doMock", "unmock", "importActual", "importMock"]);
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      ts.isIdentifier(node.expression.expression) &&
+      node.expression.expression.text === "vi" &&
+      methods.has(node.expression.name.text) &&
+      node.arguments[0] &&
+      (ts.isStringLiteral(node.arguments[0]) ||
+        ts.isNoSubstitutionTemplateLiteral(node.arguments[0]))
+    ) {
+      const specifier = node.arguments[0].text;
+      if (specifier.startsWith("@/") || specifier.startsWith(".")) {
+        checked++;
+        const base = specifier.startsWith("@/")
+          ? path.resolve(sourceRoot, specifier.slice(2))
+          : path.resolve(path.dirname(sourceFile), specifier);
+        const stem = base.replace(/\.(js|jsx|mjs)$/, "");
+        const candidates = [
+          base,
+          ...[".ts", ".tsx", ".mts"].map((extension) => stem + extension),
+          ...[".ts", ".tsx", ".mts"].map((extension) => path.join(base, "index" + extension)),
+        ];
+        const exists = candidates.some((candidate) => {
+          try {
+            return statSync(candidate).isFile();
+          } catch {
+            return false;
+          }
+        });
+        if (!exists) {
+          const line = ast.getLineAndCharacterOfPosition(node.arguments[0].getStart()).line + 1;
+          violations.push(
+            `${path.relative(path.dirname(sourceRoot), sourceFile)}:${line}: ${specifier}: mock target does not exist`,
+          );
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return { checked, violations };
+}
+
 export async function checkArchitecture() {
   const files: string[] = [];
   for await (const file of sourceFiles(srcRoot)) files.push(file);
@@ -159,12 +208,22 @@ export async function checkArchitecture() {
       return violations;
     }),
   );
-  return { checked: files.length, violations: results.flat().sort() };
+  const mockFiles = [...files];
+  for await (const file of sourceFiles(path.join(root, "scripts"))) mockFiles.push(file);
+  const mockResults = await Promise.all(
+    mockFiles.map(async (file) => checkMockTargets(file, await readFile(file, "utf8"))),
+  );
+  return {
+    checked: files.length,
+    mockTargets: mockResults.reduce((total, result) => total + result.checked, 0),
+    violations: [...results.flat(), ...mockResults.flatMap((result) => result.violations)].sort(),
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { checked, violations } = await checkArchitecture();
+  const { checked, mockTargets, violations } = await checkArchitecture();
   for (const violation of violations) console.error(violation);
   console.log(`Architecture: checked ${checked} source files; ${violations.length} violations.`);
+  console.log(`Mock targets: checked ${mockTargets} local paths in src and scripts.`);
   if (violations.length) process.exitCode = 1;
 }

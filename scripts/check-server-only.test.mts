@@ -79,3 +79,81 @@ it("checks bracket access and ignores comments and string literals", async () =>
     'private.ts: missing import "server-only" for PRIVATE_FIXTURE',
   ]);
 });
+
+it.each([
+  ['import "server-only"; export const x = 1;', 'imports "server-only"'],
+  [
+    'import "server-only"; export const x = process.env.PRIVATE_FIXTURE;',
+    "reads private environment: PRIVATE_FIXTURE",
+  ],
+  [
+    'import { readFile } from "node:fs/promises"; export const x = readFile;',
+    'imports "node:fs/promises"',
+  ],
+  ['import { cookies } from "next/headers"; export const x = cookies;', 'imports "next/headers"'],
+])("finds a transitive client/server violation and its chain: %s", async (code, reason) => {
+  const root = await fixture({
+    "Client.tsx": '"use client"; import { x } from "./middle"; export const value = x;',
+    "middle.ts": 'export { x } from "./private";',
+    "private.ts": code,
+  });
+  const result = await checkServerOnly(root);
+  expect(result.violations).toContain(
+    `Client/server boundary: Client.tsx -> middle.ts -> private.ts: ${reason}`,
+  );
+  expect(result.clientFiles).toBe(3);
+});
+
+it.each(["server", "users-server", "token"])(
+  "rejects a reachable server slice entry: %s",
+  async (entry) => {
+    const root = await fixture({
+      "Client.tsx": `"use client"; import { x } from "@/entities/example/${entry}"; export const value = x;`,
+      [`entities/example/${entry}.ts`]: "export const x = 1;",
+    });
+    expect((await checkServerOnly(root)).violations).toContain(
+      `Client/server boundary: Client.tsx -> entities/example/${entry}.ts: is a server slice entry`,
+    );
+  },
+);
+
+it.each([
+  'import type { T } from "./private";',
+  'import { type T } from "./private";',
+  'export type { T } from "./private";',
+  'export { type T } from "./private";',
+])("does not follow type-only client dependencies: %s", async (statement) => {
+  const root = await fixture({
+    "Client.tsx": `"use client"; ${statement} export const value = 1;`,
+    "private.ts":
+      'import "server-only"; import { readFile } from "node:fs/promises"; export type T = typeof readFile;',
+  });
+  const result = await checkServerOnly(root);
+  expect(result.violations).toEqual([]);
+  expect(result.clientFiles).toBe(1);
+});
+
+it("follows dynamic imports and value re-exports through cycles", async () => {
+  const root = await fixture({
+    "Client.tsx": '"use client"; export const load = () => import("./middle.js");',
+    "middle.ts": 'export { x } from "./private"; export { load } from "./Client";',
+    "private.ts": 'import "server-only"; export const x = 1;',
+  });
+  const result = await checkServerOnly(root);
+  expect(result.clientFiles).toBe(3);
+  expect(result.violations).toEqual([
+    'Client/server boundary: Client.tsx -> middle.ts -> private.ts: imports "server-only"',
+  ]);
+});
+
+it("allows public environment reads and ignores test-only client roots", async () => {
+  const root = await fixture({
+    "Client.tsx":
+      '"use client"; export const value = process.env.NEXT_PUBLIC_FIXTURE; const mode = process.env.NODE_ENV;',
+    "Client.test.tsx": '"use client"; import "server-only"; import "node:fs";',
+    "__tests__/Client.tsx": '"use client"; import "server-only";',
+  });
+  const result = await checkServerOnly(root);
+  expect(result.violations).toEqual([]);
+  expect(result.clientFiles).toBe(1);
+});

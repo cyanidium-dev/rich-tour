@@ -80,6 +80,30 @@ function runtimeImports(ast: ts.SourceFile) {
   return imports;
 }
 
+function privateEnvNames(ast: ts.SourceFile) {
+  const names = new Set<string>();
+  const visit = (node: ts.Node) => {
+    const name = envName(node);
+    if (name && name !== "NODE_ENV" && !name.startsWith("NEXT_PUBLIC_")) names.add(name);
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return names;
+}
+
+function hasClientDirective(ast: ts.SourceFile) {
+  for (const statement of ast.statements) {
+    if (!ts.isExpressionStatement(statement) || !ts.isStringLiteral(statement.expression))
+      return false;
+    if (statement.expression.text === "use client") return true;
+  }
+  return false;
+}
+
+function isTest(file: string) {
+  return /\.(test|spec)\.[cm]?[jt]sx?$/.test(file) || file.split("/").includes("__tests__");
+}
+
 export async function checkServerOnly(
   srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src"),
 ) {
@@ -136,8 +160,7 @@ export async function checkServerOnly(
   let checked = 0;
   for (const [file, ast] of asts) {
     const relative = path.relative(srcRoot, file).split(path.sep).join("/");
-    if (/\.(test|spec)\.[cm]?[jt]sx?$/.test(relative) || relative.split("/").includes("__tests__"))
-      continue;
+    if (isTest(relative)) continue;
     checked++;
     if ((relative.startsWith("app/") && path.basename(file) === "route.ts") || proxyFiles.has(file))
       continue;
@@ -148,19 +171,54 @@ export async function checkServerOnly(
         node.moduleSpecifier.text === "server-only",
     );
     if (marked) continue;
-    const names = new Set<string>();
-    const visit = (node: ts.Node) => {
-      const name = envName(node);
-      if (name && name !== "NODE_ENV" && !name.startsWith("NEXT_PUBLIC_")) names.add(name);
-      ts.forEachChild(node, visit);
-    };
-    visit(ast);
+    const names = privateEnvNames(ast);
     if (names.size)
       violations.push(
         `${relative}: missing import "server-only" for ${[...names].sort().join(", ")}`,
       );
   }
-  return { checked, proxyFiles: proxyFiles.size, violations: violations.sort() };
+  const relativePath = (file: string) => path.relative(srcRoot, file).split(path.sep).join("/");
+  const clients = [...asts].filter(
+    ([file, ast]) => !isTest(relativePath(file)) && hasClientDirective(ast),
+  );
+  const reachable = new Set<string>();
+  const clientQueue = clients.map(([file]) => ({ file, chain: [relativePath(file)] }));
+  for (let index = 0; index < clientQueue.length; index++) {
+    const { file, chain } = clientQueue[index];
+    if (reachable.has(file)) continue;
+    reachable.add(file);
+    const ast = asts.get(file)!;
+    const imports = runtimeImports(ast);
+    const reasons: string[] = [];
+    if (imports.includes("server-only")) reasons.push('imports "server-only"');
+    const names = privateEnvNames(ast);
+    if (names.size) reasons.push(`reads private environment: ${[...names].sort().join(", ")}`);
+    const serverImports = imports.filter(
+      (specifier) => specifier.startsWith("node:") || specifier === "next/headers",
+    );
+    for (const specifier of serverImports) reasons.push(`imports "${specifier}"`);
+    if (
+      /^(widgets|features|entities|shared)\/[^/]+\/(server|token|[^/]+-server)\.[cm]?tsx?$/.test(
+        relativePath(file),
+      )
+    ) {
+      reasons.push("is a server slice entry");
+    }
+    for (const reason of reasons) {
+      violations.push(`Client/server boundary: ${chain.join(" -> ")}: ${reason}`);
+    }
+    for (const specifier of imports) {
+      const target = resolve(file, specifier);
+      if (target && !reachable.has(target))
+        clientQueue.push({ file: target, chain: [...chain, relativePath(target)] });
+    }
+  }
+  return {
+    checked,
+    proxyFiles: proxyFiles.size,
+    clientFiles: reachable.size,
+    violations: violations.sort(),
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -170,6 +228,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(
       `Server-only: checked ${result.checked} source files; ${result.proxyFiles} proxy files; ${result.violations.length} violations.`,
     );
+    console.log(`Client graph: checked ${result.clientFiles} reachable source files.`);
     if (result.violations.length) process.exitCode = 1;
   } catch {
     console.error("Server-only check could not read source files.");
