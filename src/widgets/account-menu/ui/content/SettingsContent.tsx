@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { Container } from "@/shared/ui/index";
 import type { AgentProfile } from "@/entities/user";
-// import AgentInfoFormWithNotifications from "./AgentInfoFormWithNotifications";
 import AgentInfoSection from "@/widgets/account-menu/ui/content/AgentInfoSection";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";

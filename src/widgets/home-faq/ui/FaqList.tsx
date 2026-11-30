@@ -1,4 +1,3 @@
-// import { faqList } from "./mockedData";
 import type { ComponentProps } from "react";
 
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";

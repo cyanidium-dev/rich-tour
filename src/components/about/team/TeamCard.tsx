@@ -26,7 +26,6 @@ const getSocialList = (socials: TeamMember["socials"]) => {
 
 export default function TeamCard({ teamMember }: TeamCardProps) {
   const { photo, name, role, socials } = teamMember;
-  // const { instagram, telegram, tiktok } = socials;
 
   const socialList = getSocialList(socials);
 

@@ -7,7 +7,6 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-// import { toursList } from "../promotion/mockedData";
 import { TourCard, type TourShortInfo } from "@/entities/tour/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";

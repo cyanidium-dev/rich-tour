@@ -22,7 +22,6 @@ import Legend from "./Legend";
 import "react-day-picker/style.css";
 
 import type { Tour } from "@/entities/tour/index";
-// import {tourDepartures} from "@/widgets/tour-details/ui/tourCost/mockedData";
 import { useCurrency } from "@/context/CurrencyContext";
 
 import { isBookableDay } from "./calendarDates";

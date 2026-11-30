@@ -56,7 +56,6 @@ export default function Hotels({
           </div>
 
           <div className="relative aspect-[645/307] overflow-hidden rounded-3xl">
-            {/*<Image fill alt={title} className="w-full object-cover" src={gallery[0]} />*/}
             <AnimatePresence mode="wait">
               <AnimatedSwitch key={gallery[activeIndex]} className="absolute inset-0">
                 <Image
@@ -79,7 +78,6 @@ export default function Hotels({
         </div>
 
         <div className="mt-6 grid max-h-32 grid-cols-2 gap-4 overflow-hidden md:grid-cols-4">
-          {/*{gallery.slice(1, 5).map((url, i) => <Image key={i} width={265} height={161} alt={title}  className="rounded-2xl object-cover w-full h-32" src={url} />)}*/}
           {gallery.slice(0, 4).map((url, i) => {
             const isActive = i === activeIndex;
 

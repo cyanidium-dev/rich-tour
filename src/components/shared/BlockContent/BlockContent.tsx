@@ -51,32 +51,6 @@ const blockComponents: NonNullable<PortableTextComponents["block"]> = {
 };
 
 const components: Partial<PortableTextComponents> = {
-  // types: {
-  //     image: ({ value }) => {
-  //         const imageUrl = value?.asset?._ref
-  //             ? `https://cdn.sanity.io/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET}/${value.asset._ref
-  //                 .replace('image-', '')
-  //                 .replace('-webp', '.webp')
-  //                 .replace('-jpg', '.jpg')
-  //                 .replace('-png', '.png')}`
-  //             : null
-  //
-  //         return (
-  //             imageUrl && (
-  //                 <div className="my-6">
-  //                     <Image
-  //                         src={imageUrl}
-  //                         alt={value.alt || ''}
-  //                         width={800}
-  //                         height={500}
-  //                         className="rounded-2xl"
-  //                     />
-  //                 </div>
-  //             )
-  //         )
-  //     },
-  // },
-
   marks: {
     link: ({
       children,
@@ -94,22 +68,6 @@ const components: Partial<PortableTextComponents> = {
         </a>
       );
     },
-    // strong: ({ children }) => (
-    //     <div className="flex gap-x-5">
-    //         <div
-    //             className="size-[18px] bg-main rounded-full mt-[4px]"
-    //             style={{
-    //                 opacity: 1,
-    //                 transform:
-    //                     'translate3d(0px, 0px, 0px) scale3d(1, 1, 1)',
-    //                 willChange: 'opacity, transform',
-    //             }}
-    //         />
-    //         <p className="max-w-[calc(100%-18px-20px)] xl:max-w-[calc(100%-24px-20px)] text-20med">
-    //             {children}
-    //         </p>
-    //     </div>
-    // ),
   },
 
   block: blockComponents,

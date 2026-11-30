@@ -1,5 +1,3 @@
-// import Image from "next/image";
-// import { email } from "@/components/shared/footer/mockedData";
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container, MainButton } from "@/shared/ui/index";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";

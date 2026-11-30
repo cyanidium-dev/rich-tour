@@ -9,15 +9,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { ReviewCard, type Review } from "@/entities/review";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-// import { reviewsList } from "./mockedData";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import Loader from "@/components/shared/loader/Loader";
 
 export default function ReviewsSwiperMob({ items }: { items: Review[] }) {
-  // if (!reviewsList || !reviewsList.length) {
-  //   return null;
-  // }
-
   return (
     <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })} className="mt-9 lg:hidden">
       <Suspense fallback={<Loader className="h-[275px] w-full" />}>

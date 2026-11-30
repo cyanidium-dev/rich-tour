@@ -29,7 +29,6 @@ export default function AdditionalInfo({ text }: { text: string }) {
           className="absolute top-[-30px] right-[0px] z-20 md:hidden"
           src="/images/addional-info-arrow-mob.svg"
         />
-        {/*<AnimatedArrowDesk />*/}
         <div className="max-w-[480px]">
           <AnimatedWrapper
             as="h2"

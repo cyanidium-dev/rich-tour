@@ -7,8 +7,6 @@ import { Container } from "@/shared/ui/index";
 import { tourImageUrl } from "@/entities/tour";
 import { mainTourCategoriesQuery } from "@/entities/tour/server";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-// import { unstable_noStore as noStore } from 'next/cache';
-
 import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
 
 import type { HomeTourCategory } from "../model/types";
@@ -18,7 +16,6 @@ import ToursListMob from "./ToursListMob";
 
 export default async function Tours() {
   await connection();
-  // noStore();
   const mainTourCategories = await client.fetch<HomeTourCategory[] | null>(
     mainTourCategoriesQuery,
     {},

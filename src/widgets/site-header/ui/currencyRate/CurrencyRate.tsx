@@ -25,7 +25,6 @@ export default function CurrencyToggle() {
           width={8}
           height={5}
         />
-        {/*<ChevronDownIcon className="w-4 h-4 opacity-60" />*/}
       </Dropdown.Trigger>
 
       <Dropdown.Popover placement="bottom end">

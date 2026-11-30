@@ -4,7 +4,6 @@ import { Suspense } from "react";
 
 import { ReviewCard, type Review } from "@/entities/review";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-// import { reviewsList } from "../shared/reviews/mockedData";
 import { listVariants } from "@/components/shared/animation/animationVariants";
 import Loader from "@/components/shared/loader/Loader";
 import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";

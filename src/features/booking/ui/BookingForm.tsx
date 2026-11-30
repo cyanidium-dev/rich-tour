@@ -22,7 +22,6 @@ interface BookingFormProps {
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
   tourDepartures: TourDepartures;
   className?: string;
-  // tourId: string;
   variant?: "red" | "black";
   setErrorText: Dispatch<SetStateAction<string | null>>;
   initialDate?: string | null;
@@ -44,7 +43,6 @@ export default function BookingForm({
   companyName = "",
   email = "",
   phone = "",
-  // tourId,
 }: BookingFormProps) {
   const selectOptions = getBookingDepartureOptions(tourDepartures);
   const initialDeparture =
