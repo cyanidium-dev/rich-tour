@@ -1,12 +1,12 @@
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { Benefits } from "@/widgets/company-benefits";
 import { CorporateService } from "@/widgets/corporate-service";
-import { Benefits } from "@/widgets/home-benefits";
-import { Faq } from "@/widgets/home-faq/server";
-import { Hero } from "@/widgets/home-hero";
-import { Promotion } from "@/widgets/home-promotion/server";
-import { Tours } from "@/widgets/home-tours/server";
+import { Faq } from "@/widgets/faq/server";
+import { Promotion } from "@/widgets/promotion-tours/server";
 import { Reviews } from "@/widgets/review-highlights/server";
 import { SmartTours } from "@/widgets/smart-tours/server";
+import { Tours } from "@/widgets/tour-categories/server";
+import { Hero } from "@/widgets/tour-search-hero";
 import { allCountriesQuery } from "@/lib/sanity/queries";
 
 export default async function Home() {
