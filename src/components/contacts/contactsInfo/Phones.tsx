@@ -1,10 +1,8 @@
-import type { SiteContacts } from "@/shared/config";
-import { footerPhoneRegex } from "@/shared/lib";
+import { formatContactPhone, getContactPhoneNumbers, getPhoneHref } from "@/entities/site-content";
+import type { SiteContacts } from "@/entities/site-content";
 
 export default function Phones({ contacts }: { contacts: SiteContacts | null }) {
-  const phoneNumbers = [contacts?.phone_1, contacts?.phone_2, contacts?.phone_3].filter(
-    (number): number is string => Boolean(number),
-  );
+  const phoneNumbers = getContactPhoneNumbers(contacts);
   if (!phoneNumbers.length) {
     return null;
   }
@@ -16,13 +14,13 @@ export default function Phones({ contacts }: { contacts: SiteContacts | null }) 
         {phoneNumbers.map((number, idx) => (
           <li key={idx}>
             <a
-              href={`tel:+${number.replace(/\D/g, "")}`}
+              href={getPhoneHref(number)}
               target="_blank"
               rel="noopener noreferrer nofollow"
               aria-label="phone number"
               className="transition duration-300 ease-in-out focus-visible:text-main lg:hover:text-main"
             >
-              {number.replace(footerPhoneRegex, "($1) $2 $3 $4")}
+              {formatContactPhone(number)}
             </a>
           </li>
         ))}

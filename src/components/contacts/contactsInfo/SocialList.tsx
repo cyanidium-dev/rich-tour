@@ -1,5 +1,5 @@
-import type { SiteContacts } from "@/shared/config";
-import { Socials } from "@/widgets/site-footer";
+import type { SiteContacts } from "@/entities/site-content";
+import { Socials } from "@/entities/site-content";
 
 export default function SocialList({ contacts }: { contacts: SiteContacts | null }) {
   if (!contacts?.instagram && !contacts?.facebook) return null;

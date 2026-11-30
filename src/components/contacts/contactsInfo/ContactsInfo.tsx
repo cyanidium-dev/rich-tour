@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import type { SiteContacts } from "@/shared/config";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { SiteContacts } from "@/entities/site-content";
 
 import Address from "./Address";
 import AnimatedArrow from "./AnimatedArrow";

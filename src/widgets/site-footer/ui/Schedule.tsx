@@ -1,4 +1,4 @@
-import type { SiteContacts } from "@/shared/config";
+import type { SiteContacts } from "@/entities/site-content";
 
 export default function Schedule({ contacts }: { contacts: SiteContacts | null }) {
   if (!contacts?.working && !contacts?.weekend) {
