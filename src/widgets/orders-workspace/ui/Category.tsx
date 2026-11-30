@@ -15,7 +15,7 @@ export default function Category({ showTourDetails, category, variant = "agent" 
 
   return (
     <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })} className="relative">
-      <div className="w-full overflow-x-auto scrollbar scrollbar-h-[2.5px]">
+      <div className="scrollbar w-full overflow-x-auto scrollbar-h-[2.5px]">
         <table className={`${isAgency ? "w-[1224px]" : "w-[1240px]"} table-fixed border-collapse`}>
           <colgroup>
             {isAgency && <col className="w-[105px]" />}
@@ -33,9 +33,9 @@ export default function Category({ showTourDetails, category, variant = "agent" 
           </colgroup>
 
           <thead>
-            <tr className="bg-main text-white uppercase text-[12px] font-normal">
+            <tr className="bg-main text-[12px] font-normal text-white uppercase">
               {isAgency && (
-                <th className="px-2 rounded-tl-[8px] rounded-bl-[8px] py-[18px] text-left font-normal">
+                <th className="rounded-tl-[8px] rounded-bl-[8px] px-2 py-[18px] text-left font-normal">
                   Агент
                 </th>
               )}
@@ -61,7 +61,7 @@ export default function Category({ showTourDetails, category, variant = "agent" 
               <th className="px-2 py-[18px] text-left font-normal">Залишок до сплати</th>
               <th className="px-2 py-[18px] text-left font-normal">Дата початку і завершення</th>
               <th className="px-2 py-[18px] text-left font-normal">Статус заявки</th>
-              <th className="px-2 py-[18px] text-left rounded-tr-[8px] rounded-br-[8px] font-normal">
+              <th className="rounded-tr-[8px] rounded-br-[8px] px-2 py-[18px] text-left font-normal">
                 Коментар
               </th>
             </tr>

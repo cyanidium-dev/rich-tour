@@ -15,12 +15,12 @@ export default function BurgerMenuButton({
       aria-label="open menu button"
       type="button"
       onClick={toggleHeaderMenuOpen}
-      className="xl:hidden group relative z-[60] w-9 h-9 px-[6.6px] py-[10px] outline-none "
+      className="group relative z-[60] h-9 w-9 px-[6.6px] py-[10px] outline-none xl:hidden"
     >
-      <div className="w-full h-full relative">
+      <div className="relative h-full w-full">
         {/* Верхня лінія */}
         <motion.span
-          className="absolute w-full h-[1.8px] rounded-md"
+          className="absolute h-[1.8px] w-full rounded-md"
           initial={{
             top: "2px",
             left: "0",
@@ -47,7 +47,7 @@ export default function BurgerMenuButton({
 
         {/* Середня лінія */}
         <motion.span
-          className="absolute w-full h-[1.8px] rounded-md"
+          className="absolute h-[1.8px] w-full rounded-md"
           initial={{
             top: "9px",
             left: "0",
@@ -63,7 +63,7 @@ export default function BurgerMenuButton({
 
         {/* Нижня лінія */}
         <motion.span
-          className="absolute w-full h-[1.8px] rounded-md"
+          className="absolute h-[1.8px] w-full rounded-md"
           initial={{
             top: "16px",
             left: "0",

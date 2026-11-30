@@ -10,7 +10,7 @@ export default function AnimatedScribbleArrow() {
       viewBox="0 0 72 78"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-[72px] h-auto absolute bottom-[-75px] lg:bottom-auto right-0 lg:right-auto lg:left-[445px]"
+      className="absolute right-0 bottom-[-75px] h-auto w-[72px] lg:right-auto lg:bottom-auto lg:left-[445px]"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.6 }}

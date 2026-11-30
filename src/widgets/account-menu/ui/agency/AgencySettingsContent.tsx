@@ -12,20 +12,20 @@ export default function AgencySettingsContent({ user }: { user: AgencyProfile })
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-5 xl:mb-7 text-32med xl:text-48med text-center md:text-left"
+          className="mb-5 text-center text-32med md:text-left xl:mb-7 xl:text-48med"
         >
           Дані агенції
         </AnimatedWrapper>
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-          className="mb-6 xl:mb-[44px] text-center md:text-left text-14light xl:text-18light"
+          className="xl:text-18light mb-6 text-center text-14light md:text-left xl:mb-[44px]"
         >
           Оновлюйте контактні дані, логін та реквізити агенції для роботи з кабінетом.
         </AnimatedWrapper>
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-          className="relative w-full h-[221px] md:h-[342px] rounded-[12px] overflow-hidden"
+          className="relative h-[221px] w-full overflow-hidden rounded-[12px] md:h-[342px]"
         >
           <Image
             src="/images/dashboard/menu/settingsImage.webp"

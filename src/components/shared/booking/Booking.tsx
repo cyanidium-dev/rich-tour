@@ -32,9 +32,9 @@ export default function Booking({
   return (
     <>
       <BookingFormModal isPopUpShown={isPopUpShown} setIsPopUpShown={setIsPopUpShown}>
-        <div className="flex gap-x-[18px] items-center mb-5">
+        <div className="mb-5 flex items-center gap-x-[18px]">
           <p className="text-14reg xl:text-16reg">Назва туру:</p>
-          <h4 className="w-[calc(100%-82px-18px)] xl:w-[calc(100%-94px-18px)] text-14semi xl:text-16semi">
+          <h4 className="w-[calc(100%-82px-18px)] text-14semi xl:w-[calc(100%-94px-18px)] xl:text-16semi">
             {title}
           </h4>
         </div>

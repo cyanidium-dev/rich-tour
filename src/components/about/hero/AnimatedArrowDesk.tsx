@@ -10,7 +10,7 @@ export default function AnimatedArrowDesk() {
       height="224"
       viewBox="0 0 240 224"
       fill="none"
-      className="hidden lg:block absolute top-[120px] xl:top-[156px] left-[calc(50%-328px)] xl:left-[calc(50%-368px)]"
+      className="absolute top-[120px] left-[calc(50%-328px)] hidden lg:block xl:top-[156px] xl:left-[calc(50%-368px)]"
     >
       {/* Перша крива */}
       <motion.path

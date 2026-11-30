@@ -23,21 +23,10 @@ export default function SearchInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         disabled={disabled}
-        className="
-          w-full h-12
-          rounded-full
-          border border-black
-          bg-white
-          px-5 pr-12
-          text-black text-14reg
-          placeholder:text-black/60
-          outline-none
-          focus:ring-0
-          disabled:opacity-60 disabled:cursor-not-allowed
-        "
+        className="h-12 w-full rounded-full border border-black bg-white px-5 pr-12 text-14reg text-black outline-none placeholder:text-black/60 focus:ring-0 disabled:cursor-not-allowed disabled:opacity-60"
       />
 
-      <span className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+      <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2">
         <SearchIcon />
       </span>
     </div>

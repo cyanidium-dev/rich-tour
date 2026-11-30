@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const StepHeader = () => {
   return (
-    <div className="flex gap-x-[14px] items-center py-6 px-7 mt-[13px] lg:mt-[36px] mb-[28px] lg:mb-[32px] bg-red">
+    <div className="mt-[13px] mb-[28px] flex items-center gap-x-[14px] bg-red px-7 py-6 lg:mt-[36px] lg:mb-[32px]">
       <Image
         src="/images/home/step/step.webp"
         alt="background"
@@ -11,7 +11,7 @@ const StepHeader = () => {
         className="size-[69px] xl:size-[87px]"
       />
       <div className="flex flex-col justify-between text-white">
-        <p className="mb-[10px] xl:mb-1 text-12med xl:text-14med">STORY TRAVEL EMOTIONS PHOTO</p>
+        <p className="mb-[10px] text-12med xl:mb-1 xl:text-14med">STORY TRAVEL EMOTIONS PHOTO</p>
         <h2 className="text-24bold xl:text-32bold">S.T.E.P</h2>
       </div>
     </div>

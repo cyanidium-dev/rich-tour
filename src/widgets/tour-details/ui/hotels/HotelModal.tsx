@@ -93,7 +93,7 @@ export default function HotelModal({ isPopUpShown, setIsPopUpShown, title, child
         aria-hidden={!isPopUpShown}
         aria-label={`Інформація про готель ${title}`}
         inert={!isPopUpShown}
-        className={`relative flex w-full max-w-[1045px] max-h-[calc(100dvh-32px)] flex-col overflow-hidden rounded-2xl bg-white outline-none transition duration-[600ms] ease-out lg:h-[min(676px,calc(100dvh-80px))] ${isPopUpShown ? "translate-y-0 scale-100 opacity-100" : "translate-y-[calc(50dvh-50%)] scale-90 opacity-0"}`}
+        className={`relative flex max-h-[calc(100dvh-32px)] w-full max-w-[1045px] flex-col overflow-hidden rounded-2xl bg-white transition duration-[600ms] ease-out outline-none lg:h-[min(676px,calc(100dvh-80px))] ${isPopUpShown ? "translate-y-0 scale-100 opacity-100" : "translate-y-[calc(50dvh-50%)] scale-90 opacity-0"}`}
       >
         <div className="relative z-20 flex h-12 shrink-0 items-center justify-end bg-white px-3 lg:absolute lg:top-4 lg:right-4 lg:h-auto lg:p-0">
           <button

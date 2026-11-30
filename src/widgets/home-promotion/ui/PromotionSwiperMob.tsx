@@ -16,7 +16,7 @@ export default function PromotionSwiperMob({ tours }: { tours: TourShortInfo[] }
   }
 
   return (
-    <Suspense fallback={<Loader className="md:hidden w-full h-[406px]" />}>
+    <Suspense fallback={<Loader className="h-[406px] w-full md:hidden" />}>
       <AnimatedWrapper animation={fadeInAnimation({ y: 30 })} className="md:hidden">
         <Swiper
           slidesPerView={"auto"}

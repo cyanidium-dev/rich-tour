@@ -10,7 +10,7 @@ export default function AnimatedArrowMob() {
       height="83"
       viewBox="0 0 188 83"
       fill="none"
-      className="xl:hidden absolute bottom-[-80px] right-[calc(50%-168px)] md:right-[calc(50%-308px)]"
+      className="absolute right-[calc(50%-168px)] bottom-[-80px] md:right-[calc(50%-308px)] xl:hidden"
     >
       {/* Перша крива */}
       <motion.path

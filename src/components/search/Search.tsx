@@ -19,11 +19,11 @@ export default function Search({
   month?: string;
 }) {
   return (
-    <section className="pt-[34px] xl:pt-[44px] mb-[148px] xl:mb-[180px]">
-      <div className="md:flex justify-center items-center md:gap-x-[50px] w-screen">
+    <section className="mb-[148px] pt-[34px] xl:mb-[180px] xl:pt-[44px]">
+      <div className="w-screen items-center justify-center md:flex md:gap-x-[50px]">
         <AnimatedWrapper
           animation={fadeInAnimation({ x: -30, delay: 0.8 })}
-          className="hidden md:block relative w-[calc(50%-325px)] h-[3px] bg-main"
+          className="relative hidden h-[3px] w-[calc(50%-325px)] bg-main md:block"
         >
           <ArrowHeadIcon className="absolute top-[-10px] right-[-4px] rotate-180 text-main" />
         </AnimatedWrapper>
@@ -35,7 +35,7 @@ export default function Search({
         />
         <AnimatedWrapper
           animation={fadeInAnimation({ x: 30, delay: 0.8 })}
-          className="hidden md:block relative w-[calc(50%-325px)] h-[3px] bg-main"
+          className="relative hidden h-[3px] w-[calc(50%-325px)] bg-main md:block"
         >
           <ArrowHeadIcon className="absolute top-[-10px] left-[-4px] text-main" />
         </AnimatedWrapper>

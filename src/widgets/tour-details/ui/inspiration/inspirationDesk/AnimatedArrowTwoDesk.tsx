@@ -10,7 +10,7 @@ export default function AnimatedArrowTwoDesk() {
       height="167"
       viewBox="0 0 224 167"
       fill="none"
-      className="absolute z-20 bottom-[113px] right-[-57px] w-[224px] h-[167px]"
+      className="absolute right-[-57px] bottom-[113px] z-20 h-[167px] w-[224px]"
     >
       {/* Основна крива */}
       <motion.path

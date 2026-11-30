@@ -18,12 +18,12 @@ export default function Points({ tour }: PointsProps) {
   return (
     <section className="mb-[74px] xl:mb-[145px]">
       <Container>
-        <div className="relative flex flex-col xl:flex-row gap-y-7 xl:gap-x-[46px] items-center xl:items-start pb-[60px] xl:pb-0 xl:pt-2">
+        <div className="relative flex flex-col items-center gap-y-7 pb-[60px] xl:flex-row xl:items-start xl:gap-x-[46px] xl:pt-2 xl:pb-0">
           <AnimatedWrapper
             animation={fadeInAnimation({ delay: 0.8, duration: 0.4 })}
-            className="absolute top-0 xl:top-[calc(50%+16px)] left-[calc(50%-1px)] xl:left-[4px] -z-10 w-[2px] xl:w-[calc(100%-4px)] h-full xl:h-[2px] bg-gradient-to-b xl:bg-gradient-to-r from-main to-black"
+            className="absolute top-0 left-[calc(50%-1px)] -z-10 h-full w-[2px] bg-gradient-to-b from-main to-black xl:top-[calc(50%+16px)] xl:left-[4px] xl:h-[2px] xl:w-[calc(100%-4px)] xl:bg-gradient-to-r"
           >
-            <ArrowHeadIcon className="absolute bottom-[-6.5px] xl:bottom-[-6px] left-[-6px] xl:left-auto xl:right-[-5px] -rotate-90 xl:rotate-180 h-4 text-black" />
+            <ArrowHeadIcon className="absolute bottom-[-6.5px] left-[-6px] h-4 -rotate-90 text-black xl:right-[-5px] xl:bottom-[-6px] xl:left-auto xl:rotate-180" />
           </AnimatedWrapper>
           <AnimatedWrapper animation={fadeInAnimation({ x: -30 })} className="xl:mt-2">
             <Image
@@ -40,7 +40,7 @@ export default function Points({ tour }: PointsProps) {
               staggerChildren: 0.5,
               delayChildren: 0.4,
             })}
-            className="flex flex-col xl:flex-row items-center xl:items-stretch xl:justify-around gap-y-[90px] xl:w-[calc(100%-290px)] xl:mt-[56px]"
+            className="flex flex-col items-center gap-y-[90px] xl:mt-[56px] xl:w-[calc(100%-290px)] xl:flex-row xl:items-stretch xl:justify-around"
           >
             {points.map((point, idx) => (
               <PointItem key={idx} point={point} idx={idx} />

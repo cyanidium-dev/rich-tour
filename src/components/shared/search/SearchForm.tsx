@@ -55,14 +55,13 @@ export default function SearchForm({
         y: 30,
         delay: variant === "black" ? 0.8 : 0,
       })}
-      className={`flex flex-col md:grid md:grid-cols-3 md:items-center gap-3 max-w-[325px] ${variant === "black" ? "md:max-w-[592px]" : "md:max-w-[550px]"} py-[18px] md:p-[13px] px-[14px] mx-auto
-     ${variant === "black" ? "md:bg-black rounded-full" : "bg-main rounded-[40px]"}`}
+      className={`flex max-w-[325px] flex-col gap-3 md:grid md:grid-cols-3 md:items-center ${variant === "black" ? "md:max-w-[592px]" : "md:max-w-[550px]"} mx-auto px-[14px] py-[18px] md:p-[13px] ${variant === "black" ? "rounded-full md:bg-black" : "rounded-[40px] bg-main"}`}
     >
       <div
         className={`${
           variant === "black"
-            ? "flex gap-x-3 py-3 px-[13.5px] md:p-0 bg-black md:bg-transparent"
-            : "flex flex-col md:flex-row gap-3 bg-main"
+            ? "flex gap-x-3 bg-black px-[13.5px] py-3 md:bg-transparent md:p-0"
+            : "flex flex-col gap-3 bg-main md:flex-row"
         } w-full rounded-full text-14reg md:col-span-2`}
       >
         <ComboBox
@@ -85,7 +84,7 @@ export default function SearchForm({
           <ComboBox.InputGroup
             className={
               variant === "black"
-                ? "h-12 md:h-[52px] w-full rounded-full border-0 bg-white px-[18px] shadow-none"
+                ? "h-12 w-full rounded-full border-0 bg-white px-[18px] shadow-none md:h-[52px]"
                 : "rounded-full border-0 bg-transparent shadow-none"
             }
           >
@@ -93,7 +92,7 @@ export default function SearchForm({
               placeholder={variant === "black" ? "Країна" : undefined}
               className={
                 variant === "black"
-                  ? "min-w-0 h-full border-0 bg-transparent p-0 text-14reg text-black placeholder:text-black hover:bg-transparent focus:bg-transparent focus:ring-0"
+                  ? "h-full min-w-0 border-0 bg-transparent p-0 text-14reg text-black placeholder:text-black hover:bg-transparent focus:bg-transparent focus:ring-0"
                   : "min-w-0 bg-transparent text-white placeholder:text-white/70"
               }
             />
@@ -135,7 +134,7 @@ export default function SearchForm({
           <ComboBox.InputGroup
             className={
               variant === "black"
-                ? "h-12 md:h-[52px] w-full rounded-full border-0 bg-white px-[18px] shadow-none"
+                ? "h-12 w-full rounded-full border-0 bg-white px-[18px] shadow-none md:h-[52px]"
                 : "rounded-full border-0 bg-transparent shadow-none"
             }
           >
@@ -143,7 +142,7 @@ export default function SearchForm({
               placeholder={variant === "black" ? "Місяць" : undefined}
               className={
                 variant === "black"
-                  ? "min-w-0 h-full border-0 bg-transparent p-0 text-14reg text-black placeholder:text-black hover:bg-transparent focus:bg-transparent focus:ring-0"
+                  ? "h-full min-w-0 border-0 bg-transparent p-0 text-14reg text-black placeholder:text-black hover:bg-transparent focus:bg-transparent focus:ring-0"
                   : "min-w-0 bg-transparent text-white placeholder:text-white/70"
               }
             />
@@ -173,13 +172,9 @@ export default function SearchForm({
 
       <Link
         href={searchLink}
-        className={`relative overflow-hidden flex items-center justify-center w-full h-12 md:h-[52px] py-[10px] px-[14.5px]
-          rounded-full border-[1.5px] border-white bg-transparent text-white text-14med
-          before:content-[""] before:absolute before:z-10 before:top-0 before:left-0 before:rounded-full
-          before:w-0 before:h-full before:bg-white before:duration-700 before:ease-in-out
-          xl:hover:before:w-full xl:hover:text-black focus-visible:before:w-full focus-visible:text-black transition duration-300 ease-in-out active:scale-95 ${
-            isInputOpen ? "pointer-events-none" : ""
-          }`}
+        className={`relative flex h-12 w-full items-center justify-center overflow-hidden rounded-full border-[1.5px] border-white bg-transparent px-[14.5px] py-[10px] text-14med text-white transition duration-300 ease-in-out before:absolute before:top-0 before:left-0 before:z-10 before:h-full before:w-0 before:rounded-full before:bg-white before:duration-700 before:ease-in-out before:content-[""] focus-visible:text-black focus-visible:before:w-full active:scale-95 md:h-[52px] xl:hover:text-black xl:hover:before:w-full ${
+          isInputOpen ? "pointer-events-none" : ""
+        }`}
       >
         <span className="relative z-20">Пошук</span>
       </Link>

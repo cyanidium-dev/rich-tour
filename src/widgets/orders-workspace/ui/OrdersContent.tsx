@@ -108,15 +108,7 @@ export default function OrdersContent({
   if (isLoading) return <Loader />;
 
   return (
-    <div
-      className="flex flex-col
-                    gap-y-6
-                    pl-4 xs:pl-[25px] xl:pl-[80px]
-                    sm:ml-[calc((100vw-640px)/2)]
-                    md:ml-[calc((100vw-768px)/2)]
-                    lg:ml-[calc((100vw-1024px)/2)]
-                    xl:ml-[calc((100vw-1280px)/2)]"
-    >
+    <div className="flex flex-col gap-y-6 pl-4 xs:pl-[25px] sm:ml-[calc((100vw-640px)/2)] md:ml-[calc((100vw-768px)/2)] lg:ml-[calc((100vw-1024px)/2)] xl:ml-[calc((100vw-1280px)/2)] xl:pl-[80px]">
       <DetailsModal
         {...tourDetails}
         isPopUpShown={isPopUpShown}
@@ -140,7 +132,7 @@ export default function OrdersContent({
       />
 
       {variant === "agency" && skippedAgents.length > 0 && (
-        <div className="mr-4 xs:mr-[25px] xl:mr-[80px] rounded-[8px] border border-main/40 bg-main/5 px-4 py-3 text-14reg">
+        <div className="mr-4 rounded-[8px] border border-main/40 bg-main/5 px-4 py-3 text-14reg xs:mr-[25px] xl:mr-[80px]">
           <p className="text-14semi">Не всі агенти потрапили у вибірку заявок</p>
           <p className="mt-1">
             У цих агентів не заповнений CRM ID:{" "}
@@ -150,13 +142,12 @@ export default function OrdersContent({
       )}
 
       {loadError === "fetch-failed" && (
-        <div className="flex flex-col items-center gap-4 pr-4 xs:pr-[25px] xl:pr-[80px] text-center">
+        <div className="flex flex-col items-center gap-4 pr-4 text-center xs:pr-[25px] xl:pr-[80px]">
           <p className="text-16reg">Не вдалося завантажити замовлення. Спробуйте ще раз.</p>
           <button
             type="button"
             onClick={retry}
-            className="flex items-center justify-center h-12 px-8 text-14med rounded-full border border-main bg-main text-white
-                        xl:hover:brightness-[135%] focus-visible:brightness-[135%] transition duration-300 ease-in-out"
+            className="flex h-12 items-center justify-center rounded-full border border-main bg-main px-8 text-14med text-white transition duration-300 ease-in-out focus-visible:brightness-[135%] xl:hover:brightness-[135%]"
           >
             Повторити
           </button>
@@ -164,7 +155,7 @@ export default function OrdersContent({
       )}
 
       {loadError === "crm-id-missing" && (
-        <div className="flex flex-col items-center gap-2 pr-4 xs:pr-[25px] xl:pr-[80px] text-center">
+        <div className="flex flex-col items-center gap-2 pr-4 text-center xs:pr-[25px] xl:pr-[80px]">
           <p className="text-16reg">Ваш профіль ще не прив&apos;язаний до OneBox OS.</p>
           <p className="text-14light">
             Зверніться до адміністратора, щоб додати CRM ID до профілю агента.

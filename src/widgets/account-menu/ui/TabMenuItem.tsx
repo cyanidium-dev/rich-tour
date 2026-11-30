@@ -33,16 +33,13 @@ export default function TabMenuItem({ menuItem, activeTab, handleTabClick }: Tab
     <li ref={itemRef}>
       <button
         onClick={handleTabClick}
-        className={`flex items-center justify-center h-12 px-12 text-14med rounded-full border text-nowrap ${
+        className={`flex h-12 items-center justify-center rounded-full border px-12 text-14med text-nowrap ${
           activeTab === value
             ? "border-main bg-main text-white"
             : `bg-white ${
                 value === "sign-out" ? "border-main text-main" : "border-black text-black"
               }`
-        } xl:hover:text-white xl:hover:bg-main xl:hover:brightness-[135%]
-        xl:hover:border-main focus-visible:text-white focus-visible:bg-main
-        focus-visible:brightness-[135%] focus-visible:border-main
-        transition duration-300 ease-in-out`}
+        } transition duration-300 ease-in-out focus-visible:border-main focus-visible:bg-main focus-visible:text-white focus-visible:brightness-[135%] xl:hover:border-main xl:hover:bg-main xl:hover:text-white xl:hover:brightness-[135%]`}
       >
         {title}
       </button>

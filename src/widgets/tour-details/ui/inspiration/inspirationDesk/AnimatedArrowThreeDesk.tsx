@@ -10,7 +10,7 @@ export default function AnimatedArrowThreeDesk() {
       height="231"
       viewBox="0 0 212 231"
       fill="none"
-      className="absolute z-20 top-[-10px] right-[-42px] w-[212px] h-[231px]"
+      className="absolute top-[-10px] right-[-42px] z-20 h-[231px] w-[212px]"
     >
       {/* Основна складна лінія */}
       <motion.path

@@ -29,7 +29,7 @@ export default function NavMenu({
       animation={
         isAnimated ? listVariants({ staggerChildren: 0.2, delayChildren: 0.15 }) : undefined
       }
-      className="flex flex-col lg:flex-row gap-x-4"
+      className="flex flex-col gap-x-4 lg:flex-row"
     >
       {navMenuList
         .filter((item) => showSmartTours || item.link !== "/#smart-tours")

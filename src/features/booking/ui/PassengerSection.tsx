@@ -47,15 +47,15 @@ export default function PassengerSection({
             key={traveler.id}
             className={`flex gap-x-[6px] lg:gap-x-3 ${
               index === focusedTravelerIndex
-                ? "lg:p-5 lg:border lg:border-black lg:rounded-[6px]"
+                ? "lg:rounded-[6px] lg:border lg:border-black lg:p-5"
                 : ""
             }`}
           >
-            <div className="flex flex-col gap-y-4 w-[calc(100%-6px-24px)] lg:w-full">
-              <div className="flex flex-col lg:flex-row gap-y-4 lg:gap-x-3">
-                <div className="flex gap-x-3 ">
+            <div className="flex w-[calc(100%-6px-24px)] flex-col gap-y-4 lg:w-full">
+              <div className="flex flex-col gap-y-4 lg:flex-row lg:gap-x-3">
+                <div className="flex gap-x-3">
                   <p
-                    className={`flex items-center justify-center w-10 lg:w-[43px] h-10 text-16med border border-black rounded-[6px] ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-[6px] border border-black text-16med lg:w-[43px] ${
                       index === focusedTravelerIndex ? "lg:hidden" : ""
                     }`}
                   >
@@ -81,7 +81,7 @@ export default function PassengerSection({
               </div>
               {focusedTravelerIndex === index && (
                 <>
-                  <div className="flex flex-col lg:flex-row gap-y-4 gap-x-3">
+                  <div className="flex flex-col gap-x-3 gap-y-4 lg:flex-row">
                     <CustomizedInput
                       fieldName={`travelers[${index}].phone`}
                       placeholder="Номер телефону"
@@ -105,7 +105,7 @@ export default function PassengerSection({
                       }}
                     />
                   </div>
-                  <div className="flex flex-col lg:flex-row gap-y-4 gap-x-3">
+                  <div className="flex flex-col gap-x-3 gap-y-4 lg:flex-row">
                     <CustomizedInput
                       fieldName={`travelers[${index}].birthDate`}
                       placeholder="Дата народження"
@@ -131,7 +131,7 @@ export default function PassengerSection({
                       fieldFontSize="text-10reg lg:text-12reg"
                     />
                   </div>
-                  <div className="flex flex-col lg:flex-row gap-y-4 gap-x-6">
+                  <div className="flex flex-col gap-x-6 gap-y-4 lg:flex-row">
                     <BookingCheckbox
                       isSelected={values.travelers[index].insurance}
                       onChange={(value) => {
@@ -194,10 +194,10 @@ export default function PassengerSection({
         ))}
       </div>
       {hasInsuredAdults && (
-        <p className="text-10reg lg:text-12reg text-main">{insuranceCodeNotice}</p>
+        <p className="text-10reg text-main lg:text-12reg">{insuranceCodeNotice}</p>
       )}
       {formState.isSubmitted && insuranceError && (
-        <p role="alert" className="text-10reg lg:text-12reg text-red">
+        <p role="alert" className="text-10reg text-red lg:text-12reg">
           {insuranceError}
         </p>
       )}

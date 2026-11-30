@@ -16,16 +16,16 @@ export default function BenefitsListItem({ listItem }: BenefitsListItemProps) {
       <div className="flex gap-x-5">
         <AnimatedWrapper
           animation={fadeInAnimation({ scale: 0.9, delay: 0.8 })}
-          className="size-[18px] bg-main rounded-full mt-[4px]"
+          className="mt-[4px] size-[18px] rounded-full bg-main"
         ></AnimatedWrapper>
-        <p className="max-w-[calc(100%-18px-20px)] xl:max-w-[calc(100%-24px-20px] text-20med">
+        <p className="xl:max-w-[calc(100%-24px-20px] max-w-[calc(100%-18px-20px)] text-20med">
           {text}
         </p>
       </div>
       {!sublist || !sublist.length ? null : (
-        <ul className="flex flex-col gap-y-2 pl-[37px] xl:pl-[44px] mt-5">
+        <ul className="mt-5 flex flex-col gap-y-2 pl-[37px] xl:pl-[44px]">
           {sublist.map((sublistItem, idx) => (
-            <li key={idx} className="flex gap-x-3 items-center">
+            <li key={idx} className="flex items-center gap-x-3">
               <Image src="/images/tour/benefits/arrow.svg" alt="arrow" width="22" height="12" />
 
               <p>{sublistItem}</p>

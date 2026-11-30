@@ -8,7 +8,7 @@ import type { SearchOption } from "../../../components/shared/search/SearchForm"
 
 export default function Hero({ countries }: { countries: SearchOption[] }) {
   return (
-    <section className="relative mb-[148px] xl:mb-[180px] overflow-hidden">
+    <section className="relative mb-[148px] overflow-hidden xl:mb-[180px]">
       <Image
         src="/images/home/hero/bgImage.webp"
         alt="background"
@@ -22,7 +22,7 @@ export default function Hero({ countries }: { countries: SearchOption[] }) {
         <AnimatedWrapper
           as="h1"
           animation={fadeInAnimation({ x: -30 })}
-          className="max-w-[283px] md:max-w-[548px] mb-[110px] xl:mb-[89px] mx-auto text-14reg xl:text-16reg text-center text-white"
+          className="mx-auto mb-[110px] max-w-[283px] text-center text-14reg text-white md:max-w-[548px] xl:mb-[89px] xl:text-16reg"
         >
           Ми підберемо для вас ідеальний тур: пляжний релакс, захоплюючі екскурсії, або яскраві
           пригоди. Плануйте подорож легко та комфортно разом із професіоналами.
@@ -30,7 +30,7 @@ export default function Hero({ countries }: { countries: SearchOption[] }) {
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ x: 30 })}
-          className="max-w-[259px] md:max-w-[692px] mb-[70px] xl:mb-[88px] mx-auto text-32med xl:text-48med text-center uppercase text-white"
+          className="mx-auto mb-[70px] max-w-[259px] text-center text-32med text-white uppercase md:max-w-[692px] xl:mb-[88px] xl:text-48med"
         >
           Відпочинок вашої мрії ближче, ніж здається
         </AnimatedWrapper>

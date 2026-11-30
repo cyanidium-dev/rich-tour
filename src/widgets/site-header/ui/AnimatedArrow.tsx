@@ -10,7 +10,7 @@ export default function AnimatedArrow() {
       viewBox="0 0 185 164"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-[140px] sm:w-[161px] h-auto mt-10 sm:mt-20 ml-[13%]"
+      className="mt-10 ml-[13%] h-auto w-[140px] sm:mt-20 sm:w-[161px]"
     >
       {/* Перша основна дуга */}
       <motion.path

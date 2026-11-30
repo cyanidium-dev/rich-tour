@@ -6,20 +6,20 @@ export default function NewHorizons() {
   return (
     <AnimatedWrapper
       animation={fadeInAnimation({ y: 30 })}
-      className="relative md:w-[50%] rounded-[12px] overflow-hidden text-white"
+      className="relative overflow-hidden rounded-[12px] text-white md:w-[50%]"
     >
       <Image
         src="/images/home/step/newHorizons.webp"
         alt="background"
         width={1290}
         height={768}
-        className="absolute top-0 left-0 -z-10 w-full h-full object-cover"
+        className="absolute top-0 left-0 -z-10 h-full w-full object-cover"
       />
-      <div className="py-[44px] px-8 xl:px-10">
-        <h3 className="mb-[201px] xl:mb-[189px] text-32med text-center sm:text-left">
+      <div className="px-8 py-[44px] xl:px-10">
+        <h3 className="mb-[201px] text-center text-32med sm:text-left xl:mb-[189px]">
           Нові горизонти
         </h3>
-        <p className="max-w-[266px] text-14reg text-center sm:text-left mx-auto sm:mx-0">
+        <p className="mx-auto max-w-[266px] text-center text-14reg sm:mx-0 sm:text-left">
           Вирушайте у подорож до Швейцарії – країни неймовірних пейзажів, бездоганного сервісу та
           справжнього затишку!
         </p>

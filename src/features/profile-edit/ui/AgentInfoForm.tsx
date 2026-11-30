@@ -77,7 +77,7 @@ export default function AgentInfoForm({
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(submitForm)}
-        className={`${className} flex flex-col md:flex-row xl:flex-col gap-y-[18px] gap-x-5`}
+        className={`${className} flex flex-col gap-x-5 gap-y-[18px] md:flex-row xl:flex-col`}
       >
         {/* Левая колонка */}
         <div className="flex flex-col gap-[18px] md:w-[calc(50%-10px)] xl:w-full">

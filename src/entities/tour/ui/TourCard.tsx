@@ -19,10 +19,10 @@ export default function TourCard({ tour }: TourCardProps) {
   return (
     <Link
       href={`/tours/${slug.current}`}
-      className="block relative min-h-full rounded-[12px] overflow-hidden shadow-card"
+      className="relative block min-h-full overflow-hidden rounded-[12px] shadow-card"
     >
-      <div className="absolute -z-10 top-0 left-0 w-full aspect-[210/129] xl:aspect-[265/170]">
-        <div className="absolute top-5 xl:top-[18px] left-4 xl:left-auto xl:right-[18px] z-10 flex flex-col items-start xl:items-end gap-2">
+      <div className="absolute top-0 left-0 -z-10 aspect-[210/129] w-full xl:aspect-[265/170]">
+        <div className="absolute top-5 left-4 z-10 flex flex-col items-start gap-2 xl:top-[18px] xl:right-[18px] xl:left-auto xl:items-end">
           {[
             ...(showPromotion ? ["Акція!"] : []),
             ...(earlyBooking ? ["Раннє бронювання"] : []),
@@ -30,7 +30,7 @@ export default function TourCard({ tour }: TourCardProps) {
             <AnimatedWrapper
               key={label}
               animation={fadeInAnimation({ scale: 0.9, delay: 0.4 })}
-              className="min-w-[96px] px-4 h-9 flex items-center justify-center rounded-full bg-main bg-opacity-[66%] text-12med text-white"
+              className="bg-opacity-[66%] flex h-9 min-w-[96px] items-center justify-center rounded-full bg-main px-4 text-12med text-white"
             >
               {label}
             </AnimatedWrapper>
@@ -47,12 +47,12 @@ export default function TourCard({ tour }: TourCardProps) {
           />
         </picture>
       </div>
-      <div className="px-4 py-7 xl:py-[30px] mt-[105px] xl:mt-[139px] rounded-[12px] bg-white">
-        <h3 className="mb-[19px] text-16semi xl:text-20semi line-clamp-1">{title}</h3>
-        <p className="min-h-[74px] mb-[14px] xl:mb-[22px] text-12light line-clamp-5">
+      <div className="mt-[105px] rounded-[12px] bg-white px-4 py-7 xl:mt-[139px] xl:py-[30px]">
+        <h3 className="mb-[19px] line-clamp-1 text-16semi xl:text-20semi">{title}</h3>
+        <p className="mb-[14px] line-clamp-5 min-h-[74px] text-12light xl:mb-[22px]">
           {description}
         </p>
-        <p className="mb-[14px] xl:mb-[22px] text-12semi xl:text-14semi">
+        <p className="mb-[14px] text-12semi xl:mb-[22px] xl:text-14semi">
           {duration}&nbsp;{getDayWord(duration)}
         </p>
         <SecondaryButton>Детальніше</SecondaryButton>

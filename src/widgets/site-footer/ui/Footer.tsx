@@ -11,20 +11,20 @@ import { getSiteContacts } from "@/shared/api/server";
 export default async function Footer() {
   const contacts = await getSiteContacts();
   return (
-    <footer className="w-dvw bg-black overflow-hidden">
+    <footer className="w-dvw overflow-hidden bg-black">
       <FooterAnimation>
-        <Container className="xl:flex gap-x-[128px] pt-[64px] pb-20">
+        <Container className="gap-x-[128px] pt-[64px] pb-20 xl:flex">
           <div className="xl:my-auto">
-            <LogoLink className="w-[127px] h-auto mb-[58px] mx-auto text-white" />
+            <LogoLink className="mx-auto mb-[58px] h-auto w-[127px] text-white" />
           </div>
-          <div className="w-full md:flex gap-x-5 xl:gap-x-[68px] justify-between">
+          <div className="w-full justify-between gap-x-5 md:flex xl:gap-x-[68px]">
             <div className="md:w-[calc(33.3%-13.3px)] xl:w-[calc(33.3%-35.3px)]">
               <Contacts contacts={contacts} />
-              <Socials contacts={contacts} className="text-white max-w-[246px] mx-auto my-8" />
+              <Socials contacts={contacts} className="mx-auto my-8 max-w-[246px] text-white" />
             </div>
             <div className="md:w-[calc(33.3%-13.3px)] xl:w-[calc(33.3%-63.3px)]">
               <Schedule contacts={contacts} />
-              <CallBack className="max-w-[246px] mx-auto md:mx-0" />
+              <CallBack className="mx-auto max-w-[246px] md:mx-0" />
             </div>
             <div className="md:w-[calc(33.3%-13.3px)] xl:w-[calc(33.3%-17.3px)]">
               <Map contacts={contacts} />

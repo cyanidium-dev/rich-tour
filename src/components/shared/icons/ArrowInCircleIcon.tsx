@@ -23,7 +23,7 @@ export default function ArrowInCircleIcon({ className, isShownMore }: ArrowInCir
         strokeLinejoin="round"
       />
       <g
-        className={`transform transition-transform duration-500 ease-in-out origin-center ${
+        className={`origin-center transform transition-transform duration-500 ease-in-out ${
           isShownMore ? "rotate-90" : "rotate-0"
         }`}
       >

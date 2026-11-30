@@ -8,10 +8,7 @@ export default function Map({ contacts }: { contacts: SiteContacts | null }) {
 
   return (
     <a href={contacts.map} target="_blank" rel="noopener noreferrer nofollow">
-      <div
-        className="relative max-w-[246px] md:max-w-full xl:max-w-[264px] aspect-[246/246] xl:aspect-[264/245] mt-8 md:mt-0 mx-auto md:mx-0
-     rounded-[12px] overflow-hidden"
-      >
+      <div className="relative mx-auto mt-8 aspect-[246/246] max-w-[246px] overflow-hidden rounded-[12px] md:mx-0 md:mt-0 md:max-w-full xl:aspect-[264/245] xl:max-w-[264px]">
         <Image
           src="/images/footer/map-lviv-cities.webp"
           alt="Карта околиць Львова"

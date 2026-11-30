@@ -126,7 +126,7 @@ export default function DayButton(props: BtnProps) {
 
       {hasPrice && (
         <span
-          className={`${styles.price} text-10semi text-black leading-[12px] ${hasCommission ? "xl:text-12semi" : ""}`}
+          className={`${styles.price} text-10semi leading-[12px] text-black ${hasCommission ? "xl:text-12semi" : ""}`}
         >
           <span
             className={styles.amount}

@@ -8,16 +8,16 @@ export default function PromotionTitle() {
       <AnimatedWrapper
         as="h2"
         animation={fadeInAnimation({ x: -30 })}
-        className="max-w-[210px] md:max-w-full mb-[35px] xl:mb-[60px] text-36med xl:text-48med text-main"
+        className="mb-[35px] max-w-[210px] text-36med text-main md:max-w-full xl:mb-[60px] xl:text-48med"
       >
         Акційні пропозиції
       </AnimatedWrapper>
       <AnimatedWrapper
         animation={fadeInAnimation({ x: 30 })}
-        className="flex absolute top-3 xl:top-5 left-[180px] md:left-[435px] xl:left-[566px] w-screen text-black"
+        className="absolute top-3 left-[180px] flex w-screen text-black md:left-[435px] xl:top-5 xl:left-[566px]"
       >
         <ArrowHeadIcon />
-        <div className="absolute w-full h-[3px] top-[9.5px] left-[2px] bg-black"></div>
+        <div className="absolute top-[9.5px] left-[2px] h-[3px] w-full bg-black"></div>
       </AnimatedWrapper>
     </div>
   );

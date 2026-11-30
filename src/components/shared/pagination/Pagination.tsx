@@ -109,14 +109,11 @@ export default function Pagination<T>({
       {items.length > itemsPerPage && (
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30 })}
-          className="flex justify-center items-center gap-[33px] mt-9 mx-auto"
+          className="mx-auto mt-9 flex items-center justify-center gap-[33px]"
         >
           <button
             aria-label="left"
-            className={`flex justify-center items-center cursor-pointer p-[10.5] size-[42px] rounded-[7.6px]
-                        shadow-pagination transition duration-300 ease-in-out
-                        enabled:hover:brightness-125 enabled:active:scale-95 enabled:focus-visible:brightness-125
-                        ${safeCurrentPage === 1 ? "bg-white text-black" : "bg-main text-white"}`}
+            className={`flex size-[42px] cursor-pointer items-center justify-center rounded-[7.6px] p-[10.5] shadow-pagination transition duration-300 ease-in-out enabled:hover:brightness-125 enabled:focus-visible:brightness-125 enabled:active:scale-95 ${safeCurrentPage === 1 ? "bg-white text-black" : "bg-main text-white"}`}
             onClick={() => handlePageChange(safeCurrentPage - 1)}
             disabled={safeCurrentPage === 1}
           >
@@ -128,8 +125,7 @@ export default function Pagination<T>({
               <button
                 key={page}
                 aria-label={page.toString()}
-                className={`cursor-pointer px-[8px] py-2 text-16med transition duration-300 ease-in-out
-                                ${page === safeCurrentPage ? "text-main" : "xl:hover:text-main"}`}
+                className={`cursor-pointer px-[8px] py-2 text-16med transition duration-300 ease-in-out ${page === safeCurrentPage ? "text-main" : "xl:hover:text-main"}`}
                 onClick={() => handlePageChange(page)}
               >
                 {page}
@@ -139,9 +135,7 @@ export default function Pagination<T>({
 
           <button
             aria-label="right"
-            className={`flex justify-center items-center cursor-pointer p-[10.5px] size-[42px] rounded-[7.6px] transition duration-300 ease-in-out
-                        shadow-pagination enabled:hover:brightness-125 enabled:active:scale-95 enabled:focus-visible:brightness-125
-                        ${safeCurrentPage === totalPages ? "text-black bg-white" : "bg-main text-white"}`}
+            className={`flex size-[42px] cursor-pointer items-center justify-center rounded-[7.6px] p-[10.5px] shadow-pagination transition duration-300 ease-in-out enabled:hover:brightness-125 enabled:focus-visible:brightness-125 enabled:active:scale-95 ${safeCurrentPage === totalPages ? "bg-white text-black" : "bg-main text-white"}`}
             onClick={() => handlePageChange(safeCurrentPage + 1)}
             disabled={safeCurrentPage === totalPages}
           >

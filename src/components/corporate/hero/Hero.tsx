@@ -6,7 +6,7 @@ import AnimatedArrow from "./AnimatedArrow";
 
 export default function Hero() {
   return (
-    <section className="relative mb-[148px] xl:mb-[180px] overflow-hidden">
+    <section className="relative mb-[148px] overflow-hidden xl:mb-[180px]">
       <Image
         src="/images/corporate/hero/bgImage.webp"
         alt="background"
@@ -15,18 +15,18 @@ export default function Hero() {
         sizes="100vw"
         className="absolute top-0 left-0 -z-20 object-cover object-left"
       />
-      <Container className="relative pt-[128px] pb-[46px] xl:pt-[74px] xl:pb-[75px] text-white">
+      <Container className="relative pt-[128px] pb-[46px] text-white xl:pt-[74px] xl:pb-[75px]">
         <AnimatedWrapper
           as="h1"
           animation={fadeInAnimation({ x: -30 })}
-          className="max-w-[334px] xl:max-w-[513px] mb-[192px] xl:mb-[233px] mx-auto text-32med xl:text-40med uppercase text-center"
+          className="mx-auto mb-[192px] max-w-[334px] text-center text-32med uppercase xl:mb-[233px] xl:max-w-[513px] xl:text-40med"
         >
           Корпоративне обслуговування
         </AnimatedWrapper>
         <AnimatedWrapper
           animation={fadeInAnimation({ x: 30, delay: 0.6 })}
           as="p"
-          className="max-w-[303px] md:max-w-[476px] mx-auto text-14reg xl:text-16reg text-center"
+          className="mx-auto max-w-[303px] text-center text-14reg md:max-w-[476px] xl:text-16reg"
         >
           Ваш бізнес заслуговує найкращих рішень, коли йдеться про подорожі. Наша команда
           професіоналів готова забезпечити повний спектр послуг для корпоративних клієнтів,

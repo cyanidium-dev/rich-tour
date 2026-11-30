@@ -12,7 +12,7 @@ export default function OrderItem({ showTourDetails, order, variant = "agent" }:
   return (
     <tr
       onClick={() => showTourDetails(order.id)}
-      className="border-b border-gray-200 hover:bg-gray-50 transition-colors text-14semi cursor-pointer"
+      className="cursor-pointer border-b border-gray-200 text-14semi transition-colors hover:bg-gray-50"
     >
       {isAgency && <td className="px-2 py-[20px]">{order.agentName || "—"}</td>}
       <td className="px-2 py-[20px]">{order.orderNumber || order.id}</td>

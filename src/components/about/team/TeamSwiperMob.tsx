@@ -17,8 +17,8 @@ interface TeamSwiperMobProps {
 export default function TeamSwiperMob({ teamMembers }: TeamSwiperMobProps) {
   return (
     <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })} className="md:hidden">
-      <Suspense fallback={<Loader className="w-full h-[524px]" />}>
-        <div className="md:hidden mt-[148px]">
+      <Suspense fallback={<Loader className="h-[524px] w-full" />}>
+        <div className="mt-[148px] md:hidden">
           <Swiper
             slidesPerView={"auto"}
             centeredSlides={true}

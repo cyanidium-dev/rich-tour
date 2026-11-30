@@ -84,14 +84,14 @@ export default function BookingForm({
           autoComplete="off"
           aria-hidden="true"
         />
-        <div className="flex flex-col w-full h-full gap-y-5 mb-[18px]">
+        <div className="mb-[18px] flex h-full w-full flex-col gap-y-5">
           <BookingDateSelect
             options={selectOptions}
             value={values.date}
             onChange={(value) => setFieldValue("date", value)}
           />
           {methods.formState.errors.date && (
-            <p role="alert" className="text-9reg text-red ml-2 mt-1">
+            <p role="alert" className="mt-1 ml-2 text-9reg text-red">
               {methods.formState.errors.date.message}
             </p>
           )}
@@ -101,13 +101,13 @@ export default function BookingForm({
           />
           {(methods.formState.touchedFields.travelersQty || methods.formState.isSubmitted) &&
             methods.formState.errors.travelersQty && (
-              <p className="text-9reg text-red ml-2 mt-1">
+              <p className="mt-1 ml-2 text-9reg text-red">
                 {methods.formState.errors.travelersQty?.message}
               </p>
             )}
           <PassengerSection fields={fields} remove={remove} />
 
-          <p className="text-10reg xl:text-12reg text-main">
+          <p className="text-10reg text-main xl:text-12reg">
             <span className="text-10semi xl:text-12semi">Передні місця</span> у автобусі (місця з 5
             по 20) сплачується додатково 10€
           </p>

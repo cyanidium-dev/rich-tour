@@ -29,7 +29,7 @@ export default function NavMenuItem({
     >
       <Link
         href={link}
-        className="block pt-[26px] pb-[18px] lg:py-0 border-b border-black lg:border-none text-16reg lg:text-14reg xl:text-16reg xl:hover:text-main focus-visible:text-main transition duration-300 ease-in-out"
+        className="block border-b border-black pt-[26px] pb-[18px] text-16reg transition duration-300 ease-in-out focus-visible:text-main lg:border-none lg:py-0 lg:text-14reg xl:text-16reg xl:hover:text-main"
       >
         {title}
       </Link>

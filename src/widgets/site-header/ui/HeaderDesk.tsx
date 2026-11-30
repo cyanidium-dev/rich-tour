@@ -13,8 +13,8 @@ interface HeaderDeskProps {
 
 export default function HeaderDesk({ isAuthenticated, role, showSmartTours }: HeaderDeskProps) {
   return (
-    <Container className="hidden lg:flex items-center justify-between w-full py-5">
-      <LogoLink className="w-[44px] xl:w-[75px] h-auto" />
+    <Container className="hidden w-full items-center justify-between py-5 lg:flex">
+      <LogoLink className="h-auto w-[44px] xl:w-[75px]" />
 
       <div className="flex items-center gap-x-[15px]">
         <NavMenu showSmartTours={showSmartTours} />

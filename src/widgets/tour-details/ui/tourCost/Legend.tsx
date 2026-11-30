@@ -14,11 +14,11 @@ export default function Legend() {
   ];
 
   return (
-    <ul className="grid grid-cols-2 pt-[7px] pl-5 pr-4 pb-[18px] gap-x-3 gap-y-[9px]">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-[9px] pt-[7px] pr-4 pb-[18px] pl-5">
       {legendList.map((status) => {
         const { label, image } = calendarStatuses[status];
         return (
-          <li key={status} className="flex min-w-0 gap-x-[6px] items-center">
+          <li key={status} className="flex min-w-0 items-center gap-x-[6px]">
             <Image src={image} alt="" width={20} height={20} className="shrink-0" />
             <p className="text-10reg">{label}</p>
           </li>

@@ -6,7 +6,7 @@ export default function Contacts({ contacts }: { contacts: SiteContacts | null }
     (number): number is string => Boolean(number),
   );
   return (
-    <ul className="flex flex-col gap-y-8 text-white max-w-[240px] md:max-w-full mx-auto md:m-0">
+    <ul className="mx-auto flex max-w-[240px] flex-col gap-y-8 text-white md:m-0 md:max-w-full">
       {!contacts?.address ? null : (
         <li>
           <h3 className="mb-3 text-16med xl:text-20med">Адреса</h3>
@@ -14,7 +14,7 @@ export default function Contacts({ contacts }: { contacts: SiteContacts | null }
             href={contacts.map || undefined}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="block max-w-[186px] text-14reg xl:hover:text-main focus-visible:text-main transition duration-300 ease-in-out"
+            className="block max-w-[186px] text-14reg transition duration-300 ease-in-out focus-visible:text-main xl:hover:text-main"
             aria-label="address"
           >
             {contacts.address}
@@ -32,7 +32,7 @@ export default function Contacts({ contacts }: { contacts: SiteContacts | null }
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   aria-label="phone number"
-                  className="lg:hover:text-main focus-visible:text-main transition duration-300 ease-in-out"
+                  className="transition duration-300 ease-in-out focus-visible:text-main lg:hover:text-main"
                 >
                   {number.replace(footerPhoneRegex, "($1) $2 $3 $4")}
                 </a>
@@ -48,7 +48,7 @@ export default function Contacts({ contacts }: { contacts: SiteContacts | null }
             href={`mailto:${contacts.email}`}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="text-14reg xl:hover:text-main focus-visible:text-main transition duration-300 ease-in-out"
+            className="text-14reg transition duration-300 ease-in-out focus-visible:text-main xl:hover:text-main"
             aria-label="email"
           >
             {contacts.email}

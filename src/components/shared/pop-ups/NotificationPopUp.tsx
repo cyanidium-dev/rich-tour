@@ -17,11 +17,11 @@ export default function NotificationPopUp({
 }: NotificationPopUpProps) {
   return (
     <NotificationModal isPopUpShown={isPopUpShown} setIsPopUpShown={setIsPopUpShown}>
-      <div className="pt-[78px] xl:pt-[55px] px-[38px] mb-[60px] xl:mb-[55px] mx-auto">
-        <h3 className="max-w-[386px] mx-auto mb-6 text-24semi xl:text-40semi text-center">
+      <div className="mx-auto mb-[60px] px-[38px] pt-[78px] xl:mb-[55px] xl:pt-[55px]">
+        <h3 className="mx-auto mb-6 max-w-[386px] text-center text-24semi xl:text-40semi">
           {title}
         </h3>
-        <p className="max-w-[560px] mx-auto text-16reg xl:text-20reg text-center whitespace-pre-wrap break-words [overflow-wrap:anywhere] select-text">
+        <p className="mx-auto max-w-[560px] text-center text-16reg [overflow-wrap:anywhere] break-words whitespace-pre-wrap select-text xl:text-20reg">
           {description}
         </p>
       </div>
@@ -30,15 +30,15 @@ export default function NotificationPopUp({
         alt="arrow"
         width="162"
         height="143"
-        className="absolute top-[18px] md:top-[62px] left-[17px] md:left-auto md:right-[38px] w-[92px] md:w-[141px] h-auto scale-x-[-1] md:scale-x-[1]"
+        className="absolute top-[18px] left-[17px] h-auto w-[92px] scale-x-[-1] md:top-[62px] md:right-[38px] md:left-auto md:w-[141px] md:scale-x-[1]"
       />
-      <div className="relative w-full h-[182px] overflow-hidden rounded-[16px]">
+      <div className="relative h-[182px] w-full overflow-hidden rounded-[16px]">
         <Image
           src="/images/notifications/sea.webp"
           alt="sea"
           sizes="90vw"
           fill
-          className="w-full h-full object-cover object-left"
+          className="h-full w-full object-cover object-left"
         />
       </div>
     </NotificationModal>

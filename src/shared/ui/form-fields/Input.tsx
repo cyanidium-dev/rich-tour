@@ -39,7 +39,7 @@ export default function Input({
   };
   const Tag = as ?? "input";
   return (
-    <div className="relative flex flex-col w-full">
+    <div className="relative flex w-full flex-col">
       <div className="relative">
         {mask ? (
           <Controller
@@ -62,7 +62,7 @@ export default function Input({
             onClick={() => setShowPassword((current) => !current)}
             aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
             aria-pressed={showPassword}
-            className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center text-black transition-colors hover:text-main focus-visible:text-main focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-[-2px]"
+            className="absolute top-0 right-0 flex h-10 w-10 items-center justify-center text-black transition-colors hover:text-main focus-visible:text-main focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-main"
           >
             <svg
               aria-hidden="true"

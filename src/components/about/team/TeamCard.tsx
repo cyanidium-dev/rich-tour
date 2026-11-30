@@ -29,8 +29,8 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
   const socialList = getSocialList(socials);
 
   return (
-    <div className="relative flex flex-col w-full h-full min-h-[450px] md:min-h-0 max-w-[325px] md:max-w-[226px] lg:max-w-[228px] xl:max-w-[265px] bg-white rounded-[12px] shadow-card overflow-hidden">
-      <div className="absolute top-0 left-0 w-full aspect-[325/346] md:aspect-[265/314]">
+    <div className="relative flex h-full min-h-[450px] w-full max-w-[325px] flex-col overflow-hidden rounded-[12px] bg-white shadow-card md:min-h-0 md:max-w-[226px] lg:max-w-[228px] xl:max-w-[265px]">
+      <div className="absolute top-0 left-0 aspect-[325/346] w-full md:aspect-[265/314]">
         <Image
           src={photo?.url}
           alt={photo?.alt}
@@ -39,24 +39,23 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
           className="object-cover"
         />
       </div>
-      <div className="relative z-10 flex-1 py-[19px] mt-[319px] md:mt-[166px] lg:mt-[236px] xl:mt-[275px] bg-white rounded-t-[12px]">
-        <h3 className="mb-[6px] text-20semi md:text-16semi lg:text-20semi text-center break-words">
+      <div className="relative z-10 mt-[319px] flex-1 rounded-t-[12px] bg-white py-[19px] md:mt-[166px] lg:mt-[236px] xl:mt-[275px]">
+        <h3 className="mb-[6px] text-center text-20semi break-words md:text-16semi lg:text-20semi">
           {name}
         </h3>
-        <p className="text-16semi md:text-12semi lg:text-16semi text-center text-main break-words">
+        <p className="text-center text-16semi break-words text-main md:text-12semi lg:text-16semi">
           {role}
         </p>
       </div>
       {!socialList || !socialList.length ? null : (
-        <ul className="relative z-10 flex justify-center items-center gap-x-4 py-2 rounded-b-[12px] bg-main">
+        <ul className="relative z-10 flex items-center justify-center gap-x-4 rounded-b-[12px] bg-main py-2">
           {socialList.map((social, idx) => (
             <li key={idx}>
               <a
                 href={social?.link}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="block size-7 text-white transition duration-300 ease-in-out active:text-black focus-visible:text-black
-               xl:hover:text-black"
+                className="block size-7 text-white transition duration-300 ease-in-out focus-visible:text-black active:text-black xl:hover:text-black"
               >
                 {social?.icon}
               </a>

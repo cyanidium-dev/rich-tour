@@ -26,8 +26,8 @@ export default async function AgentContract() {
 
   return (
     <section className="mb-[60px] xl:mb-[86px]">
-      <Container className="flex flex-col md:flex-row gap-x-5">
-        <div className="md:flex flex-col justify-between md:w-[calc(60%-10px)] gap-x-5">
+      <Container className="flex flex-col gap-x-5 md:flex-row">
+        <div className="flex-col justify-between gap-x-5 md:flex md:w-[calc(60%-10px)]">
           <div>
             <AnimatedWrapper
               animation={fadeInAnimation({ y: 30 })}
@@ -57,9 +57,9 @@ export default async function AgentContract() {
               href={agentUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="block mb-3 lg:mb-4 mx-auto md:mx-0"
+              className="mx-auto mb-3 block md:mx-0 lg:mb-4"
             >
-              <MainButton className="w-full max-w-[550px] h-14 mx-auto md:mx-0 text-14med">
+              <MainButton className="mx-auto h-14 w-full max-w-[550px] text-14med md:mx-0">
                 Завантажити договір агента
               </MainButton>
             </a>
@@ -67,11 +67,11 @@ export default async function AgentContract() {
               href={touristUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="block mb-3 lg:mb-4"
+              className="mb-3 block lg:mb-4"
             >
               <MainButton
                 variant="ghost red"
-                className="w-full max-w-[550px] h-14 mx-auto md:mx-0 text-14med"
+                className="mx-auto h-14 w-full max-w-[550px] text-14med md:mx-0"
               >
                 Завантажити договір з туристом
               </MainButton>
@@ -84,7 +84,7 @@ export default async function AgentContract() {
             >
               <MainButton
                 variant="ghost red"
-                className="w-full max-w-[550px] h-14 mx-auto md:mx-0 text-14med"
+                className="mx-auto h-14 w-full max-w-[550px] text-14med md:mx-0"
               >
                 Доєднатися до телеграм каналу
               </MainButton>

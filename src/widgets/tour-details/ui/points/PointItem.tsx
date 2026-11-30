@@ -11,15 +11,12 @@ export default function PointItem({ point, idx }: PointItemProps) {
   const isEven = idx % 2 === 0;
 
   return (
-    <AnimatedListItem className={`relative flex flex-col items-center w-fit`}>
+    <AnimatedListItem className={`relative flex w-fit flex-col items-center`}>
       {/* Текст над або під кружечком */}
       <div
-        className={`
-          xl:absolute mb-[14px]
-          ${isEven ? "xl:bottom-full  xl:mb-[14px]" : "xl:top-full xl:mt-[14px]"}
-        `}
+        className={`mb-[14px] xl:absolute ${isEven ? "xl:bottom-full xl:mb-[14px]" : "xl:top-full xl:mt-[14px]"} `}
       >
-        <p className="py-2 px-8 xl:px-5 rounded-full border border-black bg-white text-18reg xl:text-12reg whitespace-nowrap">
+        <p className="rounded-full border border-black bg-white px-8 py-2 text-18reg whitespace-nowrap xl:px-5 xl:text-12reg">
           {point}
         </p>
       </div>
@@ -27,7 +24,7 @@ export default function PointItem({ point, idx }: PointItemProps) {
       {/* Кружечок на лінії */}
       <AnimatedWrapper
         animation={fadeInAnimation({ scale: 0.9 })}
-        className="size-4 rounded-full bg-main z-10"
+        className="z-10 size-4 rounded-full bg-main"
       />
     </AnimatedListItem>
   );

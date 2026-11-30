@@ -10,7 +10,7 @@ export default function AnimatedArrowDesk() {
       viewBox="0 0 321 201"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="hidden xl:block absolute bottom-[-116px] right-[calc(50%-613px)]"
+      className="absolute right-[calc(50%-613px)] bottom-[-116px] hidden xl:block"
     >
       {/* Основна крива */}
       <motion.path

@@ -15,7 +15,7 @@ export default function NotIncludedList({ notIncludedInCost, fullWidth }: NotInc
       <AnimatedWrapper
         as="h2"
         animation={fadeInAnimation({ y: 30 })}
-        className="mb-7 xl:mb-8 text-24med xl:text-32med"
+        className="mb-7 text-24med xl:mb-8 xl:text-32med"
       >
         У вартість туру <span className="text-main">НЕ</span> включено
       </AnimatedWrapper>

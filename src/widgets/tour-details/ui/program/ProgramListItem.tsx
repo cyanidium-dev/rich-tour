@@ -15,8 +15,8 @@ export default function ProgramListItem({
 
   return (
     <AnimatedWrapper as="li" animation={fadeInAnimation({ y: 30 })}>
-      <div className="h-[61px] py-2 px-4 md:px-[10px] mb-7 rounded-full bg-main">
-        <p className="flex justify-center items-center w-full md:w-fit h-full px-9 rounded-full bg-white text-20semi">
+      <div className="mb-7 h-[61px] rounded-full bg-main px-4 py-2 md:px-[10px]">
+        <p className="flex h-full w-full items-center justify-center rounded-full bg-white px-9 text-20semi md:w-fit">
           {title}
           {/*{idx + 1}&nbsp;день*/}
         </p>

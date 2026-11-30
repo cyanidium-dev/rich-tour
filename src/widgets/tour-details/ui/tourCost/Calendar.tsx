@@ -118,12 +118,12 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
   } satisfies Partial<ClassNames>;
 
   return (
-    <div className="w-full min-w-0 mx-auto flex flex-col gap-y-7">
+    <div className="mx-auto flex w-full min-w-0 flex-col gap-y-7">
       <AnimatedWrapper
         animation={fadeInAnimation({ y: 30, delay: 0.4 })}
         className="rounded-[28px] border border-black"
       >
-        <p className="pl-4 pr-3 pt-4 pb-3 text-16semi text-center border-b border-lightGrey">
+        <p className="border-b border-lightGrey pt-4 pr-3 pb-3 pl-4 text-center text-16semi">
           Дати виїздів та ціни
         </p>
         <DepartureTooltipProvider resetKey={tooltipMonth} currency={currency} convert={convert}>
@@ -165,7 +165,7 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
               startMonth={initialMonth}
               endMonth={maxDate}
               components={{ DayButton: CalendarDayButton }}
-              className={`pl-3 pr-3 ${isLogin ? "rdp-full" : ""}`}
+              className={`pr-3 pl-3 ${isLogin ? "rdp-full" : ""}`}
               classNames={{
                 ...(isLogin ? calendarClassNamesLoggedIn : calendarClassNamesGuest),
                 months: isLogin ? "w-full max-w-none" : defaultClassNames.months,
@@ -176,7 +176,7 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
         <Legend />
       </AnimatedWrapper>
       {isLogin && tour.agencyCommission && (
-        <p className="font-semibold text-center">*Друга вказана ціна це комісія для агента</p>
+        <p className="text-center font-semibold">*Друга вказана ціна це комісія для агента</p>
       )}
       {!preview && (
         <BookingWithButton

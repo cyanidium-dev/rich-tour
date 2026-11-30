@@ -24,7 +24,7 @@ export default async function Faq() {
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-10 text-36med xl:text-48med text-center"
+          className="mb-10 text-center text-36med xl:text-48med"
         >
           Часто задавані питання
         </AnimatedWrapper>

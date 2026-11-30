@@ -20,13 +20,11 @@ export default function NotificationModal({
     <div
       className={`${
         isPopUpShown
-          ? " -translate-y-[calc(50dvh-50%)] opacity-100 scale-100"
-          : "pointer-events-none opacity-0 scale-90"
-      } fixed left-1/2 bottom-0 transform -translate-x-1/2 transition duration-[600ms] ease-out z-[60] w-[303px] md:w-[740px] max-h-[calc(100dvh-90px)] 
-      xl:max-h-[calc(100dvh-188px)] overflow-y-auto bg-white rounded-[16px] scrollbar scrollbar-w-[3px] scrollbar-thumb-rounded-full 
-      scrollbar-track-rounded-full scrollbar-thumb-transparent scrollbar-track-main popup-scroll ${className}`}
+          ? "-translate-y-[calc(50dvh-50%)] scale-100 opacity-100"
+          : "pointer-events-none scale-90 opacity-0"
+      } popup-scroll fixed bottom-0 left-1/2 z-[60] scrollbar max-h-[calc(100dvh-90px)] w-[303px] -translate-x-1/2 transform scrollbar-thumb-transparent scrollbar-track-main overflow-y-auto rounded-[16px] bg-white transition duration-[600ms] ease-out scrollbar-thumb-rounded-full scrollbar-track-rounded-full scrollbar-w-[3px] md:w-[740px] xl:max-h-[calc(100dvh-188px)] ${className}`}
     >
-      <div className="absolute z-[70] top-[18px] xl:top-[22px] right-[18px] xl:right-[22px]">
+      <div className="absolute top-[18px] right-[18px] z-[70] xl:top-[22px] xl:right-[22px]">
         <IconButton handleClick={() => setIsPopUpShown(false)} className="size-6 xl:size-8">
           {<IconCross className="size-full" />}
         </IconButton>

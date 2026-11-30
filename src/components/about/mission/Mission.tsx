@@ -29,11 +29,11 @@ export default function Mission() {
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ x: 30 })}
-          className="max-w-[301px] xl:max-w-[353px] mx-auto mb-[60px] xl:mb-16 text-16reg xl:text-18reg text-center"
+          className="mx-auto mb-[60px] max-w-[301px] text-center text-16reg xl:mb-16 xl:max-w-[353px] xl:text-18reg"
         >
           {description}
         </AnimatedWrapper>
-        <div className="flex flex-col md:flex-row gap-x-5 gap-y-12">
+        <div className="flex flex-col gap-x-5 gap-y-12 md:flex-row">
           <div className="md:w-[45%] xl:w-[40.6%]">
             <AnimatedWrapper
               as="p"
@@ -44,7 +44,7 @@ export default function Mission() {
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
-              className="relative w-full h-[184px] rounded-[12px] overflow-hidden"
+              className="relative h-[184px] w-full overflow-hidden rounded-[12px]"
             >
               <Image
                 src={partOne?.image?.url}
@@ -55,7 +55,7 @@ export default function Mission() {
               />
             </AnimatedWrapper>
           </div>
-          <div className="flex flex-col md:flex-col-reverse gap-y-8 md:w-[53.2%] xl:w-[57.6%]">
+          <div className="flex flex-col gap-y-8 md:w-[53.2%] md:flex-col-reverse xl:w-[57.6%]">
             <AnimatedWrapper
               as="p"
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
@@ -65,7 +65,7 @@ export default function Mission() {
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
-              className="relative w-full h-[222px] rounded-[12px] overflow-hidden"
+              className="relative h-[222px] w-full overflow-hidden rounded-[12px]"
             >
               <Image
                 src={partTwo?.image?.url}

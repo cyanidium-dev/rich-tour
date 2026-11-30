@@ -16,7 +16,7 @@ export default function HotelContent({ value }: { value: TourHotel["fullDescript
         },
         list: {
           bullet: ({ children }) => (
-            <ul className="mt-4 space-y-2 list-disc list-inside text-base font-normal">
+            <ul className="mt-4 list-inside list-disc space-y-2 text-base font-normal">
               {children}
             </ul>
           ),

@@ -10,7 +10,7 @@ export default function AnimatedSVG() {
       height="105"
       viewBox="0 0 118 105"
       fill="none"
-      className="absolute top-[118px] md:top-[85px] xl:top-10 right-[calc(50%-153px)] xl:right-[calc(50%-469px)] w-[118px] xl:w-[172px] h-auto"
+      className="absolute top-[118px] right-[calc(50%-153px)] h-auto w-[118px] md:top-[85px] xl:top-10 xl:right-[calc(50%-469px)] xl:w-[172px]"
     >
       {/* Основна лінія стріли */}
       <motion.path

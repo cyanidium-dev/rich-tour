@@ -10,7 +10,7 @@ export default function AnimatedArrowTwoMob() {
       height="227"
       viewBox="0 0 162 227"
       fill="none"
-      className="absolute z-20 bottom-[98px] right-[-50px] w-[162px] h-[227px]"
+      className="absolute right-[-50px] bottom-[98px] z-20 h-[227px] w-[162px]"
     >
       {/* Основна крива */}
       <motion.path

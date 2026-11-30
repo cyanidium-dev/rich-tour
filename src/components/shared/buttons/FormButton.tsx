@@ -23,10 +23,9 @@ export default function FormButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`relative flex justify-center items-center px-4 py-[13px] rounded-[6px] text-12semi text-white disabled:opacity-50 enabled:xl:hover:brightness-[115%] 
-        enabled:focus-visible:brightness-[115%] transition duration-300 ease-in-out ${
-          variant === "red" ? "bg-main" : "bg-black"
-        } ${className}`}
+      className={`relative flex items-center justify-center rounded-[6px] px-4 py-[13px] text-12semi text-white transition duration-300 ease-in-out enabled:focus-visible:brightness-[115%] disabled:opacity-50 enabled:xl:hover:brightness-[115%] ${
+        variant === "red" ? "bg-main" : "bg-black"
+      } ${className}`}
     >
       {children}
       {isLoading ? <IconLoader /> : ""}

@@ -16,8 +16,8 @@ export default function ReviewsSwiperMob({ items }: { items: Review[] }) {
   // }
 
   return (
-    <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })} className="lg:hidden mt-9">
-      <Suspense fallback={<Loader className="w-full h-[275px]" />}>
+    <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })} className="mt-9 lg:hidden">
+      <Suspense fallback={<Loader className="h-[275px] w-full" />}>
         <Swiper
           slidesPerView={"auto"}
           centeredSlides={true}

@@ -15,7 +15,7 @@ export default function SignUpFormWithNotifications() {
     <>
       <AnimatedWrapper
         animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-        className="max-w-[489px] md:max-w-[569px] mx-auto"
+        className="mx-auto max-w-[489px] md:max-w-[569px]"
       >
         <SignUpForm
           setIsError={setIsError}
