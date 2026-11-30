@@ -201,7 +201,6 @@ npm run build
 npm run check:client-secrets
 npm audit --omit=dev
 npm outdated
-npm run test:calendar
 npm run users:crypto:test
 npm run users:audit
 ```
