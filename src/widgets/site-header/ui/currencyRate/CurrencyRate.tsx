@@ -3,7 +3,7 @@
 import { Dropdown, Label } from "@heroui/react";
 import Image from "next/image";
 
-import { useCurrency } from "@/context/CurrencyContext";
+import { useCurrency } from "@/entities/currency";
 
 export default function CurrencyToggle() {
   const { selected, setSelected, rate, usdRate } = useCurrency();

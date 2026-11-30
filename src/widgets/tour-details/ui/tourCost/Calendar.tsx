@@ -20,8 +20,8 @@ import Legend from "./Legend";
 
 import "react-day-picker/style.css";
 
+import { useCurrency } from "@/entities/currency";
 import type { Tour } from "@/entities/tour/index";
-import { useCurrency } from "@/context/CurrencyContext";
 
 import { isBookableDay } from "./calendarDates";
 import { DepartureTooltipProvider } from "./DepartureTooltip";

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 import { SANITY_CACHE_TAGS, sanityClient } from "@/shared/api/server";
 import { formatErrorDetails } from "@/shared/lib";
-import { CURRENCY_REFRESH_MS, resolveCurrencyRate } from "@/lib/currency/rate";
+import { CURRENCY_REFRESH_MS, resolveCurrencyRate } from "@/entities/currency";
 import { currencySettingsQuery } from "@/lib/sanity/queries";
 
 type CurrencyDocuments = {

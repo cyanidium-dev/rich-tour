@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { CURRENCY_REFRESH_MS, isValidRate } from "@/lib/currency/rate";
+import { CURRENCY_REFRESH_MS, isValidRate } from "./rate";
 
 type Currency = "EUR" | "USD";
 

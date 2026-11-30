@@ -18,7 +18,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/tours/u-ritmi-greckogo-lita-olimpiiska-riv-yera",
   useSearchParams: () => navigation.params,
 }));
-vi.mock("@/context/CurrencyContext", () => ({
+vi.mock("@/entities/currency/model/CurrencyContext", () => ({
   useCurrency: () => ({ selected: "EUR", convert: (amount: number) => amount }),
 }));
 vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({

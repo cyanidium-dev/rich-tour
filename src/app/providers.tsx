@@ -5,7 +5,7 @@ import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 
 import { SplashGate } from "@/shared/ui";
-import { CurrencyProvider } from "@/context/CurrencyContext";
+import { CurrencyProvider } from "@/entities/currency";
 
 interface ProvidersProps {
   children: ReactNode;

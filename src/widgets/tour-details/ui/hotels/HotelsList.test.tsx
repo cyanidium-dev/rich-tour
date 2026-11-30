@@ -14,7 +14,7 @@ const scrollIntoView = vi.fn();
 vi.mock("next/image", () => ({
   default: ({ alt }: { alt: string }) => <span role="img" aria-label={alt} />,
 }));
-vi.mock("@/context/CurrencyContext", () => ({
+vi.mock("@/entities/currency/model/CurrencyContext", () => ({
   useCurrency: () => ({
     selected: currency.selected,
     convert: (price: number) => (currency.selected === "EUR" ? price : price * 1.2),
