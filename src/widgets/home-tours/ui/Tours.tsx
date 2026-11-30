@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
 import { Container } from "@/shared/ui/index";
 import { tourImageUrl } from "@/entities/tour";
 import { mainTourCategoriesQuery } from "@/entities/tour/server";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
 
 import type { HomeTourCategory } from "../model/types";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";

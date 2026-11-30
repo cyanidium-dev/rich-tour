@@ -1,6 +1,4 @@
-import { Container } from "@/shared/ui";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
 import ForgotPasswordFormWithNotifications from "./ForgotPasswordFormWithNotifications";
 

@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
-import type { ValuesAgentInfoFormType } from "@/components/shared/forms/AgentInfoForm";
-import AgentInfoForm from "@/components/shared/forms/AgentInfoForm";
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
+import { AnimatedWrapper, Backdrop, NotificationPopUp } from "@/shared/ui";
+import type { ValuesAgentInfoFormType } from "@/features/profile-edit";
+import { AgentInfoForm } from "@/features/profile-edit";
 
 interface Props {
   initialData: ValuesAgentInfoFormType;

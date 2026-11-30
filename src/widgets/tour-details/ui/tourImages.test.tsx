@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
+import type * as SharedUiModule from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
 
 import Benefits from "./benefits/Benefits";
@@ -15,7 +15,7 @@ vi.mock("next/image", () => ({
     return <img src={src} alt={alt} />;
   },
 }));
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({
     as: Element = "div",
     children,
@@ -24,7 +24,8 @@ vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
     <Element className={className}>{children}</Element>
   ),
 }));
-vi.mock("@/shared/ui/index", () => ({
+vi.mock("@/shared/ui/index", async (importOriginal) => ({
+  ...(await importOriginal<typeof SharedUiModule>()),
   Container: ({ children, className }: React.PropsWithChildren<{ className?: string }>) => (
     <div className={className}>{children}</div>
   ),

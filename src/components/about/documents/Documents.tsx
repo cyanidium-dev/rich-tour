@@ -1,7 +1,5 @@
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
-import { Container, MainButton } from "@/shared/ui";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { allDocQuery } from "@/lib/sanity/queries";
 
 import DocumentsSwiper from "./DocumentsSwiper";

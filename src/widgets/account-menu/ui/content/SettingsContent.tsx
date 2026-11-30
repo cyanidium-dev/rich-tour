@@ -1,10 +1,9 @@
 import Image from "next/image";
 
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container } from "@/shared/ui/index";
 import type { AgentProfile } from "@/entities/user";
 import AgentInfoSection from "@/widgets/account-menu/ui/content/AgentInfoSection";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 export default function SettingsContent({ user }: { user: AgentProfile }) {
   return (

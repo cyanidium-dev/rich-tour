@@ -9,8 +9,7 @@ import {
   type UseFieldArrayRemove,
 } from "react-hook-form";
 
-import IconButton from "@/components/shared/buttons/IconButton";
-import TrashIcon from "@/components/shared/icons/TrashIcon";
+import { IconButton, TrashIcon } from "@/shared/ui";
 
 import { insuranceCodeNotice, needsInsuranceCode } from "../model/insurance";
 import { type BookingValues } from "../model/schemas";

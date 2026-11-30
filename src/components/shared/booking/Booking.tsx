@@ -3,11 +3,10 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 
+import { Backdrop, NotificationPopUp } from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
 import { BookingForm } from "@/features/booking";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
 import BookingFormModal from "@/components/shared/modals/BookingFormModal";
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 
 interface BookingProps {
   tour: Tour;

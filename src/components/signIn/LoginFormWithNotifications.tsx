@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-
-import Backdrop from "../shared/backdrop/Backdrop";
-import LoginForm from "../shared/forms/LoginForm";
-import NotificationPopUp from "../shared/pop-ups/NotificationPopUp";
+import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
+import { LoginForm } from "@/features/auth";
 
 export default function LoginFormWithNotifications() {
   const [isError, setIsError] = useState(false);

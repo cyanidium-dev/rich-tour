@@ -2,12 +2,10 @@
 
 import { useMemo, useState } from "react";
 
+import { Backdrop, Loader, Pagination } from "@/shared/ui";
 import { sortOrdersByIdDesc, type OrderTableRow } from "@/entities/order";
 import { filterOrders, OrdersFilters, type OrdersFiltersState } from "@/features/order-filters";
 import DetailsModal from "@/widgets/orders-workspace/ui/DetailsModal";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
-import Loader from "@/components/shared/loader/Loader";
-import Pagination from "@/components/shared/pagination/Pagination";
 import useOrdersPerPage from "@/hooks/useOrdersPerPage";
 
 import { useOrders } from "../api/useOrders";

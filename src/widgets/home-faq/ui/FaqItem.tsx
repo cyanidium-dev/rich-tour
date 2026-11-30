@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 
-import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
-import ArrowInCircleIcon from "@/components/shared/icons/ArrowInCircleIcon";
+import { AnimatedListItem, ArrowInCircleIcon } from "@/shared/ui";
 
 interface FaqItemProps {
   faqItem: {

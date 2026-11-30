@@ -2,14 +2,11 @@
 
 import { useState } from "react";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
 import type { ValuesCallBackFormType } from "@/schemas/callBackFormValidation";
 import { reviewValidation } from "@/schemas/reviewValidation";
 
-import Backdrop from "../shared/backdrop/Backdrop";
 import CallBackForm from "../shared/forms/CallBackForm";
-import NotificationPopUp from "../shared/pop-ups/NotificationPopUp";
 import styles from "./ReviewForm.module.css";
 
 interface ReviewFormProps {

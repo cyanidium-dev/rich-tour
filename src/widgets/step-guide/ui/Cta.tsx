@@ -1,7 +1,6 @@
+import { STEP_URL } from "@/shared/config";
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { MainButton } from "@/shared/ui/index";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import { STEP_URL } from "@/constants/constants";
 
 export default function Cta() {
   return (

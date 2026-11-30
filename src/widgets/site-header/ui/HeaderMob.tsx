@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { Container, MainButton } from "@/shared/ui";
+import { Container, LogoLink, MainButton } from "@/shared/ui";
 import BurgerMenu from "@/widgets/site-header/ui/BurgerMenu";
 import BurgerMenuButton from "@/widgets/site-header/ui/BurgerMenuButton";
 import CurrencyRate from "@/widgets/site-header/ui/currencyRate/CurrencyRate";
-import LogoLink from "@/components/shared/logoLink/LogoLink";
 
 interface HeaderMobProps {
   isAuthenticated: boolean;

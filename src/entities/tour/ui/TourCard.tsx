@@ -2,9 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getDayWord } from "@/shared/lib";
-import { SecondaryButton } from "@/shared/ui";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, fadeInAnimation, SecondaryButton } from "@/shared/ui";
 
 import { tourImageUrl } from "../model/tourImageUrl";
 import type { TourShortInfo } from "../model/types";

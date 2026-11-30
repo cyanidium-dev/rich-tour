@@ -1,6 +1,6 @@
 import type { RefinementCtx } from "zod";
 
-import { isValidBirthDate } from "@/regex/regex";
+import { isValidBirthDate } from "@/shared/lib";
 
 export const insuranceCodeNotice =
   "для оформлення страхового полісу просимо вказати ідентифікаційний код як мінімум одного із повнолітніх туристів";

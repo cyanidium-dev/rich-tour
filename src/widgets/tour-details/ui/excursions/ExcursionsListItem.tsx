@@ -1,6 +1,4 @@
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import BlockContent from "@/components/shared/BlockContent/BlockContent";
+import { AnimatedWrapper, BlockContent, fadeInAnimation } from "@/shared/ui";
 
 import type { ProgramListItemProps } from "../../model/program-types";
 

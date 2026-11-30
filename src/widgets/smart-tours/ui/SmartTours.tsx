@@ -1,8 +1,7 @@
 import Image from "next/image";
 
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { getSmartTours } from "@/entities/tour/server";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 import AnimatedArrow from "./AnimatedArrow";
 import SmartToursSwiper from "./SmartToursSwiper";

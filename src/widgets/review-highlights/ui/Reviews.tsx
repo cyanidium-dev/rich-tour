@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { Container, MainButton } from "@/shared/ui";
+import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
 import ReviewsListDesk from "@/widgets/review-highlights/ui/ReviewsListDesk";
 import ReviewsSwiperMob from "@/widgets/review-highlights/ui/ReviewsSwiperMob";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 export default async function Reviews() {
   const reviews = await getReviews(true);

@@ -3,7 +3,7 @@
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-import { listItemVariants } from "@/components/shared/animation/animationVariants";
+import { listItemVariants } from "@/shared/ui";
 
 interface BenefitItemProps {
   benefit: { value: string; description: string };

@@ -1,7 +1,6 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 
-import IconButton from "../buttons/IconButton";
-import CrossInCircleIcon from "../icons/CrossInCircleIcon";
+import { CrossInCircleIcon, IconButton } from "@/shared/ui";
 
 interface ModalProps {
   isPopUpShown: boolean;

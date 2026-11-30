@@ -6,7 +6,7 @@ import {
   isValidPassportExpirationDate,
   latinNameRegex,
   phoneRegex,
-} from "@/regex/regex";
+} from "@/shared/lib";
 
 import { insuranceCodeFormatError, validateInsuranceTravelers } from "./insurance";
 

@@ -1,7 +1,5 @@
-import { Container } from "@/shared/ui";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 import AnimatedArrow from "./AnimatedArrow";
 import ReviewForm from "./ReviewForm";

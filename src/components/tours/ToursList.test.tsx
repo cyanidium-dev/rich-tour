@@ -7,7 +7,7 @@ import type { TourShortInfo } from "@/entities/tour";
 
 import ToursList from "./ToursList";
 
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: ReactNode }) => <li>{children}</li>,
 }));
 

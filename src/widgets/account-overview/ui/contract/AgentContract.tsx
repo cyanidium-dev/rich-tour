@@ -1,7 +1,6 @@
 import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container, MainButton } from "@/shared/ui/index";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { siteSettingsQuery } from "@/lib/sanity/queries";
 
 type SiteSettings = {

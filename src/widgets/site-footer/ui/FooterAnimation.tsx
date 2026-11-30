@@ -2,8 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
 export default function FooterAnimation({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

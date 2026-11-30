@@ -1,4 +1,4 @@
-import SearchIcon from "@/components/shared/icons/SearchIcon";
+import { SearchIcon } from "@/shared/ui";
 
 interface SearchInputProps {
   value: string;

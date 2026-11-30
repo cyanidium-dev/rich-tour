@@ -7,10 +7,8 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
 import { TourCard, type TourShortInfo } from "@/entities/tour/index";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import Loader from "@/components/shared/loader/Loader";
 
 export default function SmartToursSwiper({
   toursList,

@@ -11,10 +11,10 @@ import type * as OrderFiltersModule from "@/features/order-filters";
 import OrdersContent from "./OrdersContent";
 
 vi.mock("axios", () => ({ default: { get: vi.fn(), isAxiosError: vi.fn(() => false) } }));
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
-vi.mock("@/components/shared/loader/Loader", () => ({ default: () => <p>Loading</p> }));
+vi.mock("@/shared/ui/loader/Loader", () => ({ default: () => <p>Loading</p> }));
 vi.mock("@/features/order-filters", async (importOriginal) => ({
   ...(await importOriginal<typeof OrderFiltersModule>()),
   OrdersFilters: ({
@@ -31,8 +31,8 @@ vi.mock("@/features/order-filters", async (importOriginal) => ({
     />
   ),
 }));
-vi.mock("@/components/shared/backdrop/Backdrop", () => ({ default: () => null }));
-vi.mock("@/components/shared/pagination/Pagination", () => ({
+vi.mock("@/shared/ui/backdrop/Backdrop", () => ({ default: () => null }));
+vi.mock("@/shared/ui/pagination/Pagination", () => ({
   default: ({
     items,
     renderItems,

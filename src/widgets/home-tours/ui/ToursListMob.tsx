@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 import { tourImageUrl } from "@/entities/tour";
-import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { listVariants } from "@/components/shared/animation/animationVariants";
 
 import type { HomeTourCategory } from "../model/types";
 

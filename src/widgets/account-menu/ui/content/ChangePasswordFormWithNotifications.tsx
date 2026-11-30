@@ -2,11 +2,8 @@
 
 import { useState } from "react";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
-import ChangePasswordForm from "@/components/shared/forms/ChangePassword";
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
+import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
+import { ChangePassword as ChangePasswordForm } from "@/features/auth";
 
 interface CallBackProps {
   className?: string;

@@ -1,8 +1,5 @@
-import { Container } from "@/shared/ui";
+import { AnimatedWrapper, ArrowHeadIcon, Container, fadeInAnimation } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import ArrowHeadIcon from "@/components/shared/icons/ArrowHeadIcon";
 
 import SearchForm from "../shared/search/SearchForm";
 import type { SearchOption } from "../shared/search/SearchForm";

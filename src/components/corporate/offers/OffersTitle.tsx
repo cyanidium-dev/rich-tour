@@ -1,6 +1,4 @@
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import ArrowHeadIcon from "@/components/shared/icons/ArrowHeadIcon";
+import { AnimatedWrapper, ArrowHeadIcon, fadeInAnimation } from "@/shared/ui";
 
 export default function OffersTitle() {
   return (

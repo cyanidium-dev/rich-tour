@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 
-import Backdrop from "@/components/shared/backdrop/Backdrop";
+import { Backdrop, NotificationPopUp } from "@/shared/ui";
 import CallBackForm from "@/components/shared/forms/CallBackForm";
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 
 import styles from "./CallBack.module.css";
 

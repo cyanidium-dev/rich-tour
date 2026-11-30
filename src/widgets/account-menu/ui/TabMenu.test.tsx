@@ -15,7 +15,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: React.ReactNode }) => <ul>{children}</ul>,
 }));
 

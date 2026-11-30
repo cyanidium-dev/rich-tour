@@ -6,14 +6,14 @@ import { afterEach, expect, it, vi } from "vitest";
 import CallBackForm from "../shared/forms/CallBackForm";
 import ReviewForm from "./ReviewForm";
 
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
-vi.mock("../shared/pop-ups/NotificationPopUp", () => ({
+vi.mock("../../shared/ui/notification-popup/NotificationPopUp", () => ({
   default: ({ isPopUpShown, description }: { isPopUpShown: boolean; description: string }) =>
     isPopUpShown ? <p role="alert">{description}</p> : null,
 }));
-vi.mock("../shared/backdrop/Backdrop", () => ({ default: () => null }));
+vi.mock("../../shared/ui/backdrop/Backdrop", () => ({ default: () => null }));
 
 afterEach(() => {
   cleanup();

@@ -1,4 +1,4 @@
-import FormButton from "@/components/shared/buttons/FormButton";
+import FormButton from "@/shared/ui/form-fields/FormButton";
 
 interface SubmitButtonProps {
   isLoading: boolean;

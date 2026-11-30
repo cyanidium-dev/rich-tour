@@ -1,6 +1,4 @@
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import ArrowReverseHeadIcon from "@/components/shared/icons/ArrowReverseHeadIcon";
+import { AnimatedWrapper, ArrowReverseHeadIcon, fadeInAnimation } from "@/shared/ui";
 
 export default function ExcursionsTitle() {
   return (

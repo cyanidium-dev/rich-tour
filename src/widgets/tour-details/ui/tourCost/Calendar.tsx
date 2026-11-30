@@ -12,8 +12,7 @@ import {
 } from "react-day-picker";
 import { uk } from "react-day-picker/locale";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
 import BookingWithButton from "../../../../components/shared/booking/BookingWithButton";
 import DayButton from "./DayButton";

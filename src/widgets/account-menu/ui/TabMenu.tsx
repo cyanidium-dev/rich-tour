@@ -1,7 +1,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { clearRememberedCredentials } from "@/lib/auth/rememberedCredentials";
 
 import TabMenuItem from "./TabMenuItem";

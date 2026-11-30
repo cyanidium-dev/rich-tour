@@ -1,10 +1,7 @@
 import { Suspense } from "react";
 
+import { AnimatedListItem, AnimatedWrapper, listVariants, Loader } from "@/shared/ui";
 import { ReviewCard, type Review } from "@/entities/review";
-import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { listVariants } from "@/components/shared/animation/animationVariants";
-import Loader from "@/components/shared/loader/Loader";
 
 export default async function ReviewsListDesk({ items }: { items: Review[] }) {
   if (!items || !items.length) {

@@ -1,4 +1,4 @@
-import type { IconProps } from "@/shared/ui";
+import type { IconProps } from "../icon-types";
 
 export default function InstagramIcon({ className = "" }: IconProps) {
   return (

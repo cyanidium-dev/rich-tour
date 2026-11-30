@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { nameRegex, phoneRegex } from "@/regex/regex";
+import { nameRegex, phoneRegex } from "@/shared/lib";
 
 export const callBackValidation = () =>
   z.object({

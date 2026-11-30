@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { edrpouRegex, emailRegex, phoneRegex } from "@/regex/regex";
+import { edrpouRegex, emailRegex, phoneRegex } from "@/shared/lib";
 
 const required = "Дане поле обов'язкове до заповнення";
 const text = z.string().min(1, required);

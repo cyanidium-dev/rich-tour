@@ -1,4 +1,4 @@
-import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
+import { AnimatedListItem } from "@/shared/ui";
 
 interface ListItemProps {
   item: string;

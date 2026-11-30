@@ -4,7 +4,7 @@ import { I18nProvider } from "@react-aria/i18n";
 import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 
-import SplashGate from "@/components/shared/animation/SplashGate";
+import { SplashGate } from "@/shared/ui";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 
 interface ProvidersProps {

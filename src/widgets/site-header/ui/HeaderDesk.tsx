@@ -1,9 +1,8 @@
 import Link from "next/link";
 
-import { Container, MainButton } from "@/shared/ui";
+import { Container, LogoLink, MainButton } from "@/shared/ui";
 import CurrencyRate from "@/widgets/site-header/ui/currencyRate/CurrencyRate";
 import NavMenu from "@/widgets/site-header/ui/navMenu/NavMenu";
-import LogoLink from "@/components/shared/logoLink/LogoLink";
 
 interface HeaderDeskProps {
   isAuthenticated: boolean;

@@ -1,5 +1,5 @@
 import type { SiteContacts } from "@/shared/config";
-import { footerPhoneRegex } from "@/regex/regex";
+import { footerPhoneRegex } from "@/shared/lib";
 
 export default function Phones({ contacts }: { contacts: SiteContacts | null }) {
   const phoneNumbers = [contacts?.phone_1, contacts?.phone_2, contacts?.phone_3].filter(

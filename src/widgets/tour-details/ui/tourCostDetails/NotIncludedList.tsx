@@ -1,5 +1,4 @@
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
 
 import ListItem from "./ListItem";
 

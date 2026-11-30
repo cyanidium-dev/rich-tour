@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
 export default function NewHorizons() {
   return (

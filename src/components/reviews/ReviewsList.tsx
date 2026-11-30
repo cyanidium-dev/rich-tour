@@ -2,14 +2,9 @@
 
 import { Suspense } from "react";
 
+import { AnimatedListItem, AnimatedWrapper, listVariants, Loader, Pagination } from "@/shared/ui";
 import { ReviewCard, type Review } from "@/entities/review";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { listVariants } from "@/components/shared/animation/animationVariants";
-import Loader from "@/components/shared/loader/Loader";
 import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";
-
-import AnimatedListItem from "../shared/animation/AnimatedListItem";
-import Pagination from "../shared/pagination/Pagination";
 
 const SECTION_ID = "review-page-reviews";
 

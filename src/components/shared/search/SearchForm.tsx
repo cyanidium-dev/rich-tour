@@ -6,10 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import SearchIcon from "@/components/shared/icons/SearchIcon";
-import SelectIcon from "@/components/shared/icons/SelectIcon";
+import { AnimatedWrapper, fadeInAnimation, SearchIcon, SelectIcon } from "@/shared/ui";
 
 import { months, searchHref, type SearchValues } from "./searchModel";
 

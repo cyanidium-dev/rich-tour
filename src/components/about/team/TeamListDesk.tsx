@@ -1,6 +1,4 @@
-import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { listVariants } from "@/components/shared/animation/animationVariants";
+import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 
 import TeamCard from "./TeamCard";
 import type { TeamMember } from "./types";

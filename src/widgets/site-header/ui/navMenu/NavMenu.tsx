@@ -1,8 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
+import { AnimatedWrapper, listVariants } from "@/shared/ui";
 import NavMenuItem from "@/widgets/site-header/ui/navMenu/NavMenuItem";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { listVariants } from "@/components/shared/animation/animationVariants";
 
 interface NavMenuProps {
   setIsHeaderMenuOpened?: Dispatch<SetStateAction<boolean>>;

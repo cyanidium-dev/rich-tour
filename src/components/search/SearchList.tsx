@@ -2,12 +2,9 @@
 
 import { Suspense } from "react";
 
+import { AnimatedWrapper, fadeInAnimation, Loader, Pagination } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 import { TourCard } from "@/entities/tour";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import Loader from "@/components/shared/loader/Loader";
-import Pagination from "@/components/shared/pagination/Pagination";
 import { useToursItemsPerPage } from "@/hooks/useToursItemsPerPage";
 
 const SECTION_ID = "search-page-search-list";

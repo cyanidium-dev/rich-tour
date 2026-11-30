@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-
-import Backdrop from "../shared/backdrop/Backdrop";
-import ResetPasswordForm from "../shared/forms/ResetPasswordForm";
-import NotificationPopUp from "../shared/pop-ups/NotificationPopUp";
+import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
+import { ResetPasswordForm } from "@/features/auth";
 
 export default function ForgotPasswordFormWithNotifications() {
   const [isError, setIsError] = useState(false);

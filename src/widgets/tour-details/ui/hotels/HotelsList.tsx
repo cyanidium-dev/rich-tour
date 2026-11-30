@@ -3,9 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 
-import { Container } from "@/shared/ui";
+import { ArrowInCircleIcon, Container } from "@/shared/ui";
 import { hotelDescriptionVideos, type TourHotel } from "@/entities/tour";
-import ArrowInCircleIcon from "@/components/shared/icons/ArrowInCircleIcon";
 import { useCurrency } from "@/context/CurrencyContext";
 
 import HotelModal from "./HotelModal";

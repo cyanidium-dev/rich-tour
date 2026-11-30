@@ -20,7 +20,7 @@ vi.mock("axios", async (importOriginal) => {
   const actual = await importOriginal<typeof AxiosModule>();
   return { ...actual, default: { ...actual.default, post: vi.fn() } };
 });
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 // Native controls exercise RHF and the passenger array independently of HeroUI's layout runtime.

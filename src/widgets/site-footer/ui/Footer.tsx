@@ -1,11 +1,10 @@
 import { getSiteContacts } from "@/shared/api/server";
-import { Container } from "@/shared/ui";
+import { Container, LogoLink } from "@/shared/ui";
 import CallBack from "@/widgets/site-footer/ui/CallBack";
 import Contacts from "@/widgets/site-footer/ui/Contacts";
 import FooterAnimation from "@/widgets/site-footer/ui/FooterAnimation";
 import Map from "@/widgets/site-footer/ui/Map";
 import Schedule from "@/widgets/site-footer/ui/Schedule";
-import LogoLink from "@/components/shared/logoLink/LogoLink";
 
 import Socials from "./Socials";
 

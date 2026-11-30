@@ -21,7 +21,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/context/CurrencyContext", () => ({
   useCurrency: () => ({ selected: "EUR", convert: (amount: number) => amount }),
 }));
-vi.mock("@/components/shared/animation/AnimatedWrapper", () => ({
+vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock("@/components/shared/booking/BookingWithButton", () => ({

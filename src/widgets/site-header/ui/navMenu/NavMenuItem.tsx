@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import type { Dispatch, SetStateAction } from "react";
 
-import { listItemVariants } from "@/components/shared/animation/animationVariants";
+import { listItemVariants } from "@/shared/ui";
 
 interface NavMenuItemProps {
   menuItem: { title: string; link: string };

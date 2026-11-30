@@ -14,7 +14,7 @@ import { useFilter } from "@react-aria/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch, type FieldPath, type FieldPathValue } from "react-hook-form";
 
-import SelectIcon from "@/components/shared/icons/SelectIcon";
+import { SelectIcon } from "@/shared/ui";
 
 import { ordersFiltersSchema, type OrdersFiltersState } from "../model/ordersFiltersModel";
 import SearchInput from "./SearchInput";

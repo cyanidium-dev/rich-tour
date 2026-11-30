@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-const LottieSplashScreen = dynamic(() => import("./LottieSpalshScreen"), {
+const LottieSplashScreen = dynamic(() => import("./LottieSplashScreen"), {
   ssr: false,
 });
 

@@ -3,10 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import { Container } from "@/shared/ui";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 
 import type { TourCategory } from "./TabMenu";
 import TabMenu from "./TabMenu";
