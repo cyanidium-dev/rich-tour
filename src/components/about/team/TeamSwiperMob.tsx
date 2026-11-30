@@ -1,14 +1,18 @@
 "use client";
+
 import "swiper/css";
 import "swiper/css/navigation";
+
 import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { TeamMember } from "./types";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import TeamCard from "./TeamCard";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import Loader from "@/components/shared/loader/Loader";
+
+import TeamCard from "./TeamCard";
+import { TeamMember } from "./types";
 
 interface TeamSwiperMobProps {
   teamMembers: TeamMember[];

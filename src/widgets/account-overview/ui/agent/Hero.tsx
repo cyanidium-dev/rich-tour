@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { Container } from "@/shared/ui/index";
-
-import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
-import Backdrop from "@/components/shared/backdrop/Backdrop";
-
 import AnimatedScribbleArrow from "@/widgets/account-overview/ui/AnimatedScribbleArrow";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import Backdrop from "@/components/shared/backdrop/Backdrop";
+import NotificationPopUp from "@/components/shared/pop-ups/NotificationPopUp";
 
 export default function Hero({ existProperties }: { existProperties: string[] }) {
   const [isNotificationShown, setIsNotificationShown] = useState(Boolean(existProperties.length));

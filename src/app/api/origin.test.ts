@@ -1,5 +1,15 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { NextResponse } from "next/server";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { PATCH as agency } from "./agency/profile/route";
+import { PATCH as agent } from "./agent/profile/route";
+import { POST as password } from "./auth/change-password/route";
+import { POST as login } from "./auth/login/route";
+import { POST as logout } from "./auth/logout/route";
+import { POST as signup } from "./auth/sign-up/route";
+import { POST as booking } from "./booking/route";
+import { POST as review } from "./reviews/route";
+
 vi.mock("server-only", () => ({}));
 const handlers = vi.hoisted(() => ({
   login: vi.fn(),
@@ -20,14 +30,7 @@ vi.mock("@/features/profile-edit/server", () => ({
   handleAgencyProfile: handlers.agency,
 }));
 vi.mock("@/shared/api/server", () => ({ sanityClient: { withConfig: vi.fn() } }));
-import { POST as login } from "./auth/login/route";
-import { POST as logout } from "./auth/logout/route";
-import { POST as signup } from "./auth/sign-up/route";
-import { POST as password } from "./auth/change-password/route";
-import { POST as booking } from "./booking/route";
-import { POST as review } from "./reviews/route";
-import { PATCH as agent } from "./agent/profile/route";
-import { PATCH as agency } from "./agency/profile/route";
+
 const routes = [
   { name: "login", call: login, spy: handlers.login, method: "POST", path: "/api/auth/login" },
   { name: "logout", call: logout, spy: undefined, method: "POST", path: "/api/auth/logout" },

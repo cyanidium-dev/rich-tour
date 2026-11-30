@@ -1,5 +1,6 @@
-import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
+
 import ListItem from "./ListItem";
 
 interface NotIncludedListProps {

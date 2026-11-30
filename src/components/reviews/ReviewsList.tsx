@@ -1,13 +1,16 @@
 "use client";
+
 import { Suspense } from "react";
-import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";
+
+import { ReviewCard, type Review } from "@/entities/review";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 // import { reviewsList } from "../shared/reviews/mockedData";
 import { listVariants } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import Loader from "@/components/shared/loader/Loader";
-import { ReviewCard, type Review } from "@/entities/review";
-import Pagination from "../shared/pagination/Pagination";
+import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";
+
 import AnimatedListItem from "../shared/animation/AnimatedListItem";
+import Pagination from "../shared/pagination/Pagination";
 
 const SECTION_ID = "review-page-reviews";
 

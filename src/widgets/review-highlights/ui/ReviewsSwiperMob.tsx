@@ -1,14 +1,17 @@
 "use client";
+
 import "swiper/css";
 import "swiper/css/navigation";
+
 import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+
+import { ReviewCard, type Review } from "@/entities/review";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 // import { reviewsList } from "./mockedData";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import Loader from "@/components/shared/loader/Loader";
-import { ReviewCard, type Review } from "@/entities/review";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 
 export default function ReviewsSwiperMob({ items }: { items: Review[] }) {
   // if (!reviewsList || !reviewsList.length) {

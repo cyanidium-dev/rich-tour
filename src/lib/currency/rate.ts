@@ -1,3 +1,5 @@
+import { formatErrorDetails } from "@/shared/lib";
+
 export const CURRENCY_REFRESH_MS = 15 * 60 * 1000;
 
 export function isValidRate(value: unknown): value is number {
@@ -68,4 +70,3 @@ export function resolveEurRate(
 ): Promise<number> {
   return resolveCurrencyRate("EUR", markup, cachedSale, fetchBankRates, saveSale);
 }
-import { formatErrorDetails } from "@/shared/lib";

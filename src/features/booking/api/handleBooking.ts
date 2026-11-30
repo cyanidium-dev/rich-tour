@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
+
 import "server-only";
+
 import type { ZodIssue } from "zod";
-import { bookingRequestSchema } from "../model/requestSchema";
+
+import { formatErrorDetails } from "@/shared/lib";
 import { BookingRequest } from "@/contracts/booking";
 import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
 import { sendTravelersToCrm } from "@/lib/crm/sendTravelersToCrm";
 import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
+
+import { bookingRequestSchema } from "../model/requestSchema";
 import { resolveBookingDeparture } from "./resolveBookingDeparture";
-import { formatErrorDetails } from "@/shared/lib";
 
 // Preserve the original order: nested phone errors before contact errors,
 // then grouped the remaining traveler fields in this order.

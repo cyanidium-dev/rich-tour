@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { SignJWT, jwtVerify } from "jose";
+import { jwtVerify, SignJWT } from "jose";
 
 export type AuthUser = {
   sub: string;

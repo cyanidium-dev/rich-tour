@@ -1,7 +1,8 @@
 "use client";
 
+import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
+
 import { listItemVariants } from "@/components/shared/animation/animationVariants";
 
 interface BenefitItemProps {

@@ -1,9 +1,11 @@
 "use client";
-import type { AccountMenuProps } from "../model/types";
-import { useEffect } from "react";
+
 import { useRouter, useSearchParams } from "next/navigation";
-import TabMenu from "./TabMenu";
+import { useEffect } from "react";
+
+import type { AccountMenuProps } from "../model/types";
 import MenuContent from "./content/MenuContent";
+import TabMenu from "./TabMenu";
 
 export default function Menu(props: AccountMenuProps) {
   const variant = props.variant ?? "agent";

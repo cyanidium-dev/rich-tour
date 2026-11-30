@@ -1,5 +1,10 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
+import { sanityUsersClient } from "@/shared/api/users-server";
+
+import { decryptUserPayload } from "./crypto";
+import { createAgentUser, getAgentByEmail, updateAgencyUser, updateAgentUser } from "./repository";
+
 vi.mock("server-only", () => ({}));
 vi.mock("@/shared/api/users-server", () => ({
   sanityUsersClient: { create: vi.fn(), fetch: vi.fn(), patch: vi.fn() },
@@ -16,10 +21,6 @@ vi.mock("./crypto", () => ({
   getUserIdentityLookup: vi.fn(() => "lookup"),
   normalizeUserIdentity: (value: string) => value.trim().toLowerCase(),
 }));
-
-import { sanityUsersClient } from "@/shared/api/users-server";
-import { decryptUserPayload } from "./crypto";
-import { createAgentUser, getAgentByEmail, updateAgencyUser, updateAgentUser } from "./repository";
 
 const agentPayload = {
   email: "Agent@Example.COM",

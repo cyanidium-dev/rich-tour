@@ -1,13 +1,13 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { encodeSignatureHeader } from "@sanity/webhook";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest } from "next/server";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { getInvalidationForType } from "./invalidation";
+import { POST } from "./route";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }));
-
-import { revalidatePath, revalidateTag } from "next/cache";
-import { getInvalidationForType } from "./invalidation";
-import { POST } from "./route";
 
 const secret = "test-secret-with-at-least-32-characters";
 const endpoint = "https://example.com/api/webhooks/sanity/revalidate";

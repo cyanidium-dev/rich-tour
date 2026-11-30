@@ -1,11 +1,13 @@
 import Image from "next/image";
-import { Tour } from "@/entities/tour/index";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+
 import { Container } from "@/shared/ui/index";
-import BenefitsList from "./BenefitsList";
-import AnimatedArrowMob from "./AnimatedArrowMob";
+import { Tour } from "@/entities/tour/index";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
+import AnimatedArrowMob from "./AnimatedArrowMob";
+import BenefitsList from "./BenefitsList";
 
 interface BenefitsProps {
   tour: Tour;

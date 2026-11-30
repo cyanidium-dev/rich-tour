@@ -1,7 +1,8 @@
 "use client";
-import { useMemo } from "react";
+
 import { motion, Variants } from "framer-motion";
-import { ElementType, PropsWithChildren } from "react";
+import { ElementType, PropsWithChildren, useMemo } from "react";
+
 import { fadeInAnimation } from "./animationVariants";
 
 interface AnimatedWrapperProps extends PropsWithChildren {

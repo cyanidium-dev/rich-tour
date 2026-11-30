@@ -1,11 +1,12 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { NextRequest } from "next/server";
 import { SignJWT } from "jose";
+import { NextRequest } from "next/server";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-vi.mock("server-only", () => ({}));
+import { createTourPreviewSession, verifyTourPreviewSession } from "@/lib/tour-preview/session";
 
 import { POST } from "./route";
-import { createTourPreviewSession, verifyTourPreviewSession } from "@/lib/tour-preview/session";
+
+vi.mock("server-only", () => ({}));
 
 const secret = "preview-session-secret-with-at-least-32-characters";
 

@@ -1,6 +1,6 @@
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import ArrowHeadIcon from "@/components/shared/icons/ArrowHeadIcon";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 
 export default function ProgramTitle() {
   return (

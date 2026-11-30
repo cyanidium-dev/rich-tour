@@ -1,6 +1,7 @@
 import { useId, type Dispatch, type SetStateAction } from "react";
-import type { OrderTableRow } from "@/entities/order";
+
 import { CloseModalIcon } from "@/shared/ui";
+import type { OrderTableRow } from "@/entities/order";
 
 type DetailsItem = NonNullable<OrderTableRow["details"]>[number];
 

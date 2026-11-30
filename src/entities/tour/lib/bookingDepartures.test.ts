@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { getBookingDepartureOptions, isBookableDeparture } from "./bookingDepartures";
 
 const now = new Date("2026-11-15T12:00:00Z");

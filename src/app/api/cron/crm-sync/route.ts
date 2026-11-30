@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
 
 import { AgentSyncResult, findAgentsReadyForSync, syncAgentToCrm } from "@/lib/crm/agentSync";
 

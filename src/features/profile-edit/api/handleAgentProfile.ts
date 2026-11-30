@@ -1,9 +1,11 @@
 import "server-only";
+
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
 import { getAuthUser } from "@/lib/sanity/users/getAuthUser";
 import { identityExists, updateAgentUser } from "@/lib/sanity/users/repository";
+
 import { agentProfileRequestSchema } from "../model/schemas";
 
 export async function handleAgentProfile(req: Request) {

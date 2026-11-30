@@ -1,13 +1,13 @@
 import { connection } from "next/server";
 
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import { Container } from "@/shared/ui";
+import { getReviews } from "@/entities/review/server";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
+import AnimatedArrow from "./AnimatedArrow";
 import ReviewForm from "./ReviewForm";
 import ReviewsList from "./ReviewsList";
-import AnimatedArrow from "./AnimatedArrow";
-
-import { getReviews } from "@/entities/review/server";
 
 export default async function Reviews() {
   await connection();

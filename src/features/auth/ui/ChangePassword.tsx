@@ -1,12 +1,14 @@
 "use client";
-import { FormProvider, useForm } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Dispatch, SetStateAction, useState } from "react";
-import { changePasswordSchema } from "../model/schemas";
-import { CustomizedInput } from "@/shared/ui";
-import { SubmitButton } from "@/shared/ui";
 import axios from "axios";
+import { Dispatch, SetStateAction, useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { CustomizedInput, SubmitButton } from "@/shared/ui";
+
+import { changePasswordSchema } from "../model/schemas";
 
 export type ValuesChangePasswordFormType = z.input<typeof changePasswordSchema>;
 

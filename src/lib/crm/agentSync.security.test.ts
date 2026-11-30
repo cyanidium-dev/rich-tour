@@ -1,4 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { getAgentById, updateAgentUser, type AgentUser } from "@/lib/sanity/users/repository";
+
+import { findAgentsReadyForSync, syncAgentToCrm } from "./agentSync";
+import { findAgentCrmId } from "./users/findAgentCrmIdByEmail";
+import { sendAgentToCrm } from "./users/sendAgentToCrm";
+
 vi.mock("server-only", () => ({}));
 const client = vi.hoisted(() => ({ patch: vi.fn(), fetch: vi.fn() }));
 vi.mock("@/shared/api/users-server", () => ({ sanityUsersClient: client }));
@@ -11,10 +18,7 @@ vi.mock("@/lib/crm/users/findAgentCrmIdByEmail", () => ({
   CrmIdentityConflictError: class extends Error {},
 }));
 vi.mock("@/lib/crm/users/sendAgentToCrm", () => ({ sendAgentToCrm: vi.fn() }));
-import { getAgentById, updateAgentUser, type AgentUser } from "@/lib/sanity/users/repository";
-import { findAgentCrmId } from "./users/findAgentCrmIdByEmail";
-import { sendAgentToCrm } from "./users/sendAgentToCrm";
-import { findAgentsReadyForSync, syncAgentToCrm } from "./agentSync";
+
 const agent: AgentUser = {
   _id: "agent.fixture",
   _rev: "fixture",

@@ -1,11 +1,12 @@
-import type { ProgramListItemProps } from "../../model/program-types";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 import {
   fadeInAnimation,
   // listVariants,
 } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 // import AnimatedListItem from "@/components/shared/animation/AnimatedListItem";
 import BlockContent from "@/components/shared/BlockContent/BlockContent";
+
+import type { ProgramListItemProps } from "../../model/program-types";
 
 export default function ExcursionsListItem({
   programItem,

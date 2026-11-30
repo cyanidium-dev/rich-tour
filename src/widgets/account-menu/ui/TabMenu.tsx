@@ -1,8 +1,10 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import TabMenuItem from "./TabMenuItem";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { clearRememberedCredentials } from "@/lib/auth/rememberedCredentials";
+
+import TabMenuItem from "./TabMenuItem";
 
 interface TabMenuProps {
   activeTab: string;

@@ -1,5 +1,6 @@
-import { listVariants } from "@/components/shared/animation/animationVariants";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { listVariants } from "@/components/shared/animation/animationVariants";
+
 import BenefitItem from "./BenefitItem";
 
 export default function BenefitsList() {

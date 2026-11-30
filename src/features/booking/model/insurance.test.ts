@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import { isValidIdentificationCode, needsInsuranceCode } from "./insurance";
 
 beforeEach(() => {

@@ -1,19 +1,20 @@
 "use client";
 
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import Link from "next/link";
-import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { loginSchema } from "../model/schemas";
-import { CustomizedInput } from "@/shared/ui";
-import { SubmitButton } from "@/shared/ui";
 import axios from "axios";
+import Link from "next/link";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { CustomizedInput, SubmitButton } from "@/shared/ui";
 import {
   clearRememberedCredentials,
   getRememberedCredentials,
   saveRememberedCredentials,
 } from "@/lib/auth/rememberedCredentials";
+
+import { loginSchema } from "../model/schemas";
 
 export type ValuesLoginFormType = z.input<typeof loginSchema>;
 

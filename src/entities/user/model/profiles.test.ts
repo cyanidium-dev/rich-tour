@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
-import { mapAgentProfile, mapAgencyProfile } from "./profiles";
+
+import { mapAgencyProfile, mapAgentProfile } from "./profiles";
+
 it("projects agent profiles without secrets and normalizes optional site", () => {
   const profile = mapAgentProfile({
     _id: "agent",

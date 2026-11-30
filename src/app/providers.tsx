@@ -1,9 +1,10 @@
 "use client";
-import { ReactNode } from "react";
+
 import { I18nProvider } from "@react-aria/i18n";
 import { MotionConfig } from "framer-motion";
-import SplashGate from "@/components/shared/animation/SplashGate";
+import { ReactNode } from "react";
 
+import SplashGate from "@/components/shared/animation/SplashGate";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 
 interface ProvidersProps {

@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { bookingSchema, travelerBase, validateTraveler } from "./schemas";
+
 import { needsInsuranceCode, validateInsuranceTravelers } from "./insurance";
+import { bookingSchema, travelerBase, validateTraveler } from "./schemas";
+
 // Preserve extra payload fields and numeric form-value casting.
 const castString = (value: unknown) =>
   typeof value === "number" || typeof value === "boolean" ? String(value) : value;

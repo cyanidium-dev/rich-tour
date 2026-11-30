@@ -1,9 +1,11 @@
+import axios from "axios";
 import { beforeEach, expect, it, vi } from "vitest";
+
+import { getCrmOrdersByClientId } from "./getCrmOrdersByClientId";
+
 vi.mock("server-only", () => ({}));
 vi.mock("axios", () => ({ default: { post: vi.fn(), isAxiosError: vi.fn(() => false) } }));
 vi.mock("@/shared/api/crm-server", () => ({ getCrmToken: vi.fn(async () => "test-token") }));
-import axios from "axios";
-import { getCrmOrdersByClientId } from "./getCrmOrdersByClientId";
 
 beforeEach(() => vi.clearAllMocks());
 

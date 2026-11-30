@@ -2,7 +2,9 @@
 
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import type { TourHotel } from "@/entities/tour";
+
 import Hotels from "./Hotels";
 import HotelsList from "./HotelsList";
 

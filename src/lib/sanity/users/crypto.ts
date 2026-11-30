@@ -2,9 +2,10 @@ import "server-only";
 
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 
+import type { EncryptedUserPayload } from "@/shared/lib";
+
 export const USER_PAYLOAD_VERSION = 1 as const;
 
-import type { EncryptedUserPayload } from "@/shared/lib";
 export type { EncryptedUserPayload } from "@/shared/lib";
 
 const KEY_LENGTH = 32;

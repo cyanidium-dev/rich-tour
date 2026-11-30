@@ -1,7 +1,8 @@
+import type { PortableTextBlock } from "@/shared/lib";
+
 import { Category } from "./category";
 import type { TourImageSource } from "./tourImageUrl";
 
-import type { PortableTextBlock } from "@/shared/lib";
 export type { PortableTextBlock } from "@/shared/lib";
 
 export interface TourBenefitListItem {

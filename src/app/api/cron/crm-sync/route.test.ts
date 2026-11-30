@@ -1,5 +1,11 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest } from "next/server";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { findAgentsReadyForSync } from "@/lib/crm/agentSync";
+
+import { GET } from "./route";
+
 vi.mock("node:crypto", async (original) => {
   const actual = await original<typeof import("node:crypto")>();
   return { ...actual, timingSafeEqual: vi.fn(actual.timingSafeEqual) };
@@ -8,9 +14,7 @@ vi.mock("@/lib/crm/agentSync", () => ({
   findAgentsReadyForSync: vi.fn(),
   syncAgentToCrm: vi.fn(),
 }));
-import { timingSafeEqual } from "node:crypto";
-import { findAgentsReadyForSync } from "@/lib/crm/agentSync";
-import { GET } from "./route";
+
 const secret = "fixture-cron-secret";
 const request = (value: string) =>
   new NextRequest("https://example.invalid/api/cron/crm-sync", {

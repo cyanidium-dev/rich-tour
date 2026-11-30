@@ -1,10 +1,11 @@
 import Image from "next/image";
+
 import { getDayWord } from "@/shared/lib/index";
+import { Container, MainButton } from "@/shared/ui/index";
 import { Tour } from "@/entities/tour/index";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { MainButton } from "@/shared/ui/index";
-import { Container } from "@/shared/ui/index";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import BookingWithButton from "../../../../components/shared/booking/BookingWithButton";
 
 interface HeroProps {

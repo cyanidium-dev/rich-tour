@@ -1,19 +1,20 @@
-import type { HomeTourCategory } from "../model/types";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { Container } from "@/shared/ui/index";
+import { tourImageUrl } from "@/entities/tour";
+import { mainTourCategoriesQuery } from "@/entities/tour/server";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
 // import { unstable_noStore as noStore } from 'next/cache';
 
 import { fadeInAnimation, listVariants } from "@/components/shared/animation/animationVariants";
-import { Container } from "@/shared/ui/index";
-import ToursListMob from "./ToursListMob";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import AnimatedArrowMob from "./AnimatedArrowMob";
-import AnimatedArrowDesk from "./AnimatedArrowDesk";
 
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
-import { mainTourCategoriesQuery } from "@/entities/tour/server";
-import { tourImageUrl } from "@/entities/tour";
+import type { HomeTourCategory } from "../model/types";
+import AnimatedArrowDesk from "./AnimatedArrowDesk";
+import AnimatedArrowMob from "./AnimatedArrowMob";
+import ToursListMob from "./ToursListMob";
 
 export default async function Tours() {
   await connection();

@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
+
 import "swiper/css";
 
 import type { HotelVideoBlock, TourHotel } from "@/entities/tour";
+
 import HotelContent from "./HotelContent";
-import HotelVideo from "./HotelVideo";
 import styles from "./HotelModalContent.module.css";
+import HotelVideo from "./HotelVideo";
 
 type HotelModalContentProps = {
   title: string;

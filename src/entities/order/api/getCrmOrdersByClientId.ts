@@ -1,6 +1,8 @@
 import "server-only";
-import { getAgentOrdersFromCrm } from "./getAgentOrdersFromCrm";
+
 import type { CrmOrder } from "../model/schema";
+import { getAgentOrdersFromCrm } from "./getAgentOrdersFromCrm";
+
 const LIMIT = 200;
 const orderFields = [
   "id",

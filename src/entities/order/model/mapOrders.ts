@@ -1,5 +1,5 @@
-import type { OrderTableRow } from "./types";
 import type { CrmOrder, CrmOrderProduct } from "./schema";
+import type { OrderTableRow } from "./types";
 
 function parseAmount(value: string | number | null | undefined): number | null {
   if (value == null || (typeof value === "string" && !value.trim())) return null;

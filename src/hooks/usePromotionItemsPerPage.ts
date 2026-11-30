@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
 
 export const usePromotionItemsPerPage = () => {
   const [itemsPerPage, setItemsPerPage] = useState(6);

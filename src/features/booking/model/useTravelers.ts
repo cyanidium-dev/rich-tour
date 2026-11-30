@@ -1,6 +1,9 @@
 "use client";
+
 import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
+
 import { emptyTraveler, type BookingValues } from "./schemas";
+
 export function useTravelers(methods: UseFormReturn<BookingValues>) {
   const { fields, append, remove } = useFieldArray({ control: methods.control, name: "travelers" });
   const values = useWatch({ control: methods.control }) as BookingValues;

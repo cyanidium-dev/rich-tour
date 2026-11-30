@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { Tour } from "@/entities/tour/index";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
-import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import Calendar from "./Calendar";
+
 import { Container } from "@/shared/ui/index";
+import { Tour } from "@/entities/tour/index";
+import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
+import Calendar from "./Calendar";
 
 interface TourCostProps {
   isLogin: boolean;

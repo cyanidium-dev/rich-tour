@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
+
 const fixture = vi.hoisted(() => ({ flag: true as unknown, hasFlag: true }));
 vi.mock("@sanity/client", () => ({
   createClient: () => ({

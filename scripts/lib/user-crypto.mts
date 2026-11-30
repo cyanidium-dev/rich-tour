@@ -1,5 +1,6 @@
-import type { EncryptedPayload, UserPayload } from "./user-types.mts";
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
+
+import type { EncryptedPayload, UserPayload } from "./user-types.mts";
 
 export const USER_PAYLOAD_VERSION = 1;
 const KEY_LENGTH = 32;

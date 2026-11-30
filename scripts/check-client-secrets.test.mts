@@ -1,10 +1,12 @@
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, expect, it } from "vitest";
+
 import { scanClientSecrets } from "./check-client-secrets.mts";
+
 const roots: string[] = [];
 const parent = path.resolve(tmpdir());
 async function fixture() {

@@ -1,4 +1,5 @@
 import FormButton from "@/components/shared/buttons/FormButton";
+
 interface SubmitButtonProps {
   isLoading: boolean;
   text: string;

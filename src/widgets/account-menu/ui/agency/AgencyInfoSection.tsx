@@ -1,4 +1,5 @@
 import type { AgencyProfile } from "@/entities/user";
+
 import AgencyInfoFormWithNotifications from "./AgencyInfoFormWithNotifications";
 
 export default function AgencyInfoSection({ user }: { user: AgencyProfile }) {

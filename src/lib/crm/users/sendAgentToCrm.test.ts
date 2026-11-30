@@ -1,7 +1,11 @@
 import { expect, it, vi } from "vitest";
-vi.mock("@/shared/api/crm-server", () => ({ postToCrm: vi.fn() }));
+
 import { postToCrm } from "@/shared/api/crm-server";
+
 import { sendAgentToCrm } from "./sendAgentToCrm";
+
+vi.mock("@/shared/api/crm-server", () => ({ postToCrm: vi.fn() }));
+
 it("does not send companys even when legacy callers supply an agency CRM id", async () => {
   vi.mocked(postToCrm).mockResolvedValue({ dataArray: ["fixture-crm-id"] });
   const input = {

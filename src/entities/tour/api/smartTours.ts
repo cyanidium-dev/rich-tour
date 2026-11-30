@@ -1,6 +1,7 @@
 import "server-only";
 
-import { sanityClient, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
+import { SANITY_CACHE_TAGS, sanityClient, sanityFetchOptions } from "@/shared/api/server";
+
 import type { TourShortInfo } from "../model/types";
 import { allBasicSMARTToursQuery, hasBasicSMARTToursQuery } from "./queries";
 

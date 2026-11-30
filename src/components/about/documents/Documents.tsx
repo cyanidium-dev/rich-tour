@@ -1,16 +1,15 @@
 import { connection } from "next/server";
 
-import { allDocumentsUrl } from "./mockedData";
-import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
+import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
+import { Container, MainButton } from "@/shared/ui";
 import AnimatedWrapper from "@/components/shared/animation/AnimatedWrapper";
-import { Container } from "@/shared/ui";
-import DocumentsTitle from "./DocumentsTitle";
-import { MainButton } from "@/shared/ui";
-import DocumentsSwiper from "./DocumentsSwiper";
-
-import { sanityClient as client, sanityFetchOptions, SANITY_CACHE_TAGS } from "@/shared/api/server";
-import type { RawDocument } from "./types";
+import { fadeInAnimation } from "@/components/shared/animation/animationVariants";
 import { allDocQuery } from "@/lib/sanity/queries";
+
+import DocumentsSwiper from "./DocumentsSwiper";
+import DocumentsTitle from "./DocumentsTitle";
+import { allDocumentsUrl } from "./mockedData";
+import type { RawDocument } from "./types";
 
 export default async function Documents() {
   await connection();
