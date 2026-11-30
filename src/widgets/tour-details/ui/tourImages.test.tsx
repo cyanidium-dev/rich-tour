@@ -31,7 +31,7 @@ vi.mock("@/shared/ui/index", async (importOriginal) => ({
   ),
   MainButton: ({ children }: React.PropsWithChildren) => <button>{children}</button>,
 }));
-vi.mock("@/components/shared/booking/BookingWithButton", () => ({
+vi.mock("@/features/booking/ui/BookingWithButton", () => ({
   default: () => <button>Book</button>,
 }));
 vi.mock("./tourCost/Calendar", () => ({ default: () => <div data-testid="calendar" /> }));

@@ -5,8 +5,9 @@ import { useState } from "react";
 
 import { Backdrop, NotificationPopUp } from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
-import { BookingForm } from "@/features/booking";
-import BookingFormModal from "@/components/shared/modals/BookingFormModal";
+
+import { default as BookingForm } from "./BookingForm";
+import BookingFormModal from "./BookingFormModal";
 
 interface BookingProps {
   tour: Tour;

@@ -6,15 +6,15 @@ import type React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import type { Tour, TourDepartures } from "@/entities/tour";
-import Booking from "@/components/shared/booking/Booking";
-import BookingWithButton from "@/components/shared/booking/BookingWithButton";
 
 import {
   insuranceCodeChecksumError,
   insuranceCodeNotice,
   insuranceCodeRequired,
 } from "../model/insurance";
+import Booking from "./Booking";
 import BookingForm from "./BookingForm";
+import BookingWithButton from "./BookingWithButton";
 
 vi.mock("axios", async (importOriginal) => {
   const actual = await importOriginal<typeof AxiosModule>();

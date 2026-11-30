@@ -4,8 +4,7 @@ import { getDayWord } from "@/shared/lib/index";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container, MainButton } from "@/shared/ui/index";
 import type { Tour } from "@/entities/tour/index";
-
-import BookingWithButton from "../../../../components/shared/booking/BookingWithButton";
+import { BookingWithButton } from "@/features/booking";
 
 interface HeroProps {
   tour: Tour;

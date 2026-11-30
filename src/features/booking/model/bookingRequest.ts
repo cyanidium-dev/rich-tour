@@ -1,6 +1,4 @@
-import type { TravelerInfo } from "@/features/booking";
-
-export type { TravelerInfo } from "@/features/booking";
+import type { TravelerInfo } from "./schemas";
 
 export interface BookingRequest {
   requestId: string;

@@ -1,6 +1,6 @@
 import { postToCrm } from "@/shared/api/crm-server";
-import type { TravelerInfo } from "@/contracts/booking";
 
+import type { TravelerInfo } from "../../model/schemas";
 import { mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
 
 export async function sendTravelersToCrm(

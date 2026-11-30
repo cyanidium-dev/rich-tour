@@ -6,11 +6,11 @@ import type { ZodIssue } from "zod";
 
 import { formatErrorDetails } from "@/shared/lib";
 import { getAuthUser } from "@/entities/session/server";
-import type { BookingRequest } from "@/contracts/booking";
-import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
-import { sendTravelersToCrm } from "@/lib/crm/sendTravelersToCrm";
 
+import type { BookingRequest } from "../model/bookingRequest";
 import { bookingRequestSchema } from "../model/requestSchema";
+import { sendOrderToCrm } from "./crm/sendOrderToCrm";
+import { sendTravelersToCrm } from "./crm/sendTravelersToCrm";
 import { resolveBookingDeparture } from "./resolveBookingDeparture";
 
 // Preserve the original order: nested phone errors before contact errors,

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { createSessionToken } from "@/entities/session/token";
 import { getAgentById } from "@/entities/user/server";
-import { sendOrderToCrm } from "@/lib/crm/sendOrderToCrm";
+import { sendOrderToCrm } from "@/features/booking/server";
 
 import { POST } from "./route";
 
@@ -13,10 +13,12 @@ vi.mock("@/entities/user/api/repository", () => ({
   getAgentById: vi.fn(),
   getAgencyById: vi.fn(),
 }));
-vi.mock("@/lib/crm/sendTravelersToCrm", () => ({
+vi.mock("@/features/booking/api/crm/sendTravelersToCrm", () => ({
   sendTravelersToCrm: vi.fn(async () => ["fixture-traveler"]),
 }));
-vi.mock("@/lib/crm/sendOrderToCrm", () => ({ sendOrderToCrm: vi.fn(async () => "fixture-order") }));
+vi.mock("@/features/booking/api/crm/sendOrderToCrm", () => ({
+  sendOrderToCrm: vi.fn(async () => "fixture-order"),
+}));
 vi.mock("@/shared/api/server", () => ({
   sanityClient: {
     fetch: vi.fn(async () => ({

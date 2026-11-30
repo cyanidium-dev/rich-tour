@@ -8,7 +8,7 @@
 При страховке только детей код не требуется.
 
 Код передается в `customfields.Identifikatsiiniikod` контакта туриста. Ключ задан
-константой `CRM_IDENTIFICATION_CODE_FIELD` в `src/lib/crm/mapTravelerToCrmPayload.ts`.
+константой `CRM_IDENTIFICATION_CODE_FIELD` в `src/features/booking/api/crm/mapTravelerToCrmPayload.ts`.
 
 ## Предпросмотр черновика тура
 

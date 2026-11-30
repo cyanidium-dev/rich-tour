@@ -1,4 +1,4 @@
-import { toCrmDate } from "@/lib/crm/utils/helpers";
+import { toCrmDate } from "./helpers";
 
 interface MapBookingParams {
   requestId: string;

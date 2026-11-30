@@ -13,8 +13,8 @@ import {
 import { uk } from "react-day-picker/locale";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
+import { BookingWithButton } from "@/features/booking";
 
-import BookingWithButton from "../../../../components/shared/booking/BookingWithButton";
 import DayButton from "./DayButton";
 import Legend from "./Legend";
 

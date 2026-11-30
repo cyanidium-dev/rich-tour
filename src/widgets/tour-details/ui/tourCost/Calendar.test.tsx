@@ -24,7 +24,7 @@ vi.mock("@/entities/currency/model/CurrencyContext", () => ({
 vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
-vi.mock("@/components/shared/booking/BookingWithButton", () => ({
+vi.mock("@/features/booking/ui/BookingWithButton", () => ({
   default: ({ forceOpen }: { forceOpen?: boolean }) =>
     forceOpen ? <div role="dialog">Бронювання</div> : null,
 }));
