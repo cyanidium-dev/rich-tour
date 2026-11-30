@@ -11,14 +11,19 @@ const paragraph = (text: string, style = "normal"): PortableTextBlock => ({
   markDefs: [],
 });
 
+const classLists = (html: string) =>
+  [...html.matchAll(/class="([^"]*)"/g)].map((match) => match[1].split(/\s+/).sort());
+
 it("keeps headings, paragraph and bullet styles in program text", () => {
   const bullet = { ...paragraph("Bullet"), listItem: "bullet", level: 1 };
   const html = renderToStaticMarkup(
     <BlockContent value={[paragraph("Heading", "h2"), paragraph("Text"), bullet]} />,
   );
-  expect(html).toContain('class="flex gap-x-5 mb-4"');
-  expect(html).toContain('class="mb-3 xl:mb-3 ml-10 text-14reg xl:text-16reg"');
-  expect(html).toContain('class="list-disc ml-6 space-y-2"');
+  expect(classLists(html)).toContainEqual(["flex", "gap-x-5", "mb-4"].sort());
+  expect(classLists(html)).toContainEqual(
+    ["mb-3", "xl:mb-3", "ml-10", "text-14reg", "xl:text-16reg"].sort(),
+  );
+  expect(classLists(html)).toContainEqual(["list-disc", "ml-6", "space-y-2"].sort());
 });
 
 it("styles program headings and both bullet list levels", () => {
@@ -31,8 +36,12 @@ it("styles program headings and both bullet list levels", () => {
     />,
   );
 
-  expect(html).toContain("size-6 shrink-0 bg-main rounded-full");
-  expect(html).toContain('class="min-w-0 flex-1 text-[20px] font-semibold leading-[1.23]"');
+  expect(classLists(html)).toContainEqual(
+    expect.arrayContaining(["size-6", "shrink-0", "bg-main", "rounded-full"]),
+  );
+  expect(classLists(html)).toContainEqual(
+    ["min-w-0", "flex-1", "text-[20px]", "font-semibold", "leading-[1.23]"].sort(),
+  );
   expect(html.match(/<ul class="[^"]*programList[^"]*"/g)).toHaveLength(2);
   expect(html).toMatch(/<li>First<ul class="[^"]*programList[^"]*"><li>Second<\/li><\/ul><\/li>/);
   expect(html).toMatch(/<\/ul><p class="[^"]*programParagraph[^"]*">Description<\/p>/);
