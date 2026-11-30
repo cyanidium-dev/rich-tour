@@ -2,7 +2,7 @@ import { SignJWT } from "jose";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { createTourPreviewSession, verifyTourPreviewSession } from "@/lib/tour-preview/session";
+import { createTourPreviewSession, verifyTourPreviewSession } from "@/features/tour-preview/server";
 
 import { POST } from "./route";
 

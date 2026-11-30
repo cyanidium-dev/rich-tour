@@ -5,7 +5,7 @@ import {
   createTourPreviewSession,
   isTourDocumentId,
   TOUR_PREVIEW_COOKIE,
-} from "@/lib/tour-preview/session";
+} from "@/features/tour-preview/server";
 
 export const dynamic = "force-dynamic";
 

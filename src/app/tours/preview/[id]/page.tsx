@@ -12,8 +12,8 @@ import {
   publishedTourDepartureExistsQuery,
   tourDatesQuery,
 } from "@/entities/tour/server";
+import { TOUR_PREVIEW_COOKIE, verifyTourPreviewSession } from "@/features/tour-preview/server";
 import { TourDetails } from "@/widgets/tour-details";
-import { TOUR_PREVIEW_COOKIE, verifyTourPreviewSession } from "@/lib/tour-preview/session";
 
 import AdditionalInfo from "../../[slug]/_components/AdditionalInfo";
 
