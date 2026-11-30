@@ -1,7 +1,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { clearRememberedCredentials } from "@/lib/auth/rememberedCredentials";
+import { clearRememberedCredentials } from "@/features/auth";
 
 import TabMenuItem from "./TabMenuItem";
 

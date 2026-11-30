@@ -4,14 +4,13 @@ import axios from "axios";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
-import {
-  ChangePassword,
-  ForgotPasswordForm,
-  LoginForm,
-  ResetPasswordForm,
-  SignUpForm,
-} from "@/features/auth";
 import { AgencyInfoForm, AgentInfoForm } from "@/features/profile-edit";
+
+import { default as ChangePassword } from "./ChangePassword";
+import { default as ForgotPasswordForm } from "./ForgotPasswordForm";
+import { default as LoginForm } from "./LoginForm";
+import { default as ResetPasswordForm } from "./ResetPasswordForm";
+import { default as SignUpForm } from "./SignUpForm";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("axios", () => ({ default: { post: vi.fn(), patch: vi.fn(), isAxiosError: () => false } }));

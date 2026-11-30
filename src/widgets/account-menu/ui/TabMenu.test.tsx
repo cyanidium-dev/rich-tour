@@ -3,10 +3,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import type React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
-import {
-  getRememberedCredentials,
-  saveRememberedCredentials,
-} from "@/lib/auth/rememberedCredentials";
+import { getRememberedCredentials, saveRememberedCredentials } from "@/features/auth";
 
 import TabMenu from "./TabMenu";
 

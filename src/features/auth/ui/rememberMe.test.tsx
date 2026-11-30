@@ -8,8 +8,7 @@ import {
   getRememberedCredentials,
   REMEMBERED_CREDENTIALS_KEY,
   saveRememberedCredentials,
-} from "@/lib/auth/rememberedCredentials";
-
+} from "../model/rememberedCredentials";
 import ChangePassword from "./ChangePassword";
 import LoginForm from "./LoginForm";
 

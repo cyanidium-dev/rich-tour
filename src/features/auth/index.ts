@@ -9,3 +9,10 @@ export type { ValuesResetPasswordFormType } from "./ui/ResetPasswordForm";
 export { default as ChangePassword } from "./ui/ChangePassword";
 export type { ValuesChangePasswordFormType } from "./ui/ChangePassword";
 export * from "./model/schemas";
+export {
+  clearRememberedCredentials,
+  getRememberedCredentials,
+  saveRememberedCredentials,
+  REMEMBERED_CREDENTIALS_KEY,
+} from "./model/rememberedCredentials";
+export type { RememberedCredentials } from "./model/rememberedCredentials";

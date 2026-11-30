@@ -9,12 +9,12 @@ import { FormProvider, useForm } from "react-hook-form";
 import type { z } from "zod";
 
 import { CustomizedInput, SubmitButton } from "@/shared/ui";
+
 import {
   clearRememberedCredentials,
   getRememberedCredentials,
   saveRememberedCredentials,
-} from "@/lib/auth/rememberedCredentials";
-
+} from "../model/rememberedCredentials";
 import { loginSchema } from "../model/schemas";
 
 export type ValuesLoginFormType = z.input<typeof loginSchema>;
