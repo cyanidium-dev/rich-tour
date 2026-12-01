@@ -159,7 +159,8 @@ describe("public image paths", () => {
     {
       name: "Tailwind url",
       file: "widgets/example/ui/Example.tsx",
-      text: "bg-[url('/images/x.svg')]",
+      // Keep the runtime fixture intact without emitting a production Tailwind utility.
+      text: "bg-" + "[url('/images/x.svg')]",
     },
     {
       name: "template literal",
