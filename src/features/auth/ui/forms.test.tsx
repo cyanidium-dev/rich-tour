@@ -1,10 +1,8 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios from "axios";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
-
-import { AgencyInfoForm, AgentInfoForm } from "@/features/profile-edit";
 
 import { default as ChangePassword } from "./ChangePassword";
 import { default as ForgotPasswordForm } from "./ForgotPasswordForm";
@@ -14,7 +12,6 @@ import { default as SignUpForm } from "./SignUpForm";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("axios", () => ({ default: { post: vi.fn(), patch: vi.fn(), isAxiosError: () => false } }));
-
 const callbacks = () => ({ setIsError: vi.fn(), setIsNotificationShown: vi.fn() });
 const agentValues = {
   email: "agent@example.com",
@@ -26,13 +23,6 @@ const agentValues = {
   taxForm: "fop",
   site: "",
 };
-const agencyValues = {
-  legalAgencyName: "Agency",
-  login: "agency",
-  agencyEmail: "agency@example.com",
-  agencyPhone: agentValues.phone,
-  mainOfficeEmail: "office@example.com",
-};
 afterEach(() => {
   cleanup();
   vi.resetAllMocks();
@@ -43,6 +33,7 @@ function fill(container: HTMLElement, name: string, value: string) {
 function submit(container: HTMLElement) {
   fireEvent.submit(container.querySelector("form")!);
 }
+
 it("shows the original required message when an empty field loses focus", async () => {
   const { container } = render(<ForgotPasswordForm {...callbacks()} />);
   fireEvent.blur(container.querySelector('[name="email"]')!);
@@ -52,20 +43,8 @@ it("shows the original required message when an empty field loses focus", async 
     ),
   );
 });
-it("reinitializes an agent profile when server props change", async () => {
-  const props = callbacks();
-  const { container, rerender } = render(<AgentInfoForm initialValues={agentValues} {...props} />);
-  fill(container, "companyName", "Unsaved change");
-  rerender(
-    <AgentInfoForm initialValues={{ ...agentValues, companyName: "Server change" }} {...props} />,
-  );
-  await waitFor(() =>
-    expect((container.querySelector('[name="companyName"]') as HTMLInputElement).value).toBe(
-      "Server change",
-    ),
-  );
-});
-it("smoke: all seven forms reject empty submissions without API calls", async () => {
+
+it("smoke: all seven forms reject empty submissions without API calls — auth", async () => {
   for (const Component of [
     LoginForm,
     SignUpForm,
@@ -78,18 +57,10 @@ it("smoke: all seven forms reject empty submissions without API calls", async ()
     await waitFor(() => expect(container.querySelectorAll("p.text-red").length).toBeGreaterThan(0));
     cleanup();
   }
-  for (const element of [
-    <AgentInfoForm key="agent" initialValues={{ ...agentValues, email: "" }} {...callbacks()} />,
-    <AgencyInfoForm key="agency" initialValues={{ ...agencyValues, login: "" }} {...callbacks()} />,
-  ]) {
-    const { container } = render(element);
-    submit(container);
-    await waitFor(() => expect(container.querySelectorAll("p.text-red").length).toBeGreaterThan(0));
-    cleanup();
-  }
   expect(axios.post).not.toHaveBeenCalled();
   expect(axios.patch).not.toHaveBeenCalled();
 });
+
 it("smoke: password recovery remains a local reset and notification", async () => {
   const props = callbacks();
   const { container } = render(<ForgotPasswordForm {...props} />);
@@ -99,6 +70,7 @@ it("smoke: password recovery remains a local reset and notification", async () =
   expect((container.querySelector("input") as HTMLInputElement).value).toBe("");
   expect(axios.post).not.toHaveBeenCalled();
 });
+
 it("smoke: matching passwords retain the change-password payload", async () => {
   vi.mocked(axios.post).mockResolvedValue({ data: { success: true } });
   const props = callbacks();
@@ -123,32 +95,7 @@ it("smoke: matching passwords retain the change-password payload", async () => {
     expect.objectContaining({ withCredentials: true }),
   );
 });
-it("smoke: both profiles submit existing payloads", async () => {
-  vi.mocked(axios.patch).mockResolvedValue({ data: { success: true } });
-  for (const [element, url] of [
-    [
-      <AgentInfoForm key="agent" initialValues={agentValues} {...callbacks()} />,
-      "/api/agent/profile",
-    ],
-    [
-      <AgencyInfoForm key="agency" initialValues={agencyValues} {...callbacks()} />,
-      "/api/agency/profile",
-    ],
-  ] as const) {
-    const { container } = render(element);
-    submit(container);
-    await waitFor(() =>
-      expect(axios.patch).toHaveBeenCalledWith(
-        url,
-        expect.objectContaining(
-          url.includes("/agent/") ? { email: agentValues.email } : { login: agencyValues.login },
-        ),
-        expect.objectContaining({ withCredentials: true }),
-      ),
-    );
-    cleanup();
-  }
-});
+
 it.each([
   [400, { error: "Невірний поточний пароль" }, "Невірний поточний пароль"],
   [429, "", "Забагато спроб входу. Спробуйте ще раз через 10 хвилин."],
@@ -165,58 +112,6 @@ it.each([
   guard.mockRestore();
 });
 
-it("retains profile edits on failure, releases loading and allows a retry", async () => {
-  for (const kind of ["agent", "agency"] as const) {
-    const props = callbacks();
-    const field = kind === "agent" ? "companyName" : "legalAgencyName";
-    let rejectRequest!: (error: Error) => void;
-    vi.mocked(axios.patch).mockImplementationOnce(
-      () =>
-        new Promise((_resolve, reject) => {
-          rejectRequest = reject;
-        }),
-    );
-    const { container, rerender } = render(
-      kind === "agent" ? (
-        <AgentInfoForm initialValues={agentValues} {...props} />
-      ) : (
-        <AgencyInfoForm initialValues={agencyValues} {...props} />
-      ),
-    );
-    fill(container, field, "Edited name");
-    submit(container);
-    const button = container.querySelector(
-      'form > div button:not([type="button"])',
-    ) as HTMLButtonElement;
-    await waitFor(() => expect(button.disabled).toBe(true));
-    await act(async () => {
-      rejectRequest(new Error("fixture failure"));
-    });
-    expect(props.setIsError).toHaveBeenLastCalledWith(true);
-    expect(props.setIsNotificationShown).toHaveBeenLastCalledWith(true);
-    expect((container.querySelector(`[name="${field}"]`) as HTMLInputElement).value).toBe(
-      "Edited name",
-    );
-    expect(button.disabled).toBe(false);
-    vi.mocked(axios.patch).mockResolvedValueOnce({ data: { success: true } });
-    submit(container);
-    await waitFor(() => expect(button.disabled).toBe(false));
-    await waitFor(() => expect(props.setIsError).toHaveBeenLastCalledWith(false));
-    // A parent rerender with unchanged server data must not undo the saved edits.
-    rerender(
-      kind === "agent" ? (
-        <AgentInfoForm initialValues={{ ...agentValues }} {...props} />
-      ) : (
-        <AgencyInfoForm initialValues={{ ...agencyValues }} {...props} />
-      ),
-    );
-    expect((container.querySelector(`[name="${field}"]`) as HTMLInputElement).value).toBe(
-      "Edited name",
-    );
-    cleanup();
-  }
-});
-
 it("smoke: login API failures preserve notification and backend error text", async () => {
   vi.mocked(axios.post).mockRejectedValue(new Error("LOGIN_FAILED"));
   const props = { ...callbacks(), setErrorMessage: vi.fn() };
@@ -228,6 +123,7 @@ it("smoke: login API failures preserve notification and backend error text", asy
   expect(props.setErrorMessage).toHaveBeenCalledWith("LOGIN_FAILED");
   expect(props.setIsNotificationShown).toHaveBeenCalledWith(true);
 });
+
 it("shows the login rate-limit message for a 429 response without JSON", async () => {
   const guard = vi.spyOn(axios, "isAxiosError").mockReturnValue(true);
   vi.mocked(axios.post).mockRejectedValue({ response: { status: 429, data: "" } });
@@ -243,6 +139,7 @@ it("shows the login rate-limit message for a 429 response without JSON", async (
   );
   guard.mockRestore();
 });
+
 it("smoke: registration retains request fields and success reset", async () => {
   vi.mocked(axios.post).mockResolvedValue({ data: { success: true } });
   const props = callbacks();
@@ -265,6 +162,7 @@ it("smoke: registration retains request fields and success reset", async () => {
   );
   expect((container.querySelector('[name="email"]') as HTMLInputElement).value).toBe("");
 });
+
 it("shows the registration rate-limit message and keeps the honeypot out of keyboard navigation", async () => {
   const guard = vi.spyOn(axios, "isAxiosError").mockReturnValue(true);
   vi.mocked(axios.post).mockRejectedValue({ response: { status: 429, data: "" } });
@@ -291,6 +189,7 @@ it("shows the registration rate-limit message and keeps the honeypot out of keyb
   );
   guard.mockRestore();
 });
+
 it("smoke: reset-password stub never contacts the API", async () => {
   const props = callbacks();
   const { container } = render(<ResetPasswordForm {...props} />);

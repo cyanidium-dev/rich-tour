@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { agencyProfileSchema, agentProfileRequestSchema } from "@/features/profile-edit";
-
 import {
   changePasswordRequestSchema,
   changePasswordSchema,
@@ -28,6 +26,7 @@ export const agency = {
   agencyPhone: agent.phone,
   mainOfficeEmail: "office@example.com",
 };
+
 describe("stage 4 validation", () => {
   it.each([
     ["email", 254],
@@ -107,16 +106,9 @@ describe("stage 4 validation", () => {
       resetPasswordSchema.safeParse({ password: "", repeatPassword: "" }).error?.issues[0].message,
     ).toBe("Дане поле обов'язкове до заповнення");
   });
-  it("preserves masked EDRPOU validation, stripping only for profile persistence", () => {
+  it("preserves masked EDRPOU validation, stripping only for profile persistence — auth", () => {
     const value = { ...agent, edrpou: "12 345 678" };
     expect(signUpSchema.safeParse({ ...value, password: "123456" }).success).toBe(true);
-    expect(agentProfileRequestSchema.parse(value).edrpou).toBe("12345678");
-  });
-  it("strips profile unknown fields and keeps optional empty agency fields", () => {
-    expect(
-      agencyProfileSchema.parse({ ...agency, agencyEdrpou: "", password: "secret" }),
-    ).not.toHaveProperty("password");
-    expect(agencyProfileSchema.safeParse({ ...agency, agencyEdrpou: "123" }).success).toBe(false);
   });
   it("retains site and phone restrictions", () => {
     expect(

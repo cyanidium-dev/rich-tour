@@ -24,7 +24,7 @@ vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
     <Element className={className}>{children}</Element>
   ),
 }));
-vi.mock("@/shared/ui/index", async (importOriginal) => ({
+vi.mock("@/shared/ui", async (importOriginal) => ({
   ...(await importOriginal<typeof SharedUiModule>()),
   Container: ({ children, className }: React.PropsWithChildren<{ className?: string }>) => (
     <div className={className}>{children}</div>
