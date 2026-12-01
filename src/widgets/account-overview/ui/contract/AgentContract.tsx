@@ -1,5 +1,4 @@
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container, MainButton } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getSiteSettings } from "@/entities/site-content/server";
 
 export default async function AgentContract() {

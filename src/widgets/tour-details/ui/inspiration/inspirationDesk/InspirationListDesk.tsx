@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
-import type { InspirationItem } from "@/entities/tour/index";
+import type { InspirationItem } from "@/entities/tour";
 
 import AnimatedArrowOneDesk from "./AnimatedArrowOneDesk";
 import AnimatedArrowThreeDesk from "./AnimatedArrowThreeDesk";

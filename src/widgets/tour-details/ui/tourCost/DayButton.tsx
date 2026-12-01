@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { DayButton as DefaultDayButton, type DayButtonProps } from "react-day-picker";
 
 import { getDeparturePricing } from "@/entities/tour";
-import type { TourDepartures } from "@/entities/tour/index";
+import type { TourDepartures } from "@/entities/tour";
 
 import { formatBookingDate, getDayData } from "./calendarDates";
 import { calendarStatuses } from "./calendarStatuses";

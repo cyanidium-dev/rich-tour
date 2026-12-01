@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
 import imageFirst from "../assets/home/benefits/imageFirst.webp";
 import imageSecond from "../assets/home/benefits/imageSecond.webp";

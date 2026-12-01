@@ -21,7 +21,7 @@ import Legend from "./Legend";
 import "react-day-picker/style.css";
 
 import { useCurrency } from "@/entities/currency";
-import type { Tour } from "@/entities/tour/index";
+import type { Tour } from "@/entities/tour";
 
 import styles from "./Calendar.module.css";
 import { isBookableDay } from "./calendarDates";

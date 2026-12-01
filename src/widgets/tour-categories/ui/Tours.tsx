@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation, listVariants } from "@/shared/ui";
 import { tourImageUrl } from "@/entities/tour";
 import { getMainTourCategories } from "@/entities/tour/server";
 

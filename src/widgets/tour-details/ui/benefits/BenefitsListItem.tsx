@@ -6,7 +6,7 @@ import {
   fadeInAnimation,
   tourBenefitsArrowImage,
 } from "@/shared/ui";
-import type { TourBenefitListItem } from "@/entities/tour/index";
+import type { TourBenefitListItem } from "@/entities/tour";
 
 interface BenefitsListItemProps {
   listItem: TourBenefitListItem;

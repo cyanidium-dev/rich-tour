@@ -8,7 +8,7 @@ import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
-import { TourCard, type TourShortInfo } from "@/entities/tour/index";
+import { TourCard, type TourShortInfo } from "@/entities/tour";
 
 export default function SmartToursSwiper({
   toursList,

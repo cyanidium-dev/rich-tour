@@ -3,8 +3,8 @@
 import { Suspense } from "react";
 
 import { AnimatedWrapper, fadeInAnimation, Loader, Pagination } from "@/shared/ui";
-import type { TourShortInfo } from "@/entities/tour/index";
-import { TourCard } from "@/entities/tour/index";
+import type { TourShortInfo } from "@/entities/tour";
+import { TourCard } from "@/entities/tour";
 
 import { usePromotionItemsPerPage } from "../model/usePromotionItemsPerPage";
 

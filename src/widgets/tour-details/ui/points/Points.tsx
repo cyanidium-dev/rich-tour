@@ -1,8 +1,13 @@
 import Image from "next/image";
 
-import { AnimatedWrapper, ArrowHeadIcon, fadeInAnimation, listVariants } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
-import type { Tour } from "@/entities/tour/index";
+import {
+  AnimatedWrapper,
+  ArrowHeadIcon,
+  Container,
+  fadeInAnimation,
+  listVariants,
+} from "@/shared/ui";
+import type { Tour } from "@/entities/tour";
 
 import busImage from "../../assets/tour/points/bus.svg";
 import PointItem from "./PointItem";

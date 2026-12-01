@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import { SearchForm } from "@/features/tour-search";
 import type { SearchOption } from "@/features/tour-search";
 

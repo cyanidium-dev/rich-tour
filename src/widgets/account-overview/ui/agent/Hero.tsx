@@ -2,8 +2,13 @@
 
 import { useState } from "react";
 
-import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import {
+  AnimatedWrapper,
+  Backdrop,
+  Container,
+  fadeInAnimation,
+  NotificationPopUp,
+} from "@/shared/ui";
 import AnimatedScribbleArrow from "@/widgets/account-overview/ui/AnimatedScribbleArrow";
 
 export default function Hero({ existProperties }: { existProperties: string[] }) {

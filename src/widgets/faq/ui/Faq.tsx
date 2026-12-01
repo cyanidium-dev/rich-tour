@@ -1,5 +1,4 @@
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import { getFaq } from "@/entities/site-content/server";
 
 import FaqList from "./FaqList";

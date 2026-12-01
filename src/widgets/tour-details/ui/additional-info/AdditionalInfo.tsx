@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
 import addionalInfoArrowDeskImage from "../../assets/addional-info-arrow-desk.svg";
 import addionalInfoArrowMobImage from "../../assets/addional-info-arrow-mob.svg";

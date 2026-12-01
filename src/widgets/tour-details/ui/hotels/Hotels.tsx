@@ -4,9 +4,9 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useState } from "react";
 
-import { Container, MainButton } from "@/shared/ui/index";
+import { Container, MainButton } from "@/shared/ui";
 import { useCurrency } from "@/entities/currency";
-import type { TourHotel } from "@/entities/tour/index";
+import type { TourHotel } from "@/entities/tour";
 
 import AnimatedSwitch from "./AnimatedSwitch";
 import HotelContent from "./HotelContent";

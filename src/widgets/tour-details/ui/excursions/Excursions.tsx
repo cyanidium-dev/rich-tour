@@ -1,5 +1,5 @@
-import { Container } from "@/shared/ui/index";
-import type { Tour } from "@/entities/tour/index";
+import { Container } from "@/shared/ui";
+import type { Tour } from "@/entities/tour";
 
 import ExcursionsList from "./ExcursionsList";
 import ExcursionsTitle from "./ExcursionsTitle";

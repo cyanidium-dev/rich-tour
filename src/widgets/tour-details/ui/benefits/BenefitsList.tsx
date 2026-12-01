@@ -1,5 +1,5 @@
 import { AnimatedWrapper, listVariants } from "@/shared/ui";
-import type { TourBenefitListItem } from "@/entities/tour/index";
+import type { TourBenefitListItem } from "@/entities/tour";
 
 import BenefitsListItem from "./BenefitsListItem";
 

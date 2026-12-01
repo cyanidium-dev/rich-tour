@@ -1,4 +1,4 @@
-import { Container } from "@/shared/ui/index";
+import { Container } from "@/shared/ui";
 import { getPromotionTours } from "@/entities/tour/server";
 
 import PromotionListDesk from "./PromotionListDesk";

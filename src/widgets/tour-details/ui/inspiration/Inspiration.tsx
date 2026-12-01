@@ -1,8 +1,7 @@
 import Link from "next/link";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container, MainButton } from "@/shared/ui/index";
-import type { Tour } from "@/entities/tour/index";
+import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
+import type { Tour } from "@/entities/tour";
 
 import AnimatedArrow from "./AnimatedArrow";
 import InspirationListDesk from "./inspirationDesk/InspirationListDesk";

@@ -1,5 +1,4 @@
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import AnimatedScribbleArrow from "@/widgets/account-overview/ui/AnimatedScribbleArrow";
 
 export default function AgencyHero() {

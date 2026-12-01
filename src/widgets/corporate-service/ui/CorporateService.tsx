@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container, MainButton } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 
 import corporateBgImage from "../assets/home/corporate/corporateBg.webp";
 import AnimatedArrow from "./AnimatedArrow";

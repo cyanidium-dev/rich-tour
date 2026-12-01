@@ -1,4 +1,4 @@
-import { Container } from "@/shared/ui/index";
+import { Container } from "@/shared/ui";
 import StepHeader from "@/widgets/step-guide/ui/StepHeader";
 
 import AnimatedArrowTop from "./AnimatedArrowTop";

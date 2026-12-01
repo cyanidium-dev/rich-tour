@@ -8,8 +8,8 @@ import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
-import type { TourShortInfo } from "@/entities/tour/index";
-import { TourCard } from "@/entities/tour/index";
+import type { TourShortInfo } from "@/entities/tour";
+import { TourCard } from "@/entities/tour";
 
 export default function PromotionSwiperMob({ tours }: { tours: TourShortInfo[] }) {
   if (!tours.length) {

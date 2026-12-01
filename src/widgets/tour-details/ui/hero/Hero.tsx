@@ -1,9 +1,8 @@
 import Image from "next/image";
 
-import { getDayWord } from "@/shared/lib/index";
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container, MainButton } from "@/shared/ui/index";
-import type { Tour } from "@/entities/tour/index";
+import { getDayWord } from "@/shared/lib";
+import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
+import type { Tour } from "@/entities/tour";
 import { BookingWithButton } from "@/features/booking";
 
 interface HeroProps {

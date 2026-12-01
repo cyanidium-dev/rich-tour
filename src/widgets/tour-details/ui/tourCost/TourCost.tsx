@@ -1,8 +1,7 @@
 import Image from "next/image";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
-import type { Tour } from "@/entities/tour/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { Tour } from "@/entities/tour";
 
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import Calendar from "./Calendar";

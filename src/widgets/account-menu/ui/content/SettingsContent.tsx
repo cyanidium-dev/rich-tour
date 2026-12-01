@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
-import { Container } from "@/shared/ui/index";
+import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import type { AgentProfile } from "@/entities/user";
 import AgentInfoSection from "@/widgets/account-menu/ui/content/AgentInfoSection";
 
