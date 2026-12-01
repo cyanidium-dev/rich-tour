@@ -191,13 +191,13 @@
   .swiper-button-prev::after {
     content: "" !important;
     @apply flex h-full w-full;
-    background: url("/images/icons/arrowInCircleLeft.svg") center no-repeat;
+    background: url("./_assets/icons/arrowInCircleLeft.svg") center no-repeat;
   }
 
   .swiper-button-next::after {
     content: "" !important;
     @apply flex h-full w-full;
-    background: url("/images/icons/arrowInCircleRight.svg") center no-repeat;
+    background: url("./_assets/icons/arrowInCircleRight.svg") center no-repeat;
   }
 
   /* Menu scroll */

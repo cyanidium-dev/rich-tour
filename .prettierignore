@@ -2,3 +2,5 @@ package-lock.json
 public
 *.md
 src/**/*.json
+src/**/assets/**
+src/app/_assets/**
