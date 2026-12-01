@@ -200,13 +200,98 @@ export function checkPublicImagePaths(sourceFile: string, source: string) {
   });
 }
 
+export function checkSanityClientImports(sourceFile: string, source: string) {
+  const relative = path.relative(srcRoot, sourceFile).split(path.sep).join("/");
+  if (
+    relative.startsWith("../") ||
+    path.isAbsolute(relative) ||
+    !/\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/.test(relative) ||
+    /\.(test|spec)\.[^.]+$/.test(relative)
+  )
+    return [];
+  if (/^(shared\/api\/|(?:entities|features)\/[^/]+\/api\/)/.test(relative)) return [];
+  const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
+  const violations: string[] = [];
+  const clients = new Set(["sanityClient", "sanityUsersClient", "getSanityTokenClient"]);
+  const sharedEntry = (specifier: string) => {
+    const target = targetPath(sourceFile, specifier);
+    if (!target) return false;
+    const tail = path
+      .relative(path.join(srcRoot, "shared/api"), target)
+      .split(path.sep)
+      .join("/")
+      .replace(/\.(ts|tsx|mts)$/, "");
+    return tail === "" || /^(index|server|token|.+-server)$/.test(tail);
+  };
+  const report = (node: ts.Node, specifier: string) => {
+    const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+    violations.push(
+      path.relative(root, sourceFile) +
+        ":" +
+        String(line) +
+        ": " +
+        specifier +
+        ": Sanity client access is restricted to API modules",
+    );
+  };
+  const visit = (node: ts.Node) => {
+    if (
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteral(node.moduleSpecifier)
+    ) {
+      const specifier = node.moduleSpecifier.text;
+      const sdk = specifier === "@sanity/client" || specifier.startsWith("@sanity/client/");
+      let importsClient = false;
+      if (sharedEntry(specifier)) {
+        if (ts.isImportDeclaration(node)) {
+          const bindings = node.importClause?.namedBindings;
+          importsClient =
+            !!bindings &&
+            (ts.isNamespaceImport(bindings) ||
+              bindings.elements.some((item) => clients.has((item.propertyName ?? item.name).text)));
+        } else {
+          importsClient =
+            !node.exportClause ||
+            (ts.isNamedExports(node.exportClause) &&
+              node.exportClause.elements.some((item) =>
+                clients.has((item.propertyName ?? item.name).text),
+              ));
+        }
+      }
+      if (sdk || importsClient) report(node.moduleSpecifier, specifier);
+    }
+    if (
+      ts.isCallExpression(node) &&
+      node.arguments.length === 1 &&
+      ts.isStringLiteral(node.arguments[0]) &&
+      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+        (ts.isIdentifier(node.expression) && node.expression.text === "require"))
+    ) {
+      const specifier = node.arguments[0].text;
+      if (
+        specifier === "@sanity/client" ||
+        specifier.startsWith("@sanity/client/") ||
+        sharedEntry(specifier)
+      )
+        report(node.arguments[0], specifier);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return violations;
+}
+
 export async function checkArchitecture() {
   const files: string[] = [];
   for await (const file of sourceFiles(srcRoot)) files.push(file);
   const results = await Promise.all(
     files.map(async (file) => {
       const sourceText = await readFile(file, "utf8");
-      const violations = checkPublicImagePaths(file, sourceText);
+      const violations = [
+        ...checkPublicImagePaths(file, sourceText),
+        ...checkSanityClientImports(file, sourceText),
+      ];
       if (location(file)?.layer === "unclassified")
         violations.push(`${path.relative(root, file)}: unclassified source path`);
       if ([".js", ".jsx", ".mjs", ".cjs"].includes(path.extname(file)))

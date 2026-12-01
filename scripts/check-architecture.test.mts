@@ -9,6 +9,7 @@ import {
   checkImport,
   checkMockTargets,
   checkPublicImagePaths,
+  checkSanityClientImports,
 } from "./check-architecture.mts";
 
 const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
@@ -190,5 +191,98 @@ describe("public image paths", () => {
     },
   ])("allows $name", ({ file, text }) => {
     expect(checkPublicImagePaths(source(file), text)).toEqual([]);
+  });
+});
+
+describe("Sanity client ownership", () => {
+  it.each([
+    {
+      name: "SDK from a widget",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'import { createClient } from "@sanity/client";',
+    },
+    {
+      name: "SDK from a page",
+      file: "app/example/page.tsx",
+      text: 'import * as sanity from "@sanity/client";',
+    },
+    {
+      name: "aliased client from a page",
+      file: "app/example/page.tsx",
+      text: 'import { sanityClient as client } from "@/shared/api/server";',
+    },
+    {
+      name: "users client from a widget",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'import { sanityUsersClient } from "@/shared/api/users-server";',
+    },
+    {
+      name: "token factory from a widget",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'import { getSanityTokenClient as client } from "@/shared/api/server";',
+    },
+    {
+      name: "relative public entry",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'import { sanityClient } from "../../../shared/api/server";',
+    },
+    {
+      name: "namespace entry",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'import * as api from "@/shared/api/server";',
+    },
+    {
+      name: "dynamic SDK import",
+      file: "app/example/page.tsx",
+      text: 'const client = import("@sanity/client");',
+    },
+    {
+      name: "client re-export",
+      file: "widgets/example/index.ts",
+      text: 'export { sanityClient } from "@/shared/api/server";',
+    },
+    {
+      name: "SDK type import",
+      file: "widgets/example/model/types.ts",
+      text: 'import type { SanityClient } from "@sanity/client";',
+    },
+  ])("rejects $name", ({ file, text }) => {
+    expect(checkSanityClientImports(source(file), text)).toEqual([
+      expect.stringContaining("Sanity client access is restricted to API modules"),
+    ]);
+  });
+  it.each([
+    {
+      name: "entity API",
+      file: "entities/example/api/content.ts",
+      text: 'import { sanityClient } from "@/shared/api/server"; import { createClient } from "@sanity/client";',
+    },
+    {
+      name: "feature API",
+      file: "features/example/api/content.ts",
+      text: 'import { getSanityTokenClient } from "@/shared/api/server";',
+    },
+    {
+      name: "shared API",
+      file: "shared/api/sanity/client.ts",
+      text: 'import { createClient } from "@sanity/client";',
+    },
+    {
+      name: "test fixture",
+      file: "widgets/example/ui/Example.test.tsx",
+      text: 'import { sanityClient } from "@/shared/api/server";',
+    },
+    {
+      name: "cache tags only",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'import { SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";',
+    },
+    {
+      name: "comments and strings",
+      file: "app/example/page.tsx",
+      text: '// import { createClient } from "@sanity/client";\nconst text = "import(@sanity/client)";',
+    },
+  ])("allows $name", ({ file, text }) => {
+    expect(checkSanityClientImports(source(file), text)).toEqual([]);
   });
 });
