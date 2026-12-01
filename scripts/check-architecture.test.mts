@@ -57,34 +57,25 @@ describe("imports throughout src", () => {
     ).toMatch(/private/);
     expect(
       checkImport(source("features/booking/ui/Form.tsx"), "@/features/auth/model/session"),
-    ).toMatch(/private/);
+    ).toMatch(/cross-slice/);
     expect(checkImport(source("shared/ui/Button.tsx"), "@/app/page")).toMatch(/upward/);
   });
 
-  it("checks legacy sources and targets by their logical layer", () => {
-    expect(checkImport(source("lib/sanity/users/getAuthUser.ts"), "./repository")).toBeNull();
-    expect(checkImport(source("shared/ui/Button.tsx"), "@/lib/sanity/users/getAuthUser")).toMatch(
-      /upward/,
-    );
-    expect(
-      checkImport(source("widgets/header/ui/Header.tsx"), "@/components/shared/icons/IconCross"),
-    ).toBeNull();
-    expect(checkImport(source("components/shared/icons/IconCross.tsx"), "@/features/auth")).toMatch(
-      /upward/,
-    );
-    expect(checkImport(source("shared/ui/Button.tsx"), "@/components/tours/Tours")).toMatch(
-      /upward/,
-    );
-    expect(
-      checkImport(source("components/search/Search.tsx"), "@/entities/tour/model/types"),
-    ).toMatch(/private/);
-    expect(checkImport(source("lib/sanity/users/repository.ts"), "@/widgets/account-menu")).toMatch(
-      /upward/,
-    );
-    expect(
-      checkImport(source("schemas/loginFormValidation.ts"), "@/features/auth/model/schemas"),
-    ).toMatch(/private/);
-    expect(checkImport(source("unknown/logic.ts"), "@/shared/ui")).toMatch(/unclassified/);
+  it("rejects legacy sources and targets as unclassified", () => {
+    const cases = [
+      ["lib/sanity/users/getAuthUser.ts", "./repository"],
+      ["shared/ui/Button.tsx", "@/lib/sanity/users/getAuthUser"],
+      ["widgets/header/ui/Header.tsx", "@/components/shared/icons/IconCross"],
+      ["components/shared/icons/IconCross.tsx", "@/features/auth"],
+      ["shared/ui/Button.tsx", "@/components/tours/Tours"],
+      ["components/search/Search.tsx", "@/entities/tour/model/types"],
+      ["lib/sanity/users/repository.ts", "@/widgets/account-menu"],
+      ["schemas/loginFormValidation.ts", "@/features/auth/model/schemas"],
+      ["unknown/logic.ts", "@/shared/ui"],
+    ];
+    for (const [file, specifier] of cases) {
+      expect(checkImport(source(file), specifier)).toMatch(/unclassified/);
+    }
   });
 
   it("checks the current source tree", async () => {
@@ -285,4 +276,71 @@ describe("Sanity client ownership", () => {
   ])("allows $name", ({ file, text }) => {
     expect(checkSanityClientImports(source(file), text)).toEqual([]);
   });
+});
+
+describe("strict layer boundaries", () => {
+  it.each([
+    "components/Example.tsx",
+    "lib/example.ts",
+    "schemas/example.ts",
+    "hooks/example.ts",
+    "context/example.tsx",
+    "contracts/example.ts",
+    "constants/example.ts",
+    "regex/example.ts",
+    "utils/example.ts",
+    "types/example.ts",
+  ])("rejects the old source and target path %s", (file) => {
+    expect(checkImport(source(file), "@/shared/ui")).toMatch(/unclassified/);
+    expect(checkImport(source("app/page.tsx"), "@/" + file)).toMatch(/unclassified/);
+    expect(checkImport(source(file), "react")).toMatch(/unclassified/);
+  });
+  it.each([
+    ["widgets/first/ui/Example.tsx", "@/widgets/second"],
+    ["widgets/first/ui/Example.tsx", "@/widgets/second/ui/Example"],
+    ["features/first/api/example.ts", "@/features/second/server"],
+    ["features/first/model/example.ts", "@/features/second/model/example"],
+  ])("rejects a neighbouring slice from %s to %s", (file, specifier) => {
+    expect(checkImport(source(file), specifier)).toMatch(/cross-slice/);
+  });
+  it.each(["@/entities/user", "@/entities/user/server"])(
+    "allows an entity to import the public entry %s",
+    (specifier) => {
+      expect(checkImport(source("entities/session/api/example.ts"), specifier)).toBeNull();
+    },
+  );
+  it("requires entry paths without an explicit index", () => {
+    expect(checkImport(source("widgets/example/ui/Example.tsx"), "@/shared/ui/index")).toBe(
+      "explicit /index import; use the slice entry path",
+    );
+    expect(checkImport(source("widgets/example/ui/Example.tsx"), "../index")).toBe(
+      "explicit /index import; use the slice entry path",
+    );
+    expect(checkImport(source("widgets/example/ui/Example.tsx"), "@/shared/ui")).toBeNull();
+  });
+  it("allows the existing root proxy convention and rejects an arbitrary root file", () => {
+    expect(checkImport(source("proxy.ts"), "@/entities/session/token")).toBeNull();
+    expect(checkImport(source("unexpected.ts"), "react")).toMatch(/unclassified/);
+  });
+});
+
+it.each(["mock", "doMock"])("rejects explicit /index targets of vi.%s", (method) => {
+  const file = source("widgets/example/ui/Example.test.tsx");
+  const bad = checkMockTargets(file, `vi.${method}("@/shared/ui/index");`);
+  expect(bad.checked).toBe(1);
+  expect(bad.violations).toEqual([
+    expect.stringContaining("explicit /index mock target; use the slice entry path"),
+  ]);
+  const quote = String.fromCharCode(96);
+  const badTemplate = checkMockTargets(
+    file,
+    "vi." + method + "(" + quote + "@/shared/ui/index" + quote + ");",
+  );
+  expect(badTemplate.checked).toBe(1);
+  expect(badTemplate.violations).toEqual([
+    expect.stringContaining("explicit /index mock target; use the slice entry path"),
+  ]);
+  const good = checkMockTargets(file, `vi.${method}("@/shared/ui");`);
+  expect(good.checked).toBe(1);
+  expect(good.violations).toEqual([]);
 });

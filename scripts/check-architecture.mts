@@ -14,63 +14,12 @@ function location(file: string) {
   if (relative.startsWith("..") || path.isAbsolute(relative)) return null;
   const parts = relative.split(path.sep);
   if (layers.includes(parts[0])) {
-    return { layer: parts[0], slice: parts[0] === "app" ? null : parts[1], parts, legacy: false };
+    return { layer: parts[0], slice: parts[0] === "app" ? null : parts[1], parts };
   }
-  const relativePath = parts.join("/");
-  // Assign retained physical paths to their logical layer. Legacy modules are
-  // individually addressable until the directory cleanup; no source is skipped.
-  let layer: string;
-  let slice: string;
-  if (parts[0] === "components") {
-    if (parts[1] !== "shared") {
-      layer = "widgets";
-      slice = `legacy-${parts[1]}`;
-    } else if (["forms", "search", "booking"].includes(parts[2])) {
-      layer = "features";
-      slice = `legacy-${parts[2]}`;
-    } else if (parts[2] === "cards") {
-      layer = "entities";
-      slice = "review";
-    } else {
-      layer = "shared";
-      slice = "ui";
-    }
-  } else if (parts[0] === "schemas" || parts[0] === "contracts") {
-    layer = "features";
-    slice = `legacy-${parts[0]}`;
-  } else if (parts[0] === "lib") {
-    if (/^lib\/sanity\/users\/getAuth(User|.*Profile)/.test(relativePath)) {
-      layer = "features";
-      slice = "auth";
-    } else if (relativePath.startsWith("lib/sanity/users/repository")) {
-      layer = "entities";
-      slice = "user";
-    } else if (/^lib\/crm\/get.*Orders/.test(relativePath)) {
-      layer = "entities";
-      slice = "order";
-    } else if (relativePath.startsWith("lib/crm/agentSync")) {
-      layer = "features";
-      slice = "auth";
-    } else if (
-      parts[1] === "api" ||
-      (parts[1] === "crm" && !["utils", "users"].includes(parts[2]))
-    ) {
-      layer = "features";
-      slice = "booking";
-    } else {
-      layer = "shared";
-      slice = "lib";
-    }
-  } else if (["hooks", "context", "regex", "utils", "constants"].includes(parts[0])) {
-    layer = "shared";
-    slice = "lib";
-  } else if (relativePath === "proxy.ts") {
-    layer = "app";
-    slice = "proxy";
-  } else {
-    return { layer: "unclassified", slice: null, parts, legacy: true };
+  if (parts.length === 1 && parts[0] === "proxy.ts") {
+    return { layer: "app", slice: "proxy", parts };
   }
-  return { layer, slice, parts, legacy: true };
+  return { layer: "unclassified", slice: null, parts };
 }
 
 function targetPath(sourceFile: string, specifier: string) {
@@ -82,19 +31,21 @@ function targetPath(sourceFile: string, specifier: string) {
 export function checkImport(sourceFile: string, specifier: string) {
   const source = location(sourceFile);
   const targetFile = targetPath(sourceFile, specifier);
-  const target = targetFile && location(targetFile);
-  if (!source || !target) return null;
-
-  if (source.layer === "unclassified" || target.layer === "unclassified")
+  const target = targetFile ? location(targetFile) : null;
+  if (!source) return null;
+  if (source.layer === "unclassified" || target?.layer === "unclassified")
     return "unclassified source path";
+  if (specifier.endsWith("/index")) return "explicit /index import; use the slice entry path";
+  if (!target) return null;
   const sourceRank = layers.indexOf(source.layer);
   const targetRank = layers.indexOf(target.layer);
   if (targetRank < sourceRank) return `upward import into ${target.layer}`;
   if (target.layer === "app") return null;
   if (!target.slice) return `missing slice in ${target.layer}`;
   if (source.layer === target.layer && source.slice === target.slice) return null;
+  if (source.layer === target.layer && ["widgets", "features"].includes(source.layer))
+    return `cross-slice import within ${source.layer}`;
 
-  if (target.legacy) return null;
   const tail = target.parts.slice(2);
   const entry =
     tail.length === 0 ||
@@ -137,6 +88,27 @@ export function checkMockTargets(sourceFile: string, source: string, sourceRoot 
   let checked = 0;
   const methods = new Set(["mock", "doMock", "unmock", "importActual", "importMock"]);
   const visit = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      ts.isIdentifier(node.expression.expression) &&
+      node.expression.expression.text === "vi" &&
+      ["mock", "doMock"].includes(node.expression.name.text) &&
+      node.arguments[0] &&
+      (ts.isStringLiteral(node.arguments[0]) ||
+        ts.isNoSubstitutionTemplateLiteral(node.arguments[0])) &&
+      node.arguments[0].text.endsWith("/index")
+    ) {
+      const line = ast.getLineAndCharacterOfPosition(node.arguments[0].getStart(ast)).line + 1;
+      violations.push(
+        path.relative(root, sourceFile) +
+          ":" +
+          String(line) +
+          ": " +
+          node.arguments[0].text +
+          ": explicit /index mock target; use the slice entry path",
+      );
+    }
     if (
       ts.isCallExpression(node) &&
       ts.isPropertyAccessExpression(node.expression) &&
