@@ -1,4 +1,4 @@
-import SignUp from "@/components/signUp/SignUp";
+import { SignUp } from "@/widgets/sign-up";
 
 export default function SignUpPage() {
   return (
