@@ -29,7 +29,7 @@ vi.mock("@/features/profile-edit/server", () => ({
   handleAgentProfile: handlers.agent,
   handleAgencyProfile: handlers.agency,
 }));
-vi.mock("@/shared/api/server", () => ({ sanityClient: { withConfig: vi.fn() } }));
+vi.mock("@/shared/api/sanity/client", () => ({ default: { withConfig: vi.fn() } }));
 
 const routes = [
   { name: "login", call: login, spy: handlers.login, method: "POST", path: "/api/auth/login" },

@@ -5,8 +5,8 @@ import { sanityClient } from "@/shared/api/server";
 import { POST } from "./route";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/shared/api/server", () => ({
-  sanityClient: { withConfig: vi.fn() },
+vi.mock("@/shared/api/sanity/client", () => ({
+  default: { withConfig: vi.fn() },
 }));
 
 const create = vi.fn();

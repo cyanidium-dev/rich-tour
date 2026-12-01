@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { sanityClient } from "@/shared/api/server";
 import { formatErrorDetails } from "@/shared/lib";
 import { withBrowserOrigin } from "@/shared/lib/server";
+import { createReview } from "@/entities/review/server";
 import { reviewValidation } from "@/features/review-form";
 
 async function submitReview(request: Request) {
@@ -34,13 +34,7 @@ async function submitReview(request: Request) {
   }
 
   try {
-    await sanityClient.withConfig({ token, useCdn: false }).create({
-      _type: "review",
-      name: parsed.data.name.trim(),
-      phone: parsed.data.phone,
-      text: parsed.data.message,
-      verified: false,
-    });
+    await createReview(token, parsed.data);
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error(
