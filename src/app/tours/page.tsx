@@ -4,8 +4,8 @@ import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@
 import { Loader } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 import { allActiveTourCategoriesQuery, basicToursQuery } from "@/entities/tour/server";
-import type { TourCategory } from "@/components/tours/TabMenu";
-import Tours from "@/components/tours/Tours";
+import type { TourCategory } from "@/widgets/tour-catalog";
+import { TourCatalog as Tours } from "@/widgets/tour-catalog";
 
 export default async function ToursPage() {
   const [tourCategories, tours] = await Promise.all([

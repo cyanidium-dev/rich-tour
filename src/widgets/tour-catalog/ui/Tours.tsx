@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 
-import type { TourCategory } from "./TabMenu";
+import type { TourCategory } from "../model/types";
 import TabMenu from "./TabMenu";
 import ToursList from "./ToursList";
 

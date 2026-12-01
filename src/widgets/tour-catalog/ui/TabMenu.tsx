@@ -4,9 +4,8 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
+import type { TourCategory } from "../model/types";
 import TabMenuItem from "./TabMenuItem";
-
-export type TourCategory = { _id: string; title: string };
 
 export default function TabMenu({
   categories,
