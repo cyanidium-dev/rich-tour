@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { getAuthAgentProfile } from "@/entities/session/server";
-import type { RawTourPage } from "@/entities/tour/server";
-import { mapTourPage, tourPageQuery } from "@/entities/tour/server";
+import { getTourPage, mapTourPage } from "@/entities/tour/server";
 import { AdditionalInfo, TourDetails } from "@/widgets/tour-details";
 
 interface TourPageProps {
@@ -15,11 +13,7 @@ export default async function TourPage({ params, searchParams }: TourPageProps) 
   const [{ slug }, { departure: departureId }] = await Promise.all([params, searchParams]);
 
   const [rawTour, user] = await Promise.all([
-    client.fetch<RawTourPage | null>(
-      tourPageQuery,
-      { slug, departureId: departureId || null },
-      sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),
-    ),
+    getTourPage(slug, departureId),
     getAuthAgentProfile(),
   ]);
 

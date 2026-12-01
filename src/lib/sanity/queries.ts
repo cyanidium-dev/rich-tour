@@ -3,8 +3,3 @@ export const currencySettingsQuery = `{
   "eurCache": *[_id == "privatEurRateCache"][0]{rate},
   "usdCache": *[_id == "privatUsdRateCache"][0]{rate}
 }`;
-
-export const allCountriesQuery = `*[_type == "country"] | order(title asc) {
-  _id,
-  title,
-}`;

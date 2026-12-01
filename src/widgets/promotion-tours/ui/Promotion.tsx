@@ -1,7 +1,5 @@
-import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { Container } from "@/shared/ui/index";
-import type { TourShortInfo } from "@/entities/tour/index";
-import { allBasicToursWithPromotionQuery } from "@/entities/tour/server";
+import { getPromotionTours } from "@/entities/tour/server";
 
 import PromotionListDesk from "./PromotionListDesk";
 import PromotionSwiperMob from "./PromotionSwiperMob";
@@ -10,11 +8,7 @@ import PromotionTitle from "./PromotionTitle";
 const SECTION_ID = "promotion-tours-list";
 
 export default async function Promotion() {
-  const tours = await client.fetch<TourShortInfo[]>(
-    allBasicToursWithPromotionQuery,
-    {},
-    sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),
-  );
+  const tours = await getPromotionTours();
 
   if (!tours || !tours.length) return null;
 

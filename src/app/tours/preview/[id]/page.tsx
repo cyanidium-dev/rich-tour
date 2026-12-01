@@ -4,14 +4,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { sanityClient } from "@/shared/api/server";
-import type { RawPreviewDeparture, RawTourPage } from "@/entities/tour/server";
-import {
-  mapTourPreview,
-  previewTourDepartureQuery,
-  publishedTourDepartureExistsQuery,
-  tourDatesQuery,
-} from "@/entities/tour/server";
+import { createTourPreviewReader, mapTourPreview } from "@/entities/tour/server";
 import { TOUR_PREVIEW_COOKIE, verifyTourPreviewSession } from "@/features/tour-preview/server";
 import { AdditionalInfo, TourDetails } from "@/widgets/tour-details";
 
@@ -27,26 +20,14 @@ export default async function TourPreviewPage({ params }: { params: Promise<{ id
 
   const token = process.env.SANITY_API_TOKEN;
   if (!token) notFound();
-  const client = sanityClient.withConfig({ token, perspective: "drafts", useCdn: false });
+  const reader = createTourPreviewReader(token);
   const [rawDeparture, isPublished] = await Promise.all([
-    client.fetch<RawPreviewDeparture | null>(
-      previewTourDepartureQuery,
-      { id },
-      { cache: "no-store" },
-    ),
-    client
-      .withConfig({ perspective: "raw" })
-      .fetch<boolean>(publishedTourDepartureExistsQuery, { id }, { cache: "no-store" }),
+    reader.getDeparture(id),
+    reader.isPublished(id),
   ]);
   if (!rawDeparture) notFound();
 
-  const departures = rawDeparture.basicId
-    ? await client.fetch<RawTourPage["departures"]>(
-        tourDatesQuery,
-        { tourBasicId: rawDeparture.basicId },
-        { cache: "no-store" },
-      )
-    : [];
+  const departures = rawDeparture.basicId ? await reader.getDates(rawDeparture.basicId) : [];
   const preview = mapTourPreview(rawDeparture, departures);
   if (!preview) notFound();
 

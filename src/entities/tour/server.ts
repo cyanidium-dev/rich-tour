@@ -19,3 +19,15 @@ export {
   searchToursQuery,
 } from "./api/queries";
 export { getSmartTours, hasSmartTours } from "./api/smartTours";
+
+export {
+  getCountries,
+  getMainTourCategories,
+  getActiveTourCategories,
+  getBasicTours,
+  getSearchTours,
+  getTourPage,
+  getPromotionTours,
+} from "./api/catalog";
+export { getBookingDeparture } from "./api/bookingDeparture";
+export { createTourPreviewReader } from "./api/preview";

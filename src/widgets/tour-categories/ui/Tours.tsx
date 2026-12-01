@@ -1,23 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
 import { Container } from "@/shared/ui/index";
 import { tourImageUrl } from "@/entities/tour";
-import { mainTourCategoriesQuery } from "@/entities/tour/server";
+import { getMainTourCategories } from "@/entities/tour/server";
 
-import type { HomeTourCategory } from "../model/types";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
 import ToursListMob from "./ToursListMob";
 
 export default async function Tours() {
-  const mainTourCategories = await client.fetch<HomeTourCategory[] | null>(
-    mainTourCategoriesQuery,
-    {},
-    sanityFetchOptions(300, [SANITY_CACHE_TAGS.tourCategories]),
-  );
+  const mainTourCategories = await getMainTourCategories();
   if (!mainTourCategories || !mainTourCategories?.length) {
     return null;
   }

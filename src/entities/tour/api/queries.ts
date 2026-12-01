@@ -350,3 +350,8 @@ export const searchToursQuery = `*[
   ]) > 0,
   image { asset->{ url }, displayCrops }
 }`;
+
+export const allCountriesQuery = `*[_type == "country"] | order(title asc) {
+  _id,
+  title,
+}`;

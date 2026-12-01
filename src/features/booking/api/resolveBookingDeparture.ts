@@ -1,16 +1,7 @@
 import "server-only";
 
-import { sanityClient } from "@/shared/api/server";
 import { isBookableDeparture } from "@/entities/tour";
-import { bookingDepartureQuery } from "@/entities/tour/server";
-
-interface BookingDeparture {
-  _id: string;
-  crmNumber: string;
-  startDate: string;
-  price?: number;
-  availability?: string;
-}
+import { getBookingDeparture } from "@/entities/tour/server";
 
 export async function resolveBookingDeparture(booking: {
   departureId?: string;
@@ -20,11 +11,11 @@ export async function resolveBookingDeparture(booking: {
   if (!/^\d{2}\.\d{2}\.\d{4}$/.test(booking.date)) return null;
   const startDate = booking.date.split(".").reverse().join("-");
   // Older open tabs send CRM number and date without a departure ID.
-  const departure = await sanityClient.fetch<BookingDeparture | null>(
-    bookingDepartureQuery,
-    { departureId: booking.departureId ?? null, crmNumber: String(booking.tourId), startDate },
-    { cache: "no-store", perspective: "published" },
-  );
+  const departure = await getBookingDeparture({
+    departureId: booking.departureId ?? null,
+    crmNumber: String(booking.tourId),
+    startDate,
+  });
   if (
     !departure ||
     (booking.departureId && departure._id !== booking.departureId) ||
