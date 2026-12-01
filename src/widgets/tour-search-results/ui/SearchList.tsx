@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { AnimatedWrapper, fadeInAnimation, Loader, Pagination } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 import { TourCard } from "@/entities/tour";
-import { useToursItemsPerPage } from "@/hooks/useToursItemsPerPage";
+
+import { useToursItemsPerPage } from "../model/useToursItemsPerPage";
 
 const SECTION_ID = "search-page-search-list";
 

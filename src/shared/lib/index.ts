@@ -6,3 +6,4 @@ export type { EncryptedUserPayload } from "./user-encryption";
 export { getUserDisplayFields } from "./user-display";
 export type { UserDisplayFields } from "./user-display";
 export * from "./regex";
+export { useResponsiveValue } from "./useResponsiveValue";

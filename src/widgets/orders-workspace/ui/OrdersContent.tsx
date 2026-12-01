@@ -6,9 +6,9 @@ import { Backdrop, Loader, Pagination } from "@/shared/ui";
 import { sortOrdersByIdDesc, type OrderTableRow } from "@/entities/order";
 import { filterOrders, OrdersFilters, type OrdersFiltersState } from "@/features/order-filters";
 import DetailsModal from "@/widgets/orders-workspace/ui/DetailsModal";
-import useOrdersPerPage from "@/hooks/useOrdersPerPage";
 
 import { useOrders } from "../api/useOrders";
+import useOrdersPerPage from "../model/useOrdersPerPage";
 import Category from "./Category";
 
 type OrdersContentProps = {

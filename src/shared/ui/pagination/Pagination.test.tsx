@@ -4,11 +4,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
-import useOrdersPerPage from "@/hooks/useOrdersPerPage";
-import { usePromotionItemsPerPage } from "@/hooks/usePromotionItemsPerPage";
-import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";
-import { useToursItemsPerPage } from "@/hooks/useToursItemsPerPage";
-
 import Pagination from "./Pagination";
 
 vi.mock("next/navigation", () => {
@@ -32,12 +27,12 @@ afterEach(() => {
 });
 
 it.each([
-  ["reviews on desktop", useReviewsItemsPerPage, 1280, 23, 5, [21, 22, 23]],
-  ["reviews on mobile", useReviewsItemsPerPage, 375, 23, 6, [21, 22, 23]],
-  ["tours and search on mobile", useToursItemsPerPage, 375, 17, 6, [16, 17]],
-  ["tours and search on tablet", useToursItemsPerPage, 700, 15, 4, [13, 14, 15]],
-  ["home promotions on tablet", usePromotionItemsPerPage, 900, 10, 4, [10]],
-  ["agent and agency orders on mobile", useOrdersPerPage, 375, 22, 5, [21, 22]],
+  ["reviews on desktop", (): number => 5, 1280, 23, 5, [21, 22, 23]],
+  ["reviews on mobile", (): number => 4, 375, 23, 6, [21, 22, 23]],
+  ["tours and search on mobile", (): number => 3, 375, 17, 6, [16, 17]],
+  ["tours and search on tablet", (): number => 4, 700, 15, 4, [13, 14, 15]],
+  ["home promotions on tablet", (): number => 3, 900, 10, 4, [10]],
+  ["agent and agency orders on mobile", (): number => 5, 375, 22, 5, [21, 22]],
 ] as const)(
   "keeps the last %s page on refresh",
   async (_section, useItemsPerPage, width, itemCount, page, expected) => {
@@ -92,7 +87,7 @@ it("remounts page content when returning from a short last page", async () => {
     <Pagination
       items={items}
       scrollTargetId="missing"
-      useItemsPerPage={useReviewsItemsPerPage}
+      useItemsPerPage={() => 5}
       renderItems={(pageItems) => <MountOnlyList items={pageItems} />}
     />,
   );

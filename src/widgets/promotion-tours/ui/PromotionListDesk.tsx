@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { AnimatedWrapper, fadeInAnimation, Loader, Pagination } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour/index";
 import { TourCard } from "@/entities/tour/index";
-import { usePromotionItemsPerPage } from "@/hooks/usePromotionItemsPerPage";
+
+import { usePromotionItemsPerPage } from "../model/usePromotionItemsPerPage";
 
 const SECTION_ID = "promotion-tours-list";
 

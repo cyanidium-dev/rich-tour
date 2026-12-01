@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 import { TourCard } from "@/entities/tour";
-import { useToursBatchSize } from "@/hooks/useToursBatchSize";
+
+import { useToursBatchSize } from "../model/useToursBatchSize";
 
 export default function ToursList({ tours }: { tours: TourShortInfo[] }) {
   const itemsPerBatch = useToursBatchSize();

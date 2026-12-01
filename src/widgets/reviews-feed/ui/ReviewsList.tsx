@@ -4,7 +4,8 @@ import { Suspense } from "react";
 
 import { AnimatedListItem, AnimatedWrapper, listVariants, Loader, Pagination } from "@/shared/ui";
 import { ReviewCard, type Review } from "@/entities/review";
-import { useReviewsItemsPerPage } from "@/hooks/useReviewsItemsPerPage";
+
+import { useReviewsItemsPerPage } from "../model/useReviewsItemsPerPage";
 
 const SECTION_ID = "review-page-reviews";
 
