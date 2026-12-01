@@ -9,8 +9,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
 
+import type { TeamMember } from "../model/types";
 import TeamCard from "./TeamCard";
-import type { TeamMember } from "./types";
 
 interface TeamSwiperMobProps {
   teamMembers: TeamMember[];

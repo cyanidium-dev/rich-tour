@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
+import { mission } from "../model/content";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
-import { mission } from "./mockedData";
 
 export default function Mission() {
   if (!mission) {

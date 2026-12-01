@@ -1,7 +1,7 @@
 import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 
+import type { TeamMember } from "../model/types";
 import TeamCard from "./TeamCard";
-import type { TeamMember } from "./types";
 
 interface TeamListDeskProps {
   teamMembers: TeamMember[];

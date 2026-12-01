@@ -1,6 +1,6 @@
 "use client";
 
-import type { Document } from "./types";
+import type { Document } from "../model/types";
 
 import "swiper/css";
 import "swiper/css/navigation";

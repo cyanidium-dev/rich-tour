@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { InstagramIcon, TelegramIcon, TiktokIcon } from "@/shared/ui";
 
-import type { TeamMember } from "./types";
+import type { TeamMember } from "../model/types";
 
 interface TeamCardProps {
   teamMember: TeamMember;

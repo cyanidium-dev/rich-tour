@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import type { Document } from "./types";
+import type { Document } from "../model/types";
 
 interface DocumentCardProps {
   document: Document;

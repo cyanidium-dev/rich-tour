@@ -2,10 +2,10 @@ import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { allDocQuery } from "@/lib/sanity/queries";
 
+import { allDocumentsUrl } from "../model/content";
+import type { RawDocument } from "../model/types";
 import DocumentsSwiper from "./DocumentsSwiper";
 import DocumentsTitle from "./DocumentsTitle";
-import { allDocumentsUrl } from "./mockedData";
-import type { RawDocument } from "./types";
 
 export default async function Documents() {
   const documents = await client.fetch<RawDocument[] | null>(

@@ -1,8 +1,8 @@
+import { CompanyDocuments as Documents } from "@/widgets/company-documents/server";
+import { CompanyIntro as Hero } from "@/widgets/company-intro";
+import { CompanyMission as Mission } from "@/widgets/company-mission";
 import { Reviews } from "@/widgets/review-highlights/server";
-import Documents from "@/components/about/documents/Documents";
-import Hero from "@/components/about/hero/Hero";
-import Mission from "@/components/about/mission/Mission";
-import Team from "@/components/about/team/Team";
+import { Team } from "@/widgets/team/server";
 
 export default function AboutPage() {
   return (

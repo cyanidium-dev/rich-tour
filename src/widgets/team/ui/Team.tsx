@@ -2,10 +2,10 @@ import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@
 import { Container } from "@/shared/ui";
 import { allTeamQuery } from "@/lib/sanity/queries";
 
+import type { RawTeamMember } from "../model/types";
 import TeamInfo from "./TeamInfo";
 import TeamListDesk from "./TeamListDesk";
 import TeamSwiperMob from "./TeamSwiperMob";
-import type { RawTeamMember } from "./types";
 
 export default async function Team() {
   const team = await client.fetch<RawTeamMember[] | null>(
