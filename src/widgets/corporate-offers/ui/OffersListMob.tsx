@@ -2,10 +2,10 @@ import Image from "next/image";
 
 import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 
-import imageAsset10 from "../assets/corporate/offers/imageFourMob.webp";
-import imageAsset12 from "../assets/corporate/offers/imageOneMob.webp";
-import imageAsset14 from "../assets/corporate/offers/imageThreeMob.webp";
-import imageAsset16 from "../assets/corporate/offers/imageTwoMob.webp";
+import imageFourMob from "../assets/corporate/offers/imageFourMob.webp";
+import imageOneMob from "../assets/corporate/offers/imageOneMob.webp";
+import imageThreeMob from "../assets/corporate/offers/imageThreeMob.webp";
+import imageTwoMob from "../assets/corporate/offers/imageTwoMob.webp";
 
 export default function OffersListMob() {
   return (
@@ -16,7 +16,7 @@ export default function OffersListMob() {
     >
       <AnimatedListItem className="relative flex h-[448px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src={imageAsset12}
+          src={imageOneMob}
           alt="background"
           fill
           sizes="100vw"
@@ -27,7 +27,7 @@ export default function OffersListMob() {
       </AnimatedListItem>
       <AnimatedListItem className="relative flex h-[194px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src={imageAsset16}
+          src={imageTwoMob}
           alt="background"
           fill
           sizes="100vw"
@@ -37,7 +37,7 @@ export default function OffersListMob() {
       </AnimatedListItem>
       <AnimatedListItem className="relative h-[264px] w-full overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src={imageAsset14}
+          src={imageThreeMob}
           alt="background"
           fill
           sizes="100vw"
@@ -48,7 +48,7 @@ export default function OffersListMob() {
       </AnimatedListItem>
       <AnimatedListItem className="relative flex h-[264px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src={imageAsset10}
+          src={imageFourMob}
           alt="background"
           fill
           sizes="100vw"

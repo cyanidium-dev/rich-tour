@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
-import imageAsset1 from "../assets/about/team/bgImage.webp";
+import bgImage from "../assets/about/team/bgImage.webp";
 
 export default function TeamInfo() {
   return (
@@ -11,7 +11,7 @@ export default function TeamInfo() {
       className="relative overflow-hidden pt-[156px] pb-[156px] md:py-[85px]"
     >
       <Image
-        src={imageAsset1}
+        src={bgImage}
         alt="background"
         fill
         priority

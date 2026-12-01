@@ -5,14 +5,14 @@ import { Container } from "@/shared/ui/index";
 import { SearchForm } from "@/features/tour-search";
 import type { SearchOption } from "@/features/tour-search";
 
-import imageAsset23 from "../assets/home/hero/bgImage.webp";
+import bgImage from "../assets/home/hero/bgImage.webp";
 import AnimatedArrow from "./AnimatedArrow";
 
 export default function Hero({ countries }: { countries: SearchOption[] }) {
   return (
     <section className="relative mb-[148px] overflow-hidden xl:mb-[180px]">
       <Image
-        src={imageAsset23}
+        src={bgImage}
         alt="background"
         fill
         priority

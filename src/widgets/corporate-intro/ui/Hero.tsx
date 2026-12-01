@@ -2,14 +2,14 @@ import Image from "next/image";
 
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
-import imageAsset8 from "../assets/corporate/hero/bgImage.webp";
+import bgImage from "../assets/corporate/hero/bgImage.webp";
 import AnimatedArrow from "./AnimatedArrow";
 
 export default function Hero() {
   return (
     <section className="relative mb-[148px] overflow-hidden xl:mb-[180px]">
       <Image
-        src={imageAsset8}
+        src={bgImage}
         alt="background"
         fill
         priority

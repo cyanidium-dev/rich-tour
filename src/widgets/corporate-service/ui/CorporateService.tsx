@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container, MainButton } from "@/shared/ui/index";
 
-import imageAsset22 from "../assets/home/corporate/corporateBg.webp";
+import corporateBgImage from "../assets/home/corporate/corporateBg.webp";
 import AnimatedArrow from "./AnimatedArrow";
 
 export default function CorporateService() {
@@ -16,7 +16,7 @@ export default function CorporateService() {
           className="relative overflow-hidden rounded-[12px]"
         >
           <Image
-            src={imageAsset22}
+            src={corporateBgImage}
             alt="background"
             width={2240}
             height={966}

@@ -3,9 +3,9 @@ import Image from "next/image";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container } from "@/shared/ui/index";
 
-import imageAsset19 from "../assets/home/benefits/imageFirst.webp";
-import imageAsset20 from "../assets/home/benefits/imageSecond.webp";
-import imageAsset21 from "../assets/home/benefits/imageThird.webp";
+import imageFirst from "../assets/home/benefits/imageFirst.webp";
+import imageSecond from "../assets/home/benefits/imageSecond.webp";
+import imageThird from "../assets/home/benefits/imageThird.webp";
 import AnimatedArrow from "./AnimatedArrow";
 import BenefitsList from "./BenefitsList";
 
@@ -19,7 +19,7 @@ export default function Benefits() {
             animation={fadeInAnimation({ y: 30 })}
             className="mb-7 md:mb-12 lg:mb-[44px] xl:mb-7"
           >
-            <Image src={imageAsset19} alt="man with luggage" width={910} height={690} />
+            <Image src={imageFirst} alt="man with luggage" width={910} height={690} />
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
@@ -45,7 +45,7 @@ export default function Benefits() {
             <div className="items-center gap-5 md:flex">
               <div className="mb-5 h-[94px] w-full overflow-hidden rounded-[6px] md:mb-0 md:min-h-full md:w-[56px] lg:w-[146px]">
                 <Image
-                  src={imageAsset20}
+                  src={imageSecond}
                   alt="sea"
                   width={570}
                   height={188}
@@ -65,7 +65,7 @@ export default function Benefits() {
             animation={fadeInAnimation({ y: 30, delay: 1.2 })}
             className="mt-5 hidden md:block"
           >
-            <Image src={imageAsset21} alt="airplane" width={1290} height={428} />
+            <Image src={imageThird} alt="airplane" width={1290} height={428} />
           </AnimatedWrapper>
         </div>
       </Container>

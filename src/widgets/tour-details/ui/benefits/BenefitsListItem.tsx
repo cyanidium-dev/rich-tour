@@ -4,7 +4,7 @@ import {
   AnimatedListItem,
   AnimatedWrapper,
   fadeInAnimation,
-  TourBenefitsArrowImage as imageAsset47,
+  tourBenefitsArrowImage,
 } from "@/shared/ui";
 import type { TourBenefitListItem } from "@/entities/tour/index";
 
@@ -30,7 +30,7 @@ export default function BenefitsListItem({ listItem }: BenefitsListItemProps) {
         <ul className="mt-5 flex flex-col gap-y-2 pl-[37px] xl:pl-[44px]">
           {sublist.map((sublistItem, idx) => (
             <li key={idx} className="flex items-center gap-x-3">
-              <Image src={imageAsset47} alt="arrow" width="22" height="12" />
+              <Image src={tourBenefitsArrowImage} alt="arrow" width="22" height="12" />
 
               <p>{sublistItem}</p>
             </li>

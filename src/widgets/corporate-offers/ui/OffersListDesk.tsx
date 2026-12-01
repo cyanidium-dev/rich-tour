@@ -2,10 +2,10 @@ import Image from "next/image";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
-import imageAsset9 from "../assets/corporate/offers/imageFourDesk.webp";
-import imageAsset11 from "../assets/corporate/offers/imageOneDesk.webp";
-import imageAsset13 from "../assets/corporate/offers/imageThreeDesk.webp";
-import imageAsset15 from "../assets/corporate/offers/imageTwoDesk.webp";
+import imageFourDesk from "../assets/corporate/offers/imageFourDesk.webp";
+import imageOneDesk from "../assets/corporate/offers/imageOneDesk.webp";
+import imageThreeDesk from "../assets/corporate/offers/imageThreeDesk.webp";
+import imageTwoDesk from "../assets/corporate/offers/imageTwoDesk.webp";
 
 export default function OffersListDesk() {
   return (
@@ -16,7 +16,7 @@ export default function OffersListDesk() {
         className="relative flex aspect-[360/484] w-[calc(33%-10px)] items-end overflow-hidden rounded-[12px] p-5 lg:p-8"
       >
         <Image
-          src={imageAsset11}
+          src={imageOneDesk}
           alt="background"
           fill
           className="absolute top-0 left-0 -z-10 object-cover"
@@ -34,7 +34,7 @@ export default function OffersListDesk() {
           className="relative flex aspect-[740/194] items-end overflow-hidden rounded-[12px] p-5 lg:p-8"
         >
           <Image
-            src={imageAsset15}
+            src={imageTwoDesk}
             alt="background"
             fill
             className="absolute top-0 left-0 -z-10 object-cover"
@@ -51,7 +51,7 @@ export default function OffersListDesk() {
           {/* Нижній середній блок */}
           <div className="relative flex aspect-[360/264] w-[calc(50%-10px)] items-end overflow-hidden rounded-[12px] p-5 lg:p-8">
             <Image
-              src={imageAsset9}
+              src={imageFourDesk}
               alt="background"
               fill
               className="absolute top-0 left-0 -z-10 object-cover"
@@ -64,7 +64,7 @@ export default function OffersListDesk() {
           {/* Нижній правий блок з круглим червоним текстом */}
           <div className="relative aspect-[360/264] w-[calc(50%-10px)] overflow-hidden rounded-[12px] p-5 lg:p-8">
             <Image
-              src={imageAsset13}
+              src={imageThreeDesk}
               alt="background"
               fill
               className="absolute top-0 left-0 -z-10 object-cover"

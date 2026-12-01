@@ -4,7 +4,7 @@ import { AnimatedWrapper, ArrowHeadIcon, fadeInAnimation, listVariants } from "@
 import { Container } from "@/shared/ui/index";
 import type { Tour } from "@/entities/tour/index";
 
-import imageAsset48 from "../../assets/tour/points/bus.svg";
+import busImage from "../../assets/tour/points/bus.svg";
 import PointItem from "./PointItem";
 
 interface PointsProps {
@@ -27,7 +27,7 @@ export default function Points({ tour }: PointsProps) {
             <ArrowHeadIcon className="absolute bottom-[-6.5px] left-[-6px] h-4 -rotate-90 text-black xl:right-[-5px] xl:bottom-[-6px] xl:left-auto xl:rotate-180" />
           </AnimatedWrapper>
           <AnimatedWrapper animation={fadeInAnimation({ x: -30 })} className="xl:mt-2">
-            <Image src={imageAsset48} alt="bus" width="290" height="99" className="shrink-0" />
+            <Image src={busImage} alt="bus" width="290" height="99" className="shrink-0" />
           </AnimatedWrapper>
           <AnimatedWrapper
             as="ul"

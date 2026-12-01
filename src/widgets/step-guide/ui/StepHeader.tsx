@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-import imageAsset28 from "../assets/home/step/step.webp";
+import stepImage from "../assets/home/step/step.webp";
 
 const StepHeader = () => {
   return (
     <div className="mt-[13px] mb-[28px] flex items-center gap-x-[14px] bg-red px-7 py-6 lg:mt-[36px] lg:mb-[32px]">
       <Image
-        src={imageAsset28}
+        src={stepImage}
         alt="background"
         width={174}
         height={174}

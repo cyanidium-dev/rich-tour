@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
-import imageAsset27 from "../assets/home/step/newHorizons.webp";
+import newHorizonsImage from "../assets/home/step/newHorizons.webp";
 
 export default function NewHorizons() {
   return (
@@ -11,7 +11,7 @@ export default function NewHorizons() {
       className="relative overflow-hidden rounded-[12px] text-white md:w-[50%]"
     >
       <Image
-        src={imageAsset27}
+        src={newHorizonsImage}
         alt="background"
         width={1290}
         height={768}

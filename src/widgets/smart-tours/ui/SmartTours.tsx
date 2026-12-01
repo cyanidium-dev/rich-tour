@@ -3,7 +3,7 @@ import Image from "next/image";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { getSmartTours } from "@/entities/tour/server";
 
-import imageAsset26 from "../assets/home/smart/smartBg.webp";
+import smartBgImage from "../assets/home/smart/smartBg.webp";
 import AnimatedArrow from "./AnimatedArrow";
 import SmartToursSwiper from "./SmartToursSwiper";
 
@@ -26,7 +26,7 @@ export default async function SmartTours() {
           className="relative h-[408px] w-full overflow-hidden rounded-[12px] py-9 text-white md:mr-5 md:h-[332px] md:w-[325px] xl:h-[408px] xl:w-[455px]"
         >
           <Image
-            src={imageAsset26}
+            src={smartBgImage}
             alt="background"
             fill
             sizes="(max-width: 768px) 100vw, 33vw"

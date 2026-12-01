@@ -1,5 +1,5 @@
-import imageAsset43 from "../assets/mockedPhoto/airplane.webp";
-import imageAsset44 from "../assets/mockedPhoto/sea.webp";
+import airplaneImage from "../assets/mockedPhoto/airplane.webp";
+import seaImage from "../assets/mockedPhoto/sea.webp";
 
 export const mission = {
   title: "Нові горизонти",
@@ -7,11 +7,11 @@ export const mission = {
   content: {
     partOne: {
       text: "Ми віримо, що подорожі – це не просто переміщення з точки А до точки Б, а можливість відкрити нові горизонти, пізнати інші культури та знайти нових друзів. Тому ми намагаємося забезпечити найвищу якість обслуговування, комфорт та безпеку під час кожного туру.",
-      image: { url: imageAsset44, alt: "sea" },
+      image: { url: seaImage, alt: "sea" },
     },
     partTwo: {
       text: "Наша мета – зробити ваш відпочинок максимально приємним і безтурботним. Завдяки індивідуальному підходу до кожного клієнта, ми готові врахувати всі ваші побажання та запропонувати саме те, що ви шукаєте.",
-      image: { url: imageAsset43, alt: "airplane" },
+      image: { url: airplaneImage, alt: "airplane" },
     },
   },
 };

@@ -31,4 +31,4 @@ export { default as SelectIcon } from "./icons/SelectIcon";
 export { default as TelegramIcon } from "./icons/TelegramIcon";
 export { default as TiktokIcon } from "./icons/TiktokIcon";
 export { default as TrashIcon } from "./icons/TrashIcon";
-export { default as TourBenefitsArrowImage } from "./assets/tour/benefits/arrow.svg";
+export { default as tourBenefitsArrowImage } from "./assets/tour/benefits/arrow.svg";

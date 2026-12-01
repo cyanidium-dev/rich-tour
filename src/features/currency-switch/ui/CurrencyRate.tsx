@@ -5,7 +5,7 @@ import Image from "next/image";
 
 import { useCurrency } from "@/entities/currency";
 
-import imageAsset29 from "../assets/icons/arrow-down.svg";
+import arrowDownImage from "../assets/icons/arrow-down.svg";
 
 export default function CurrencyToggle() {
   const { selected, setSelected, rate, usdRate } = useCurrency();
@@ -20,7 +20,7 @@ export default function CurrencyToggle() {
     <Dropdown>
       <Dropdown.Trigger className="flex items-center gap-1 bg-transparent px-0 text-sm font-medium text-[#E43A3A] focus-visible:outline-2 focus-visible:outline-main">
         {selected}/{currencySecond} {formatRate}
-        <Image className="ml-[8px]" alt="arrow down" src={imageAsset29} width={8} height={5} />
+        <Image className="ml-[8px]" alt="arrow down" src={arrowDownImage} width={8} height={5} />
       </Dropdown.Trigger>
 
       <Dropdown.Popover placement="bottom end">

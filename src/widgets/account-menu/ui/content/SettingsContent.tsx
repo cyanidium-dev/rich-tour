@@ -5,7 +5,7 @@ import { Container } from "@/shared/ui/index";
 import type { AgentProfile } from "@/entities/user";
 import AgentInfoSection from "@/widgets/account-menu/ui/content/AgentInfoSection";
 
-import imageAsset17 from "../../assets/dashboard/menu/settingsImage.webp";
+import settingsImage from "../../assets/dashboard/menu/settingsImage.webp";
 
 export default function SettingsContent({ user }: { user: AgentProfile }) {
   return (
@@ -30,7 +30,7 @@ export default function SettingsContent({ user }: { user: AgentProfile }) {
           className="relative h-[221px] w-full overflow-hidden rounded-[12px] md:h-[342px]"
         >
           <Image
-            src={imageAsset17}
+            src={settingsImage}
             alt="background"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"

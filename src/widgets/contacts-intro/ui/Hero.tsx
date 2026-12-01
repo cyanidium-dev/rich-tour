@@ -2,13 +2,13 @@ import Image from "next/image";
 
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
-import imageAsset7 from "../assets/contacts/hero/bgImage.webp";
+import bgImage from "../assets/contacts/hero/bgImage.webp";
 
 export default function Hero() {
   return (
     <section className="relative mb-[148px] xl:mb-[180px]">
       <Image
-        src={imageAsset7}
+        src={bgImage}
         alt="background"
         fill
         priority
