@@ -40,7 +40,7 @@
   width: 22px;
   height: 12px;
   border-radius: 0;
-  background: url("/images/tour/benefits/arrow.svg") center / contain no-repeat;
+  background: url("../assets/tour/benefits/arrow.svg") center / contain no-repeat;
 }
 
 .programParagraph {

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { Dispatch, SetStateAction } from "react";
 
+import imageAsset45 from "../assets/notifications/arrow.svg";
+import imageAsset46 from "../assets/notifications/sea.webp";
 import NotificationModal from "../modals/NotificationModal";
 
 interface NotificationPopUpProps {
@@ -27,7 +29,7 @@ export default function NotificationPopUp({
         </p>
       </div>
       <Image
-        src="/images/notifications/arrow.svg"
+        src={imageAsset45}
         alt="arrow"
         width="162"
         height="143"
@@ -35,7 +37,7 @@ export default function NotificationPopUp({
       />
       <div className="relative h-[182px] w-full overflow-hidden rounded-[16px]">
         <Image
-          src="/images/notifications/sea.webp"
+          src={imageAsset46}
           alt="sea"
           sizes="90vw"
           fill
