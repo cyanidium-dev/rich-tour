@@ -5,6 +5,8 @@ import { Container } from "@/shared/ui/index";
 import type { AgencyProfile } from "@/entities/user";
 import AgencyInfoSection from "@/widgets/account-menu/ui/agency/AgencyInfoSection";
 
+import imageAsset17 from "../../assets/dashboard/menu/settingsImage.webp";
+
 export default function AgencySettingsContent({ user }: { user: AgencyProfile }) {
   return (
     <Container className="flex flex-col gap-6 xl:flex-row-reverse xl:justify-between">
@@ -28,7 +30,7 @@ export default function AgencySettingsContent({ user }: { user: AgencyProfile })
           className="relative h-[221px] w-full overflow-hidden rounded-[12px] md:h-[342px]"
         >
           <Image
-            src="/images/dashboard/menu/settingsImage.webp"
+            src={imageAsset17}
             alt="background"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"

@@ -1,6 +1,19 @@
+import type { StaticImageData } from "next/image";
+
+import imageAsset33 from "../../assets/icons/calendar/available.svg";
+import imageAsset34 from "../../assets/icons/calendar/discount.svg";
+import imageAsset35 from "../../assets/icons/calendar/fewSeats.svg";
+import imageAsset36 from "../../assets/icons/calendar/guaranteed.svg";
+import imageAsset37 from "../../assets/icons/calendar/hot.svg";
+import imageAsset38 from "../../assets/icons/calendar/noDeparture.svg";
+import imageAsset39 from "../../assets/icons/calendar/noSeats.svg";
+import imageAsset40 from "../../assets/icons/calendar/onRequest.svg";
+import imageAsset41 from "../../assets/icons/calendar/specialPrice.svg";
+import imageAsset42 from "../../assets/icons/calendar/tourInRecruitment.svg";
+
 type CalendarStatus = {
   label: string;
-  image: string;
+  image: StaticImageData;
   borderColor?: string;
   backgroundColor?: string;
 };
@@ -8,48 +21,48 @@ type CalendarStatus = {
 export const calendarStatuses: Record<string, CalendarStatus> = {
   guaranteed: {
     label: "Гарантований виїзд",
-    image: "/images/icons/calendar/guaranteed.svg",
+    image: imageAsset36,
   },
   available: {
     label: "Місця є",
-    image: "/images/icons/calendar/available.svg",
+    image: imageAsset33,
     borderColor: "#73A91C",
     backgroundColor: "#EAF2DD",
   },
-  hot: { label: "Гарячий тур", image: "/images/icons/calendar/hot.svg" },
+  hot: { label: "Гарячий тур", image: imageAsset37 },
   fewSeats: {
     label: "Мало місць",
-    image: "/images/icons/calendar/fewSeats.svg",
+    image: imageAsset35,
     borderColor: "#FFB429",
     backgroundColor: "#FFF4DF",
   },
   discount: {
     label: "Діє знижка раннього бронювання",
-    image: "/images/icons/calendar/discount.svg",
+    image: imageAsset34,
   },
   noSeats: {
     label: "Місць немає",
-    image: "/images/icons/calendar/noSeats.svg",
+    image: imageAsset39,
     borderColor: "#E43A3A",
     backgroundColor: "#FBE2E2",
   },
   specialPrice: {
     label: "Спеціальна ціна - special price",
-    image: "/images/icons/calendar/specialPrice.svg",
+    image: imageAsset41,
   },
   tourInRecruitment: {
     label: "Тур в наборі",
-    image: "/images/icons/calendar/tourInRecruitment.svg",
+    image: imageAsset42,
   },
   onRequest: {
     label: "Виїзд під запит",
-    image: "/images/icons/calendar/onRequest.svg",
+    image: imageAsset40,
     borderColor: "#4C6FFF",
     backgroundColor: "#E4E9FF",
   },
   noDeparture: {
     label: "Немає виїзду",
-    image: "/images/icons/calendar/noDeparture.svg",
+    image: imageAsset38,
     borderColor: "transparent",
   },
 };

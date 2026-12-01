@@ -6,6 +6,9 @@ import { getReviews } from "@/entities/review/server";
 import ReviewsListDesk from "@/widgets/review-highlights/ui/ReviewsListDesk";
 import ReviewsSwiperMob from "@/widgets/review-highlights/ui/ReviewsSwiperMob";
 
+import imageAsset24 from "../assets/home/reviews/arrow.svg";
+import imageAsset25 from "../assets/home/reviews/balloons.webp";
+
 export default async function Reviews() {
   const reviews = await getReviews(true);
 
@@ -20,7 +23,7 @@ export default async function Reviews() {
             >
               <h2 className="mb-5 text-40med md:text-32med xl:mb-8 xl:text-48med">Відгуки</h2>
               <Image
-                src="/images/home/reviews/arrow.svg"
+                src={imageAsset24}
                 alt="arrow"
                 width="81"
                 height="15"
@@ -58,7 +61,7 @@ export default async function Reviews() {
           className="relative mt-9 hidden aspect-[325/217] overflow-hidden rounded-[12px] md:mt-0 md:block md:w-[40.6%]"
         >
           <Image
-            src="/images/home/reviews/balloons.webp"
+            src={imageAsset25}
             alt="balloons"
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
@@ -73,7 +76,7 @@ export default async function Reviews() {
           className="relative mt-9 aspect-[325/217] overflow-hidden rounded-[12px] md:hidden"
         >
           <Image
-            src="/images/home/reviews/balloons.webp"
+            src={imageAsset25}
             alt="balloons"
             fill
             sizes="(max-width: 768px) 100vw, 33vw"

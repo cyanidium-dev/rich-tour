@@ -3,6 +3,8 @@ import Image from "next/image";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container } from "@/shared/ui/index";
 
+import imageAsset2 from "../../assets/addional-info-arrow-desk.svg";
+import imageAsset3 from "../../assets/addional-info-arrow-mob.svg";
 import styles from "./AdditionalInfo.module.css";
 
 export default function AdditionalInfo({ text }: { text: string }) {
@@ -19,14 +21,14 @@ export default function AdditionalInfo({ text }: { text: string }) {
           width={648}
           height={173}
           className="absolute top-[-35px] left-[-12px] z-20 hidden h-[173px] w-[648px] md:block"
-          src="/images/addional-info-arrow-desk.svg"
+          src={imageAsset2}
         />
         <Image
           alt="additional info arrow"
           width={152}
           height={222}
           className="absolute top-[-30px] right-[0px] z-20 md:hidden"
-          src="/images/addional-info-arrow-mob.svg"
+          src={imageAsset3}
         />
         <div className="max-w-[480px]">
           <AnimatedWrapper

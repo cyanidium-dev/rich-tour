@@ -23,6 +23,7 @@ import "react-day-picker/style.css";
 import { useCurrency } from "@/entities/currency";
 import type { Tour } from "@/entities/tour/index";
 
+import styles from "./Calendar.module.css";
 import { isBookableDay } from "./calendarDates";
 import { DepartureTooltipProvider } from "./DepartureTooltip";
 
@@ -101,8 +102,7 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
   const calendarClassNamesLoggedIn = {
     month_caption: "px-2 py-[18px] text-14med",
     caption_label: "hidden",
-    dropdown:
-      "bg-white appearance-none bg-[url('/images/icons/calendar/arrow.svg')] bg-no-repeat bg-[right_8px_center] bg-[length:16px_16px] pr-6 outline-none text-16reg cursor-pointer",
+    dropdown: `bg-white appearance-none ${styles.dropdownBackground} bg-no-repeat bg-[right_8px_center] bg-[length:16px_16px] pr-6 outline-none text-16reg cursor-pointer`,
 
     day: "w-full text-16reg",
     weekday: "mt-[10px] py-3 text-16reg",
