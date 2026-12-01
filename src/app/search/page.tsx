@@ -4,7 +4,7 @@ import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@
 import { Loader } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 import { searchToursQuery } from "@/entities/tour/server";
-import Search from "@/components/search/Search";
+import { TourSearchResults as Search } from "@/widgets/tour-search-results";
 import { allCountriesQuery } from "@/lib/sanity/queries";
 
 export default async function SearchPage({
