@@ -1,4 +1,4 @@
-import SignIn from "@/components/signIn/SignIn";
+import { SignIn } from "@/widgets/sign-in";
 
 export default function SignInPage() {
   return (
