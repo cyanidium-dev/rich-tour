@@ -1,7 +1,6 @@
-import { getSiteContacts } from "@/shared/api/server";
 import { Container, LogoLink } from "@/shared/ui";
-import type { SiteContacts } from "@/entities/site-content";
 import { Socials } from "@/entities/site-content";
+import { getSiteContacts } from "@/entities/site-content/server";
 import CallBack from "@/widgets/site-footer/ui/CallBack";
 import Contacts from "@/widgets/site-footer/ui/Contacts";
 import FooterAnimation from "@/widgets/site-footer/ui/FooterAnimation";
@@ -9,7 +8,7 @@ import Map from "@/widgets/site-footer/ui/Map";
 import Schedule from "@/widgets/site-footer/ui/Schedule";
 
 export default async function Footer() {
-  const contacts = await getSiteContacts<SiteContacts>();
+  const contacts = await getSiteContacts();
   return (
     <footer className="w-dvw overflow-hidden bg-black">
       <FooterAnimation>

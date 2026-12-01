@@ -8,6 +8,3 @@ export interface TeamMember {
     tiktok?: string;
   };
 }
-
-export type RawTeamMember = Pick<TeamMember, "name" | "role"> &
-  TeamMember["socials"] & { photo: { asset: { url: string } } };

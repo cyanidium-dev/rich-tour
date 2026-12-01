@@ -10,3 +10,20 @@ export type SiteContacts = {
   instagram?: string | null;
   facebook?: string | null;
 };
+
+export type RawDocument = { name: string; doc: { asset: { url: string } } };
+
+export type RawTeamMember = {
+  name: string;
+  role: string;
+  photo: { asset: { url: string } };
+  instagram?: string;
+  telegram?: string;
+  tiktok?: string;
+};
+
+export type SiteSettings = {
+  agentContract?: { asset?: { url?: string } };
+  touristContract?: { asset?: { url?: string } };
+  telegram?: string;
+};

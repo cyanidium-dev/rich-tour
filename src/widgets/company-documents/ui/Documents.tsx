@@ -1,18 +1,12 @@
-import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
-import { allDocQuery } from "@/lib/sanity/queries";
+import { getDocuments } from "@/entities/site-content/server";
 
 import { allDocumentsUrl } from "../model/content";
-import type { RawDocument } from "../model/types";
 import DocumentsSwiper from "./DocumentsSwiper";
 import DocumentsTitle from "./DocumentsTitle";
 
 export default async function Documents() {
-  const documents = await client.fetch<RawDocument[] | null>(
-    allDocQuery,
-    {},
-    sanityFetchOptions(300, [SANITY_CACHE_TAGS.documents]),
-  );
+  const documents = await getDocuments();
   if (!documents || !documents.length) {
     return null;
   }

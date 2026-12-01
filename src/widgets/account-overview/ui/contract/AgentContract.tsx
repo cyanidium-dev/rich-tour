@@ -1,20 +1,9 @@
-import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@/shared/api/server";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { Container, MainButton } from "@/shared/ui/index";
-import { siteSettingsQuery } from "@/lib/sanity/queries";
-
-type SiteSettings = {
-  agentContract?: { asset?: { url?: string } };
-  touristContract?: { asset?: { url?: string } };
-  telegram?: string;
-};
+import { getSiteSettings } from "@/entities/site-content/server";
 
 export default async function AgentContract() {
-  const data: SiteSettings = await client.fetch(
-    siteSettingsQuery,
-    {},
-    sanityFetchOptions(300, [SANITY_CACHE_TAGS.siteSettings]),
-  );
+  const data = await getSiteSettings();
 
   const agentUrl = data?.agentContract?.asset?.url;
   const touristUrl = data?.touristContract?.asset?.url;
