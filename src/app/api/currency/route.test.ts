@@ -24,9 +24,8 @@ vi.mock("next/cache", () => ({
     state.cached = undefined;
   }),
 }));
-vi.mock("@/shared/api/server", () => ({
-  sanityClient: { withConfig: () => ({ fetch: state.fetch, createOrReplace: state.save }) },
-  SANITY_CACHE_TAGS: { currency: "currency" },
+vi.mock("@/shared/api/sanity/client", () => ({
+  default: { withConfig: () => ({ fetch: state.fetch, createOrReplace: state.save }) },
 }));
 
 let documents = {
