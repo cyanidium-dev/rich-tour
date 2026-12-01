@@ -4,7 +4,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { checkArchitecture, checkImport, checkMockTargets } from "./check-architecture.mts";
+import {
+  checkArchitecture,
+  checkImport,
+  checkMockTargets,
+  checkPublicImagePaths,
+} from "./check-architecture.mts";
 
 const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
 const source = (file: string) => path.join(src, file);
@@ -132,4 +137,57 @@ it("ignores non-vi calls, comments and strings when checking mock targets", () =
     '// vi.mock("./missing")\nconst text = \'vi.mock("./missing")\'; other.mock("./missing");',
   );
   expect(result).toEqual({ checked: 0, violations: [] });
+});
+
+describe("public image paths", () => {
+  it.each([
+    {
+      name: "quoted JSX src",
+      file: "widgets/example/ui/Example.tsx",
+      text: '<img src="/images/x.svg" />',
+    },
+    {
+      name: "unquoted CSS url",
+      file: "shared/ui/example.css",
+      text: "a { background: url(/images/x.svg); }",
+    },
+    {
+      name: "quoted CSS url",
+      file: "shared/ui/example.css",
+      text: 'a { background: url("/images/x.svg"); }',
+    },
+    {
+      name: "Tailwind url",
+      file: "widgets/example/ui/Example.tsx",
+      text: "bg-[url('/images/x.svg')]",
+    },
+    {
+      name: "template literal",
+      file: "widgets/example/model/example.ts",
+      text: String.fromCharCode(96) + "/images/x.svg" + String.fromCharCode(96),
+    },
+  ])("rejects $name", ({ file, text }) => {
+    expect(checkPublicImagePaths(source(file), text)).toEqual([
+      expect.stringContaining("public image path; import the file from the slice assets"),
+    ]);
+  });
+  it.each([
+    {
+      name: "relative asset",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'const src = "./assets/images/x.svg";',
+    },
+    {
+      name: "Sanity CDN",
+      file: "widgets/example/ui/Example.tsx",
+      text: 'const src = "https://cdn.sanity.io/images/x.svg";',
+    },
+    {
+      name: "test fixture",
+      file: "widgets/example/ui/Example.test.tsx",
+      text: 'const src = "/images/x.svg";',
+    },
+  ])("allows $name", ({ file, text }) => {
+    expect(checkPublicImagePaths(source(file), text)).toEqual([]);
+  });
 });

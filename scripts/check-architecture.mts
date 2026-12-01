@@ -7,7 +7,7 @@ import ts from "typescript";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcRoot = path.join(root, "src");
 const layers = ["app", "widgets", "features", "entities", "shared"];
-const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".mts", ".cts", ".cjs"]);
+const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".mts", ".cts", ".cjs", ".css"]);
 
 function location(file: string) {
   const relative = path.relative(srcRoot, file);
@@ -180,22 +180,39 @@ export function checkMockTargets(sourceFile: string, source: string, sourceRoot 
   return { checked, violations };
 }
 
+export function checkPublicImagePaths(sourceFile: string, source: string) {
+  const relative = path.relative(srcRoot, sourceFile);
+  if (
+    relative.startsWith("..") ||
+    path.isAbsolute(relative) ||
+    !/\.(ts|tsx|css)$/.test(sourceFile) ||
+    /\.(test|spec)\.[^.]+$/.test(sourceFile)
+  )
+    return [];
+  return [...source.matchAll(/["'\x60(]\/images\//g)].map((match) => {
+    const line = source.slice(0, match.index).split("\n").length;
+    return (
+      path.relative(root, sourceFile) +
+      ":" +
+      String(line) +
+      ": public image path; import the file from the slice assets"
+    );
+  });
+}
+
 export async function checkArchitecture() {
   const files: string[] = [];
   for await (const file of sourceFiles(srcRoot)) files.push(file);
   const results = await Promise.all(
     files.map(async (file) => {
-      const violations: string[] = [];
+      const sourceText = await readFile(file, "utf8");
+      const violations = checkPublicImagePaths(file, sourceText);
       if (location(file)?.layer === "unclassified")
         violations.push(`${path.relative(root, file)}: unclassified source path`);
       if ([".js", ".jsx", ".mjs", ".cjs"].includes(path.extname(file)))
         violations.push(`${path.relative(root, file)}: untyped source file`);
-      const ast = ts.createSourceFile(
-        file,
-        await readFile(file, "utf8"),
-        ts.ScriptTarget.Latest,
-        true,
-      );
+      if (file.endsWith(".css")) return violations;
+      const ast = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true);
       const imports: Array<{ specifier: string; start: number }> = [];
       moduleSpecifiers(ast, imports);
       for (const item of imports) {
@@ -208,7 +225,7 @@ export async function checkArchitecture() {
       return violations;
     }),
   );
-  const mockFiles = [...files];
+  const mockFiles = files.filter((file) => !file.endsWith(".css"));
   for await (const file of sourceFiles(path.join(root, "scripts"))) mockFiles.push(file);
   const mockResults = await Promise.all(
     mockFiles.map(async (file) => checkMockTargets(file, await readFile(file, "utf8"))),
