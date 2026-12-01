@@ -2,6 +2,11 @@ import Image from "next/image";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
+import imageAsset9 from "../assets/corporate/offers/imageFourDesk.webp";
+import imageAsset11 from "../assets/corporate/offers/imageOneDesk.webp";
+import imageAsset13 from "../assets/corporate/offers/imageThreeDesk.webp";
+import imageAsset15 from "../assets/corporate/offers/imageTwoDesk.webp";
+
 export default function OffersListDesk() {
   return (
     <div className="hidden gap-5 md:flex">
@@ -11,7 +16,7 @@ export default function OffersListDesk() {
         className="relative flex aspect-[360/484] w-[calc(33%-10px)] items-end overflow-hidden rounded-[12px] p-5 lg:p-8"
       >
         <Image
-          src="/images/corporate/offers/imageOneDesk.webp"
+          src={imageAsset11}
           alt="background"
           fill
           className="absolute top-0 left-0 -z-10 object-cover"
@@ -29,7 +34,7 @@ export default function OffersListDesk() {
           className="relative flex aspect-[740/194] items-end overflow-hidden rounded-[12px] p-5 lg:p-8"
         >
           <Image
-            src="/images/corporate/offers/imageTwoDesk.webp"
+            src={imageAsset15}
             alt="background"
             fill
             className="absolute top-0 left-0 -z-10 object-cover"
@@ -46,7 +51,7 @@ export default function OffersListDesk() {
           {/* Нижній середній блок */}
           <div className="relative flex aspect-[360/264] w-[calc(50%-10px)] items-end overflow-hidden rounded-[12px] p-5 lg:p-8">
             <Image
-              src="/images/corporate/offers/imageFourDesk.webp"
+              src={imageAsset9}
               alt="background"
               fill
               className="absolute top-0 left-0 -z-10 object-cover"
@@ -59,7 +64,7 @@ export default function OffersListDesk() {
           {/* Нижній правий блок з круглим червоним текстом */}
           <div className="relative aspect-[360/264] w-[calc(50%-10px)] overflow-hidden rounded-[12px] p-5 lg:p-8">
             <Image
-              src="/images/corporate/offers/imageThreeDesk.webp"
+              src={imageAsset13}
               alt="background"
               fill
               className="absolute top-0 left-0 -z-10 object-cover"

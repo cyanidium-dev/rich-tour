@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
+import imageAsset0 from "../assets/about/hero/bgImage.webp";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
 
@@ -9,7 +10,7 @@ export default function Hero() {
   return (
     <section className="relative mb-[148px] overflow-hidden text-white xl:mb-[180px]">
       <Image
-        src="/images/about/hero/bgImage.webp"
+        src={imageAsset0}
         alt="background"
         fill
         priority

@@ -2,6 +2,11 @@ import Image from "next/image";
 
 import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 
+import imageAsset10 from "../assets/corporate/offers/imageFourMob.webp";
+import imageAsset12 from "../assets/corporate/offers/imageOneMob.webp";
+import imageAsset14 from "../assets/corporate/offers/imageThreeMob.webp";
+import imageAsset16 from "../assets/corporate/offers/imageTwoMob.webp";
+
 export default function OffersListMob() {
   return (
     <AnimatedWrapper
@@ -11,7 +16,7 @@ export default function OffersListMob() {
     >
       <AnimatedListItem className="relative flex h-[448px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src="/images/corporate/offers/imageOneMob.webp"
+          src={imageAsset12}
           alt="background"
           fill
           sizes="100vw"
@@ -22,7 +27,7 @@ export default function OffersListMob() {
       </AnimatedListItem>
       <AnimatedListItem className="relative flex h-[194px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src="/images/corporate/offers/imageTwoMob.webp"
+          src={imageAsset16}
           alt="background"
           fill
           sizes="100vw"
@@ -32,7 +37,7 @@ export default function OffersListMob() {
       </AnimatedListItem>
       <AnimatedListItem className="relative h-[264px] w-full overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src="/images/corporate/offers/imageThreeMob.webp"
+          src={imageAsset14}
           alt="background"
           fill
           sizes="100vw"
@@ -43,7 +48,7 @@ export default function OffersListMob() {
       </AnimatedListItem>
       <AnimatedListItem className="relative flex h-[264px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
         <Image
-          src="/images/corporate/offers/imageFourMob.webp"
+          src={imageAsset10}
           alt="background"
           fill
           sizes="100vw"

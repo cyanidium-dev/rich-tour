@@ -3,6 +3,9 @@ import Image from "next/image";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import type { SiteContacts } from "@/entities/site-content";
 
+import imageAsset4 from "../assets/contacts/contactsInfo/imageOne.webp";
+import imageAsset5 from "../assets/contacts/contactsInfo/imageThree.webp";
+import imageAsset6 from "../assets/contacts/contactsInfo/imageTwo.webp";
 import Address from "./Address";
 import AnimatedArrow from "./AnimatedArrow";
 import Email from "./Email";
@@ -34,7 +37,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             className="relative h-[229px] w-full overflow-hidden rounded-[12px] lg:aspect-[265/398] lg:h-auto lg:w-[calc(25%-15px)]"
           >
             <Image
-              src="/images/contacts/contactsInfo/imageOne.webp"
+              src={imageAsset4}
               alt="mountain road"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -47,7 +50,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
           >
             <div className="relative hidden overflow-hidden rounded-[12px] lg:block lg:aspect-[311/253] xl:aspect-[360/253]">
               <Image
-                src="/images/contacts/contactsInfo/imageThree.webp"
+                src={imageAsset5}
                 alt="mountains"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -63,7 +66,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             <SocialList contacts={contacts} />
             <div className="relative h-[229px] w-full overflow-hidden rounded-[12px] lg:h-[209px]">
               <Image
-                src="/images/contacts/contactsInfo/imageTwo.webp"
+                src={imageAsset6}
                 alt="european town"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
