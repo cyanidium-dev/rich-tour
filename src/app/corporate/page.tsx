@@ -1,5 +1,5 @@
-import Hero from "@/components/corporate/hero/Hero";
-import Offers from "@/components/corporate/offers/Offers";
+import { CorporateIntro as Hero } from "@/widgets/corporate-intro";
+import { CorporateOffers as Offers } from "@/widgets/corporate-offers";
 
 export default function CorporatePage() {
   return (
