@@ -4,9 +4,7 @@ import { sanityClient as client, SANITY_CACHE_TAGS, sanityFetchOptions } from "@
 import { getAuthAgentProfile } from "@/entities/session/server";
 import type { RawTourPage } from "@/entities/tour/server";
 import { mapTourPage, tourPageQuery } from "@/entities/tour/server";
-import { TourDetails } from "@/widgets/tour-details";
-
-import AdditionalInfo from "./_components/AdditionalInfo";
+import { AdditionalInfo, TourDetails } from "@/widgets/tour-details";
 
 interface TourPageProps {
   params: Promise<{ slug: string }>;

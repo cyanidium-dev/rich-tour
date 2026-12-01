@@ -13,9 +13,7 @@ import {
   tourDatesQuery,
 } from "@/entities/tour/server";
 import { TOUR_PREVIEW_COOKIE, verifyTourPreviewSession } from "@/features/tour-preview/server";
-import { TourDetails } from "@/widgets/tour-details";
-
-import AdditionalInfo from "../../[slug]/_components/AdditionalInfo";
+import { AdditionalInfo, TourDetails } from "@/widgets/tour-details";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false, follow: false } };

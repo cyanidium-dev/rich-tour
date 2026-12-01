@@ -7,12 +7,12 @@ import { useCallback, useState } from "react";
 import { Container, MainButton } from "@/shared/ui/index";
 import { useCurrency } from "@/entities/currency";
 import type { TourHotel } from "@/entities/tour/index";
-import AnimatedSwitch from "@/widgets/tour-details/ui/hotels/AnimatedSwitch";
-import HotelContent from "@/widgets/tour-details/ui/hotels/HotelContent";
-import HotelModalContent from "@/widgets/tour-details/ui/hotels/HotelModalContent";
-import HotelsTitle from "@/widgets/tour-details/ui/hotels/HotelsTitle";
 
+import AnimatedSwitch from "./AnimatedSwitch";
+import HotelContent from "./HotelContent";
 import HotelModal from "./HotelModal";
+import HotelModalContent from "./HotelModalContent";
+import HotelsTitle from "./HotelsTitle";
 
 export default function Hotels({
   title,
