@@ -2,14 +2,14 @@ import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { getAuthUser } from "@/entities/session/server";
-import { emptyTraveler } from "@/features/booking";
+import { emptyTraveler, type TravelerInfo } from "@/features/booking";
 
 import { POST } from "./route";
 
 const { fetchDeparture } = vi.hoisted(() => ({ fetchDeparture: vi.fn() }));
 const { sendOrderToCrm, sendTravelersToCrm } = vi.hoisted(() => ({
   sendOrderToCrm: vi.fn(),
-  sendTravelersToCrm: vi.fn(),
+  sendTravelersToCrm: vi.fn<(travelers: TravelerInfo[], requestId: string) => Promise<string[]>>(),
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/features/booking/api/crm/sendTravelersToCrm", () => ({ sendTravelersToCrm }));
