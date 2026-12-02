@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { postToCrm } from "@/shared/api/crm-server";
 
-import type { TravelerInfo } from "../../model/schemas";
+import type { BookingRequestTraveler } from "../../model/bookingRequest";
 import { mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
 
 // A response without an id list takes the existing "did not return correct crmIds" path.
@@ -11,7 +11,7 @@ const contactsResponseSchema = z.object({
 });
 
 export async function sendTravelersToCrm(
-  travelers: TravelerInfo[],
+  travelers: BookingRequestTraveler[],
   requestId: string,
 ): Promise<string[]> {
   const payload = travelers.map((traveler, index) =>

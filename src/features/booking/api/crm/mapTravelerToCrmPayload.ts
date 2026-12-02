@@ -1,5 +1,5 @@
+import type { BookingRequestTraveler } from "../../model/bookingRequest";
 import { needsInsuranceCode } from "../../model/insurance";
-import type { TravelerInfo } from "../../model/schemas";
 import { yesNo } from "./helpers";
 
 export const CRM_IDENTIFICATION_CODE_FIELD = "Identifikatsiiniikod";
@@ -12,7 +12,7 @@ type CrmTraveler = {
   findbyArray: string[];
   bdate: string;
   customfields: {
-    Telefon: TravelerInfo["phone"];
+    Telefon: BookingRequestTraveler["phone"];
     Mistseposadki: string;
     Strahivka: string;
     Platnimistsya: string;
@@ -24,15 +24,19 @@ type CrmTraveler = {
   };
 };
 
-export function mapTravelerToCrmPayload(traveler: TravelerInfo, requestId: string, index: number) {
-  const hasPassport = Boolean(traveler.passport);
+export function mapTravelerToCrmPayload(
+  traveler: BookingRequestTraveler,
+  requestId: string,
+  index: number,
+) {
+  const passport = traveler.passport;
 
   const payload: CrmTraveler = {
     typesex: "man",
     name: traveler.name,
     namelast: traveler.surname,
 
-    externalid: traveler.passport || `${requestId}:traveler:${index}`,
+    externalid: passport || `${requestId}:traveler:${index}`,
     findbyArray: ["externalid"],
 
     bdate: toCrmDate(traveler.birthDate),
@@ -46,13 +50,18 @@ export function mapTravelerToCrmPayload(traveler: TravelerInfo, requestId: strin
     },
   };
 
-  if (needsInsuranceCode(traveler) && traveler.identificationCode) {
+  // The request schema keeps a validated string code only for travelers who need it.
+  if (
+    needsInsuranceCode(traveler) &&
+    typeof traveler.identificationCode === "string" &&
+    traveler.identificationCode
+  ) {
     payload.customfields[CRM_IDENTIFICATION_CODE_FIELD] = traveler.identificationCode;
   }
 
   // Паспорт есть
-  if (hasPassport) {
-    payload.customfields.Pasport = traveler.passport;
+  if (passport) {
+    payload.customfields.Pasport = passport;
 
     if (traveler.passportExpiration) {
       payload.customfields.DaTazavpasp = toCrmDate(traveler.passportExpiration);

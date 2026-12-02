@@ -1,4 +1,4 @@
-export function yesNo(value: boolean): "Так" | "Ні" {
+export function yesNo(value: unknown): "Так" | "Ні" {
   return value ? "Так" : "Ні";
 }
 

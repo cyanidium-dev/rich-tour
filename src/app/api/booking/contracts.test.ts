@@ -80,6 +80,16 @@ it("rejects a quantity mismatch before departure checks or CRM requests", async 
   expect(sendTravelersToCrm).not.toHaveBeenCalled();
   expect(sendOrderToCrm).not.toHaveBeenCalled();
 });
+it.each([
+  ["an empty request id", { requestId: "" }],
+  ["a missing tour id", { tourId: undefined }],
+  ["a zero tour id", { tourId: 0 }],
+])("rejects %s before validation", async (_case, changes) => {
+  const response = await POST(request({ ...body(), ...changes }));
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({ error: "MISSING_BOOKING_IDENTIFIERS" });
+  expect(sendTravelersToCrm).not.toHaveBeenCalled();
+});
 it("preserves JSON, identifier and validation error responses without CRM calls", async () => {
   const invalid = await POST(new Request("http://localhost", { method: "POST", body: "{" }));
   expect(invalid.status).toBe(400);

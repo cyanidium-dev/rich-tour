@@ -57,18 +57,19 @@ export async function POST(req: Request) {
   if ("website" in rawBody && typeof rawBody.website === "string" && rawBody.website.length > 0) {
     return NextResponse.json({ status: "ok" });
   }
-  const candidate = rawBody as Partial<BookingRequest>;
-  if (!candidate.requestId || !candidate.tourId) {
+  const requestId = "requestId" in rawBody ? rawBody.requestId : undefined;
+  const tourId = "tourId" in rawBody ? rawBody.tourId : undefined;
+  if (!requestId || !tourId) {
     return NextResponse.json({ error: "MISSING_BOOKING_IDENTIFIERS" }, { status: 400 });
   }
-  const result = bookingRequestSchema.safeParse(candidate);
+  const result = bookingRequestSchema.safeParse(rawBody);
   if (!result.success) {
     return NextResponse.json(
       { error: "VALIDATION_FAILED", fields: bookingValidationFields(result.error.issues) },
       { status: 400 },
     );
   }
-  const body = result.data as BookingRequest;
+  const body: BookingRequest = result.data;
   const sensitiveValues = [
     body.email,
     body.phone,

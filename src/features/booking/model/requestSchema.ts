@@ -35,10 +35,14 @@ export const bookingRequestSchema = bookingSchema
     date: z.preprocess(castString, bookingSchema.shape.date),
     email: z.preprocess(castString, bookingSchema.shape.email),
     phone: z.preprocess(castString, bookingSchema.shape.phone),
-    travelersQty: z.preprocess(
-      (value) => (typeof value === "string" && value.trim() ? Number(value) : value),
-      bookingSchema.shape.travelersQty,
-    ),
+    // null already fails bookingSchema, and a pipe does not run after a failure:
+    // the messages stay the same and the parsed value is a number.
+    travelersQty: z
+      .preprocess(
+        (value) => (typeof value === "string" && value.trim() ? Number(value) : value),
+        bookingSchema.shape.travelersQty,
+      )
+      .pipe(z.number()),
     message: z.preprocess(castString, bookingSchema.shape.message.optional()),
     travelers: z
       .array(requestTraveler, { error: "Має бути хоча б один турист" })
