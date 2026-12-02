@@ -1,10 +1,12 @@
-export const allFaqQuery = `*[_type == "faq"] | order(_updatedAt desc, _id asc) {
+import { defineQuery } from "groq";
+
+export const allFaqQuery = defineQuery(`*[_type == "faq"] | order(_updatedAt desc, _id asc) {
   _id,
   title,
   text,
-}`;
+}`);
 
-export const allDocQuery = `*[_type == "doc"] | order(publishedAt desc) {
+export const allDocQuery = defineQuery(`*[_type == "doc"] | order(publishedAt desc) {
   _id,
   name,
   doc {
@@ -12,9 +14,9 @@ export const allDocQuery = `*[_type == "doc"] | order(publishedAt desc) {
       url
     }
   }
-}`;
+}`);
 
-export const allTeamQuery = `*[_type == "team"] | order(_updatedAt desc, _id asc) {
+export const allTeamQuery = defineQuery(`*[_type == "team"] | order(_updatedAt desc, _id asc) {
   _id,
   name,
   role,
@@ -26,9 +28,9 @@ export const allTeamQuery = `*[_type == "team"] | order(_updatedAt desc, _id asc
       url
     }
   }
-}`;
+}`);
 
-export const siteSettingsQuery = `*[_type == "siteSettings"][0]{
+export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0]{
   agentContract {
     asset->{
       url
@@ -40,9 +42,10 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0]{
     }
   },
   telegram
-}`;
+}`);
 
-export const siteContactsQuery = `*[_id == "siteSettings" && _type == "siteSettings"][0].contacts{
+export const siteContactsQuery =
+  defineQuery(`*[_id == "siteSettings" && _type == "siteSettings"][0].contacts{
   address,
   map,
   phone_1,
@@ -53,4 +56,4 @@ export const siteContactsQuery = `*[_id == "siteSettings" && _type == "siteSetti
   weekend,
   instagram,
   facebook
-}`;
+}`);

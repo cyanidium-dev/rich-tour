@@ -1,12 +1,16 @@
-export const lastReviewsQuery = `*[_type == "review" && verified == true] | order(_createdAt desc)[0...3] {
+import { defineQuery } from "groq";
+
+export const lastReviewsQuery =
+  defineQuery(`*[_type == "review" && verified == true] | order(_createdAt desc)[0...3] {
   _id,
   name,
   text,
   _createdAt,
-}`;
-export const allReviewsQuery = `*[_type == "review" && verified == true] | order(_createdAt desc) {
+}`);
+export const allReviewsQuery =
+  defineQuery(`*[_type == "review" && verified == true] | order(_createdAt desc) {
   _id,
   name,
   text,
   _createdAt,
-}`;
+}`);

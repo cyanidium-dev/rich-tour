@@ -6,6 +6,7 @@ import { sanityUsersClient as usersClient } from "@/shared/api/users-server";
 import { getAgentById, updateAgentUser } from "@/entities/user/server";
 
 import { CrmIdentityConflictError, findAgentCrmId } from "./findAgentCrmIdByEmail";
+import { agentsReadyForSyncQuery } from "./queries";
 import { sendAgentToCrm } from "./sendAgentToCrm";
 
 export type CrmSyncStatus = "pending" | "processing" | "synced" | "failed" | "manualReview";
@@ -178,19 +179,8 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
 }
 
 export async function findAgentsReadyForSync(limit = 20) {
-  return usersClient.fetch<Array<{ _id: string }>>(
-    `*[
-            _type == "agentUser" &&
-            isApproved == true &&
-            crmLinked != true &&
-            coalesce(crmSync.attempts, 0) < $maxAttempts &&
-            (
-                !defined(crmSync.status) ||
-                crmSync.status == "pending" ||
-                (crmSync.status == "failed" && crmSync.nextRetryAt <= now()) ||
-                (crmSync.status == "processing" && crmSync.lockUntil <= now())
-            )
-        ] | order(coalesce(crmSync.nextRetryAt, _createdAt) asc)[0...$limit]{ _id }`,
-    { limit, maxAttempts: MAX_ATTEMPTS },
-  );
+  return usersClient.fetch<Array<{ _id: string }>>(agentsReadyForSyncQuery, {
+    limit,
+    maxAttempts: MAX_ATTEMPTS,
+  });
 }

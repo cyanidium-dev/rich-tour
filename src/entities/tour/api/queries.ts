@@ -1,4 +1,7 @@
-export const mainTourCategoriesQuery = `*[_type == "tour-category" && main == true] | order(publishedAt desc)[0...5] {
+import { defineQuery } from "groq";
+
+export const mainTourCategoriesQuery =
+  defineQuery(`*[_type == "tour-category" && main == true] | order(publishedAt desc)[0...5] {
   _id,
   title,
   image {
@@ -7,9 +10,10 @@ export const mainTourCategoriesQuery = `*[_type == "tour-category" && main == tr
       url
     }
   }
-}`;
+}`);
 
-export const allActiveTourCategoriesQuery = `*[_type == "tour-category" && active == true] | order(publishedAt desc) {
+export const allActiveTourCategoriesQuery =
+  defineQuery(`*[_type == "tour-category" && active == true] | order(publishedAt desc) {
   _id,
   title,
   image {
@@ -18,9 +22,9 @@ export const allActiveTourCategoriesQuery = `*[_type == "tour-category" && activ
       url
     }
   }
-}`;
+}`);
 
-export const basicToursQuery = `*[
+export const basicToursQuery = defineQuery(`*[
   _type == "tour-basic" &&
   ($categoryId == null || $categoryId in categories[]._ref) &&
   count(*[
@@ -48,9 +52,10 @@ export const basicToursQuery = `*[
       url
     }
   }
-}`;
+}`);
 
-export const basicTourBySlugQuery = `*[_type == "tour-basic" && slug.current == $slug][0] {
+export const basicTourBySlugQuery =
+  defineQuery(`*[_type == "tour-basic" && slug.current == $slug][0] {
  _id,
  title,
  slug,
@@ -63,7 +68,7 @@ export const basicTourBySlugQuery = `*[_type == "tour-basic" && slug.current == 
       url
     }
   }
-}`;
+}`);
 
 const hotelDescriptionProjection = `[]{
   ...,
@@ -75,7 +80,8 @@ const hotelDescriptionProjection = `[]{
   }
 }`;
 
-export const tourQuery = `*[_type == "tour-to-date" && basic._ref == $tourBasicId] | order(dateRange.startDate asc)[0] {
+export const tourQuery =
+  defineQuery(`*[_type == "tour-to-date" && basic._ref == $tourBasicId] | order(dateRange.startDate asc)[0] {
 _id,
 title,
 dateRange,
@@ -116,7 +122,7 @@ costTallImage { "url": asset->url, displayCrops },
   includes,
   unincludes,
   inspiration,
-}`;
+}`);
 
 const calendarPricingProjection = `
     earlyBookingPrice,
@@ -124,7 +130,8 @@ const calendarPricingProjection = `
     hotels[]{title, stars, price, earlyBookingPrice, placementDescription},
 `;
 
-export const tourDatesQuery = `*[_type == "tour-to-date" && basic._ref == $tourBasicId && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())] | order(dateRange.startDate asc) {
+export const tourDatesQuery =
+  defineQuery(`*[_type == "tour-to-date" && basic._ref == $tourBasicId && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())] | order(dateRange.startDate asc) {
     _id,
     crmNumber,
     dateRange,
@@ -136,9 +143,9 @@ export const tourDatesQuery = `*[_type == "tour-to-date" && basic._ref == $tourB
     discount,
     specialPrice,
     tourInRecruitment,
-}`;
+}`);
 
-export const bookingDepartureQuery = `*[
+export const bookingDepartureQuery = defineQuery(`*[
   _type == "tour-to-date" &&
   (
     (defined($departureId) && _id == $departureId) ||
@@ -150,9 +157,9 @@ export const bookingDepartureQuery = `*[
   "startDate": dateRange.startDate,
   price,
   availability
-}`;
+}`);
 
-export const tourPageQuery = `*[_type == "tour-basic" && slug.current == $slug][0]{
+export const tourPageQuery = defineQuery(`*[_type == "tour-basic" && slug.current == $slug][0]{
   _id,
   title,
   slug,
@@ -224,9 +231,9 @@ export const tourPageQuery = `*[_type == "tour-basic" && slug.current == $slug][
       image { "url": asset->url, displayCrops }
     }
   }
-}`;
+}`);
 
-export const previewTourDepartureQuery = `*[_type == "tour-to-date" && _id == $id][0]{
+export const previewTourDepartureQuery = defineQuery(`*[_type == "tour-to-date" && _id == $id][0]{
   _id,
   "basicId": basic._ref,
   "basicTour": basic->{
@@ -269,9 +276,11 @@ export const previewTourDepartureQuery = `*[_type == "tour-to-date" && _id == $i
   inspiration[]{
     title, description, image { "url": asset->url, displayCrops }
   }
-}`;
+}`);
 
-export const publishedTourDepartureExistsQuery = `count(*[_type == "tour-to-date" && _id == $id]) > 0`;
+export const publishedTourDepartureExistsQuery = defineQuery(
+  `count(*[_type == "tour-to-date" && _id == $id]) > 0`,
+);
 
 const activeSMARTToursFilter = `
   _type == "tour-basic" &&
@@ -283,9 +292,9 @@ const activeSMARTToursFilter = `
   ]) > 0
 `;
 
-export const hasBasicSMARTToursQuery = `count(*[${activeSMARTToursFilter}]) > 0`;
+export const hasBasicSMARTToursQuery = defineQuery(`count(*[${activeSMARTToursFilter}]) > 0`);
 
-export const allBasicSMARTToursQuery = `*[
+export const allBasicSMARTToursQuery = defineQuery(`*[
   ${activeSMARTToursFilter}
 ] | order(_updatedAt desc) {
   _id,
@@ -301,9 +310,9 @@ export const allBasicSMARTToursQuery = `*[
       url
     }
   }
-}`;
+}`);
 
-export const allBasicToursWithPromotionQuery = `*[
+export const allBasicToursWithPromotionQuery = defineQuery(`*[
   _type == "tour-basic" &&
   _id in *[
     _type == "tour-to-date" &&
@@ -324,9 +333,9 @@ export const allBasicToursWithPromotionQuery = `*[
       url
     }
   }
-}`;
+}`);
 
-export const searchToursQuery = `*[
+export const searchToursQuery = defineQuery(`*[
   _type == "tour-basic" &&
   ($countryId == null || $countryId in countries[]._ref) &&
   count(*[
@@ -349,9 +358,9 @@ export const searchToursQuery = `*[
     dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())
   ]) > 0,
   image { asset->{ url }, displayCrops }
-}`;
+}`);
 
-export const allCountriesQuery = `*[_type == "country"] | order(title asc) {
+export const allCountriesQuery = defineQuery(`*[_type == "country"] | order(title asc) {
   _id,
   title,
-}`;
+}`);

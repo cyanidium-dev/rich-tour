@@ -10,6 +10,14 @@ import {
   normalizeUserIdentity,
   type EncryptedUserPayload,
 } from "./crypto";
+import {
+  agencyByIdQuery,
+  agencyByLoginQuery,
+  agentByEmailQuery,
+  agentByIdQuery,
+  agentsByAgencyQuery,
+  userIdentityExistsQuery,
+} from "./queries";
 
 export type PasswordValue = {
   plain: string;
@@ -141,47 +149,30 @@ function decryptAgency(document: EncryptedAgencyDocument): AgencyUser {
 }
 
 export async function getAgentByEmail(email: string) {
-  const document = await usersClient.fetch<EncryptedAgentDocument | null>(
-    `*[_type == "agentUser" && (email == $email || (!defined(email) && identityLookup == $identityLookup))][0]{
-            _id, _rev, _type, encryptedPayload, isApproved, agency, crmSync,
-            email, companyName, legalCompanyName, phone, edrpou, city, site, taxForm
-        }`,
-    { email: normalizeUserIdentity(email), identityLookup: getUserIdentityLookup(email) },
-  );
+  const document = await usersClient.fetch<EncryptedAgentDocument | null>(agentByEmailQuery, {
+    email: normalizeUserIdentity(email),
+    identityLookup: getUserIdentityLookup(email),
+  });
 
   return document ? decryptAgent(document) : null;
 }
 
 export async function getAgencyByLogin(login: string) {
-  const document = await usersClient.fetch<EncryptedAgencyDocument | null>(
-    `*[_type == "agencyUser" && identityLookup == $identityLookup][0]{
-            _id, _rev, _type, encryptedPayload
-        }`,
-    { identityLookup: getUserIdentityLookup(login) },
-  );
+  const document = await usersClient.fetch<EncryptedAgencyDocument | null>(agencyByLoginQuery, {
+    identityLookup: getUserIdentityLookup(login),
+  });
 
   return document ? decryptAgency(document) : null;
 }
 
 export async function getAgentById(id: string) {
-  const document = await usersClient.fetch<EncryptedAgentDocument | null>(
-    `*[_type == "agentUser" && _id == $id][0]{
-            _id, _rev, _type, encryptedPayload, isApproved, agency, crmSync,
-            email, companyName, legalCompanyName, phone, edrpou, city, site, taxForm
-        }`,
-    { id },
-  );
+  const document = await usersClient.fetch<EncryptedAgentDocument | null>(agentByIdQuery, { id });
 
   return document ? decryptAgent(document) : null;
 }
 
 export async function getAgencyById(id: string) {
-  const document = await usersClient.fetch<EncryptedAgencyDocument | null>(
-    `*[_type == "agencyUser" && _id == $id][0]{
-            _id, _rev, _type, encryptedPayload
-        }`,
-    { id },
-  );
+  const document = await usersClient.fetch<EncryptedAgencyDocument | null>(agencyByIdQuery, { id });
 
   return document ? decryptAgency(document) : null;
 }
@@ -192,20 +183,12 @@ export async function identityExists(
   excludingId?: string,
 ) {
   return Boolean(
-    await usersClient.fetch<string | null>(
-      `*[
-                _type == $type &&
-                (identityLookup == $identityLookup && ($type != "agentUser" || !defined(email)) ||
-                  $type == "agentUser" && email == $identity) &&
-                (!defined($excludingId) || _id != $excludingId)
-            ][0]._id`,
-      {
-        type,
-        identity: normalizeUserIdentity(identity),
-        identityLookup: getUserIdentityLookup(identity),
-        excludingId: excludingId ?? null,
-      },
-    ),
+    await usersClient.fetch<string | null>(userIdentityExistsQuery, {
+      type,
+      identity: normalizeUserIdentity(identity),
+      identityLookup: getUserIdentityLookup(identity),
+      excludingId: excludingId ?? null,
+    }),
   );
 }
 
@@ -294,13 +277,9 @@ export async function updateAgencyUser(
 }
 
 export async function getAgentsByAgency(agencyId: string) {
-  const documents = await usersClient.fetch<EncryptedAgentDocument[]>(
-    `*[_type == "agentUser" && references($agencyId)]{
-            _id, _rev, _type, encryptedPayload, isApproved, agency, crmSync,
-            email, companyName, legalCompanyName, phone, edrpou, city, site, taxForm
-        }`,
-    { agencyId },
-  );
+  const documents = await usersClient.fetch<EncryptedAgentDocument[]>(agentsByAgencyQuery, {
+    agencyId,
+  });
 
   return documents.map(decryptAgent);
 }

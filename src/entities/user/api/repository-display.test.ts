@@ -3,7 +3,16 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { sanityUsersClient } from "@/shared/api/users-server";
 
 import { decryptUserPayload } from "./crypto";
-import { createAgentUser, getAgentByEmail, updateAgencyUser, updateAgentUser } from "./repository";
+import { agencyByLoginQuery, agentsByAgencyQuery, userIdentityExistsQuery } from "./queries";
+import {
+  createAgentUser,
+  getAgencyByLogin,
+  getAgentByEmail,
+  getAgentsByAgency,
+  identityExists,
+  updateAgencyUser,
+  updateAgentUser,
+} from "./repository";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/shared/api/users-server", () => ({
@@ -130,4 +139,58 @@ it("uses Studio edits to open agent fields instead of stale encrypted values", a
     expect.stringContaining("!defined(email) && identityLookup"),
     { email: "edited@example.com", identityLookup: "lookup" },
   );
+});
+
+it("reads an agency by its identity lookup and preserves the decrypted profile", async () => {
+  vi.mocked(sanityUsersClient.fetch).mockResolvedValue({
+    _id: "agency.fixture",
+    _rev: "revision-fixture",
+    encryptedPayload: {},
+  } as never);
+  vi.mocked(decryptUserPayload).mockReturnValue(agencyPayload);
+
+  expect(await getAgencyByLogin(" Agency.Login ")).toEqual({
+    ...agencyPayload,
+    _id: "agency.fixture",
+    _rev: "revision-fixture",
+  });
+  expect(sanityUsersClient.fetch).toHaveBeenCalledWith(agencyByLoginQuery, {
+    identityLookup: "lookup",
+  });
+});
+
+it.each([
+  { excludingId: undefined, found: null, expected: false },
+  { excludingId: "agency.other", found: "agency.fixture", expected: true },
+])("preserves identity existence and exclusion for $excludingId", async (testCase) => {
+  vi.mocked(sanityUsersClient.fetch).mockResolvedValue(testCase.found as never);
+
+  expect(await identityExists("agencyUser", " Agency.Login ", testCase.excludingId)).toBe(
+    testCase.expected,
+  );
+  expect(sanityUsersClient.fetch).toHaveBeenCalledWith(userIdentityExistsQuery, {
+    type: "agencyUser",
+    identity: "agency.login",
+    identityLookup: "lookup",
+    excludingId: testCase.excludingId ?? null,
+  });
+});
+
+it("reads agency agents and preserves open profile fields when decrypting the list", async () => {
+  vi.mocked(sanityUsersClient.fetch).mockResolvedValue([
+    {
+      _id: "agent.fixture",
+      _rev: "revision-fixture",
+      encryptedPayload: {},
+      email: "studio@example.invalid",
+    },
+  ] as never);
+  vi.mocked(decryptUserPayload).mockReturnValue(agentPayload);
+
+  expect(await getAgentsByAgency("agency.fixture")).toMatchObject([
+    { _id: "agent.fixture", _rev: "revision-fixture", email: "studio@example.invalid" },
+  ]);
+  expect(sanityUsersClient.fetch).toHaveBeenCalledWith(agentsByAgencyQuery, {
+    agencyId: "agency.fixture",
+  });
 });
