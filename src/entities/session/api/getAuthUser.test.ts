@@ -79,7 +79,7 @@ describe("database-backed authentication", () => {
     vi.mocked(getAgentById).mockResolvedValue(null);
     expect(await getAuthUser()).toBeNull();
   });
-  it.each([false, undefined])("rejects an agent with approval=%s", async (isApproved) => {
+  it.each([false, undefined, null])("rejects an agent with approval=%s", async (isApproved) => {
     await setToken();
     vi.mocked(getAgentById).mockResolvedValue({ ...agent, isApproved });
     expect(await getAuthUser()).toBeNull();

@@ -1,4 +1,8 @@
 export type {
+  AgencyByIdQueryResult,
+  AgentByIdQueryResult,
+  AgentUser as AgentUserDocument,
+  EncryptedUserPayload,
   AllActiveTourCategoriesQueryResult,
   AllDocQueryResult,
   AllTeamQueryResult,

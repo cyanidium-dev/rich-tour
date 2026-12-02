@@ -43,7 +43,7 @@ beforeEach(() => {
   vi.mocked(getAgentById).mockResolvedValue(agent);
 });
 afterEach(() => vi.restoreAllMocks());
-it.each([false, undefined])(
+it.each([false, undefined, null])(
   "skips an agent with approval=%s without writes or CRM requests",
   async (isApproved) => {
     vi.mocked(getAgentById).mockResolvedValue({ ...agent, isApproved });

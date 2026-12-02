@@ -9,8 +9,6 @@ import { CrmIdentityConflictError, findAgentCrmId } from "./findAgentCrmIdByEmai
 import { agentsReadyForSyncQuery } from "./queries";
 import { sendAgentToCrm } from "./sendAgentToCrm";
 
-export type CrmSyncStatus = "pending" | "processing" | "synced" | "failed" | "manualReview";
-
 export type AgentSyncResult =
   | { status: "synced"; crmId: string }
   | { status: "skipped"; reason: string }
@@ -179,7 +177,7 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
 }
 
 export async function findAgentsReadyForSync(limit = 20) {
-  return usersClient.fetch<Array<{ _id: string }>>(agentsReadyForSyncQuery, {
+  return usersClient.fetch(agentsReadyForSyncQuery, {
     limit,
     maxAttempts: MAX_ATTEMPTS,
   });

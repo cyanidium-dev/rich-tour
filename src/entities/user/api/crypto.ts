@@ -2,6 +2,7 @@ import "server-only";
 
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 
+import type { EncryptedUserPayload as EncryptedUserPayloadDocument } from "@/shared/api";
 import type { EncryptedUserPayload } from "@/shared/lib";
 
 export const USER_PAYLOAD_VERSION = 1 as const;
@@ -88,20 +89,24 @@ export function encryptUserPayload<T extends object>(
 export function decryptUserPayload<T extends object>(
   documentId: string,
   documentType: "agentUser" | "agencyUser",
-  envelope: EncryptedUserPayload,
+  envelope: EncryptedUserPayloadDocument,
 ): T {
   if (envelope.version !== USER_PAYLOAD_VERSION) {
-    // eslint-disable-next-line @typescript-eslint/restrict-template-expressions -- недостижимая ветка, текст ошибки сохраняется как есть
     throw new Error(`Unsupported encrypted user payload version: ${envelope.version}`);
   }
 
   const { encryption } = getKeys();
-  const decipher = createDecipheriv("aes-256-gcm", encryption, Buffer.from(envelope.iv, "base64"));
+  const { iv, tag, ciphertext } = envelope;
+  // Buffer.from(undefined) threw a TypeError here before; the same error type, now with a clear message.
+  if (iv === undefined || tag === undefined || ciphertext === undefined) {
+    throw new TypeError("Encrypted user payload is incomplete");
+  }
+  const decipher = createDecipheriv("aes-256-gcm", encryption, Buffer.from(iv, "base64"));
   decipher.setAAD(getAdditionalData(documentId, documentType));
-  decipher.setAuthTag(Buffer.from(envelope.tag, "base64"));
+  decipher.setAuthTag(Buffer.from(tag, "base64"));
 
   const plaintext = Buffer.concat([
-    decipher.update(Buffer.from(envelope.ciphertext, "base64")),
+    decipher.update(Buffer.from(ciphertext, "base64")),
     decipher.final(),
   ]).toString("utf8");
 

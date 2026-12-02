@@ -1,14 +1,15 @@
 import "server-only";
 
+import type { AgencyByIdQueryResult, AgentByIdQueryResult, AgentUserDocument } from "@/shared/api";
 import { sanityUsersClient as usersClient } from "@/shared/api/users-server";
 import { getUserDisplayFields } from "@/shared/lib";
 
+import type { AgencyUserPayload, AgentUserPayload } from "../model/payload";
 import {
   decryptUserPayload,
   encryptUserPayload,
   getUserIdentityLookup,
   normalizeUserIdentity,
-  type EncryptedUserPayload,
 } from "./crypto";
 import {
   agencyByIdQuery,
@@ -18,26 +19,6 @@ import {
   agentsByAgencyQuery,
   userIdentityExistsQuery,
 } from "./queries";
-
-export type PasswordValue = {
-  plain: string;
-  hash: string;
-};
-
-export type AgentUserPayload = {
-  email: string;
-  companyName: string;
-  legalCompanyName: string;
-  phone: string;
-  edrpou: string;
-  city: string;
-  site?: string | null;
-  taxForm: "fop" | "tov" | "other";
-  agencyCrmId?: string | null;
-  crmId?: string | number | null;
-  crmLastErrorMessage?: string | null;
-  password: PasswordValue;
-};
 
 type AgentOpenFields = Pick<
   AgentUserPayload,
@@ -63,62 +44,18 @@ function getAgentOpenFields(payload: AgentUserPayload): Partial<AgentOpenFields>
   );
 }
 
-export type AgencyUserPayload = {
-  legalAgencyName: string;
-  marketingAgencyName?: string | null;
-  login: string;
-  agencyEdrpou?: string | null;
-  agencyCity?: string | null;
-  agencyLegalAddress?: string | null;
-  agencyEmail: string;
-  agencyPhone: string;
-  mainOfficeEmail: string;
-  password: PasswordValue;
-};
+type AgentDocument = NonNullable<AgentByIdQueryResult>;
+type AgencyDocument = NonNullable<AgencyByIdQueryResult>;
 
-export type CrmSyncStatus = "pending" | "processing" | "synced" | "failed" | "manualReview";
-
-export type CrmSyncValue = {
-  status?: CrmSyncStatus;
-  attempts?: number;
-  nextRetryAt?: string;
-  lastAttemptAt?: string;
-  lastSuccessAt?: string;
-  lastErrorCode?: string;
-  lockUntil?: string;
-  manualRetryRequestedAt?: string;
-};
-
-type SanityReference = { _type: "reference"; _ref: string; _key?: string };
-
-type EncryptedAgentDocument = Partial<AgentOpenFields> & {
-  _id: string;
-  _rev: string;
-  _type: "agentUser";
-  encryptedPayload: EncryptedUserPayload;
-  displayName?: string;
-  displayIdentity?: string;
-  isApproved?: boolean;
-  agency?: SanityReference[];
-  crmLinked?: boolean;
-  crmSync?: CrmSyncValue;
-};
-
-type EncryptedAgencyDocument = {
-  _id: string;
-  _rev: string;
-  _type: "agencyUser";
-  encryptedPayload: EncryptedUserPayload;
-  displayName?: string;
-  displayIdentity?: string;
-};
-
+// Sanity returns null for an empty public field; readers treat null and a missing field alike
+// (`isApproved !== true`, `crmSync?.`).
 export type AgentUser = AgentUserPayload &
-  Pick<EncryptedAgentDocument, "_id" | "_rev" | "isApproved" | "agency" | "crmSync">;
+  Pick<AgentDocument, "_id" | "_rev"> &
+  Partial<Pick<AgentDocument, "isApproved" | "agency" | "crmSync">>;
 
-export type AgencyUser = AgencyUserPayload & Pick<EncryptedAgencyDocument, "_id" | "_rev">;
+export type AgencyUser = AgencyUserPayload & Pick<AgencyDocument, "_id" | "_rev">;
 
-function decryptAgent(document: EncryptedAgentDocument): AgentUser {
+function decryptAgent(document: AgentDocument): AgentUser {
   const decrypted = decryptUserPayload<AgentUserPayload>(
     document._id,
     "agentUser",
@@ -140,7 +77,7 @@ function decryptAgent(document: EncryptedAgentDocument): AgentUser {
   };
 }
 
-function decryptAgency(document: EncryptedAgencyDocument): AgencyUser {
+function decryptAgency(document: AgencyDocument): AgencyUser {
   return {
     ...decryptUserPayload<AgencyUserPayload>(document._id, "agencyUser", document.encryptedPayload),
     _id: document._id,
@@ -149,7 +86,7 @@ function decryptAgency(document: EncryptedAgencyDocument): AgencyUser {
 }
 
 export async function getAgentByEmail(email: string) {
-  const document = await usersClient.fetch<EncryptedAgentDocument | null>(agentByEmailQuery, {
+  const document = await usersClient.fetch(agentByEmailQuery, {
     email: normalizeUserIdentity(email),
     identityLookup: getUserIdentityLookup(email),
   });
@@ -158,7 +95,7 @@ export async function getAgentByEmail(email: string) {
 }
 
 export async function getAgencyByLogin(login: string) {
-  const document = await usersClient.fetch<EncryptedAgencyDocument | null>(agencyByLoginQuery, {
+  const document = await usersClient.fetch(agencyByLoginQuery, {
     identityLookup: getUserIdentityLookup(login),
   });
 
@@ -166,13 +103,13 @@ export async function getAgencyByLogin(login: string) {
 }
 
 export async function getAgentById(id: string) {
-  const document = await usersClient.fetch<EncryptedAgentDocument | null>(agentByIdQuery, { id });
+  const document = await usersClient.fetch(agentByIdQuery, { id });
 
   return document ? decryptAgent(document) : null;
 }
 
 export async function getAgencyById(id: string) {
-  const document = await usersClient.fetch<EncryptedAgencyDocument | null>(agencyByIdQuery, { id });
+  const document = await usersClient.fetch(agencyByIdQuery, { id });
 
   return document ? decryptAgency(document) : null;
 }
@@ -183,7 +120,7 @@ export async function identityExists(
   excludingId?: string,
 ) {
   return Boolean(
-    await usersClient.fetch<string | null>(userIdentityExistsQuery, {
+    await usersClient.fetch(userIdentityExistsQuery, {
       type,
       identity: normalizeUserIdentity(identity),
       identityLookup: getUserIdentityLookup(identity),
@@ -195,7 +132,7 @@ export async function identityExists(
 export async function createAgentUser(
   id: string,
   payload: AgentUserPayload,
-  publicFields?: Pick<EncryptedAgentDocument, "isApproved" | "agency" | "crmSync">,
+  publicFields?: Pick<AgentUserDocument, "isApproved" | "agency" | "crmSync">,
 ) {
   const normalizedPayload = {
     ...payload,
@@ -277,7 +214,7 @@ export async function updateAgencyUser(
 }
 
 export async function getAgentsByAgency(agencyId: string) {
-  const documents = await usersClient.fetch<EncryptedAgentDocument[]>(agentsByAgencyQuery, {
+  const documents = await usersClient.fetch(agentsByAgencyQuery, {
     agencyId,
   });
 
