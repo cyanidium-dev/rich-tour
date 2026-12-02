@@ -9,9 +9,15 @@ import { syncAgentToCrm } from "@/features/agent-crm-sync/server";
 const webhookPayloadSchema = z.object({
   _id: z.string().nullish(),
   _type: z.string().nullish(),
-  crmLinked: z.boolean().nullish(),
-  crmSync: z.object({ status: z.string().nullish() }).nullish(),
+  crmLinked: z.unknown().optional(),
+  crmSync: z.unknown().optional(),
 });
+
+function readSyncStatus(value: unknown): unknown {
+  return typeof value === "object" && value !== null && "status" in value
+    ? value.status
+    : undefined;
+}
 
 export async function POST(req: NextRequest) {
   const secret = process.env.SANITY_WEBHOOK_SECRET;
@@ -51,7 +57,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, skipped: true });
   }
 
-  const status = payload.crmSync?.status;
+  const status = readSyncStatus(payload.crmSync);
   if (status && status !== "pending") {
     return NextResponse.json({ ok: true, skipped: true });
   }

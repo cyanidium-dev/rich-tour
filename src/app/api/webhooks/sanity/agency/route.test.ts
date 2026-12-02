@@ -79,15 +79,39 @@ it("accepts a signed webhook with a foreign Origin", async () => {
   expect(syncAgentToCrm).toHaveBeenCalledWith("agent.fixture");
 });
 
-it.each(["null", "[]", '{"_id":5,"_type":"agentUser"}', '{"_id":"agent.fixture"}'])(
-  "rejects a signed payload %s that does not match the expected fields",
-  async (payload) => {
-    const response = await POST(await request({}, secret, payload));
-    expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: "INVALID_PAYLOAD" });
-    expect(syncAgentToCrm).not.toHaveBeenCalled();
+it.each([
+  "null",
+  "[]",
+  '{"_id":5,"_type":"agentUser"}',
+  '{"_id":"agent.fixture","_type":5}',
+  '{"_id":"agent.fixture"}',
+])("rejects a signed payload %s that does not match the expected fields", async (payload) => {
+  const response = await POST(await request({}, secret, payload));
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({ error: "INVALID_PAYLOAD" });
+  expect(syncAgentToCrm).not.toHaveBeenCalled();
+});
+
+it.each([{ crmSync: [] }, { crmSync: "" }, { crmSync: { status: 0 } }, { crmLinked: 0 }])(
+  "preserves synchronization for optional fields %j",
+  async (fields) => {
+    const payload = JSON.stringify({ _id: "agent.fixture", _type: "agentUser", ...fields });
+    expect((await POST(await request({}, secret, payload))).status).toBe(200);
+    expect(syncAgentToCrm).toHaveBeenCalledExactlyOnceWith("agent.fixture");
   },
 );
+
+it.each([
+  { _type: "agencyUser", crmSync: [] },
+  { _type: "agentUser", crmLinked: "yes" },
+  { _type: "agentUser", crmSync: { status: 1 } },
+])("preserves skipping for optional fields %j", async (fields) => {
+  const payload = JSON.stringify({ _id: "agent.fixture", ...fields });
+  const response = await POST(await request({}, secret, payload));
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ ok: true, skipped: true });
+  expect(syncAgentToCrm).not.toHaveBeenCalled();
+});
 it("reads empty Sanity fields (null) like missing ones", async () => {
   const payload = JSON.stringify({
     _id: "agent.fixture",
