@@ -11,6 +11,7 @@ import {
 } from "./lib/password-reset-flag.mts";
 import { decryptPayload, encryptPayload } from "./lib/user-crypto.mts";
 import type { UserDocument } from "./lib/user-types.mts";
+import { readEnvelope, readUserDocuments } from "./user-documents.mts";
 
 async function main() {
   const confirmed = resetFlagConfirmation(process.argv.slice(2));
@@ -27,10 +28,11 @@ async function main() {
     useCdn: false,
     perspective: "raw",
   });
-  const read = () => client.fetch<UserDocument[]>('*[_type in ["agentUser", "agencyUser"]]');
+  const read = async () =>
+    readUserDocuments(await client.fetch<unknown>('*[_type in ["agentUser", "agencyUser"]]'));
   const prepare = (documents: UserDocument[]) =>
     prepareResetFlagRemoval(documents, (document) =>
-      decryptPayload(document._id, document._type, document.encryptedPayload),
+      decryptPayload(document._id, document._type, readEnvelope(document.encryptedPayload)),
     );
   const plan = prepare(await read());
   console.log(

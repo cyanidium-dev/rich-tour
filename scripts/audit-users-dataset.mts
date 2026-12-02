@@ -3,7 +3,12 @@ import { createClient } from "@sanity/client";
 import { getUserDisplayFields } from "../src/shared/lib/user-display.ts";
 import { hasLegacyPasswordResetFlag } from "./lib/password-reset-flag.mts";
 import { decryptPayload, getIdentityLookup } from "./lib/user-crypto.mts";
-import type { UserDocument } from "./lib/user-types.mts";
+import {
+  hasOpenCrmErrorMessage,
+  readEnvelope,
+  readUserDocuments,
+  type RawUserDocument,
+} from "./user-documents.mts";
 
 const projectId = process.env.SANITY_PROJECT_ID;
 const dataset = process.env.SANITY_USERS_DATASET || "users-production";
@@ -20,9 +25,12 @@ const client = createClient({
   useCdn: false,
   perspective: "raw" as const,
 });
-let documents: UserDocument[];
+let documents: RawUserDocument[];
 try {
-  documents = await client.fetch<UserDocument[]>('*[_type in ["agentUser", "agencyUser"]]');
+  // A response of another shape takes the same path as a failed request.
+  documents = readUserDocuments(
+    await client.fetch<unknown>('*[_type in ["agentUser", "agencyUser"]]'),
+  );
 } catch {
   throw new Error(
     "Sanity user dataset audit could not fetch documents; check connection and credentials.",
@@ -93,12 +101,16 @@ for (const document of documents) {
     if (document.displayName !== undefined || document.displayIdentity !== undefined)
       report.agentsWithLegacyDisplayFields += 1;
   }
-  if (document.crmSync?.lastErrorMessage !== undefined) {
+  if (hasOpenCrmErrorMessage(document)) {
     report.documentsWithOpenCrmErrorMessage += 1;
   }
 
   try {
-    const payload = decryptPayload(document._id, document._type, document.encryptedPayload);
+    const payload = decryptPayload(
+      document._id,
+      document._type,
+      readEnvelope(document.encryptedPayload),
+    );
     report.readableEncryptedPayloads += 1;
     const identity =
       document._type === "agentUser" && typeof document.email === "string"
@@ -115,7 +127,7 @@ for (const document of documents) {
     }
     try {
       const expected = getUserDisplayFields(
-        document._type as "agentUser" | "agencyUser",
+        document._type,
         document._type === "agentUser"
           ? {
               ...payload,

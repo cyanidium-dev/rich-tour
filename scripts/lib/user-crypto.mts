@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 
-import type { EncryptedPayload, UserPayload } from "./user-types.mts";
+import type { EncryptedEnvelope, EncryptedPayload, UserPayload } from "./user-types.mts";
 
 export const USER_PAYLOAD_VERSION = 1;
 const KEY_LENGTH = 32;
@@ -59,7 +59,7 @@ export function encryptPayload(
 export function decryptPayload(
   documentId: string,
   documentType: string,
-  envelope: EncryptedPayload | undefined,
+  envelope: EncryptedEnvelope | undefined,
 ): UserPayload {
   if (envelope?.version !== USER_PAYLOAD_VERSION) {
     throw new Error("Unsupported encrypted user payload version");
