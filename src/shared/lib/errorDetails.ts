@@ -43,10 +43,11 @@ export function formatErrorDetails(error: unknown, sensitiveValues: string[] = [
       // Axios config contains the CRM token and the complete booking payload.
       const headers = value.config?.headers;
       for (const key of ["token", "Authorization", "authorization"]) {
-        const secret = headers?.[key];
+        const secret: unknown = headers?.[key];
         if (typeof secret === "string") secrets.push(secret);
       }
       const endpoint = value.config?.url?.split(/[?#]/)[0];
+      const response: unknown = value.response?.data;
       return serialize(
         {
           type: value.name,
@@ -55,7 +56,7 @@ export function formatErrorDetails(error: unknown, sensitiveValues: string[] = [
           endpoint: endpoint?.replace(/^(https?:\/\/)[^/@]+:[^/@]+@/i, "$1"),
           status: value.response?.status,
           statusText: value.response?.statusText,
-          response: value.response?.data,
+          response,
           cause: value.cause,
         },
         depth + 1,

@@ -34,7 +34,8 @@ export default function Input({
   } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
   const error = errors[fieldName];
-  const visible = error && (touchedFields[fieldName] || isSubmitted);
+  // The form shape is generic here, so touched state is read as a plain truth value.
+  const visible = Boolean(error) && (Boolean(touchedFields[fieldName]) || isSubmitted);
   const props = {
     type: inputType === "password" && showPassword ? "text" : inputType,
     placeholder,
@@ -51,7 +52,12 @@ export default function Input({
             name={fieldName}
             control={control}
             render={({ field }) => (
-              <MaskedInput {...props} {...field} value={field.value ?? ""} maskType={mask} />
+              <MaskedInput
+                {...props}
+                {...field}
+                value={typeof field.value === "string" ? field.value : ""}
+                maskType={mask}
+              />
             )}
           />
         ) : (
@@ -97,7 +103,7 @@ export default function Input({
           </button>
         )}
       </div>
-      {visible && (
+      {visible && error && (
         <p className="absolute bottom-[-12px] left-2 text-9reg text-red">{String(error.message)}</p>
       )}
     </div>

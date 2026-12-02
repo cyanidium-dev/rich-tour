@@ -59,7 +59,7 @@ export const crmOrderSchema = z
 export const parseCrmOrders = (value: unknown) => z.array(crmOrderSchema).parse(value);
 // The existing API treats an omitted or non-array list as empty.
 const orderListSchema = z.preprocess(
-  (value) => (Array.isArray(value) ? value : []),
+  (value): unknown => (Array.isArray(value) ? value : []),
   z.array(crmOrderSchema),
 );
 const agentOptionSchema = z.object({
@@ -67,7 +67,7 @@ const agentOptionSchema = z.object({
   name: z.string(),
 });
 const agentListSchema = z.preprocess(
-  (value) => (Array.isArray(value) ? value : []),
+  (value): unknown => (Array.isArray(value) ? value : []),
   z.array(agentOptionSchema),
 );
 const ordersResponseSchema = z.object({

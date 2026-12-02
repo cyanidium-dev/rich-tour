@@ -22,3 +22,22 @@ it("does not send companys even when legacy callers supply an agency CRM id", as
   ]);
   expect((payload as object[])[0]).not.toHaveProperty("companys");
 });
+
+it.each([
+  null,
+  {},
+  { dataArray: null },
+  { dataArray: [] },
+  { dataArray: [0] },
+  { dataArray: [""] },
+])("rejects a contact response without an id (%j) on the existing error path", async (response) => {
+  vi.mocked(postToCrm).mockResolvedValue(response);
+  await expect(
+    sendAgentToCrm({
+      externalId: "agent.fixture",
+      fullName: "Fixture",
+      phone: "fixture-phone",
+      email: "fixture@example.invalid",
+    }),
+  ).rejects.toThrow("CRM did not return agent crmId");
+});

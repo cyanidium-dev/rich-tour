@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import { formatErrorDetails } from "@/shared/lib";
 
 export const CURRENCY_REFRESH_MS = 15 * 60 * 1000;
@@ -8,11 +10,17 @@ export function isValidRate(value: unknown): value is number {
 
 type BankCurrency = "EUR" | "USD";
 
-export function parsePrivatSale(payload: unknown, currency: BankCurrency): number {
-  if (!Array.isArray(payload)) throw new Error("Invalid PrivatBank response");
+// A PrivatBank rate row; rows of another shape are skipped, as before.
+const privatRowSchema = z.object({ ccy: z.unknown(), base_ccy: z.unknown(), sale: z.unknown() });
 
-  const row = payload.find((item) => item?.ccy === currency && item?.base_ccy === "UAH");
-  const rawSale = row?.sale;
+export function parsePrivatSale(payload: unknown, currency: BankCurrency): number {
+  const rows = z.array(z.unknown()).safeParse(payload);
+  if (!rows.success) throw new Error("Invalid PrivatBank response");
+
+  const row = rows.data
+    .map((item) => privatRowSchema.safeParse(item))
+    .find((item) => item.success && item.data.ccy === currency && item.data.base_ccy === "UAH");
+  const rawSale = row?.success ? row.data.sale : undefined;
   if (typeof rawSale !== "string" && typeof rawSale !== "number") {
     throw new Error(`${currency}/UAH sale rate is missing`);
   }

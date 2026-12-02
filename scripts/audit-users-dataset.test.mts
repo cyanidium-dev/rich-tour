@@ -40,7 +40,7 @@ it.each([true, false, null, undefined])(
     vi.stubEnv("SANITY_API_TOKEN", "fixture-token");
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     await import("./audit-users-dataset.mts");
-    const report = JSON.parse(log.mock.calls[0][0]);
+    const report = JSON.parse(log.mock.calls[0][0] as string) as Record<string, unknown>;
     expect(report.legacyPasswordResetFlags).toBe(1);
     expect(report).not.toHaveProperty("temporaryPasswords");
     expect(report).not.toHaveProperty("temporaryPasswordHashMismatches");
@@ -56,5 +56,6 @@ it("reports zero legacy flags after cleanup", async () => {
   vi.stubEnv("SANITY_API_TOKEN", "fixture-token");
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
   await import("./audit-users-dataset.mts");
-  expect(JSON.parse(log.mock.calls[0][0]).legacyPasswordResetFlags).toBe(0);
+  const report = JSON.parse(log.mock.calls[0][0] as string) as Record<string, unknown>;
+  expect(report.legacyPasswordResetFlags).toBe(0);
 });

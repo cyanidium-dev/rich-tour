@@ -73,7 +73,8 @@ export default function ChangePasswordForm({
       setErrorMessage?.(
         axios.isAxiosError(error) && error.response?.status === 429
           ? "Забагато спроб входу. Спробуйте ще раз через 10 хвилин."
-          : axios.isAxiosError(error) && typeof error.response?.data?.error === "string"
+          : axios.isAxiosError<{ error?: unknown }>(error) &&
+              typeof error.response?.data?.error === "string"
             ? error.response.data.error
             : "Спробуйте відправити форму ще раз або зателефонуйте нам.",
       );

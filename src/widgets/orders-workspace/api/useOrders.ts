@@ -36,7 +36,8 @@ export function useOrders(apiUrl: string, mode: OrdersMode) {
       } catch (error) {
         console.error("Failed to load agent orders:", error);
         const isCrmIdMissing =
-          axios.isAxiosError(error) && error.response?.data?.error === "CRM_ID_MISSING";
+          axios.isAxiosError<{ error?: unknown }>(error) &&
+          error.response?.data?.error === "CRM_ID_MISSING";
 
         setLoadError(isCrmIdMissing ? "crm-id-missing" : "fetch-failed");
         setTours([]);

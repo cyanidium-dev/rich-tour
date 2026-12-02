@@ -39,7 +39,7 @@ const nodeTag = fromBase64(nodeEnvelope.tag);
 const combined = new Uint8Array(nodeCiphertext.length + nodeTag.length);
 combined.set(nodeCiphertext);
 combined.set(nodeTag, nodeCiphertext.length);
-const webDecrypted = JSON.parse(
+const webDecrypted: unknown = JSON.parse(
   decoder.decode(
     await crypto.subtle.decrypt(
       {

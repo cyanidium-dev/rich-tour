@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import { postToCrm } from "@/shared/api/crm-server";
 
 type SendAgentToCrmParams = {
@@ -13,6 +15,10 @@ type SendAgentToCrmParams = {
   taxForm?: string;
   legalCompanyName?: string;
 };
+
+const contactResponseSchema = z.object({
+  dataArray: z.array(z.unknown()),
+});
 
 export async function sendAgentToCrm({
   externalId,
@@ -54,7 +60,9 @@ export async function sendAgentToCrm({
 
   const data = await postToCrm([payloadItem], "contact/set/");
 
-  const crmId = data?.dataArray?.[0];
+  // A response without an id list takes the existing "did not return agent crmId" path.
+  const parsed = contactResponseSchema.safeParse(data);
+  const crmId = parsed.success ? parsed.data.dataArray[0] : undefined;
   if (!crmId) {
     throw new Error("CRM did not return agent crmId");
   }

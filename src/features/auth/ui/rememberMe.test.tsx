@@ -148,3 +148,18 @@ it("still accepts input when browser storage is blocked", async () => {
   await waitFor(() => expect(axios.post).toHaveBeenCalled());
   expect(fields(container).email.value).toBe("agency");
 });
+
+it.each([{ role: "admin" }, {}, null])(
+  "shows UNKNOWN_ROLE for an unexpected login response %j and saves nothing",
+  async (data) => {
+    vi.mocked(axios.post).mockResolvedValue({ data });
+    const setErrorMessage = vi.fn();
+    const { container } = render(<LoginForm {...callbacks()} setErrorMessage={setErrorMessage} />);
+    fireEvent.change(fields(container).email, { target: { value: "agent@example.com" } });
+    fireEvent.change(fields(container).password, { target: { value: "secret" } });
+    fireEvent.click(fields(container).remember);
+    fireEvent.submit(container.querySelector("form")!);
+    await waitFor(() => expect(setErrorMessage).toHaveBeenCalledWith("UNKNOWN_ROLE"));
+    expect(getRememberedCredentials()).toBeNull();
+  },
+);

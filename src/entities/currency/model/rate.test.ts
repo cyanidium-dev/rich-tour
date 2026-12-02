@@ -80,3 +80,12 @@ describe("EUR/UAH rate", () => {
     ).rejects.toThrow("Invalid USD markup");
   });
 });
+
+it("skips bank rows of another shape and rejects a non-array response", () => {
+  const rows = [null, "EUR", 7, { ccy: "EUR", base_ccy: "UAH", sale: "45.5" }];
+  expect(parsePrivatSale(rows, "EUR")).toBe(45.5);
+  expect(() => parsePrivatSale([null, { ccy: "EUR" }], "EUR")).toThrow(
+    "EUR/UAH sale rate is missing",
+  );
+  expect(() => parsePrivatSale({ ccy: "EUR" }, "EUR")).toThrow("Invalid PrivatBank response");
+});

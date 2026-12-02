@@ -1,7 +1,14 @@
+import { z } from "zod";
+
 import { postToCrm } from "@/shared/api/crm-server";
 
 import type { TravelerInfo } from "../../model/schemas";
 import { mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
+
+// A response without an id list takes the existing "did not return correct crmIds" path.
+const contactsResponseSchema = z.object({
+  dataArray: z.array(z.unknown()),
+});
 
 export async function sendTravelersToCrm(
   travelers: TravelerInfo[],
@@ -13,7 +20,8 @@ export async function sendTravelersToCrm(
 
   const data = await postToCrm(payload, "contact/set/");
 
-  const crmIds: string[] | undefined = data?.dataArray;
+  const parsed = contactsResponseSchema.safeParse(data);
+  const crmIds = parsed.success ? parsed.data.dataArray : undefined;
 
   if (!crmIds || crmIds.length !== travelers.length) {
     throw new Error("CRM did not return correct travelers crmIds", {

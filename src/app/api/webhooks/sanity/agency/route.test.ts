@@ -11,12 +11,16 @@ vi.mock("@/features/agent-crm-sync/api/agentSync", () => ({ syncAgentToCrm: vi.f
 
 const secret = "fixture-webhook-secret-for-security-tests";
 const body = JSON.stringify({ _id: "agent.fixture", _type: "agentUser" });
-async function request(overrides: Record<string, string> = {}, signingSecret = secret) {
+async function request(
+  overrides: Record<string, string> = {},
+  signingSecret = secret,
+  payload = body,
+) {
   return new NextRequest("https://example.invalid/api/webhooks/sanity/agency", {
     method: "POST",
-    body,
+    body: payload,
     headers: {
-      [SIGNATURE_HEADER_NAME]: await encodeSignatureHeader(body, Date.now(), signingSecret),
+      [SIGNATURE_HEADER_NAME]: await encodeSignatureHeader(payload, Date.now(), signingSecret),
       "sanity-dataset": "users-production",
       "sanity-project-id": "fixture-project",
       ...overrides,
@@ -74,3 +78,34 @@ it("accepts a signed webhook with a foreign Origin", async () => {
   expect((await POST(req)).status).toBe(200);
   expect(syncAgentToCrm).toHaveBeenCalledWith("agent.fixture");
 });
+
+it.each(["null", "[]", '{"_id":5,"_type":"agentUser"}', '{"_id":"agent.fixture"}'])(
+  "rejects a signed payload %s that does not match the expected fields",
+  async (payload) => {
+    const response = await POST(await request({}, secret, payload));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "INVALID_PAYLOAD" });
+    expect(syncAgentToCrm).not.toHaveBeenCalled();
+  },
+);
+it("reads empty Sanity fields (null) like missing ones", async () => {
+  const payload = JSON.stringify({
+    _id: "agent.fixture",
+    _type: "agentUser",
+    crmLinked: null,
+    crmSync: null,
+  });
+  expect((await POST(await request({}, secret, payload))).status).toBe(200);
+  expect(syncAgentToCrm).toHaveBeenCalledExactlyOnceWith("agent.fixture");
+});
+it.each([{ crmLinked: true }, { crmSync: { status: "failed" } }])(
+  "skips a linked agent or a finished sync (%j)",
+  async (fields) => {
+    const payload = JSON.stringify({ _id: "agent.fixture", _type: "agentUser", ...fields });
+    expect(await (await POST(await request({}, secret, payload))).json()).toEqual({
+      ok: true,
+      skipped: true,
+    });
+    expect(syncAgentToCrm).not.toHaveBeenCalled();
+  },
+);

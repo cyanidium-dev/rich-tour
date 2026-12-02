@@ -10,27 +10,27 @@ import { createAgentUser, identityExists } from "@/entities/user/server";
 
 import { signUpRequestSchema } from "../model/schemas";
 
-type SignUpBody = z.input<typeof signUpRequestSchema>;
-
 export async function handleSignUp(req: Request) {
-  let body: SignUpBody;
+  let json: unknown;
 
   try {
-    body = await req.json();
+    json = await req.json();
   } catch {
     return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
   }
 
+  let body: z.output<typeof signUpRequestSchema>;
   try {
     if (
-      body &&
-      typeof body === "object" &&
-      typeof body.website === "string" &&
-      body.website.length > 0
+      json &&
+      typeof json === "object" &&
+      "website" in json &&
+      typeof json.website === "string" &&
+      json.website.length > 0
     ) {
       return NextResponse.json({ success: true }, { status: 201 });
     }
-    body = signUpRequestSchema.parse(body);
+    body = signUpRequestSchema.parse(json);
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json({ error: "VALIDATION_FAILED" }, { status: 400 });

@@ -1,15 +1,17 @@
 import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 import { syncAgentToCrm } from "@/features/agent-crm-sync/server";
 
-type SanityUserWebhookPayload = {
-  _id?: string;
-  _type?: string;
-  crmLinked?: boolean;
-  crmSync?: { status?: string; manualRetryRequestedAt?: string };
-};
+// Only the fields this route reads; Sanity sends null for an empty field.
+const webhookPayloadSchema = z.object({
+  _id: z.string().nullish(),
+  _type: z.string().nullish(),
+  crmLinked: z.boolean().nullish(),
+  crmSync: z.object({ status: z.string().nullish() }).nullish(),
+});
 
 export async function POST(req: NextRequest) {
   const secret = process.env.SANITY_WEBHOOK_SECRET;
@@ -32,14 +34,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "WRONG_DATASET" }, { status: 400 });
   }
 
-  let payload: SanityUserWebhookPayload;
+  let json: unknown;
   try {
-    payload = JSON.parse(rawBody);
+    json = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
   }
 
-  if (!payload._id || !payload._type) {
+  const parsed = webhookPayloadSchema.safeParse(json);
+  const payload = parsed.success ? parsed.data : null;
+  if (!payload?._id || !payload._type) {
     return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
   }
 

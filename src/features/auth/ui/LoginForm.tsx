@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import type { z } from "zod";
+import { z } from "zod";
 
 import { CustomizedInput, SubmitButton } from "@/shared/ui";
 
@@ -18,6 +18,8 @@ import {
 import { loginSchema } from "../model/schemas";
 
 export type ValuesLoginFormType = z.input<typeof loginSchema>;
+
+const loginResponseSchema = z.object({ role: z.unknown() });
 
 type LoginFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
@@ -73,10 +75,12 @@ export default function LoginForm({
       setIsNotificationShown(false);
       setIsLoading(true);
 
-      const { data } = await axios.post("/api/auth/login", { ...values, rememberMe });
+      const { data } = await axios.post<unknown>("/api/auth/login", { ...values, rememberMe });
 
-      const destination =
-        data.role === "agent" ? "/agent" : data.role === "agency" ? "/agency" : null;
+      // Any other answer is an unknown role, as before.
+      const login = loginResponseSchema.safeParse(data);
+      const role = login.success ? login.data.role : undefined;
+      const destination = role === "agent" ? "/agent" : role === "agency" ? "/agency" : null;
       if (!destination) throw new Error("UNKNOWN_ROLE");
 
       if (rememberMe) saveRememberedCredentials({ email: values.email });
@@ -91,7 +95,8 @@ export default function LoginForm({
       const message =
         axios.isAxiosError(error) && error.response?.status === 429
           ? "Забагато спроб входу. Спробуйте ще раз через 10 хвилин."
-          : axios.isAxiosError(error) && typeof error.response?.data?.error === "string"
+          : axios.isAxiosError<{ error?: unknown }>(error) &&
+              typeof error.response?.data?.error === "string"
             ? error.response.data.error
             : error instanceof Error
               ? error.message

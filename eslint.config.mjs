@@ -12,7 +12,19 @@ const typedRules = {
   "@typescript-eslint/switch-exhaustiveness-check": "error",
   "@typescript-eslint/only-throw-error": "error",
   "@typescript-eslint/restrict-template-expressions": "error",
+  "@typescript-eslint/no-unsafe-assignment": "error",
+  "@typescript-eslint/no-unsafe-member-access": "error",
+  "@typescript-eslint/no-unsafe-call": "error",
+  "@typescript-eslint/no-unsafe-return": "error",
+  "@typescript-eslint/no-unsafe-argument": "error",
 };
+
+const testFiles = [
+  "**/*.test.{ts,tsx,mts}",
+  "**/test-*.{ts,mts}",
+  "**/*.integration.*",
+  "**/__tests__/**",
+];
 
 export default defineConfig([
   ...fixupConfigRules([...nextVitals, ...nextTypeScript]),
@@ -49,11 +61,21 @@ export default defineConfig([
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/ban-ts-comment": [
         "error",
-        { "ts-expect-error": "allow-with-description" },
+        { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true },
       ],
       "react-hooks/refs": "off",
       "react-hooks/set-state-in-effect": "off",
       "react-hooks/static-components": "off",
+    },
+  },
+  {
+    // Tests may check a deliberately wrong type, but only with a stated reason.
+    files: testFiles,
+    rules: {
+      "@typescript-eslint/ban-ts-comment": [
+        "error",
+        { "ts-expect-error": "allow-with-description", "ts-ignore": true, "ts-nocheck": true },
+      ],
     },
   },
 ]);

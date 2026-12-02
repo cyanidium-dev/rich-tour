@@ -23,6 +23,9 @@ vi.mock("@/entities/session/api/getAuthAgencyProfile", () => ({
 }));
 vi.mock("@/shared/api/server", () => ({ sanityClient: { fetch: fetchDeparture } }));
 
+type ErrorBody = { error?: unknown; fields?: unknown };
+const readError = async (response: Response) => (await response.json()) as ErrorBody;
+
 const body = () => ({
   requestId: "request",
   tourId: "tour",
@@ -72,7 +75,7 @@ it("accepts a booking honeypot without departure, auth or CRM requests", async (
 it("rejects a quantity mismatch before departure checks or CRM requests", async () => {
   const response = await POST(request({ ...body(), travelersQty: 2 }));
   expect(response.status).toBe(400);
-  expect((await response.json()).error).toBe("VALIDATION_FAILED");
+  expect((await readError(response)).error).toBe("VALIDATION_FAILED");
   expect(fetchDeparture).not.toHaveBeenCalled();
   expect(sendTravelersToCrm).not.toHaveBeenCalled();
   expect(sendOrderToCrm).not.toHaveBeenCalled();
@@ -302,7 +305,7 @@ it("keeps CRM diagnostics in one sanitized server log and returns only requestId
     }),
   );
   const response = await POST(request(body()));
-  const json = await response.json();
+  const json: unknown = await response.json();
   expect(response.status).toBe(502);
   expect(json).toEqual({ error: "CRM_BOOKING_FAILED", requestId: "request" });
   expect(JSON.stringify(json)).not.toContain("order/set/");
@@ -325,7 +328,7 @@ it("logs failed stages for CRM business errors without returning response detail
       cause: { endpoint: "contact/set/", response: { error: "Invalid contact field" } },
     }),
   );
-  const json = await (await POST(request(body()))).json();
+  const json: unknown = await (await POST(request(body()))).json();
   expect(json).not.toHaveProperty("details");
   const details = String(vi.mocked(console.error).mock.calls[0][0]);
   expect(details).toContain("Створення туристів у CRM");
@@ -357,7 +360,7 @@ it.each(["", "1759013770"])(
     value.travelers[0] = { ...value.travelers[0], insurance: true, identificationCode };
     const response = await POST(request(value));
     expect(response.status).toBe(400);
-    const error = await response.json();
+    const error = await readError(response);
     expect(error.error).toBe("VALIDATION_FAILED");
     expect(error.fields).toContain(
       "Вкажіть ідентифікаційний код хоча б одного повнолітнього туриста зі страховкою",

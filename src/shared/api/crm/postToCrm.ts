@@ -5,11 +5,12 @@ import { isAxiosError } from "axios";
 import crmInstance from "./crmInstance";
 import { getCrmToken } from "./getCrmToken";
 
-export async function postToCrm(payload: unknown, url: string) {
+/** Returns the raw CRM response; each caller parses the fields it reads. */
+export async function postToCrm(payload: unknown, url: string): Promise<unknown> {
   const token = await getCrmToken();
 
   try {
-    const { data } = await crmInstance.post(url, payload, {
+    const { data } = await crmInstance.post<unknown>(url, payload, {
       headers: { token },
     });
     return data;
