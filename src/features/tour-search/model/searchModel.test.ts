@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { searchHref, searchSchema } from "./searchModel";
+import { countryOptions, searchHref, searchSchema } from "./searchModel";
 
 describe("tour search parameters", () => {
   it.each([
@@ -16,5 +16,19 @@ describe("tour search parameters", () => {
     expect(searchHref({ country: "a&b", month: null })).toBe("/search?country=a%26b");
     expect(searchSchema.safeParse({ country: null, month: "13" }).success).toBe(false);
     expect(searchSchema.safeParse({ country: null, month: "" }).success).toBe(false);
+  });
+});
+
+describe("country search options", () => {
+  it("keeps country titles and gives an untitled country an empty label", () => {
+    expect(
+      countryOptions([
+        { _id: "country-1", title: "Італія" },
+        { _id: "country-2", title: null },
+      ]),
+    ).toEqual([
+      { key: "country-1", label: "Італія" },
+      { key: "country-2", label: "" },
+    ]);
   });
 });

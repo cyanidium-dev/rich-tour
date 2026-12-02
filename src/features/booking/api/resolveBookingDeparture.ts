@@ -21,7 +21,12 @@ export async function resolveBookingDeparture(booking: {
     (booking.departureId && departure._id !== booking.departureId) ||
     departure.crmNumber !== String(booking.tourId) ||
     departure.startDate !== startDate ||
-    !isBookableDeparture({ ...departure, status: [departure.availability ?? "available"] })
+    // startDate equals departure.startDate here; the local value is the narrowed string.
+    !isBookableDeparture({
+      ...departure,
+      startDate,
+      status: [departure.availability ?? "available"],
+    })
   )
     return null;
   return departure;

@@ -1,1 +1,3 @@
-export type TourCategory = { _id: string; title: string };
+import type { AllActiveTourCategoriesQueryResult } from "@/shared/api";
+
+export type TourCategory = Pick<AllActiveTourCategoriesQueryResult[number], "_id" | "title">;

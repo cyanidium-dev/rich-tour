@@ -1,7 +1,7 @@
+import type { BasicToursQueryResult } from "@/shared/api";
 import type { PortableTextBlock } from "@/shared/lib";
 
 import type { Category } from "./category";
-import type { TourImageSource } from "./tourImageUrl";
 
 export type { PortableTextBlock } from "@/shared/lib";
 
@@ -26,8 +26,9 @@ export type CalendarHotelPrice = {
   title: string;
   stars?: number;
   price: number;
-  earlyBookingPrice?: number;
-  placementDescription?: string;
+  // Sanity returns null for an empty value; departure pricing reads null and undefined alike.
+  earlyBookingPrice?: number | null;
+  placementDescription?: string | null;
 };
 
 export type TourDepartureDay = {
@@ -36,8 +37,9 @@ export type TourDepartureDay = {
   status: string[];
   crmNumber: string;
   departureId: string;
-  earlyBookingPrice?: number;
-  earlyBookingUntil?: string;
+  // Sanity returns null for an empty value; departure pricing reads null and undefined alike.
+  earlyBookingPrice?: number | null;
+  earlyBookingUntil?: string | null;
   hotels?: CalendarHotelPrice[];
 };
 
@@ -45,18 +47,13 @@ export type TourDepartures = {
   [key: string]: TourDepartureDay[];
 };
 
-export type TourShortInfo = {
-  _id: string;
-  slug: { current: string };
-  title: string;
-  description: string;
-  duration: number;
-  categories?: Array<{ _ref: string }>;
-  category?: Category;
-  isOnPromo?: boolean;
-  earlyBooking?: boolean;
-  image: TourImageSource;
-};
+type TourListItem = BasicToursQueryResult[number];
+
+/** A tour card from any list query: catalog, search, promotion or SMART tours. */
+export type TourShortInfo = Omit<TourListItem, "categories" | "isOnPromo"> &
+  Partial<Pick<TourListItem, "categories" | "isOnPromo">> & {
+    category?: Category;
+  };
 
 export type HotelVideoFileBlock = {
   _type: "hotelVideoFile";
@@ -102,7 +99,7 @@ export type Tour = {
   duration: number;
   category?: Category;
   earlyBooking: boolean;
-  agencyCommission?: { type: string; value: number };
+  agencyCommission?: { type?: string; value: number };
   heroImages: {
     main?: TourPageImage;
     left?: TourPageImage;

@@ -1,4 +1,5 @@
 import { getCountries } from "@/entities/tour/server";
+import { countryOptions } from "@/features/tour-search";
 import { Benefits } from "@/widgets/company-benefits";
 import { CorporateService } from "@/widgets/corporate-service";
 import { Faq } from "@/widgets/faq/server";
@@ -10,14 +11,11 @@ import { Hero } from "@/widgets/tour-search-hero";
 
 export default async function Home() {
   const countries = await getCountries();
-  const countryOptions = countries.map((country) => ({
-    key: country._id,
-    label: country.title,
-  }));
+  const countrySearchOptions = countryOptions(countries);
 
   return (
     <>
-      <Hero countries={countryOptions} />
+      <Hero countries={countrySearchOptions} />
       <Tours />
       <Promotion />
       <Benefits />

@@ -12,7 +12,7 @@ import { allReviewsQuery, lastReviewsQuery } from "./queries";
 
 export async function getReviews(last = false) {
   return parseReviews(
-    await sanityClient.fetch<unknown>(
+    await sanityClient.fetch(
       last ? lastReviewsQuery : allReviewsQuery,
       {},
       sanityFetchOptions(300, [SANITY_CACHE_TAGS.reviews]),

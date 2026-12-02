@@ -16,7 +16,7 @@ export function getTodayInKyiv(date = new Date()): string {
 
 export async function hasSmartTours(): Promise<boolean> {
   try {
-    return await sanityClient.fetch<boolean>(
+    return await sanityClient.fetch(
       hasBasicSMARTToursQuery,
       { today: getTodayInKyiv() },
       sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),
@@ -28,7 +28,7 @@ export async function hasSmartTours(): Promise<boolean> {
 }
 
 export function getSmartTours(): Promise<TourShortInfo[]> {
-  return sanityClient.fetch<TourShortInfo[]>(
+  return sanityClient.fetch(
     allBasicSMARTToursQuery,
     { today: getTodayInKyiv() },
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),

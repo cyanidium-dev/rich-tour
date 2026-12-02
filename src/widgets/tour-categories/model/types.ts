@@ -1,3 +1,3 @@
-import type { TourImageSource } from "@/entities/tour";
+import type { MainTourCategoriesQueryResult } from "@/shared/api";
 
-export type HomeTourCategory = { title: string; image: TourImageSource };
+export type HomeTourCategory = Pick<MainTourCategoriesQueryResult[number], "title" | "image">;

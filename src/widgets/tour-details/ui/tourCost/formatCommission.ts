@@ -1,4 +1,5 @@
-type AgencyCommission = { type: string; value: number };
+// Without a type the commission is shown as a fixed amount.
+type AgencyCommission = { type?: string; value: number };
 
 export function formatCommission(
   commission: AgencyCommission,

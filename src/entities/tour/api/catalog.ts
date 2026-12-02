@@ -2,9 +2,6 @@ import "server-only";
 
 import { SANITY_CACHE_TAGS, sanityClient, sanityFetchOptions } from "@/shared/api/server";
 
-import type { RawTourPage } from "../model/mapTourPage";
-import type { TourImageSource } from "../model/tourImageUrl";
-import type { TourShortInfo } from "../model/types";
 import {
   allActiveTourCategoriesQuery,
   allBasicToursWithPromotionQuery,
@@ -16,49 +13,49 @@ import {
 } from "./queries";
 
 export function getCountries() {
-  return sanityClient.fetch<Array<{ _id: string; title: string }>>(
+  return sanityClient.fetch(
     allCountriesQuery,
     {},
     sanityFetchOptions(3600, [SANITY_CACHE_TAGS.countries]),
   );
 }
 export function getMainTourCategories() {
-  return sanityClient.fetch<Array<{ title: string; image: TourImageSource }> | null>(
+  return sanityClient.fetch(
     mainTourCategoriesQuery,
     {},
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tourCategories]),
   );
 }
 export function getActiveTourCategories() {
-  return sanityClient.fetch<Array<{ _id: string; title: string }>>(
+  return sanityClient.fetch(
     allActiveTourCategoriesQuery,
     {},
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tourCategories]),
   );
 }
 export function getBasicTours() {
-  return sanityClient.fetch<TourShortInfo[]>(
+  return sanityClient.fetch(
     basicToursQuery,
     { categoryId: null },
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),
   );
 }
 export function getSearchTours(params: { countryId: string | null; monthPattern: string | null }) {
-  return sanityClient.fetch<TourShortInfo[]>(
+  return sanityClient.fetch(
     searchToursQuery,
     params,
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),
   );
 }
 export function getTourPage(slug: string, departureId?: string) {
-  return sanityClient.fetch<RawTourPage | null>(
+  return sanityClient.fetch(
     tourPageQuery,
     { slug, departureId: departureId || null },
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),
   );
 }
 export function getPromotionTours() {
-  return sanityClient.fetch<TourShortInfo[]>(
+  return sanityClient.fetch(
     allBasicToursWithPromotionQuery,
     {},
     sanityFetchOptions(300, [SANITY_CACHE_TAGS.tours]),

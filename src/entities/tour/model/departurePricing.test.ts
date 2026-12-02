@@ -98,3 +98,38 @@ describe("calendar presentation prices", () => {
     ).toBe(0);
   });
 });
+
+it("reads empty Sanity values (null) like missing ones", () => {
+  const empty = {
+    ...departure,
+    earlyBookingPrice: undefined,
+    earlyBookingUntil: undefined,
+    hotels: [
+      { title: "Hotel", price: 300, earlyBookingPrice: undefined, placementDescription: undefined },
+    ],
+  };
+  const fromSanity = {
+    ...departure,
+    earlyBookingPrice: null,
+    earlyBookingUntil: null,
+    hotels: [{ title: "Hotel", price: 300, earlyBookingPrice: null, placementDescription: null }],
+  };
+  const expected = getDeparturePricing(empty, before);
+  const actual = getDeparturePricing(fromSanity, before);
+  expect({
+    ...actual,
+    options: actual.options.map(({ price, regularPrice, discounted }) => ({
+      price,
+      regularPrice,
+      discounted,
+    })),
+  }).toEqual({
+    ...expected,
+    options: expected.options.map(({ price, regularPrice, discounted }) => ({
+      price,
+      regularPrice,
+      discounted,
+    })),
+  });
+  expect(actual.earlyBookingUntil).toBeUndefined();
+});

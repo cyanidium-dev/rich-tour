@@ -6,15 +6,9 @@ import { getSanityTokenClient, SANITY_CACHE_TAGS } from "@/shared/api/server";
 
 import { currencySettingsQuery } from "./queries";
 
-type CurrencyDocuments = {
-  settings: { eurMarkupUah?: number; usdMarkupUah?: number } | null;
-  eurCache: { rate?: number } | null;
-  usdCache: { rate?: number } | null;
-};
-
 export const getCurrencyDocuments = unstable_cache(
   async () =>
-    getSanityTokenClient(process.env.SANITY_API_TOKEN).fetch<CurrencyDocuments>(
+    getSanityTokenClient(process.env.SANITY_API_TOKEN).fetch(
       currencySettingsQuery,
       {},
       { cache: "no-store" },

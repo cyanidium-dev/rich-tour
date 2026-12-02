@@ -1,84 +1,37 @@
+import type { PreviewTourDepartureQueryResult, TourPageQueryResult } from "@/shared/api";
+
 import { tourImageUrl, type TourImageSource } from "./tourImageUrl";
 import type {
-  HotelDescriptionBlock,
   InspirationItem,
   PortableTextBlock,
   Tour,
   TourBenefitListItem,
   TourDepartures,
   TourHotel,
-  TourProgramListItem,
 } from "./types";
 
 type RawTextBlock = Partial<PortableTextBlock>;
 
-type ImageUrl = TourImageSource;
-type RawDeparture = {
-  _id: string;
-  crmNumber?: string;
-  dateRange?: { startDate?: string; endDate?: string };
-  price?: number;
-  earlyBookingPrice?: number;
-  earlyBookingUntil?: string;
-  hotels?: RawHotel[];
-  availability?: string;
-  guaranteed?: boolean;
-  hot?: boolean;
-  discount?: boolean;
-  specialPrice?: boolean;
-  tourInRecruitment?: boolean;
-};
-type RawHotel = {
-  title?: string;
-  stars?: number | null;
-  price?: number;
-  earlyBookingPrice?: number;
-  placementDescription?: string;
-  shortDescription?: HotelDescriptionBlock[];
-  fullDescription?: HotelDescriptionBlock[];
-  gallery?: ImageUrl[];
-};
-type RawSelectedDeparture = RawDeparture & {
-  title?: string;
-  agencyCommission?: { type: string; value: number };
-  heroMainImage?: ImageUrl;
-  heroLeftImage?: ImageUrl;
-  heroRightImage?: ImageUrl;
-  benefitsImage?: ImageUrl;
-  costShortImage?: ImageUrl;
-  costTallImage?: ImageUrl;
-  programUpload?: { url?: string };
-  benefits?: RawTextBlock[];
-  sections?: TourProgramListItem[];
-  excursions?: TourProgramListItem[];
-  route?: RawTextBlock[];
-  includes?: RawTextBlock[];
-  unincludes?: RawTextBlock[];
-  additionalConditions?: RawTextBlock[];
-  hotels?: RawHotel[];
-  inspiration?: Array<{
-    title?: string;
-    description?: string;
-    image?: ImageUrl;
-  }>;
+type TourPageDocument = NonNullable<TourPageQueryResult>;
+type Departure = TourPageDocument["departures"][number];
+type SelectedDeparture = NonNullable<TourPageDocument["selectedDeparture"]>;
+type Hotel = NonNullable<SelectedDeparture["hotels"]>[number];
+
+/** The tour page fields the mapper reads; a preview builds the same shape from a draft departure. */
+export type TourPageSource = Pick<
+  TourPageDocument,
+  "title" | "description" | "duration" | "departures" | "selectedDeparture"
+> & {
+  slug: Pick<TourPageDocument["slug"], "current">;
+  // Boolean() reads a missing preview basic tour (undefined) like null.
+  earlyBooking?: TourPageDocument["earlyBooking"];
 };
 
-export type RawTourPage = {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  description: string;
-  duration: number;
-  earlyBooking?: boolean;
-  image?: TourImageSource;
-  departures?: RawDeparture[];
-  selectedDeparture?: RawSelectedDeparture | null;
-};
+type PreviewDepartureDocument = NonNullable<PreviewTourDepartureQueryResult>;
 
-export type RawPreviewDeparture = NonNullable<RawTourPage["selectedDeparture"]> & {
-  basicId?: string;
-  basicTour?: Partial<Omit<RawTourPage, "departures" | "selectedDeparture">> | null;
-  price?: number;
+/** A draft departure may not link a basic tour yet; the reference then resolves to null. */
+export type TourPreviewDeparture = Omit<PreviewDepartureDocument, "basicTour"> & {
+  basicTour: PreviewDepartureDocument["basicTour"] | null;
 };
 
 function blockText(block: RawTextBlock) {
@@ -88,11 +41,12 @@ function blockText(block: RawTextBlock) {
     .trim();
 }
 
-function blocksToStrings(blocks?: RawTextBlock[]) {
+// Sanity returns null for an empty block field; `?? []` reads null and undefined alike.
+function blocksToStrings(blocks: RawTextBlock[] | null | undefined) {
   return (blocks ?? []).map(blockText).filter(Boolean);
 }
 
-function mapBenefits(blocks?: RawTextBlock[]): TourBenefitListItem[] {
+function mapBenefits(blocks: RawTextBlock[] | null): TourBenefitListItem[] {
   const result: TourBenefitListItem[] = [];
 
   for (const block of blocks ?? []) {
@@ -110,7 +64,7 @@ function mapBenefits(blocks?: RawTextBlock[]): TourBenefitListItem[] {
   return result;
 }
 
-function mapDepartures(departures?: RawDeparture[]): TourDepartures {
+function mapDepartures(departures: Departure[]): TourDepartures {
   const result: TourDepartures = {};
 
   for (const departure of departures ?? []) {
@@ -160,7 +114,7 @@ function mapDepartures(departures?: RawDeparture[]): TourDepartures {
   return result;
 }
 
-function mapHotel(hotel?: RawHotel): TourHotel | undefined {
+function mapHotel(hotel: Hotel): TourHotel | undefined {
   if (!hotel?.title || hotel.price === undefined) return undefined;
   const galleryVariants = (hotel.gallery ?? []).flatMap((image) => {
     const feature = tourImageUrl(image, "feature");
@@ -186,7 +140,7 @@ function mapHotel(hotel?: RawHotel): TourHotel | undefined {
   };
 }
 
-function mapInspiration(items?: RawSelectedDeparture["inspiration"]): InspirationItem[] {
+function mapInspiration(items: SelectedDeparture["inspiration"]): InspirationItem[] {
   return (items ?? []).map((item, index) => ({
     text: item.description || item.title || "",
     images: item.image?.url
@@ -203,11 +157,17 @@ function mapInspiration(items?: RawSelectedDeparture["inspiration"]): Inspiratio
   }));
 }
 
-export function mapTourPage(raw: RawTourPage): Tour | null {
+// The Studio does not require the commission fields; a commission without a numeric value is not shown.
+function mapCommission(commission: SelectedDeparture["agencyCommission"]) {
+  const value = commission?.value;
+  return commission && typeof value === "number" ? { ...commission, value } : undefined;
+}
+
+export function mapTourPage(raw: TourPageSource): Tour | null {
   const departure = raw.selectedDeparture;
   if (!departure?.crmNumber) return null;
 
-  const pageImage = (image: ImageUrl | undefined, desktop: string, mobile?: string) => {
+  const pageImage = (image: TourImageSource | null, desktop: string, mobile?: string) => {
     const url = tourImageUrl(image, desktop);
     return url
       ? {
@@ -227,7 +187,7 @@ export function mapTourPage(raw: RawTourPage): Tour | null {
     description: raw.description,
     duration: raw.duration,
     earlyBooking: Boolean(raw.earlyBooking),
-    agencyCommission: departure.agencyCommission,
+    agencyCommission: mapCommission(departure.agencyCommission),
     heroImages: {
       main: pageImage(departure.heroMainImage, "heroDesktop", "heroMobile"),
       left: pageImage(departure.heroLeftImage, "heroLeft", "mobile"),
@@ -260,13 +220,10 @@ export function mapTourPage(raw: RawTourPage): Tour | null {
   };
 }
 
-export function mapTourPreview(
-  departure: RawPreviewDeparture,
-  departures: RawTourPage["departures"] = [],
-) {
+export function mapTourPreview(departure: TourPreviewDeparture, departures: Departure[] = []) {
   const basic = departure.basicTour;
   const previewCrmNumber = "preview-only";
-  const withCrm = (item: NonNullable<RawTourPage["departures"]>[number]) => ({
+  const withCrm = (item: Departure) => ({
     ...item,
     crmNumber: item.crmNumber || previewCrmNumber,
   });
@@ -274,13 +231,11 @@ export function mapTourPreview(
     ? (departures ?? []).map((item) => withCrm(item._id === departure._id ? departure : item))
     : [...(departures ?? []).map(withCrm), withCrm(departure)];
   const mapped = mapTourPage({
-    _id: basic?._id || departure._id,
     title: basic?.title || departure.title || "Назву туру ще не додано",
     slug: { current: basic?.slug?.current || "" },
     description: basic?.description || "",
     duration: basic?.duration || 0,
     earlyBooking: basic?.earlyBooking,
-    image: basic?.image,
     departures: allDepartures,
     selectedDeparture: { ...departure, crmNumber: departure.crmNumber || previewCrmNumber },
   });

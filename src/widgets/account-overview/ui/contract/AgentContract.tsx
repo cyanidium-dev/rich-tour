@@ -6,7 +6,8 @@ export default async function AgentContract() {
 
   const agentUrl = data?.agentContract?.asset?.url;
   const touristUrl = data?.touristContract?.asset?.url;
-  const telegramUrl = data?.telegram;
+  // React omits href for null and undefined alike.
+  const telegramUrl = data?.telegram ?? undefined;
 
   return (
     <section className="mb-[60px] xl:mb-[86px]">

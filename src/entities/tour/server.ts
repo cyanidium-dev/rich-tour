@@ -1,7 +1,6 @@
 import "server-only";
 
 export { mapTourPage, mapTourPreview } from "./model/mapTourPage";
-export type { RawTourPage, RawPreviewDeparture } from "./model/mapTourPage";
 export {
   mainTourCategoriesQuery,
   allActiveTourCategoriesQuery,

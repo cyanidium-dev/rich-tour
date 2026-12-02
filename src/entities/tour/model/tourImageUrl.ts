@@ -1,15 +1,19 @@
+// Sanity returns null for a missing projected field; the reader treats null and undefined alike.
 export type TourImageSource = {
-  url?: string;
-  asset?: { url?: string };
-  displayCrops?: Record<string, { left?: number; top?: number; right?: number; bottom?: number }>;
+  url?: string | null;
+  asset?: { url?: string | null } | null;
+  displayCrops?: Record<
+    string,
+    { left?: number; top?: number; right?: number; bottom?: number }
+  > | null;
 };
 
 /** Resolve a saved Sanity crop without changing the original asset or legacy URLs. */
 export function tourImageUrl(
-  image: TourImageSource | undefined,
+  image: TourImageSource | null | undefined,
   preset: string,
 ): string | undefined {
-  const source = image?.url ?? image?.asset?.url;
+  const source = image?.url ?? image?.asset?.url ?? undefined;
   const crop = image?.displayCrops?.[preset];
   if (!source || !crop) return source;
   const sides = [crop.left, crop.top, crop.right, crop.bottom];

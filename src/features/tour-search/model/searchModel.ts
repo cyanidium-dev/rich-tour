@@ -15,6 +15,16 @@ export const months = [
   { label: "Грудень", key: "12" },
 ] as const;
 
+export type SearchOption = { key: string; label: string };
+
+/** Search options from Sanity countries; a country without a title gets an empty label. */
+export function countryOptions(countries: ReadonlyArray<{ _id: string; title: string | null }>) {
+  return countries.map((country): SearchOption => ({
+    key: country._id,
+    label: country.title ?? "",
+  }));
+}
+
 export const searchSchema = z.object({
   country: z.string().min(1).nullable(),
   month: z.union([z.literal(null), z.string().regex(/^(0[1-9]|1[0-2])$/)]),

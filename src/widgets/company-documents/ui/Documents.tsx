@@ -2,20 +2,15 @@ import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/share
 import { getDocuments } from "@/entities/site-content/server";
 
 import { allDocumentsUrl } from "../model/content";
+import { toDocumentItems } from "../model/documentItems";
 import DocumentsSwiper from "./DocumentsSwiper";
 import DocumentsTitle from "./DocumentsTitle";
 
 export default async function Documents() {
-  const documents = await getDocuments();
-  if (!documents || !documents.length) {
+  const items = toDocumentItems(await getDocuments());
+  if (!items.length) {
     return null;
   }
-  const items = documents.map(({ name, doc }) => ({
-    image: {
-      url: doc.asset.url,
-      alt: name,
-    },
-  }));
 
   return (
     <section className="mb-[148px] xl:mb-[180px]">

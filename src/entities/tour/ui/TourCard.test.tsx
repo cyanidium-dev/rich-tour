@@ -27,11 +27,12 @@ afterEach(cleanup);
 
 const tour: TourShortInfo = {
   _id: "tour",
-  slug: { current: "tour" },
+  slug: { _type: "slug", current: "tour" },
   title: "Тур",
   description: "Опис",
   duration: 5,
-  image: { url: "/tour.jpg" },
+  earlyBooking: null,
+  image: { asset: { url: "/tour.jpg" }, displayCrops: null },
 };
 
 it.each([false, true])("shows early booking alongside a promotion (promotion=%s)", (isOnPromo) => {

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { Loader } from "@/shared/ui";
 import { getCountries, getSearchTours } from "@/entities/tour/server";
+import { countryOptions } from "@/features/tour-search";
 import { TourSearchResults as Search } from "@/widgets/tour-search-results";
 
 export default async function SearchPage({
@@ -18,11 +19,11 @@ export default async function SearchPage({
       monthPattern: validMonth ? `*-${validMonth}-*` : null,
     }),
   ]);
-  const countryOptions = countries.map((item) => ({ key: item._id, label: item.title }));
+  const countrySearchOptions = countryOptions(countries);
 
   return (
     <Suspense fallback={<Loader />}>
-      <Search countries={countryOptions} tours={tours} country={country} month={validMonth} />
+      <Search countries={countrySearchOptions} tours={tours} country={country} month={validMonth} />
     </Suspense>
   );
 }

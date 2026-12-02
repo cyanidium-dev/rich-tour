@@ -32,4 +32,12 @@ describe("tourImageUrl", () => {
       ),
     ).toBe(original);
   });
+
+  it("treats a missing Sanity asset or url (null) like an absent value", () => {
+    const crop = { wide: { left: 0.1, top: 0, right: 0.1, bottom: 0 } };
+    expect(tourImageUrl({ asset: null, displayCrops: crop }, "wide")).toBeUndefined();
+    expect(tourImageUrl({ url: null, displayCrops: null }, "wide")).toBeUndefined();
+    expect(tourImageUrl({ asset: { url: null }, displayCrops: crop }, "wide")).toBeUndefined();
+    expect(tourImageUrl({ url: null, asset: { url: original } }, "wide")).toBe(original);
+  });
 });

@@ -20,7 +20,7 @@ type BtnProps = DayButtonProps & {
   openBooking?: (date: string, departureId: string) => void;
   readOnly?: boolean;
   agencyCommission?: {
-    type: string;
+    type?: string;
     value: number;
   };
 };
