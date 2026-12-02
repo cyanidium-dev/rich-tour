@@ -75,6 +75,28 @@ it("rejects other roles, invalid IDs and Sanity failures", async () => {
   expect((await POST(request())).status).toBe(503);
 });
 
+it.each([
+  ["null", null],
+  ["a missing id", { roles: [{ name: "administrator" }] }],
+  ["a numeric id", { id: 1, roles: [{ name: "administrator" }] }],
+  ["roles that are not a list", { id: "admin-1", roles: { name: "administrator" } }],
+  ["a null role", { id: "admin-1", roles: [null] }],
+  ["a role that is not an object", { id: "admin-1", roles: ["administrator"] }],
+])("treats a Sanity user response with %s as unavailable", async (_case, user) => {
+  vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(user), { status: 200 }));
+  const response = await POST(request());
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "SANITY_UNAVAILABLE" });
+});
+
+it.each([
+  ["no roles", { id: "admin-1" }],
+  ["null roles", { id: "admin-1", roles: null }],
+])("treats a Sanity user with %s as not an administrator", async (_case, user) => {
+  vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(user), { status: 200 }));
+  expect(await (await POST(request())).json()).toEqual({ error: "ADMIN_REQUIRED" });
+});
+
 it("rejects missing, mismatched and expired preview sessions", async () => {
   expect(await verifyTourPreviewSession(undefined, "departure-1")).toBe(false);
   const valid = await createTourPreviewSession("departure-1", "admin-1");

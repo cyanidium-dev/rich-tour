@@ -2,10 +2,14 @@
 
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { z } from "zod";
 
 import { CURRENCY_REFRESH_MS, isValidRate } from "./rate";
 
 type Currency = "EUR" | "USD";
+
+// Each rate is checked by isValidRate; a response of another shape has no rates.
+const ratesResponseSchema = z.object({ eur: z.unknown(), usd: z.unknown() });
 
 type CurrencyContextType = {
   selected: Currency;
@@ -57,8 +61,9 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         const response = await fetch("/api/currency", { cache: "no-store" });
         if (!response.ok) throw new Error(`Currency API returned ${response.status}`);
         const data: unknown = await response.json();
-        const nextRate = (data as { eur?: unknown })?.eur;
-        const nextUsdRate = (data as { usd?: unknown })?.usd;
+        const rates = ratesResponseSchema.safeParse(data);
+        const nextRate = rates.success ? rates.data.eur : undefined;
+        const nextUsdRate = rates.success ? rates.data.usd : undefined;
         if (!isValidRate(nextRate) || !isValidRate(nextUsdRate)) {
           throw new Error("Currency API returned invalid rates");
         }

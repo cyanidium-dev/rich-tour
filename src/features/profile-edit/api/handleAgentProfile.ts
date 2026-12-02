@@ -32,7 +32,7 @@ export async function handleAgentProfile(req: Request) {
       edrpou: body.edrpou,
       city: body.city,
       site: body.site || null,
-      taxForm: body.taxForm as "fop" | "tov" | "other",
+      taxForm: body.taxForm,
     }));
     if (!updated) {
       return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });

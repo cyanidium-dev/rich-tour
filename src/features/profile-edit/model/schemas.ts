@@ -56,7 +56,8 @@ export const agentProfileRequestSchema = z.preprocess(
     edrpou: text
       .transform((value) => value.replace(/\D/g, ""))
       .pipe(z.string().regex(edrpouRegex, "ЄДРПОУ має містити 8–10 цифр")),
-    taxForm: z.string().min(1, "taxForm is a required field"),
+    // The stored profile accepts only these values, as sign-up does.
+    taxForm: z.enum(["fop", "tov", "other"], { error: "taxForm is a required field" }),
     site: agentProfileSchema.shape.site.nullable(),
   }),
 );

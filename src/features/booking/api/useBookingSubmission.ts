@@ -2,12 +2,20 @@
 
 import axios from "axios";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { z } from "zod";
 
 import type { BookingDepartureOption } from "@/entities/tour";
 
 import type { BookingValues } from "../model/schemas";
 
 type Setter<T> = Dispatch<SetStateAction<T>>;
+
+// The fields of the booking route's error body; each is checked where it is read.
+const serverErrorSchema = z.object({
+  requestId: z.unknown(),
+  error: z.unknown(),
+  fields: z.unknown(),
+});
 export function useBookingSubmission({
   reset,
   setIsError,
@@ -50,9 +58,8 @@ export function useBookingSubmission({
     } catch (error) {
       setIsError(true);
       const response = axios.isAxiosError(error) ? error.response : undefined;
-      const data: unknown = response?.data;
-      const serverError =
-        data && typeof data === "object" ? (data as Record<string, unknown>) : null;
+      const parsed = serverErrorSchema.safeParse(response?.data);
+      const serverError = parsed.success ? parsed.data : null;
       const id =
         typeof serverError?.requestId === "string"
           ? serverError.requestId

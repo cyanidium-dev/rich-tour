@@ -15,9 +15,10 @@ export async function GET() {
     const documents = await getCurrencyDocuments();
     const bankRates = fetch(PRIVAT_RATES_URL, {
       next: { revalidate: CURRENCY_REFRESH_MS / 1000 },
-    }).then((response) => {
+    }).then(async (response): Promise<unknown> => {
       if (!response.ok) throw new Error(`PrivatBank returned ${response.status}`);
-      return response.json() as Promise<unknown>;
+      const data: unknown = await response.json();
+      return data;
     });
     const [eur, usd] = await Promise.all([
       resolveCurrencyRate(

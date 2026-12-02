@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 import {
   createTourPreviewSession,
@@ -9,10 +10,11 @@ import {
 
 export const dynamic = "force-dynamic";
 
-type SanityCurrentUser = {
-  id?: unknown;
-  roles?: Array<{ name?: unknown }>;
-};
+// Only the fields this route reads; a response of another shape is a failed lookup.
+const sanityCurrentUserSchema = z.object({
+  id: z.string(),
+  roles: z.array(z.object({ name: z.unknown() })).nullish(),
+});
 
 type StudioAccess =
   | { status: "authorized"; userId: string }
@@ -28,8 +30,9 @@ async function getStudioAccess(token: string): Promise<StudioAccess> {
   });
   if (response.status === 401 || response.status === 403) return { status: "invalid-session" };
   if (!response.ok) throw new Error("Sanity user lookup failed");
-  const user = (await response.json()) as SanityCurrentUser;
-  if (typeof user.id !== "string") throw new Error("Invalid Sanity user response");
+  const parsed = sanityCurrentUserSchema.safeParse(await response.json());
+  if (!parsed.success) throw new Error("Invalid Sanity user response");
+  const user = parsed.data;
   return user.roles?.some((role) => role.name === "administrator")
     ? { status: "authorized", userId: user.id }
     : { status: "not-admin" };
