@@ -21,15 +21,19 @@ it("reads the token from a valid CRM response and caches it", async () => {
   expect(post).toHaveBeenCalledTimes(1);
 });
 
-it.each([null, {}, { dataArray: null }, { dataArray: {} }, { dataArray: { token: "" } }])(
-  "rejects a response without a token (%j) on the existing error path",
-  async (response) => {
-    post.mockResolvedValue({ data: response });
-    const error: unknown = await getCrmToken().catch((reason: unknown) => reason);
-    expect(error).toBeInstanceOf(Error);
-    expect(error).toMatchObject({
-      message: "CRM token not received",
-      cause: { endpoint: "token/get/", response },
-    });
-  },
-);
+it.each([
+  null,
+  {},
+  { dataArray: null },
+  { dataArray: {} },
+  { dataArray: { token: "" } },
+  { dataArray: { token: 123 } },
+])("rejects a response without a token (%j) on the existing error path", async (response) => {
+  post.mockResolvedValue({ data: response });
+  const error: unknown = await getCrmToken().catch((reason: unknown) => reason);
+  expect(error).toBeInstanceOf(Error);
+  expect(error).toMatchObject({
+    message: "CRM token not received",
+    cause: { endpoint: "token/get/", response },
+  });
+});

@@ -30,6 +30,8 @@ it.each([
   { dataArray: [] },
   { dataArray: [0] },
   { dataArray: [""] },
+  { dataArray: "789" },
+  { dataArray: { "0": 7 } },
 ])("rejects a contact response without an id (%j) on the existing error path", async (response) => {
   vi.mocked(postToCrm).mockResolvedValue(response);
   await expect(

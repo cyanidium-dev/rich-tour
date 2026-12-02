@@ -33,7 +33,7 @@ it("reads the created order id from a valid CRM response", async () => {
   expect(await sendOrderToCrm(order)).toBe("7");
 });
 
-it.each([...invalid, { dataArray: [] }])(
+it.each([...invalid, { dataArray: [] }, { dataArray: "789" }, { dataArray: { "0": 7 } }])(
   "rejects an order response without an id (%j) on the existing error path",
   async (response) => {
     vi.mocked(postToCrm).mockResolvedValue(response);
@@ -49,7 +49,7 @@ it("reads traveler contact ids from a valid CRM response", async () => {
   expect(await sendTravelersToCrm([traveler, traveler], "request-fixture")).toEqual(["11", "12"]);
 });
 
-it.each([...invalid, { dataArray: ["11"] }])(
+it.each([...invalid, { dataArray: ["11"] }, { dataArray: "12" }])(
   "rejects a contacts response (%j) that does not list every traveler",
   async (response) => {
     vi.mocked(postToCrm).mockResolvedValue(response);
