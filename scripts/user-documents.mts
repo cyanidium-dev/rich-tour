@@ -23,8 +23,8 @@ export function readUserDocuments(value: unknown): RawUserDocument[] {
   return value;
 }
 
-// Only the fields decryptPayload reads. Another shape is passed on as missing, so decryption
-// fails as it did when those fields were read directly.
+// Non-string envelopes are intentionally unreadable here: the site, Studio and scripts write
+// strings, and Studio cannot decrypt byte arrays. The site's Buffer.from can still read them.
 const envelopeSchema = z.object({
   version: z.literal(1),
   iv: z.string(),
