@@ -266,12 +266,55 @@ export function checkSliceEntryExports(sourceFile: string, source: string) {
     return [];
   const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
   return ast.statements.flatMap((node) => {
-    if (!ts.isExportDeclaration(node) || !node.moduleSpecifier || node.exportClause) return [];
+    // `export * as name from` also exposes the whole module, so only named lists pass.
+    if (
+      !ts.isExportDeclaration(node) ||
+      !node.moduleSpecifier ||
+      (node.exportClause && !ts.isNamespaceExport(node.exportClause))
+    )
+      return [];
     const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
     return [
       `${path.relative(root, sourceFile)}:${line}: export * in a slice entry; list the exported names`,
     ];
   });
+}
+
+const lintRule = "[@A-Za-z0-9_][@A-Za-z0-9_./-]*";
+const allowedLintDirective = new RegExp(
+  String.raw`^//\s*eslint-disable-next-line\s+${lintRule}(?:\s*,\s*${lintRule})*\s+--\s*\S.*$`,
+);
+
+/** Every eslint-disable must be `// eslint-disable-next-line <rules> -- <reason>`. */
+export function checkLintDirectives(sourceFile: string, source: string) {
+  const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
+  const comments = new Map<number, ts.CommentRange>();
+  const visit = (node: ts.Node) => {
+    for (const comment of [
+      ...(ts.getLeadingCommentRanges(source, node.getFullStart()) ?? []),
+      ...(ts.getTrailingCommentRanges(source, node.end) ?? []),
+    ])
+      comments.set(comment.pos, comment);
+    for (const child of node.getChildren(ast)) visit(child);
+  };
+  visit(ast);
+  const violations: string[] = [];
+  for (const comment of comments.values()) {
+    const text = source.slice(comment.pos, comment.end);
+    const content = text
+      .slice(2)
+      .replace(/\*\/$/, "")
+      .replace(/^\s*\*\s?/gm, "")
+      .trim();
+    if (!/^eslint-disable(?:-next-line|-line)?\b/.test(content)) continue;
+    if (comment.kind === ts.SyntaxKind.SingleLineCommentTrivia && allowedLintDirective.test(text))
+      continue;
+    const line = ast.getLineAndCharacterOfPosition(comment.pos).line + 1;
+    violations.push(
+      `${path.relative(root, sourceFile)}:${line}: eslint-disable must be a next-line directive with rules and a reason`,
+    );
+  }
+  return violations.sort();
 }
 
 export async function checkArchitecture() {
@@ -284,6 +327,7 @@ export async function checkArchitecture() {
         ...checkPublicImagePaths(file, sourceText),
         ...checkSanityClientImports(file, sourceText),
         ...checkSliceEntryExports(file, sourceText),
+        ...(file.endsWith(".css") ? [] : checkLintDirectives(file, sourceText)),
       ];
       if (location(file)?.layer === "unclassified")
         violations.push(`${path.relative(root, file)}: unclassified source path`);
@@ -306,7 +350,12 @@ export async function checkArchitecture() {
   const mockFiles = files.filter((file) => !file.endsWith(".css"));
   for await (const file of sourceFiles(path.join(root, "scripts"))) mockFiles.push(file);
   const mockResults = await Promise.all(
-    mockFiles.map(async (file) => checkMockTargets(file, await readFile(file, "utf8"))),
+    mockFiles.map(async (file) => {
+      const text = await readFile(file, "utf8");
+      const directives = file.startsWith(srcRoot) ? [] : checkLintDirectives(file, text);
+      const result = checkMockTargets(file, text);
+      return { ...result, violations: [...result.violations, ...directives] };
+    }),
   );
   return {
     checked: files.length,

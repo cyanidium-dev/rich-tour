@@ -9,7 +9,7 @@ import DayButton from "./DayButton";
 import { DepartureTooltipProvider } from "./DepartureTooltip";
 
 vi.mock("next/image", () => ({
-  // eslint-disable-next-line @next/next/no-img-element
+  // eslint-disable-next-line @next/next/no-img-element -- тест подменяет next/image обычным img
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }));
 

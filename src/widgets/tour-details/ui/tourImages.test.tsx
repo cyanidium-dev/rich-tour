@@ -11,7 +11,7 @@ import TourCost from "./tourCost/TourCost";
 
 vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => {
-    // eslint-disable-next-line @next/next/no-img-element
+    // eslint-disable-next-line @next/next/no-img-element -- тест подменяет next/image обычным img
     return <img src={src} alt={alt} />;
   },
 }));

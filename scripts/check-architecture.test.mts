@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   checkArchitecture,
   checkImport,
+  checkLintDirectives,
   checkMockTargets,
   checkPublicImagePaths,
   checkSanityClientImports,
@@ -108,6 +109,12 @@ describe("slice entry exports", () => {
       ]);
     },
   );
+  it("rejects a namespace re-export, which also exposes the whole module", () => {
+    const file = source("entities/example/index.ts");
+    expect(checkSliceEntryExports(file, 'export * as model from "./model";')).toEqual([
+      `${path.relative(path.dirname(src), file)}:1: export * in a slice entry; list the exported names`,
+    ]);
+  });
   it("allows explicit value and type re-exports", () => {
     expect(
       checkSliceEntryExports(
@@ -389,4 +396,42 @@ it.each(["mock", "doMock"])("rejects explicit /index targets of vi.%s", (method)
   const good = checkMockTargets(file, `vi.${method}("@/shared/ui");`);
   expect(good.checked).toBe(1);
   expect(good.violations).toEqual([]);
+});
+
+describe("lint directives", () => {
+  const file = source("entities/example/model/example.test.tsx");
+  const violation = (line: number) =>
+    `${path.relative(path.dirname(src), file)}:${line}: eslint-disable must be a next-line directive with rules and a reason`;
+
+  it.each([
+    "/* eslint-disable example -- reason */",
+    "// eslint-disable-line example -- reason",
+    "// eslint-disable example -- reason",
+    "// eslint-disable-next-line",
+    "// eslint-disable-next-line -- reason",
+    "// eslint-disable-next-line example",
+    "// eslint-disable-next-line example --",
+    "/* eslint-disable-next-line example -- reason */",
+  ])("rejects %s", (text) => {
+    expect(checkLintDirectives(file, text)).toEqual([violation(1)]);
+  });
+
+  it("accepts next-line directives with rules and a reason", () => {
+    for (const text of [
+      "// eslint-disable-next-line @next/next/no-img-element -- тест подменяет next/image",
+      "// eslint-disable-next-line one, @plugin/rule-name -- fixture reason",
+    ])
+      expect(checkLintDirectives(file, text)).toEqual([]);
+  });
+
+  it("ignores directive-like strings and reports the comment line, including JSX comments", () => {
+    const text = [
+      'const s = "// eslint-disable";',
+      "const t = `text ${s} // eslint-disable`;",
+      'const a = <div title="eslint-disable" />;',
+      "// eslint-disable example",
+      "const b = <div>{/* eslint-disable-next-line example */}</div>;",
+    ].join("\n");
+    expect(checkLintDirectives(file, text)).toEqual([violation(4), violation(5)]);
+  });
 });
