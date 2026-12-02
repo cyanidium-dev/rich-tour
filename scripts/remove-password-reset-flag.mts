@@ -65,9 +65,12 @@ async function main() {
       );
     },
     async ({ document, payload }) => {
+      // applyResetFlagRemoval has already rejected a plan with a missing revision.
+      const revision = document._rev;
+      if (!revision) throw new Error("Document revision is required");
       await client
         .patch(document._id)
-        .ifRevisionId(document._rev!)
+        .ifRevisionId(revision)
         .set({ encryptedPayload: encryptPayload(document._id, document._type, payload) })
         .commit();
     },

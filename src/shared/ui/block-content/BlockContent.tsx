@@ -56,10 +56,12 @@ const components: Partial<PortableTextComponents> = {
       children,
       value,
     }: PortableTextMarkComponentProps<{ _type: "link"; href: string }>) => {
-      const rel = !value!.href.startsWith("/") ? "noopener noreferrer" : undefined;
+      // A span can carry the "link" mark without its definition; its text then stays plain.
+      if (!value) return <>{children}</>;
+      const rel = !value.href.startsWith("/") ? "noopener noreferrer" : undefined;
       return (
         <a
-          href={value!.href}
+          href={value.href}
           rel={rel}
           target={rel ? "_blank" : undefined}
           className="text-blue-600 underline hover:text-blue-800"

@@ -44,8 +44,9 @@ export default function DayButton(props: BtnProps) {
   const pricing = dayData ? getDeparturePricing(dayData) : undefined;
 
   const status = pricing?.status || [];
-  const hasPrice = pricing?.price !== undefined;
-  const priceText = hasPrice ? formatCalendarPrice(pricing.price!, currency, convert) : "";
+  const price = pricing?.price;
+  const hasPrice = price !== undefined;
+  const priceText = hasPrice ? formatCalendarPrice(price, currency, convert) : "";
   const hasCommission = isLogin && Boolean(agencyCommission);
 
   const showIcons = status.filter(

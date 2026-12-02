@@ -20,14 +20,16 @@ export async function getAgencyOrders(agencyId: string) {
   const agents: AgencyAgent[] = (await getAgentsByAgency(agencyId)).sort((left, right) =>
     getAgentLabel(left).localeCompare(getAgentLabel(right)),
   );
-  const agentsWithCrmId = agents.filter((agent) => agent.crmId);
+  const agentsWithCrmId = agents.filter(
+    (agent): agent is AgencyAgent & { crmId: string | number } => Boolean(agent.crmId),
+  );
   const skippedAgents = agents
     .filter((agent) => !agent.crmId)
     .map((agent) => ({ id: agent._id, name: getAgentLabel(agent) }));
 
   const orderGroups = await Promise.all(
     agentsWithCrmId.map(async (agent) => {
-      const orders = await getCrmOrdersByClientId(agent.crmId!);
+      const orders = await getCrmOrdersByClientId(agent.crmId);
       return orders.map((order) => ({
         ...order,
         agent: {

@@ -68,3 +68,15 @@ it("keeps relative links in the tab and opens external links securely", () => {
   }
   expect(renderToStaticMarkup(<BlockContent value={undefined} />)).toBe("");
 });
+
+it("renders a link mark without its definition as plain text", () => {
+  const value = [
+    {
+      ...paragraph("Link"),
+      children: [{ _type: "span", _key: "link", text: "Plain", marks: ["link"] }],
+    },
+  ];
+  const html = renderToStaticMarkup(<BlockContent value={value} />);
+  expect(html).toContain("Plain");
+  expect(html).not.toContain("<a");
+});

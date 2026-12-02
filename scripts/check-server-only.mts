@@ -116,7 +116,10 @@ export async function checkServerOnly(
     ),
   );
   const lookup = new Map(
-    files.map((file) => [process.platform === "win32" ? file.toLowerCase() : file, file]),
+    [...asts].map(([file, ast]) => [
+      process.platform === "win32" ? file.toLowerCase() : file,
+      { file, ast },
+    ]),
   );
   function resolve(from: string, specifier: string) {
     const base = specifier.startsWith("@/")
@@ -142,13 +145,13 @@ export async function checkServerOnly(
   }
   const proxyFiles = new Set<string>();
   const queue = [path.join(srcRoot, "proxy.ts")];
-  while (queue.length) {
-    const file = queue.pop()!;
-    if (proxyFiles.has(file) || !asts.has(file)) continue;
+  for (let file = queue.pop(); file !== undefined; file = queue.pop()) {
+    const ast = asts.get(file);
+    if (proxyFiles.has(file) || !ast) continue;
     proxyFiles.add(file);
-    for (const specifier of runtimeImports(asts.get(file)!)) {
+    for (const specifier of runtimeImports(ast)) {
       const target = resolve(file, specifier);
-      if (target) queue.push(target);
+      if (target) queue.push(target.file);
     }
   }
   const violations: string[] = [];
@@ -177,12 +180,11 @@ export async function checkServerOnly(
     ([file, ast]) => !isTest(relativePath(file)) && hasClientDirective(ast),
   );
   const reachable = new Set<string>();
-  const clientQueue = clients.map(([file]) => ({ file, chain: [relativePath(file)] }));
+  const clientQueue = clients.map(([file, ast]) => ({ file, ast, chain: [relativePath(file)] }));
   for (let index = 0; index < clientQueue.length; index++) {
-    const { file, chain } = clientQueue[index];
+    const { file, ast, chain } = clientQueue[index];
     if (reachable.has(file)) continue;
     reachable.add(file);
-    const ast = asts.get(file)!;
     const imports = runtimeImports(ast);
     const reasons: string[] = [];
     if (imports.includes("server-only")) reasons.push('imports "server-only"');
@@ -204,8 +206,8 @@ export async function checkServerOnly(
     }
     for (const specifier of imports) {
       const target = resolve(file, specifier);
-      if (target && !reachable.has(target))
-        clientQueue.push({ file: target, chain: [...chain, relativePath(target)] });
+      if (target && !reachable.has(target.file))
+        clientQueue.push({ ...target, chain: [...chain, relativePath(target.file)] });
     }
   }
   return {
