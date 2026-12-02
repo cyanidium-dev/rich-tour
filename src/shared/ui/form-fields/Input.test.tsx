@@ -17,6 +17,7 @@ it.each([
   ["+38 (050) 123-45-67", "+38 (050) 123-45-67"],
   [undefined, ""],
   [null, ""],
+  [123, ""],
 ])("passes a masked field value %j to the input as %j", (value, shown) => {
   render(
     <Form values={{ phone: value }}>
