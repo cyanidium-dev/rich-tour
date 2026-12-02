@@ -2,10 +2,10 @@ import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
 
 import ListItem from "./ListItem";
 
-interface NotIncludedListProps {
+type NotIncludedListProps = {
   notIncludedInCost: string[];
   fullWidth: boolean;
-}
+};
 
 export default function NotIncludedList({ notIncludedInCost, fullWidth }: NotIncludedListProps) {
   if (!notIncludedInCost || !notIncludedInCost.length) return null;

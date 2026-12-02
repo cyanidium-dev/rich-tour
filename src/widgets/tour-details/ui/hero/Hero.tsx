@@ -5,14 +5,14 @@ import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/share
 import type { Tour } from "@/entities/tour";
 import { BookingWithButton } from "@/features/booking";
 
-interface HeroProps {
+type HeroProps = {
   tour: Tour;
   companyName: string | undefined;
   email: string | undefined;
   phone: string | undefined;
   preview?: boolean;
   missingDuration?: boolean;
-}
+};
 
 export default function Hero({
   tour,

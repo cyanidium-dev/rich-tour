@@ -5,12 +5,12 @@ import arrowImage from "../assets/notifications/arrow.svg";
 import seaImage from "../assets/notifications/sea.webp";
 import NotificationModal from "../modals/NotificationModal";
 
-interface NotificationPopUpProps {
+type NotificationPopUpProps = {
   title: string;
   description: string;
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
-}
+};
 
 export default function NotificationPopUp({
   title,

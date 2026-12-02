@@ -4,9 +4,9 @@ import { InstagramIcon, TelegramIcon, TiktokIcon } from "@/shared/ui";
 
 import type { TeamMember } from "../model/types";
 
-interface TeamCardProps {
+type TeamCardProps = {
   teamMember: TeamMember;
-}
+};
 const getSocialList = (socials: TeamMember["socials"]) => {
   const socialList: Array<{ link: string; icon: React.ReactNode }> = [];
   const { instagram, telegram, tiktok } = socials;

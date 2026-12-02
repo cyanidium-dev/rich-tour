@@ -5,11 +5,11 @@ import { motion } from "framer-motion";
 import type { ElementType, PropsWithChildren } from "react";
 import { useMemo } from "react";
 
-interface AnimatedSwitchProps extends PropsWithChildren {
+type AnimatedSwitchProps = {
   as?: ElementType;
   className?: string;
   animation?: Variants;
-}
+} & PropsWithChildren;
 
 const defaultSwap: Variants = {
   hidden: { opacity: 0, scale: 1.02 },

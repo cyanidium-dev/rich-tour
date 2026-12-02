@@ -6,11 +6,11 @@ import type { Dispatch, SetStateAction } from "react";
 
 import { listItemVariants } from "@/shared/ui";
 
-interface NavMenuItemProps {
+type NavMenuItemProps = {
   menuItem: { title: string; link: string };
   setIsHeaderMenuOpened?: Dispatch<SetStateAction<boolean>>;
   isAnimated?: boolean;
-}
+};
 
 export default function NavMenuItem({
   menuItem,

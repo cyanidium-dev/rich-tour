@@ -3,12 +3,12 @@ import type { Dispatch, ReactNode, SetStateAction } from "react";
 import IconButton from "../buttons/IconButton";
 import IconCross from "../icons/IconCross";
 
-interface ModalProps {
+type ModalProps = {
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
   children: ReactNode;
   className?: string;
-}
+};
 
 export default function NotificationModal({
   isPopUpShown,

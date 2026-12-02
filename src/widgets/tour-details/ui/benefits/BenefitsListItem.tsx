@@ -8,9 +8,9 @@ import {
 } from "@/shared/ui";
 import type { TourBenefitListItem } from "@/entities/tour";
 
-interface BenefitsListItemProps {
+type BenefitsListItemProps = {
   listItem: TourBenefitListItem;
-}
+};
 
 export default function BenefitsListItem({ listItem }: BenefitsListItemProps) {
   const { text, sublist } = listItem;

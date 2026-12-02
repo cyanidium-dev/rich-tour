@@ -7,9 +7,9 @@ import AnimatedArrow from "./AnimatedArrow";
 import InspirationListDesk from "./inspirationDesk/InspirationListDesk";
 import InspirationListMob from "./inspirationMob/InspirationListMob";
 
-interface InspirationProps {
+type InspirationProps = {
   tour: Tour;
-}
+};
 
 export default function Inspiration({ tour }: InspirationProps) {
   const { programUpload, inspiration } = tour;

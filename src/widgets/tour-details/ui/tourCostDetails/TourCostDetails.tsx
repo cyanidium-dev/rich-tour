@@ -4,9 +4,9 @@ import type { Tour } from "@/entities/tour";
 import IncludedList from "./IncludedList";
 import NotIncludedList from "./NotIncludedList";
 
-interface TourCostDetailsProps {
+type TourCostDetailsProps = {
   tour: Tour;
-}
+};
 
 export default function TourCostDetails({ tour }: TourCostDetailsProps) {
   const { includedInCost, notIncludedInCost } = tour;

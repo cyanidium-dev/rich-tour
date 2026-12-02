@@ -3,11 +3,11 @@ import type { Dispatch, SetStateAction } from "react";
 import { AnimatedWrapper, listVariants } from "@/shared/ui";
 import NavMenuItem from "@/widgets/site-header/ui/navMenu/NavMenuItem";
 
-interface NavMenuProps {
+type NavMenuProps = {
   setIsHeaderMenuOpened?: Dispatch<SetStateAction<boolean>>;
   isAnimated?: boolean;
   showSmartTours: boolean;
-}
+};
 
 const navMenuList = [
   { title: "Тури", link: "/tours" },

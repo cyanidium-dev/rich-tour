@@ -8,14 +8,14 @@ import AnimatedWrapper from "../animation/AnimatedWrapper";
 import { fadeInAnimation } from "../animation/animationVariants";
 import ArrowInCircleIcon from "../icons/ArrowInCircleIcon";
 
-interface PaginationProps<T> {
+type PaginationProps<T> = {
   items: T[];
   renderItems: (items: T[]) => ReactNode;
   scrollTargetId: string;
   useItemsPerPage: () => number;
   maxVisiblePages?: number;
   className?: string;
-}
+};
 
 export default function Pagination<T>({
   items,

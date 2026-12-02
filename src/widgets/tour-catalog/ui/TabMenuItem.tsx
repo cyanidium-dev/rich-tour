@@ -1,10 +1,10 @@
 import type { Category } from "@/entities/tour";
 
-interface TabMenuItemProps {
+type TabMenuItemProps = {
   category: Category;
   activeTab: string;
   onClick: () => void;
-}
+};
 
 export default function TabMenuItem({ category, activeTab, onClick }: TabMenuItemProps) {
   const { _id, title } = category;

@@ -1,9 +1,9 @@
 import { AnimatedListItem, AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
-interface PointItemProps {
+type PointItemProps = {
   point: string;
   idx: number;
-}
+};
 
 export default function PointItem({ point, idx }: PointItemProps) {
   const isEven = idx % 2 === 0;

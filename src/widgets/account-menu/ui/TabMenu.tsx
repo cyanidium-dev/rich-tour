@@ -5,10 +5,10 @@ import { clearRememberedCredentials } from "@/features/auth";
 
 import TabMenuItem from "./TabMenuItem";
 
-interface TabMenuProps {
+type TabMenuProps = {
   activeTab: string;
   variant?: "agent" | "agency";
-}
+};
 
 const agentMenuList = [
   { title: "Мої замовлення", value: "orders" },

@@ -6,7 +6,7 @@ import type { Tour } from "@/entities/tour";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import Calendar from "./Calendar";
 
-interface TourCostProps {
+type TourCostProps = {
   isLogin: boolean;
   tour: Tour;
   companyName: string | undefined;
@@ -14,7 +14,7 @@ interface TourCostProps {
   phone: string | undefined;
   preview?: boolean;
   missingDate?: boolean;
-}
+};
 
 export default function TourCost({
   isLogin,

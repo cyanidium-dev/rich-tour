@@ -6,10 +6,10 @@ import { AnimatedWrapper, Backdrop, NotificationPopUp } from "@/shared/ui";
 import type { ValuesAgentInfoFormType } from "@/features/profile-edit";
 import { AgentInfoForm } from "@/features/profile-edit";
 
-interface Props {
+type Props = {
   initialData: ValuesAgentInfoFormType;
   className?: string;
-}
+};
 
 export default function AgentInfoFormWithNotifications({ initialData, className }: Props) {
   const [isError, setIsError] = useState(false);

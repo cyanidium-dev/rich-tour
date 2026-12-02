@@ -7,9 +7,9 @@ import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
 import BenefitsList from "./BenefitsList";
 
-interface BenefitsProps {
+type BenefitsProps = {
   tour: Tour;
-}
+};
 
 export default function Benefits({ tour }: BenefitsProps) {
   const { benefits } = tour;

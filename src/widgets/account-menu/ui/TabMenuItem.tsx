@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 
-interface TabMenuItemProps {
+type TabMenuItemProps = {
   menuItem: { title: string; value: string };
   activeTab: string;
   handleTabClick: () => void;
-}
+};
 
 export default function TabMenuItem({ menuItem, activeTab, handleTabClick }: TabMenuItemProps) {
   const { title, value } = menuItem;

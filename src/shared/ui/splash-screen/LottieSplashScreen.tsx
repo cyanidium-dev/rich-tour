@@ -5,9 +5,9 @@ import { Lottie } from "lottie-react";
 
 import animationData from "./lottieLogoAnimation.json";
 
-interface LottieSplashScreenProps {
+type LottieSplashScreenProps = {
   visible: boolean;
-}
+};
 
 export default function LottieSplashScreen({ visible }: LottieSplashScreenProps) {
   return (

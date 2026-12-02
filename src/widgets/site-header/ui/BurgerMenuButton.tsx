@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 
-interface BurgerMenuButtonProps {
+type BurgerMenuButtonProps = {
   isHeaderMenuOpened?: boolean;
   toggleHeaderMenuOpen?: () => void;
-}
+};
 
 export default function BurgerMenuButton({
   isHeaderMenuOpened = false,

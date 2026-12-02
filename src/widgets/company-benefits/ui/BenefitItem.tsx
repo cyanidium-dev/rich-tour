@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
 
 import { listItemVariants } from "@/shared/ui";
 
-interface BenefitItemProps {
+type BenefitItemProps = {
   benefit: { value: string; description: string };
-}
+};
 
 export default function BenefitItem({ benefit }: BenefitItemProps) {
   const { value, description } = benefit;

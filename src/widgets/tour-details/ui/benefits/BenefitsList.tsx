@@ -3,9 +3,9 @@ import type { TourBenefitListItem } from "@/entities/tour";
 
 import BenefitsListItem from "./BenefitsListItem";
 
-interface BenefitsListProps {
+type BenefitsListProps = {
   list: TourBenefitListItem[];
-}
+};
 
 export default function BenefitsList({ list }: BenefitsListProps) {
   if (!list || !list.length) return null;

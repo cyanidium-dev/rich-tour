@@ -1,10 +1,10 @@
 import type { OrderTableRow } from "@/entities/order";
 
-interface OrderItemProps {
+type OrderItemProps = {
   order: OrderTableRow;
   showTourDetails: (id: string | number) => void;
   variant?: "agent" | "agency";
-}
+};
 
 export default function OrderItem({ showTourDetails, order, variant = "agent" }: OrderItemProps) {
   const isAgency = variant === "agency";

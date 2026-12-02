@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import type { Document } from "../model/types";
 
-interface DocumentCardProps {
+type DocumentCardProps = {
   document: Document;
-}
+};
 
 export default function DocumentCard({ document }: DocumentCardProps) {
   const { image } = document;

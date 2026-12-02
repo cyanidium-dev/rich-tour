@@ -8,11 +8,11 @@ import { CurrencyRate } from "@/features/currency-switch";
 import BurgerMenu from "@/widgets/site-header/ui/BurgerMenu";
 import BurgerMenuButton from "@/widgets/site-header/ui/BurgerMenuButton";
 
-interface HeaderMobProps {
+type HeaderMobProps = {
   isAuthenticated: boolean;
   role?: "agent" | "agency";
   showSmartTours: boolean;
-}
+};
 
 export default function HeaderMob({ isAuthenticated, role, showSmartTours }: HeaderMobProps) {
   const [isHeaderMenuOpened, setIsHeaderMenuOpened] = useState(false);

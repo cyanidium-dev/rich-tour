@@ -11,12 +11,12 @@ import {
 
 import { CloseModalIcon } from "@/shared/ui";
 
-interface ModalProps {
+type ModalProps = {
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
   title: string;
   children: ReactNode;
-}
+};
 
 export default function HotelModal({ isPopUpShown, setIsPopUpShown, title, children }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);

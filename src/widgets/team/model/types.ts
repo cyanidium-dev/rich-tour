@@ -1,4 +1,4 @@
-export interface TeamMember {
+export type TeamMember = {
   name: string;
   photo: { url: string; alt: string };
   role: string;
@@ -7,4 +7,4 @@ export interface TeamMember {
     telegram?: string;
     tiktok?: string;
   };
-}
+};

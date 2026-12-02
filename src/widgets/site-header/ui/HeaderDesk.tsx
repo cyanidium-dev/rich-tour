@@ -4,11 +4,11 @@ import { Container, LogoLink, MainButton } from "@/shared/ui";
 import { CurrencyRate } from "@/features/currency-switch";
 import NavMenu from "@/widgets/site-header/ui/navMenu/NavMenu";
 
-interface HeaderDeskProps {
+type HeaderDeskProps = {
   isAuthenticated: boolean;
   role?: "agent" | "agency";
   showSmartTours: boolean;
-}
+};
 
 export default function HeaderDesk({ isAuthenticated, role, showSmartTours }: HeaderDeskProps) {
   return (

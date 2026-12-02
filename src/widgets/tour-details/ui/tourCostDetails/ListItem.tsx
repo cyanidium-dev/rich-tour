@@ -1,8 +1,8 @@
 import { AnimatedListItem } from "@/shared/ui";
 
-interface ListItemProps {
+type ListItemProps = {
   item: string;
-}
+};
 
 export default function ListItem({ item }: ListItemProps) {
   return (

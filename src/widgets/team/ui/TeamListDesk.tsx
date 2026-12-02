@@ -3,9 +3,9 @@ import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 import type { TeamMember } from "../model/types";
 import TeamCard from "./TeamCard";
 
-interface TeamListDeskProps {
+type TeamListDeskProps = {
   teamMembers: TeamMember[];
-}
+};
 
 export default function TeamListDesk({ teamMembers }: TeamListDeskProps) {
   const rowCount = Math.ceil(teamMembers.length / 4);

@@ -12,9 +12,9 @@ import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
 import type { TeamMember } from "../model/types";
 import TeamCard from "./TeamCard";
 
-interface TeamSwiperMobProps {
+type TeamSwiperMobProps = {
   teamMembers: TeamMember[];
-}
+};
 
 export default function TeamSwiperMob({ teamMembers }: TeamSwiperMobProps) {
   return (

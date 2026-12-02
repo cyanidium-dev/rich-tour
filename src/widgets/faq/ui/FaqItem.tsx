@@ -4,12 +4,12 @@ import { useState } from "react";
 
 import { AnimatedListItem, ArrowInCircleIcon } from "@/shared/ui";
 
-interface FaqItemProps {
+type FaqItemProps = {
   faqItem: {
     title: string;
     text: string;
   };
-}
+};
 
 export default function FaqItem({ faqItem }: FaqItemProps) {
   const [isShownMore, setIsShownMore] = useState(false);

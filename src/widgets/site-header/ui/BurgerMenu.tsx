@@ -19,11 +19,11 @@ const burgerMenuVariants = {
   },
 };
 
-interface BurgerMenuProps {
+type BurgerMenuProps = {
   isHeaderMenuOpened: boolean;
   setIsHeaderMenuOpened: Dispatch<SetStateAction<boolean>>;
   showSmartTours: boolean;
-}
+};
 
 export default function BurgerMenu({
   isHeaderMenuOpened,

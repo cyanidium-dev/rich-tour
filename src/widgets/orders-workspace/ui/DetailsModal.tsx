@@ -5,7 +5,7 @@ import type { OrderTableRow } from "@/entities/order";
 
 type DetailsItem = NonNullable<OrderTableRow["details"]>[number];
 
-interface ModalProps {
+type ModalProps = {
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
   className?: string;
@@ -16,7 +16,7 @@ interface ModalProps {
   totalCost?: number | null;
   commission?: number | null;
   costWithoutCommission?: number | null;
-}
+};
 
 const moneyFormatter = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 2 });
 

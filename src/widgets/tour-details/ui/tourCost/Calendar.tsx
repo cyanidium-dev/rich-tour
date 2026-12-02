@@ -27,14 +27,14 @@ import styles from "./Calendar.module.css";
 import { isBookableDay } from "./calendarDates";
 import { DepartureTooltipProvider } from "./DepartureTooltip";
 
-interface CalendarProps {
+type CalendarProps = {
   isLogin: boolean;
   tour: Tour;
   companyName: string | undefined;
   email: string | undefined;
   phone: string | undefined;
   preview?: boolean;
-}
+};
 
 type CalendarDayConfig = Omit<ComponentProps<typeof DayButton>, keyof DayButtonProps>;
 const CalendarDayContext = createContext<CalendarDayConfig | null>(null);

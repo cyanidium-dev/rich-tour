@@ -7,9 +7,9 @@ import AnimatedArrowOneDesk from "./AnimatedArrowOneDesk";
 import AnimatedArrowThreeDesk from "./AnimatedArrowThreeDesk";
 import AnimatedArrowTwoDesk from "./AnimatedArrowTwoDesk";
 
-interface InspirationListDeskProps {
+type InspirationListDeskProps = {
   inspiration: InspirationItem[];
-}
+};
 
 export default function InspirationListDesk({ inspiration }: InspirationListDeskProps) {
   return (

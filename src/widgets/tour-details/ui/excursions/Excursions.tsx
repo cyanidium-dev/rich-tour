@@ -4,9 +4,9 @@ import type { Tour } from "@/entities/tour";
 import ExcursionsList from "./ExcursionsList";
 import ExcursionsTitle from "./ExcursionsTitle";
 
-interface ProgramProps {
+type ProgramProps = {
   tour: Tour;
-}
+};
 
 export default function Excursions({ tour }: ProgramProps) {
   const { excursions } = tour;

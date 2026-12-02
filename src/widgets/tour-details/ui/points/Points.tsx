@@ -12,9 +12,9 @@ import type { Tour } from "@/entities/tour";
 import busImage from "../../assets/tour/points/bus.svg";
 import PointItem from "./PointItem";
 
-interface PointsProps {
+type PointsProps = {
   tour: Tour;
-}
+};
 
 export default function Points({ tour }: PointsProps) {
   const { points } = tour;

@@ -2,10 +2,10 @@ import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
 
 import ListItem from "./ListItem";
 
-interface IncludedListProps {
+type IncludedListProps = {
   includedInCost: string[];
   fullWidth: boolean;
-}
+};
 
 export default function IncludedList({ includedInCost, fullWidth }: IncludedListProps) {
   if (!includedInCost || !includedInCost.length) return null;

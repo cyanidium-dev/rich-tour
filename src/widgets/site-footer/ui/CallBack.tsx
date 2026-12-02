@@ -7,9 +7,9 @@ import { CallBackForm } from "@/features/callback-request";
 
 import styles from "./CallBack.module.css";
 
-interface CallBackProps {
+type CallBackProps = {
   className?: string;
-}
+};
 
 export default function CallBack({ className }: CallBackProps) {
   const [isError, setIsError] = useState(false);

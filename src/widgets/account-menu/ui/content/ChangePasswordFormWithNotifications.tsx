@@ -5,9 +5,9 @@ import { useState } from "react";
 import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
 import { ChangePassword as ChangePasswordForm } from "@/features/auth";
 
-interface CallBackProps {
+type CallBackProps = {
   className?: string;
-}
+};
 
 export default function ChangePasswordFormWithNotifications({ className }: CallBackProps) {
   const [isError, setIsError] = useState(false);

@@ -7,9 +7,9 @@ import AnimatedArrowOneMob from "./AnimatedArrowOneMob";
 import AnimatedArrowThreeMob from "./AnimatedArrowThreeMob";
 import AnimatedArrowTwoMob from "./AnimatedArrowTwoMob";
 
-interface InspirationListMobProps {
+type InspirationListMobProps = {
   inspiration: InspirationItem[];
-}
+};
 
 export default function InspirationListMob({ inspiration }: InspirationListMobProps) {
   if (!inspiration || !inspiration.length) return null;

@@ -3,11 +3,11 @@ import type { OrderTableRow } from "@/entities/order";
 
 import OrderItem from "./OrderItem";
 
-interface CategoryProps {
+type CategoryProps = {
   category: { orders: OrderTableRow[] };
   showTourDetails: (id: string | number) => void;
   variant?: "agent" | "agency";
-}
+};
 
 export default function Category({ showTourDetails, category, variant = "agent" }: CategoryProps) {
   const { orders } = category;
