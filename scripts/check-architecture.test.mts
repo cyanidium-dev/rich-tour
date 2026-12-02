@@ -10,6 +10,7 @@ import {
   checkMockTargets,
   checkPublicImagePaths,
   checkSanityClientImports,
+  checkSliceEntryExports,
 } from "./check-architecture.mts";
 
 const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
@@ -91,6 +92,51 @@ describe("imports throughout src", () => {
     expect(checkImport(file, "@/entities/example/special-server.ts")).toBeNull();
     expect(checkImport(file, "@/entities/example/model/token")).toMatch(/private/);
     expect(checkImport(file, "@/entities/example/model/special-server")).toMatch(/private/);
+  });
+});
+
+describe("slice entry exports", () => {
+  it.each(["index", "server", "token", "users-server"])(
+    "rejects wildcard value and type re-exports in a root %s entry",
+    (entry) => {
+      const file = source(`entities/example/${entry}.ts`);
+      expect(
+        checkSliceEntryExports(file, 'export * from "./model";\nexport type * from "./types";'),
+      ).toEqual([
+        `${path.relative(path.dirname(src), file)}:1: export * in a slice entry; list the exported names`,
+        `${path.relative(path.dirname(src), file)}:2: export * in a slice entry; list the exported names`,
+      ]);
+    },
+  );
+  it("allows explicit value and type re-exports", () => {
+    expect(
+      checkSliceEntryExports(
+        source("shared/example/index.ts"),
+        'export { value } from "./model";\nexport type { Value } from "./types";',
+      ),
+    ).toEqual([]);
+  });
+  it("checks every slice layer and ignores comments and strings", () => {
+    for (const layer of ["widgets", "features", "entities", "shared"]) {
+      const file = source(`${layer}/example/index.ts`);
+      expect(checkSliceEntryExports(file, 'export * from "./model";')).toHaveLength(1);
+      expect(
+        checkSliceEntryExports(
+          file,
+          '// export * from "./model";\nconst text = \'export type * from "./types";\';',
+        ),
+      ).toEqual([]);
+    }
+  });
+  it("does not apply the entry rule to internal or app modules", () => {
+    for (const file of [
+      "entities/example/model/index.ts",
+      "entities/example/model.ts",
+      "app/example/index.ts",
+      "unexpected/index.ts",
+    ]) {
+      expect(checkSliceEntryExports(source(file), 'export * from "./model";')).toEqual([]);
+    }
   });
 });
 

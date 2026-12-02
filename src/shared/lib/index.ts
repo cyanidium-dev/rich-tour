@@ -4,6 +4,14 @@ export { formatDate } from "./formatDate";
 export type { PortableTextBlock } from "./portable-text";
 export type { EncryptedUserPayload } from "./user-encryption";
 export { getUserDisplayFields } from "./user-display";
-export type { UserDisplayFields } from "./user-display";
-export * from "./regex";
+export {
+  edrpouRegex,
+  emailRegex,
+  footerPhoneRegex,
+  isValidBirthDate,
+  isValidPassportExpirationDate,
+  latinNameRegex,
+  nameRegex,
+  phoneRegex,
+} from "./regex";
 export { useResponsiveValue } from "./useResponsiveValue";

@@ -1,1 +1,1 @@
-export * from "./links";
+export { STEP_URL } from "./links";

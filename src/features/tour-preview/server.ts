@@ -1,3 +1,8 @@
 import "server-only";
 
-export * from "./api/session";
+export {
+  createTourPreviewSession,
+  isTourDocumentId,
+  TOUR_PREVIEW_COOKIE,
+  verifyTourPreviewSession,
+} from "./api/session";

@@ -3,14 +3,17 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { getAuthUser } from "@/entities/session/server";
 import { emptyTraveler } from "@/features/booking";
-import { sendOrderToCrm, sendTravelersToCrm } from "@/features/booking/server";
 
 import { POST } from "./route";
 
 const { fetchDeparture } = vi.hoisted(() => ({ fetchDeparture: vi.fn() }));
+const { sendOrderToCrm, sendTravelersToCrm } = vi.hoisted(() => ({
+  sendOrderToCrm: vi.fn(),
+  sendTravelersToCrm: vi.fn(),
+}));
 vi.mock("server-only", () => ({}));
-vi.mock("@/features/booking/api/crm/sendTravelersToCrm", () => ({ sendTravelersToCrm: vi.fn() }));
-vi.mock("@/features/booking/api/crm/sendOrderToCrm", () => ({ sendOrderToCrm: vi.fn() }));
+vi.mock("@/features/booking/api/crm/sendTravelersToCrm", () => ({ sendTravelersToCrm }));
+vi.mock("@/features/booking/api/crm/sendOrderToCrm", () => ({ sendOrderToCrm }));
 vi.mock("@/entities/session/api/getAuthUser", () => ({ getAuthUser: vi.fn() }));
 vi.mock("@/entities/session/api/getAuthAgentProfile", () => ({
   getAuthAgentProfile: vi.fn(),

@@ -12,5 +12,16 @@ export async function getAgencyProfileById(id: string) {
   return user ? mapAgencyProfile(user) : null;
 }
 
-export * from "./api/repository";
-export * from "./api/crypto";
+export {
+  createAgentUser,
+  getAgencyById,
+  getAgencyByLogin,
+  getAgentByEmail,
+  getAgentById,
+  getAgentsByAgency,
+  identityExists,
+  updateAgencyUser,
+  updateAgentUser,
+} from "./api/repository";
+export type { AgencyUser, AgentUser } from "./api/repository";
+export { getUserIdentityLookup } from "./api/crypto";

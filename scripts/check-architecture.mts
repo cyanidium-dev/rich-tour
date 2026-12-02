@@ -254,6 +254,26 @@ export function checkSanityClientImports(sourceFile: string, source: string) {
   return violations;
 }
 
+export function checkSliceEntryExports(sourceFile: string, source: string) {
+  const entry = location(sourceFile);
+  if (
+    !entry ||
+    !layers.includes(entry.layer) ||
+    entry.layer === "app" ||
+    entry.parts.length !== 3 ||
+    !/^(index|server|token|.+-server)\.ts$/.test(path.basename(sourceFile))
+  )
+    return [];
+  const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
+  return ast.statements.flatMap((node) => {
+    if (!ts.isExportDeclaration(node) || !node.moduleSpecifier || node.exportClause) return [];
+    const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+    return [
+      `${path.relative(root, sourceFile)}:${line}: export * in a slice entry; list the exported names`,
+    ];
+  });
+}
+
 export async function checkArchitecture() {
   const files: string[] = [];
   for await (const file of sourceFiles(srcRoot)) files.push(file);
@@ -263,6 +283,7 @@ export async function checkArchitecture() {
       const violations = [
         ...checkPublicImagePaths(file, sourceText),
         ...checkSanityClientImports(file, sourceText),
+        ...checkSliceEntryExports(file, sourceText),
       ];
       if (location(file)?.layer === "unclassified")
         violations.push(`${path.relative(root, file)}: unclassified source path`);

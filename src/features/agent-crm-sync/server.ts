@@ -1,5 +1,4 @@
 import "server-only";
 
-export * from "./api/agentSync";
-export * from "./api/findAgentCrmIdByEmail";
-export * from "./api/sendAgentToCrm";
+export { findAgentsReadyForSync, syncAgentToCrm } from "./api/agentSync";
+export type { AgentSyncResult } from "./api/agentSync";

@@ -3,10 +3,12 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { createSessionToken } from "@/entities/session/token";
 import { getAgentById } from "@/entities/user/server";
-import { sendOrderToCrm } from "@/features/booking/server";
 
 import { POST } from "./route";
 
+const { sendOrderToCrm } = vi.hoisted(() => ({
+  sendOrderToCrm: vi.fn(async () => "fixture-order"),
+}));
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("@/entities/user/api/repository", () => ({
@@ -17,7 +19,7 @@ vi.mock("@/features/booking/api/crm/sendTravelersToCrm", () => ({
   sendTravelersToCrm: vi.fn(async () => ["fixture-traveler"]),
 }));
 vi.mock("@/features/booking/api/crm/sendOrderToCrm", () => ({
-  sendOrderToCrm: vi.fn(async () => "fixture-order"),
+  sendOrderToCrm,
 }));
 vi.mock("@/shared/api/server", () => ({
   sanityClient: {
