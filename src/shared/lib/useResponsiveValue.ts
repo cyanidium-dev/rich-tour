@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-interface ResponsiveValueRule {
+type ResponsiveValueRule = {
   minWidth: number;
   value: number;
-}
+};
 
 // Rules are stable and ordered from the largest minimum width to the smallest.
 export function useResponsiveValue(initialValue: number, rules: readonly ResponsiveValueRule[]) {

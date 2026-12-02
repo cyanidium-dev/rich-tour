@@ -24,24 +24,24 @@ export type StatusFilter = string | null;
 export type PaidFilter = "так" | "ні" | null;
 export type { OrdersFiltersState } from "../model/ordersFiltersModel";
 
-interface OptionItem {
+type OptionItem = {
   key: string;
   label: string;
-}
+};
 
-export interface AgentFilterOption {
+export type AgentFilterOption = {
   id: string;
   name: string;
-}
+};
 
-interface OrdersFiltersProps {
+type OrdersFiltersProps = {
   filters: OrdersFiltersState;
   onChange: (filters: OrdersFiltersState) => void;
   showAgentFilter?: boolean;
   showDebtFilter?: boolean;
   agentOptions?: AgentFilterOption[];
   statusOptions?: OptionItem[];
-}
+};
 
 const defaultStatusOptions: OptionItem[] = orderStatusFilterOptions;
 

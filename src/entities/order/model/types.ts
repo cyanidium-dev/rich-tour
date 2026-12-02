@@ -1,4 +1,4 @@
-export interface OrderTableRow {
+export type OrderTableRow = {
   id: string | number;
   index: number;
   orderNumber: string | number;
@@ -44,4 +44,4 @@ export interface OrderTableRow {
       withoutCommission: number | null;
     };
   }[];
-}
+};

@@ -4,10 +4,10 @@ import { getAuthAgentProfile } from "@/entities/session/server";
 import { getTourPage, mapTourPage } from "@/entities/tour/server";
 import { AdditionalInfo, TourDetails } from "@/widgets/tour-details";
 
-interface TourPageProps {
+type TourPageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ departure?: string }>;
-}
+};
 
 export default async function TourPage({ params, searchParams }: TourPageProps) {
   const [{ slug }, { departure: departureId }] = await Promise.all([params, searchParams]);

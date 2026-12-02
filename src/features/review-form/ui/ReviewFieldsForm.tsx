@@ -10,7 +10,7 @@ import type { reviewValidation, ValuesReviewFormType } from "../model/schema";
 
 export type { ValuesReviewFormType } from "../model/schema";
 
-interface ReviewFieldsFormProps {
+type ReviewFieldsFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
@@ -20,7 +20,7 @@ interface ReviewFieldsFormProps {
   onSubmit?: (values: ValuesReviewFormType) => Promise<void>;
   validationSchema: typeof reviewValidation;
   honeypot?: boolean;
-}
+};
 
 export default function ReviewFieldsForm({
   setIsError,

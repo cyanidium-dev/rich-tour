@@ -10,12 +10,12 @@ import { AnimatedWrapper, fadeInAnimation, SearchIcon, SelectIcon } from "@/shar
 
 import { months, searchHref, type SearchValues } from "../model/searchModel";
 
-interface SearchFormProps {
+type SearchFormProps = {
   variant?: "red" | "black";
   countries: SearchOption[];
   initialCountry?: string;
   initialMonth?: string;
-}
+};
 
 export type SearchOption = { key: string; label: string };
 

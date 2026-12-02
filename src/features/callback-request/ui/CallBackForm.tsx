@@ -10,7 +10,7 @@ import { callBackValidation, type ValuesCallBackFormType } from "../model/schema
 
 export type { ValuesCallBackFormType } from "../model/schema";
 
-interface CallBackFormProps {
+type CallBackFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
@@ -20,7 +20,7 @@ interface CallBackFormProps {
   onSubmit?: (values: ValuesCallBackFormType) => Promise<void>;
   validationSchema?: ReturnType<typeof callBackValidation>;
   honeypot?: boolean;
-}
+};
 
 export default function CallBackForm({
   setIsError,

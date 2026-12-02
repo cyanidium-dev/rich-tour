@@ -1,12 +1,12 @@
 import { SearchIcon } from "@/shared/ui";
 
-interface SearchInputProps {
+type SearchInputProps = {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
   disabled?: boolean;
-}
+};
 
 export default function SearchInput({
   value,

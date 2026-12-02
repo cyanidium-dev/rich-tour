@@ -1,10 +1,10 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 
-interface SecondaryButtonProps {
+type SecondaryButtonProps = {
   children: string | ReactNode;
   className?: string;
   onClick?: () => void | Dispatch<SetStateAction<boolean>>;
-}
+};
 
 export default function SecondaryButton({
   children,

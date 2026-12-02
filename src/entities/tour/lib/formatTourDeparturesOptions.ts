@@ -1,9 +1,9 @@
 import type { TourDepartures } from "../model/types";
 
-export interface DateOption {
+export type DateOption = {
   key: string;
   label: string;
-}
+};
 
 export function formatTourDeparturesToOptions(data: TourDepartures): DateOption[] {
   return Object.entries(data).flatMap(([month, days]) => {

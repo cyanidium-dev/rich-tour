@@ -7,7 +7,7 @@ import type { Tour } from "@/entities/tour";
 
 import Booking from "./Booking";
 
-interface BookingWithButtonProps {
+type BookingWithButtonProps = {
   buttonStyles?: string;
   tour: Tour;
   forceOpen?: boolean;
@@ -16,7 +16,7 @@ interface BookingWithButtonProps {
   companyName: string | undefined;
   email: string | undefined;
   phone: string | undefined;
-}
+};
 
 export default function BookingWithButton({
   tour,

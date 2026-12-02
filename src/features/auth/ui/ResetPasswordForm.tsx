@@ -13,13 +13,13 @@ import { resetPasswordSchema } from "../model/schemas";
 
 export type ValuesResetPasswordFormType = z.input<typeof resetPasswordSchema>;
 
-interface ResetPasswordFormProps {
+type ResetPasswordFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
   className?: string;
   variant?: "red" | "black";
-}
+};
 
 export default function ResetPasswordForm({
   setIsError,

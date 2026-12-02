@@ -7,12 +7,12 @@ import { useMemo } from "react";
 
 import { fadeInAnimation } from "./animationVariants";
 
-interface AnimatedWrapperProps extends PropsWithChildren {
+type AnimatedWrapperProps = {
   as?: ElementType;
   className?: string;
   animation?: Variants;
   viewport?: { once?: boolean; amount?: number };
-}
+} & PropsWithChildren;
 
 export default function AnimatedWrapper({
   as: Component = "div",

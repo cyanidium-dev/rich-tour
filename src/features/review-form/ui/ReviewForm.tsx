@@ -9,9 +9,9 @@ import { reviewValidation } from "../model/schema";
 import ReviewFieldsForm from "./ReviewFieldsForm";
 import styles from "./ReviewForm.module.css";
 
-interface ReviewFormProps {
+type ReviewFormProps = {
   className?: string;
-}
+};
 
 export default function ReviewForm({ className }: ReviewFormProps) {
   const [isError, setIsError] = useState(false);

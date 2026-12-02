@@ -2,7 +2,7 @@ import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 import IconLoader from "../icons/IconLoader";
 
-export interface FormButtonProps {
+export type FormButtonProps = {
   children: string | ReactNode;
   className?: string;
   type?: "submit" | "button";
@@ -10,7 +10,7 @@ export interface FormButtonProps {
   disabled?: boolean;
   isLoading?: boolean;
   onClick?: () => void | Dispatch<SetStateAction<boolean>>;
-}
+};
 
 export default function FormButton({
   children,

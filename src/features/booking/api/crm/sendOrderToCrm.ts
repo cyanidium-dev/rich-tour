@@ -2,7 +2,7 @@ import { postToCrm } from "@/shared/api/crm-server";
 
 import { mapBookingToCrmOrder } from "./mapBookingToCrmOrder";
 
-interface SendOrderParams {
+type SendOrderParams = {
   requestId: string;
   tourId: string | number;
   crmTravelerIds: string[];
@@ -13,7 +13,7 @@ interface SendOrderParams {
   name: string;
   email: string;
   phone: string;
-}
+};
 
 export async function sendOrderToCrm(params: SendOrderParams) {
   const payload = mapBookingToCrmOrder(params);

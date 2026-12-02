@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-interface IconButtonProps {
+type IconButtonProps = {
   handleClick: () => void;
   children: ReactNode;
   className?: string;
-}
+};
 
 export default function IconButton({ handleClick, children, className = "" }: IconButtonProps) {
   return (

@@ -7,12 +7,12 @@ const kyivDateFormatter = new Intl.DateTimeFormat("sv-SE", {
   day: "2-digit",
 });
 
-export interface BookingDepartureOption {
+export type BookingDepartureOption = {
   key: string;
   label: string;
   startDate: string;
   crmNumber: string;
-}
+};
 
 export function isBookableDeparture(
   departure: { startDate: string; crmNumber: string; price?: number; status: string[] },

@@ -15,14 +15,14 @@ import { signUpSchema } from "../model/schemas";
 
 export type ValuesSignUpFormType = z.input<typeof signUpSchema>;
 
-interface SignUpFormProps {
+type SignUpFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
   setErrorMessage?: Dispatch<SetStateAction<string>>;
   className?: string;
   variant?: "red" | "black";
-}
+};
 
 const normalizeMaskedValue = (value: string) => value.replace(/_/g, "").trim();
 

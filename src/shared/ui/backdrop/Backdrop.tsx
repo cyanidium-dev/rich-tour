@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 
-interface BackdropProps {
+type BackdropProps = {
   isVisible: boolean;
   onClick: () => void;
-}
+};
 
 export default function Backdrop({ isVisible = false, onClick }: BackdropProps) {
   useEffect(() => {

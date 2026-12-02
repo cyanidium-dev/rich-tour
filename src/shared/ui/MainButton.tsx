@@ -1,12 +1,12 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 
-interface MainButtonProps {
+type MainButtonProps = {
   children: string | ReactNode;
   className?: string;
   type?: "submit" | "button";
   variant?: "ghost white" | "ghost red" | "ghost black" | "red" | "white" | "black";
   onClick?: () => void | Dispatch<SetStateAction<boolean>>;
-}
+};
 
 export default function MainButton({
   children,

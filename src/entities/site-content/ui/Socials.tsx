@@ -3,10 +3,10 @@ import { FacebookIcon, InstagramIcon } from "@/shared/ui";
 import type { SiteContacts } from "../model/types";
 import SocialItem from "./SocialItem";
 
-interface SocialsProps {
+type SocialsProps = {
   contacts: SiteContacts | null;
   className?: string;
-}
+};
 
 export default function Socials({ contacts, className }: SocialsProps) {
   if (!contacts?.instagram && !contacts?.facebook) {

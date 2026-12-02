@@ -1,6 +1,6 @@
 import type { TravelerInfo } from "./schemas";
 
-export interface BookingRequest {
+export type BookingRequest = {
   requestId: string;
   tourId: string;
   departureId?: string;
@@ -11,4 +11,4 @@ export interface BookingRequest {
   phone: string;
   message?: string;
   travelers: TravelerInfo[];
-}
+};

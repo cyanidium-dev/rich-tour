@@ -1,6 +1,6 @@
 import { toCrmDate } from "./helpers";
 
-interface MapBookingParams {
+type MapBookingParams = {
   requestId: string;
   tourId: number | string;
   crmTravelerIds: string[];
@@ -11,7 +11,7 @@ interface MapBookingParams {
   name: string;
   email: string;
   phone: string;
-}
+};
 
 type CrmBookingOrder = {
   externalid: string;

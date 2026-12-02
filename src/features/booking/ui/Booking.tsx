@@ -9,7 +9,7 @@ import type { Tour } from "@/entities/tour";
 import { default as BookingForm } from "./BookingForm";
 import BookingFormModal from "./BookingFormModal";
 
-interface BookingProps {
+type BookingProps = {
   tour: Tour;
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
@@ -17,7 +17,7 @@ interface BookingProps {
   companyName: string | undefined;
   email: string | undefined;
   phone: string | undefined;
-}
+};
 
 export default function Booking({
   tour,

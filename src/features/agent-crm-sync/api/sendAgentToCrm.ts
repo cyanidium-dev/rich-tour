@@ -1,6 +1,6 @@
 import { postToCrm } from "@/shared/api/crm-server";
 
-interface SendAgentToCrmParams {
+type SendAgentToCrmParams = {
   externalId: string;
   fullName: string;
 
@@ -12,7 +12,7 @@ interface SendAgentToCrmParams {
   city?: string;
   taxForm?: string;
   legalCompanyName?: string;
-}
+};
 
 export async function sendAgentToCrm({
   externalId,

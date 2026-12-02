@@ -7,7 +7,7 @@ import { MaskedInput, type InputMask } from "@/shared/ui";
 
 import type { BookingValues } from "../model/schemas";
 
-interface Props {
+type Props = {
   fieldName: string;
   placeholder?: string;
   as?: "textarea";
@@ -20,7 +20,7 @@ interface Props {
   disabled?: boolean;
   onFocus?: (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
-}
+};
 export default function BookingInput({
   fieldName,
   placeholder,

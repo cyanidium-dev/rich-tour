@@ -2,12 +2,12 @@ import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 import { CrossInCircleIcon, IconButton } from "@/shared/ui";
 
-interface ModalProps {
+type ModalProps = {
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
   children: ReactNode;
   className?: string;
-}
+};
 
 export default function BookingFormModal({
   isPopUpShown,

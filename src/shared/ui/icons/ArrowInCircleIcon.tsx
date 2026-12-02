@@ -1,7 +1,7 @@
-interface ArrowInCircleIconProps {
+type ArrowInCircleIconProps = {
   className?: string;
   isShownMore?: boolean;
-}
+};
 
 export default function ArrowInCircleIcon({ className, isShownMore }: ArrowInCircleIconProps) {
   return (

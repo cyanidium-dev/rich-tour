@@ -13,13 +13,13 @@ import { agencyProfileSchema } from "../model/schemas";
 
 export type ValuesAgencyInfoFormType = z.input<typeof agencyProfileSchema>;
 
-interface AgencyInfoFormProps {
+type AgencyInfoFormProps = {
   initialValues: ValuesAgencyInfoFormType;
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   className?: string;
   variant?: "red" | "black";
-}
+};
 
 const normalizeMaskedValue = (value?: string) => value?.replace(/_/g, "").trim() ?? "";
 

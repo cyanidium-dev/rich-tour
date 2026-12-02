@@ -13,14 +13,14 @@ import { changePasswordSchema } from "../model/schemas";
 
 export type ValuesChangePasswordFormType = z.input<typeof changePasswordSchema>;
 
-interface ChangePasswordFormProps {
+type ChangePasswordFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
   setErrorMessage?: Dispatch<SetStateAction<string>>;
   className?: string;
   variant?: "red" | "black";
-}
+};
 
 export default function ChangePasswordForm({
   setIsError,

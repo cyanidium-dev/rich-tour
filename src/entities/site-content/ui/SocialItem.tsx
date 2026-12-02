@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-interface SocialItemProps {
+type SocialItemProps = {
   social: { link: string; icon: ReactNode };
-}
+};
 
 export default function SocialItem({ social }: SocialItemProps) {
   const { link, icon } = social;

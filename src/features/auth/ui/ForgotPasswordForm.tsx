@@ -13,13 +13,13 @@ import { forgotPasswordSchema } from "../model/schemas";
 
 export type ValuesForgotPasswordFormType = z.input<typeof forgotPasswordSchema>;
 
-interface ForgotPasswordFormProps {
+type ForgotPasswordFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
   className?: string;
   variant?: "red" | "black";
-}
+};
 
 export default function ForgotPasswordForm({
   setIsError,

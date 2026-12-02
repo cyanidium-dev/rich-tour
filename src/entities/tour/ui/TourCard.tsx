@@ -7,9 +7,9 @@ import { AnimatedWrapper, fadeInAnimation, SecondaryButton } from "@/shared/ui";
 import { tourImageUrl } from "../model/tourImageUrl";
 import type { TourShortInfo } from "../model/types";
 
-interface TourCardProps {
+type TourCardProps = {
   tour: TourShortInfo;
-}
+};
 
 export default function TourCard({ tour }: TourCardProps) {
   const { title, description, image, duration, slug, category, isOnPromo, earlyBooking } = tour;

@@ -2,9 +2,9 @@ import { formatDate } from "@/shared/lib";
 
 import type { Review } from "../model/types";
 
-interface ReviewCardProps {
+type ReviewCardProps = {
   review: Review;
-}
+};
 export default function ReviewCard({ review }: ReviewCardProps) {
   const { name, _createdAt, text } = review;
   const formattedDate = formatDate(_createdAt);

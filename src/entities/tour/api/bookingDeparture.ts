@@ -4,13 +4,13 @@ import { sanityClient } from "@/shared/api/server";
 
 import { bookingDepartureQuery } from "./queries";
 
-interface BookingDeparture {
+type BookingDeparture = {
   _id: string;
   crmNumber: string;
   startDate: string;
   price?: number;
   availability?: string;
-}
+};
 
 export function getBookingDeparture(params: {
   departureId: string | null;

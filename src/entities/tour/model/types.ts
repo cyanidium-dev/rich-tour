@@ -5,32 +5,32 @@ import type { TourImageSource } from "./tourImageUrl";
 
 export type { PortableTextBlock } from "@/shared/lib";
 
-export interface TourBenefitListItem {
+export type TourBenefitListItem = {
   text: string;
   sublist?: string[];
-}
+};
 
-export interface TourProgramListItem {
+export type TourProgramListItem = {
   title?: string;
   content?: PortableTextBlock[];
   description?: string;
   sublist?: { title: string; description?: string }[];
-}
+};
 
-export interface InspirationItem {
+export type InspirationItem = {
   text: string;
   images?: { url: string; mobileUrl?: string; alt: string }[];
-}
+};
 
-export interface CalendarHotelPrice {
+export type CalendarHotelPrice = {
   title: string;
   stars?: number;
   price: number;
   earlyBookingPrice?: number;
   placementDescription?: string;
-}
+};
 
-export interface TourDepartureDay {
+export type TourDepartureDay = {
   day: number;
   price?: number;
   status: string[];
@@ -39,13 +39,13 @@ export interface TourDepartureDay {
   earlyBookingPrice?: number;
   earlyBookingUntil?: string;
   hotels?: CalendarHotelPrice[];
-}
+};
 
-export interface TourDepartures {
+export type TourDepartures = {
   [key: string]: TourDepartureDay[];
-}
+};
 
-export interface TourShortInfo {
+export type TourShortInfo = {
   _id: string;
   slug: { current: string };
   title: string;
@@ -56,27 +56,27 @@ export interface TourShortInfo {
   isOnPromo?: boolean;
   earlyBooking?: boolean;
   image: TourImageSource;
-}
+};
 
-export interface HotelVideoFileBlock extends PortableTextBlock {
+export type HotelVideoFileBlock = {
   _type: "hotelVideoFile";
   url: string;
   mimeType: string;
   size: number;
   title?: string;
   posterUrl?: string;
-}
+} & PortableTextBlock;
 
-export interface HotelYoutubeBlock extends PortableTextBlock {
+export type HotelYoutubeBlock = {
   _type: "hotelYoutube";
   videoId: string;
   title?: string;
-}
+} & PortableTextBlock;
 
 export type HotelVideoBlock = HotelVideoFileBlock | HotelYoutubeBlock;
 export type HotelDescriptionBlock = PortableTextBlock | HotelVideoBlock;
 
-export interface TourHotel {
+export type TourHotel = {
   title: string;
   stars?: number;
   price: number;
@@ -84,15 +84,15 @@ export interface TourHotel {
   fullDescription: HotelDescriptionBlock[];
   gallery: string[];
   galleryVariants?: { feature: string; thumb: string; card: string; modal: string }[];
-}
+};
 
-export interface TourPageImage {
+export type TourPageImage = {
   url: string;
   mobileUrl?: string;
   alt: string;
-}
+};
 
-export interface Tour {
+export type Tour = {
   id: string;
   selectedDepartureId: string;
   crmNumber: string;
@@ -126,4 +126,4 @@ export interface Tour {
   tourDepartures: TourDepartures;
   inspiration: InspirationItem[];
   additionalInfo?: string;
-}
+};

@@ -19,14 +19,14 @@ import { loginSchema } from "../model/schemas";
 
 export type ValuesLoginFormType = z.input<typeof loginSchema>;
 
-interface LoginFormProps {
+type LoginFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
   setErrorMessage?: Dispatch<SetStateAction<string>>;
   className?: string;
   variant?: "red" | "black";
-}
+};
 
 export default function LoginForm({
   setIsError,

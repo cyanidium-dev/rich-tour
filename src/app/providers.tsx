@@ -7,9 +7,9 @@ import type { ReactNode } from "react";
 import { SplashGate } from "@/shared/ui";
 import { CurrencyProvider } from "@/entities/currency";
 
-interface ProvidersProps {
+type ProvidersProps = {
   children: ReactNode;
-}
+};
 
 export default function Providers({ children }: ProvidersProps) {
   return (

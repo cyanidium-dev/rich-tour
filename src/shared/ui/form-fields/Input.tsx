@@ -7,7 +7,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import type { InputMask } from "./MaskedInput";
 import MaskedInput from "./MaskedInput";
 
-interface Props {
+type Props = {
   fieldName: string;
   placeholder?: string;
   errors?: unknown;
@@ -17,7 +17,7 @@ interface Props {
   inputType?: string;
   autoComplete?: string;
   children?: ReactNode;
-}
+};
 export default function Input({
   fieldName,
   placeholder = "",

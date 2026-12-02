@@ -16,7 +16,7 @@ import PassengerSection from "./PassengerSection";
 
 export type { TravelerInfo } from "../model/schemas";
 export type ValuesBookingFormType = BookingValues;
-interface BookingFormProps {
+type BookingFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
@@ -29,7 +29,7 @@ interface BookingFormProps {
   companyName: string | undefined;
   email: string | undefined;
   phone: string | undefined;
-}
+};
 export default function BookingForm({
   setIsError,
   setIsNotificationShown,

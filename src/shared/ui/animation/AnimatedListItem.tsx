@@ -6,14 +6,14 @@ import type { ReactNode } from "react";
 
 import { listItemVariants } from "./animationVariants";
 
-interface AnimatedListItemProps {
+type AnimatedListItemProps = {
   children: ReactNode;
   className?: string;
   variants?: Variants;
   viewport?: { once?: boolean; amount?: number };
 
   onClick?: () => void;
-}
+};
 
 export default function AnimatedListItem({
   children,

@@ -1,13 +1,13 @@
 import FormButton from "@/shared/ui/form-fields/FormButton";
 
-interface SubmitButtonProps {
+type SubmitButtonProps = {
   isLoading: boolean;
   text: string;
   variant?: "red" | "black";
   className?: string;
   dirty?: boolean;
   isValid?: boolean;
-}
+};
 
 export default function SubmitButton({
   isLoading,

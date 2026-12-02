@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-interface LogoLinkProps {
+type LogoLinkProps = {
   className?: string;
-}
+};
 
 export default function LogoLink({ className }: LogoLinkProps) {
   return (
