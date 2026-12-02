@@ -19,7 +19,7 @@ import { loginSchema } from "../model/schemas";
 
 export type ValuesLoginFormType = z.input<typeof loginSchema>;
 
-const loginResponseSchema = z.object({ role: z.unknown() });
+const loginResponseSchema = z.object({ role: z.unknown().optional() });
 
 type LoginFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;

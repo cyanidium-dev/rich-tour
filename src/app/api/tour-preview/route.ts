@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 // Only the fields this route reads; a response of another shape is a failed lookup.
 const sanityCurrentUserSchema = z.object({
   id: z.string(),
-  roles: z.array(z.object({ name: z.unknown() })).nullish(),
+  roles: z.array(z.object({ name: z.unknown().optional() })).nullish(),
 });
 
 type StudioAccess =

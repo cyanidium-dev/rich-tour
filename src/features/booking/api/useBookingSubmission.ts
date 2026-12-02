@@ -12,9 +12,9 @@ type Setter<T> = Dispatch<SetStateAction<T>>;
 
 // The fields of the booking route's error body; each is checked where it is read.
 const serverErrorSchema = z.object({
-  requestId: z.unknown(),
-  error: z.unknown(),
-  fields: z.unknown(),
+  requestId: z.unknown().optional(),
+  error: z.unknown().optional(),
+  fields: z.unknown().optional(),
 });
 export function useBookingSubmission({
   reset,

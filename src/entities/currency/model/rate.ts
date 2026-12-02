@@ -11,7 +11,12 @@ export function isValidRate(value: unknown): value is number {
 type BankCurrency = "EUR" | "USD";
 
 // A PrivatBank rate row; rows of another shape are skipped, as before.
-const privatRowSchema = z.object({ ccy: z.unknown(), base_ccy: z.unknown(), sale: z.unknown() });
+// zod 4 treats a missing key as an error even for z.unknown(), so each field is optional.
+const privatRowSchema = z.object({
+  ccy: z.unknown().optional(),
+  base_ccy: z.unknown().optional(),
+  sale: z.unknown().optional(),
+});
 
 export function parsePrivatSale(payload: unknown, currency: BankCurrency): number {
   const rows = z.array(z.unknown()).safeParse(payload);

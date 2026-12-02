@@ -92,6 +92,7 @@ it.each([
 it.each([
   ["no roles", { id: "admin-1" }],
   ["null roles", { id: "admin-1", roles: null }],
+  ["a role without a name", { id: "admin-1", roles: [{}] }],
 ])("treats a Sanity user with %s as not an administrator", async (_case, user) => {
   vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(user), { status: 200 }));
   expect(await (await POST(request())).json()).toEqual({ error: "ADMIN_REQUIRED" });

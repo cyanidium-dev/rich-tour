@@ -89,3 +89,11 @@ it("skips bank rows of another shape and rejects a non-array response", () => {
   );
   expect(() => parsePrivatSale({ ccy: "EUR" }, "EUR")).toThrow("Invalid PrivatBank response");
 });
+
+it("reads the first matching bank row even when it has no sale rate", () => {
+  const rows = [
+    { ccy: "EUR", base_ccy: "UAH" },
+    { ccy: "EUR", base_ccy: "UAH", sale: "45.5" },
+  ];
+  expect(() => parsePrivatSale(rows, "EUR")).toThrow("EUR/UAH sale rate is missing");
+});

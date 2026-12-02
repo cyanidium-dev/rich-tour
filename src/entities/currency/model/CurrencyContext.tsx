@@ -9,7 +9,7 @@ import { CURRENCY_REFRESH_MS, isValidRate } from "./rate";
 type Currency = "EUR" | "USD";
 
 // Each rate is checked by isValidRate; a response of another shape has no rates.
-const ratesResponseSchema = z.object({ eur: z.unknown(), usd: z.unknown() });
+const ratesResponseSchema = z.object({ eur: z.unknown().optional(), usd: z.unknown().optional() });
 
 type CurrencyContextType = {
   selected: Currency;

@@ -60,6 +60,17 @@ it("lists the route's validation fields with its request id", async () => {
   );
 });
 
+it("lists validation fields without a server request id under the local id", async () => {
+  const { message, requestId } = await submitWithError(400, { fields: ["Only"] });
+  expect(message).toBe(`VALIDATION_FAILED
+
+HTTP сайту: 400
+
+ID бронювання: ${requestId}
+
+Only`);
+});
+
 it.each([null, [], "text", { fields: "not a list" }, { requestId: 5 }])(
   "falls back to the general message and the local request id for %j",
   async (data) => {
