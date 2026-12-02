@@ -81,7 +81,10 @@ it.each([
   ["a numeric id", { id: 1, roles: [{ name: "administrator" }] }],
   ["roles that are not a list", { id: "admin-1", roles: { name: "administrator" } }],
   ["a null role", { id: "admin-1", roles: [null] }],
-  ["a role that is not an object", { id: "admin-1", roles: ["administrator"] }],
+  [
+    "a null role before an administrator",
+    { id: "admin-1", roles: [null, { name: "administrator" }] },
+  ],
 ])("treats a Sanity user response with %s as unavailable", async (_case, user) => {
   vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(user), { status: 200 }));
   const response = await POST(request());
@@ -93,9 +96,27 @@ it.each([
   ["no roles", { id: "admin-1" }],
   ["null roles", { id: "admin-1", roles: null }],
   ["a role without a name", { id: "admin-1", roles: [{}] }],
+  ["a string role", { id: "admin-1", roles: ["administrator"] }],
+  ["a numeric role", { id: "admin-1", roles: [0] }],
+  ["an array role", { id: "admin-1", roles: [[]] }],
 ])("treats a Sanity user with %s as not an administrator", async (_case, user) => {
   vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(user), { status: 200 }));
   expect(await (await POST(request())).json()).toEqual({ error: "ADMIN_REQUIRED" });
+});
+
+it("stops at an administrator before a null role and sets the preview cookie", async () => {
+  vi.mocked(fetch).mockResolvedValue(
+    new Response(JSON.stringify({ id: "admin-1", roles: [{ name: "administrator" }, null] })),
+  );
+  const response = await POST(request());
+  expect(response.status).toBe(303);
+  expect(response.cookies.get("tour_preview_session")?.path).toBe("/tours/preview/departure-1");
+  expect(
+    await verifyTourPreviewSession(
+      response.cookies.get("tour_preview_session")?.value,
+      "departure-1",
+    ),
+  ).toBe(true);
 });
 
 it("rejects missing, mismatched and expired preview sessions", async () => {

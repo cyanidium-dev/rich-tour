@@ -13,8 +13,14 @@ export const dynamic = "force-dynamic";
 // Only the fields this route reads; a response of another shape is a failed lookup.
 const sanityCurrentUserSchema = z.object({
   id: z.string(),
-  roles: z.array(z.object({ name: z.unknown().optional() })).nullish(),
+  roles: z.array(z.unknown()).nullish(),
 });
+
+function isAdministrator(role: unknown): boolean {
+  // Preserve property access failure only when some() reaches a null role.
+  if (role === null) throw new Error("Invalid Sanity role");
+  return typeof role === "object" && "name" in role && role.name === "administrator";
+}
 
 type StudioAccess =
   | { status: "authorized"; userId: string }
@@ -33,7 +39,7 @@ async function getStudioAccess(token: string): Promise<StudioAccess> {
   const parsed = sanityCurrentUserSchema.safeParse(await response.json());
   if (!parsed.success) throw new Error("Invalid Sanity user response");
   const user = parsed.data;
-  return user.roles?.some((role) => role.name === "administrator")
+  return user.roles?.some(isAdministrator)
     ? { status: "authorized", userId: user.id }
     : { status: "not-admin" };
 }
