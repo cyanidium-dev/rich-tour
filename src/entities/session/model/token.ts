@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { jwtVerify, SignJWT } from "jose";
+import { jwtVerify, SignJWT, type JWTPayload } from "jose";
 
 export type AuthUser = {
   sub: string;
@@ -42,19 +42,24 @@ export async function createSessionToken(
     .sign(secret());
 }
 
+// Narrows the verified payload itself, so the standard JWT fields (iat, exp) stay on it.
+function isSessionPayload(payload: JWTPayload): payload is JWTPayload & SessionUser {
+  return !(
+    typeof payload.sub !== "string" ||
+    (payload.role !== "agent" && payload.role !== "agency") ||
+    typeof payload.pwv !== "string" ||
+    !payload.pwv ||
+    typeof payload.rm !== "boolean"
+  );
+}
+
 export async function verifySessionToken(token: string): Promise<SessionUser | null> {
   try {
     const { payload } = await jwtVerify(token, secret(), { algorithms: ["HS256"] });
-    if (
-      typeof payload.sub !== "string" ||
-      (payload.role !== "agent" && payload.role !== "agency") ||
-      typeof payload.pwv !== "string" ||
-      !payload.pwv ||
-      typeof payload.rm !== "boolean"
-    ) {
+    if (!isSessionPayload(payload)) {
       return null;
     }
-    return payload as unknown as SessionUser;
+    return payload;
   } catch {
     return null;
   }

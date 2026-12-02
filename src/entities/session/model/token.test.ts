@@ -54,6 +54,30 @@ describe("session security", () => {
     expect(await verifySessionToken(token)).toBeNull();
   });
 
+  it("returns the verified payload with its standard JWT fields", async () => {
+    const token = await createSessionToken(
+      { sub: "agency.fixture", role: "agency", login: "fixture" },
+      fixtureHash,
+      false,
+    );
+    expect(await verifySessionToken(token)).toEqual(decodeJwt(token));
+    expect(await verifySessionToken(token)).toHaveProperty("exp");
+  });
+
+  it.each([
+    { role: "agent", pwv: "fixture", rm: true },
+    { sub: "agent.fixture", role: "admin", pwv: "fixture", rm: true },
+    { sub: "agent.fixture", role: "agent", pwv: "", rm: true },
+    { sub: "agent.fixture", role: "agent", pwv: 1, rm: true },
+    { sub: "agent.fixture", role: "agent", pwv: "fixture", rm: "true" },
+  ])("rejects a payload with a wrong field: %j", async (claims) => {
+    const token = await new SignJWT(claims)
+      .setProtectedHeader({ alg: "HS256" })
+      .setExpirationTime("1h")
+      .sign(new TextEncoder().encode(fixtureSecret));
+    expect(await verifySessionToken(token)).toBeNull();
+  });
+
   it("rejects a 31-character JWT_SECRET", async () => {
     vi.stubEnv("JWT_SECRET", "x".repeat(31));
     await expect(
