@@ -8,7 +8,7 @@ import { MaskedInput, type InputMask } from "@/shared/ui";
 import type { BookingValues } from "../model/schemas";
 
 type Props = {
-  fieldName: string;
+  fieldName: FieldPath<BookingValues>;
   placeholder?: string;
   as?: "textarea";
   mask?: InputMask;
@@ -36,7 +36,7 @@ export default function BookingInput({
   onChange,
 }: Props) {
   const { register, control, getFieldState, formState } = useFormContext<BookingValues>();
-  const name = fieldName.replace(/\[(\d+)\]/g, ".$1") as FieldPath<BookingValues>;
+  const name = fieldName;
   const { error, isTouched } = getFieldState(name, formState);
   const visible = !!error && (isTouched || formState.isSubmitted);
   const props = {

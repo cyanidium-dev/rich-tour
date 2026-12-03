@@ -6,6 +6,7 @@ import {
   useWatch,
   type FieldArrayWithId,
   type FieldPath,
+  type FieldPathValue,
   type UseFieldArrayRemove,
 } from "react-hook-form";
 
@@ -36,8 +37,11 @@ export default function PassengerSection({
   const hasInsuredAdults = values.travelers.some(needsInsuranceCode);
   const insuranceError = formState.errors.travelers?.root?.message;
   const [focusedTravelerIndex, setFocusedTravelerIndex] = useState<number | null>(null);
-  const setFieldValue = (name: string, value: unknown) =>
-    setValue(name.replace(/\[(\d+)\]/g, ".$1") as FieldPath<BookingValues>, value as never, {
+  const setFieldValue = <Name extends FieldPath<BookingValues>>(
+    name: Name,
+    value: FieldPathValue<BookingValues, Name>,
+  ) =>
+    setValue(name, value, {
       shouldDirty: true,
       shouldValidate: true,
     });
@@ -65,7 +69,7 @@ export default function PassengerSection({
                     {index + 1}
                   </p>
                   <CustomizedInput
-                    fieldName={`travelers[${index}].surname`}
+                    fieldName={`travelers.${index}.surname`}
                     placeholder="Прізвище латиницею"
                     labelClassName="w-[calc(100%-40px-12px-2px)] lg:w-[296px]"
                     onFocus={() => setFocusedTravelerIndex(index)}
@@ -73,7 +77,7 @@ export default function PassengerSection({
                   />
                 </div>
                 <CustomizedInput
-                  fieldName={`travelers[${index}].name`}
+                  fieldName={`travelers.${index}.name`}
                   placeholder="Ім’я латиницею"
                   onFocus={() => setFocusedTravelerIndex(index)}
                   labelClassName={` ${
@@ -86,7 +90,7 @@ export default function PassengerSection({
                 <>
                   <div className="flex flex-col gap-x-3 gap-y-4 lg:flex-row">
                     <CustomizedInput
-                      fieldName={`travelers[${index}].phone`}
+                      fieldName={`travelers.${index}.phone`}
                       placeholder="Номер телефону"
                       mask="phone"
                       inputType="tel"
@@ -95,7 +99,7 @@ export default function PassengerSection({
                       fieldFontSize="text-10reg lg:text-12reg"
                     />
                     <CustomizedInput
-                      fieldName={`travelers[${index}].passport`}
+                      fieldName={`travelers.${index}.passport`}
                       placeholder="AA123456"
                       mask="passport"
                       onFocus={() => setFocusedTravelerIndex(index)}
@@ -104,13 +108,13 @@ export default function PassengerSection({
                       disabled={values.travelers[index].passportInProgress}
                       onChange={(e) => {
                         const cleaned = e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-                        setFieldValue(`travelers[${index}].passport`, cleaned);
+                        setFieldValue(`travelers.${index}.passport`, cleaned);
                       }}
                     />
                   </div>
                   <div className="flex flex-col gap-x-3 gap-y-4 lg:flex-row">
                     <CustomizedInput
-                      fieldName={`travelers[${index}].birthDate`}
+                      fieldName={`travelers.${index}.birthDate`}
                       placeholder="Дата народження"
                       mask="date"
                       onFocus={() => setFocusedTravelerIndex(index)}
@@ -118,7 +122,7 @@ export default function PassengerSection({
                       fieldFontSize="text-10reg lg:text-12reg"
                     />
                     <CustomizedInput
-                      fieldName={`travelers[${index}].passportExpiration`}
+                      fieldName={`travelers.${index}.passportExpiration`}
                       placeholder="Закінчення дії паспорта"
                       mask="date"
                       onFocus={() => setFocusedTravelerIndex(index)}
@@ -127,7 +131,7 @@ export default function PassengerSection({
                       disabled={values.travelers[index].passportInProgress}
                     />
                     <CustomizedInput
-                      fieldName={`travelers[${index}].boardingCity`}
+                      fieldName={`travelers.${index}.boardingCity`}
                       placeholder="Місто посадки"
                       onFocus={() => setFocusedTravelerIndex(index)}
                       labelClassName="lg:w-[207px]"
@@ -138,7 +142,7 @@ export default function PassengerSection({
                     <BookingCheckbox
                       isSelected={values.travelers[index].insurance}
                       onChange={(value) => {
-                        setFieldValue(`travelers[${index}].insurance`, value);
+                        setFieldValue(`travelers.${index}.insurance`, value);
                       }}
                     >
                       Страховка
@@ -146,7 +150,7 @@ export default function PassengerSection({
                     <BookingCheckbox
                       isSelected={values.travelers[index].frontSeats}
                       onChange={(value) => {
-                        setFieldValue(`travelers[${index}].frontSeats`, value);
+                        setFieldValue(`travelers.${index}.frontSeats`, value);
                       }}
                     >
                       Передні місця
@@ -155,10 +159,10 @@ export default function PassengerSection({
                       emphasized
                       isSelected={values.travelers[index].passportInProgress}
                       onChange={(value) => {
-                        setFieldValue(`travelers[${index}].passportInProgress`, value);
+                        setFieldValue(`travelers.${index}.passportInProgress`, value);
                         if (value) {
-                          setFieldValue(`travelers[${index}].passport`, "");
-                          setFieldValue(`travelers[${index}].passportExpiration`, "");
+                          setFieldValue(`travelers.${index}.passport`, "");
+                          setFieldValue(`travelers.${index}.passportExpiration`, "");
                         }
                       }}
                     >
@@ -167,7 +171,7 @@ export default function PassengerSection({
                   </div>
                   {needsInsuranceCode(values.travelers[index]) && (
                     <CustomizedInput
-                      fieldName={`travelers[${index}].identificationCode`}
+                      fieldName={`travelers.${index}.identificationCode`}
                       placeholder="Ідентифікаційний код"
                       mask="identificationCode"
                       inputMode="numeric"

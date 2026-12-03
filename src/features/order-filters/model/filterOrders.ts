@@ -17,8 +17,15 @@ function toTimeStart(value: unknown): number | null {
     "month" in value &&
     "day" in value
   ) {
-    const v = value as { year: number; month: number; day: number };
-    const date = new Date(v.year, v.month - 1, v.day, 0, 0, 0, 0);
+    const date = new Date(
+      Number(value.year),
+      Number(value.month) - 1,
+      Number(value.day),
+      0,
+      0,
+      0,
+      0,
+    );
     const time = date.getTime();
     return Number.isNaN(time) ? null : time;
   }
@@ -41,8 +48,15 @@ function toTimeEnd(value: unknown): number | null {
     "month" in value &&
     "day" in value
   ) {
-    const v = value as { year: number; month: number; day: number };
-    const date = new Date(v.year, v.month - 1, v.day, 23, 59, 59, 999);
+    const date = new Date(
+      Number(value.year),
+      Number(value.month) - 1,
+      Number(value.day),
+      23,
+      59,
+      59,
+      999,
+    );
     const time = date.getTime();
     return Number.isNaN(time) ? null : time;
   }

@@ -90,3 +90,19 @@ it("matches overlapping tour periods inclusively and excludes undated orders onl
   ).toEqual([1]);
   expect(filterOrders(rows, filters())).toHaveLength(3);
 });
+
+it.each([
+  { year: 2026, month: 10, day: 3 },
+  { year: "2026", month: "10", day: "3" },
+])("preserves inclusive boundaries for calendar parts %j", (parts) => {
+  const date = parts as unknown as Date;
+  expect(
+    filterOrders(rows, filters({ period: { from: date, to: date } })).map((row) => row.id),
+  ).toEqual([1]);
+  expect(
+    filterOrders(rows, filters({ period: { from: date, to: null } })).map((row) => row.id),
+  ).toEqual([1, 2]);
+  expect(
+    filterOrders(rows, filters({ period: { from: null, to: date } })).map((row) => row.id),
+  ).toEqual([1]);
+});

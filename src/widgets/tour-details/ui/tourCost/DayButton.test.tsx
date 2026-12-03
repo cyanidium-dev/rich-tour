@@ -94,6 +94,7 @@ it.each([false, true])("retains the fill on selected dates (agent=%s)", (isLogin
   expect(button.style.backgroundColor).toBe("rgb(234, 242, 221)");
   expect(button.style.color).toBe("black");
   expect(screen.getByText("211€")).toBeTruthy();
+  expect(screen.getByText("211€").style.getPropertyValue("--amount-length")).toBe("4");
   if (isLogin) expect(screen.getByText("/ 10%")).toBeTruthy();
 });
 

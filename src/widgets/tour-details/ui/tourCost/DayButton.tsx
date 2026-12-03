@@ -47,6 +47,9 @@ export default function DayButton(props: BtnProps) {
   const price = pricing?.price;
   const hasPrice = price !== undefined;
   const priceText = hasPrice ? formatCalendarPrice(price, currency, convert) : "";
+  const amountStyle: (CSSProperties & { "--amount-length": number }) | undefined = hasPrice
+    ? { "--amount-length": priceText.length }
+    : undefined;
   const hasCommission = isLogin && Boolean(agencyCommission);
 
   const showIcons = status.filter(
@@ -132,10 +135,7 @@ export default function DayButton(props: BtnProps) {
         <span
           className={`${styles.price} text-10semi leading-[12px] text-black ${hasCommission ? "xl:text-12semi" : ""}`}
         >
-          <span
-            className={styles.amount}
-            style={{ "--amount-length": priceText.length } as CSSProperties}
-          >
+          <span className={styles.amount} style={amountStyle}>
             {priceText}
           </span>
           {hasCommission && agencyCommission && (
