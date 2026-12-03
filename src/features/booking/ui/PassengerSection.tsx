@@ -25,6 +25,7 @@ export default function PassengerSection({
   remove: UseFieldArrayRemove;
 }) {
   const { control, setValue, trigger, formState } = useFormContext<BookingValues>();
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- useWatch без name возвращает DeepPartial; сохраняем прежнюю подписку полностью заполненной формы
   const values = useWatch({ control }) as BookingValues;
   useEffect(() => {
     values.travelers.forEach((traveler, index) => {

@@ -150,6 +150,7 @@ export default function OrdersFilters({
     defaultValues: filters,
     values: filters,
   });
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- useWatch без name возвращает DeepPartial; сохраняем прежнюю подписку формы с полными values
   const values = useWatch({ control }) as OrdersFiltersState;
   const update = <T extends FieldPath<OrdersFiltersState>>(
     name: T,
@@ -187,7 +188,10 @@ export default function OrdersFilters({
         <FilterComboBox
           options={debtOptions}
           selectedKey={values.hasDebt}
-          onChange={(hasDebt) => update("hasDebt", hasDebt as PaidFilter)}
+          onChange={
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- HeroUI возвращает Key, не связанный типом с options; допустимые ключи заданы debtOptions
+            (hasDebt) => update("hasDebt", hasDebt as PaidFilter)
+          }
           placeholder="Залишок до сплати"
         />
       )}

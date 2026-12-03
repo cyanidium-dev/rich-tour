@@ -110,5 +110,6 @@ export function decryptUserPayload<T extends object>(
     decipher.final(),
   ]).toString("utf8");
 
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- данные прошли проверку тега AES-GCM; формат пишет только наш код
   return JSON.parse(plaintext) as T;
 }

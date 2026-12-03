@@ -18,6 +18,7 @@ const typedRules = {
   "@typescript-eslint/no-unsafe-return": "error",
   "@typescript-eslint/no-unsafe-argument": "error",
   "@typescript-eslint/no-non-null-assertion": "error",
+  "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "never" }],
 };
 
 const testFiles = [
@@ -74,6 +75,7 @@ export default defineConfig([
     files: testFiles,
     rules: {
       "@typescript-eslint/no-non-null-assertion": "off",
+      "@typescript-eslint/consistent-type-assertions": "off",
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": "allow-with-description", "ts-ignore": true, "ts-nocheck": true },

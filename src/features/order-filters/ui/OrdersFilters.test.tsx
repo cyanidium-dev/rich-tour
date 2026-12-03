@@ -40,3 +40,23 @@ it("applies and clears a selected status without a submit action", () => {
   fireEvent.click(screen.getByRole("button", { name: "Очистити статус заявки" }));
   expect(onChange).toHaveBeenLastCalledWith(filters);
 });
+
+it("applies both debt option keys and clears the selected debt filter", () => {
+  const onChange = vi.fn();
+  const filters: OrdersFiltersState = {
+    search: "",
+    agentId: null,
+    status: null,
+    hasDebt: null,
+    period: { from: null, to: null },
+  };
+  render(<OrdersFilters filters={filters} onChange={onChange} />);
+  fireEvent.click(screen.getByRole("button", { name: "Відкрити залишок до сплати" }));
+  fireEvent.click(screen.getByRole("option", { name: "Так" }));
+  expect(onChange).toHaveBeenLastCalledWith({ ...filters, hasDebt: "так" });
+  fireEvent.click(screen.getByRole("button", { name: "Відкрити залишок до сплати" }));
+  fireEvent.click(screen.getByRole("option", { name: "Ні" }));
+  expect(onChange).toHaveBeenLastCalledWith({ ...filters, hasDebt: "ні" });
+  fireEvent.click(screen.getByRole("button", { name: "Очистити залишок до сплати" }));
+  expect(onChange).toHaveBeenLastCalledWith(filters);
+});

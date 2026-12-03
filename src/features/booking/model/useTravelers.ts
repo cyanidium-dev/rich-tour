@@ -6,6 +6,7 @@ import { emptyTraveler, type BookingValues } from "./schemas";
 
 export function useTravelers(methods: UseFormReturn<BookingValues>) {
   const { fields, append, remove } = useFieldArray({ control: methods.control, name: "travelers" });
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- useWatch без name возвращает DeepPartial; сохраняем прежнюю подписку полностью заполненной формы
   const values = useWatch({ control: methods.control }) as BookingValues;
   const resizeTravelers = (value: number | undefined) => {
     methods.setValue("travelersQty", value === undefined || Number.isNaN(value) ? null : value, {

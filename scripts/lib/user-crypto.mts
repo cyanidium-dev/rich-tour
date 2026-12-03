@@ -71,6 +71,7 @@ export function decryptPayload(
   );
   decipher.setAAD(getAad(documentId, documentType));
   decipher.setAuthTag(Buffer.from(envelope.tag, "base64"));
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- данные прошли проверку тега AES-GCM; формат пишет только наш код
   return JSON.parse(
     Buffer.concat([
       decipher.update(Buffer.from(envelope.ciphertext, "base64")),
