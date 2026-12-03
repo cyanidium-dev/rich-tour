@@ -13,7 +13,7 @@ import {
 import { IconButton, TrashIcon } from "@/shared/ui";
 
 import { insuranceCodeNotice, needsInsuranceCode } from "../model/insurance";
-import { type BookingValues } from "../model/schemas";
+import type { BookingValues } from "../model/schemas";
 import { BookingCheckbox } from "./BookingFields";
 import CustomizedInput from "./BookingInput";
 

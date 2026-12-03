@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import axios from "axios";
-import React, { type ReactNode } from "react";
+import React from "react";
+import type { ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import type { OrderTableRow } from "@/entities/order";

@@ -13,7 +13,7 @@ import {
 } from "react";
 import { Tooltip, TooltipTrigger } from "react-aria-components";
 
-import { type DeparturePricing } from "@/entities/tour";
+import type { DeparturePricing } from "@/entities/tour";
 
 import { calendarStatuses } from "./calendarStatuses";
 import styles from "./DepartureTooltip.module.css";

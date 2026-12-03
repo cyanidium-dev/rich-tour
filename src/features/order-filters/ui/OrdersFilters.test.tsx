@@ -3,7 +3,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
-import OrdersFilters, { type OrdersFiltersState } from "./OrdersFilters";
+import OrdersFilters from "./OrdersFilters";
+import type { OrdersFiltersState } from "./OrdersFilters";
 
 afterEach(cleanup);
 

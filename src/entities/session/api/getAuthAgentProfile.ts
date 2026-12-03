@@ -1,6 +1,6 @@
 import "server-only";
 
-import { type AgentProfile } from "@/entities/user";
+import type { AgentProfile } from "@/entities/user";
 import { getAgentProfileById } from "@/entities/user/server";
 
 // lib/getAuthAgentProfile.ts

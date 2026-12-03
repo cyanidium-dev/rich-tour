@@ -1,6 +1,6 @@
 import "server-only";
 
-import { type AgencyProfile } from "@/entities/user";
+import type { AgencyProfile } from "@/entities/user";
 import { getAgencyProfileById } from "@/entities/user/server";
 
 import { getAuthUser } from "./getAuthUser";
