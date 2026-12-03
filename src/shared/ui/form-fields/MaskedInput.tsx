@@ -1,10 +1,16 @@
 "use client";
 
-import type { ChangeEvent, InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes } from "react";
 import { forwardRef, useCallback } from "react";
 import { IMaskInput } from "react-imask";
 
 export type InputMask = "phone" | "date" | "passport" | "edrpou" | "identificationCode";
+
+type MaskedInputTarget = { name?: string; type: string; value: string };
+type MaskedInputChangeEvent = {
+  target: MaskedInputTarget;
+  currentTarget: MaskedInputTarget;
+};
 
 type MaskedInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -12,7 +18,7 @@ type MaskedInputProps = Omit<
 > & {
   maskType: InputMask;
   value?: string;
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (event: MaskedInputChangeEvent) => void;
 };
 
 const maskOptions: Record<
@@ -64,7 +70,7 @@ const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(function Mask
           type,
           value: nextValue,
         },
-      } as ChangeEvent<HTMLInputElement>);
+      });
     },
     [name, onChange, type],
   );

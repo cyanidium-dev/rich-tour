@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChangeEvent, FocusEvent, InputHTMLAttributes } from "react";
+import type { ComponentProps, FocusEvent, InputHTMLAttributes } from "react";
 import { Controller, useFormContext, type FieldPath } from "react-hook-form";
 
 import { MaskedInput, type InputMask } from "@/shared/ui";
@@ -19,7 +19,7 @@ type Props = {
   fieldFontSize?: string;
   disabled?: boolean;
   onFocus?: (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: ComponentProps<typeof MaskedInput>["onChange"];
 };
 export default function BookingInput({
   fieldName,
