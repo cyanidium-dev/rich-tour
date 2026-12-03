@@ -13,10 +13,12 @@ function location(file: string) {
   const relative = path.relative(srcRoot, file);
   if (relative.startsWith("..") || path.isAbsolute(relative)) return null;
   const parts = relative.split(path.sep);
-  if (layers.includes(parts[0])) {
-    return { layer: parts[0], slice: parts[0] === "app" ? null : parts[1], parts };
+  // split always returns at least one part.
+  const [first = "", second] = parts;
+  if (layers.includes(first)) {
+    return { layer: first, slice: first === "app" ? null : second, parts };
   }
-  if (parts.length === 1 && parts[0] === "proxy.ts") {
+  if (parts.length === 1 && first === "proxy.ts") {
     return { layer: "app", slice: "proxy", parts };
   }
   return { layer: "unclassified", slice: null, parts };
@@ -47,9 +49,12 @@ export function checkImport(sourceFile: string, specifier: string) {
     return `cross-slice import within ${source.layer}`;
 
   const tail = target.parts.slice(2);
+  const [onlyPart] = tail;
   const entry =
     tail.length === 0 ||
-    (tail.length === 1 && /^(index|server|token|.+-server)$/.test(tail[0].replace(/\.[^.]+$/, "")));
+    (tail.length === 1 &&
+      onlyPart !== undefined &&
+      /^(index|server|token|.+-server)$/.test(onlyPart.replace(/\.[^.]+$/, "")));
   if (!entry) return `import through a private file of ${target.layer}/${target.slice}`;
   return null;
 }
@@ -70,14 +75,16 @@ function moduleSpecifiers(node: ts.Node, found: Array<{ specifier: string; start
   ) {
     found.push({ specifier: node.moduleSpecifier.text, start: node.moduleSpecifier.getStart() });
   }
+  const [argument] = ts.isCallExpression(node) ? node.arguments : [];
   if (
     ts.isCallExpression(node) &&
     node.arguments.length === 1 &&
-    ts.isStringLiteral(node.arguments[0]) &&
+    argument !== undefined &&
+    ts.isStringLiteral(argument) &&
     (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
       (ts.isIdentifier(node.expression) && node.expression.text === "require"))
   ) {
-    found.push({ specifier: node.arguments[0].text, start: node.arguments[0].getStart() });
+    found.push({ specifier: argument.text, start: argument.getStart() });
   }
   ts.forEachChild(node, (child) => moduleSpecifiers(child, found));
 }
@@ -233,20 +240,22 @@ export function checkSanityClientImports(sourceFile: string, source: string) {
       }
       if (sdk || importsClient) report(node.moduleSpecifier, specifier);
     }
+    const [argument] = ts.isCallExpression(node) ? node.arguments : [];
     if (
       ts.isCallExpression(node) &&
       node.arguments.length === 1 &&
-      ts.isStringLiteral(node.arguments[0]) &&
+      argument !== undefined &&
+      ts.isStringLiteral(argument) &&
       (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
         (ts.isIdentifier(node.expression) && node.expression.text === "require"))
     ) {
-      const specifier = node.arguments[0].text;
+      const specifier = argument.text;
       if (
         specifier === "@sanity/client" ||
         specifier.startsWith("@sanity/client/") ||
         sharedEntry(specifier)
       )
-        report(node.arguments[0], specifier);
+        report(argument, specifier);
     }
     ts.forEachChild(node, visit);
   };

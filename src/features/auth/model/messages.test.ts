@@ -37,7 +37,7 @@ it("preserves the original Ukrainian validation messages — auth", () => {
   for (const [schema, value, expected] of cases) {
     const parsed = schema.safeParse(value);
     expect(parsed.success).toBe(false);
-    expect(parsed.error?.issues[0].message).toBe(expected);
+    expect(parsed.error!.issues[0]!.message).toBe(expected);
   }
 });
 

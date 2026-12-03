@@ -16,7 +16,7 @@ it("does not send companys even when legacy callers supply an agency CRM id", as
     agencyCrmId: 999,
   };
   expect(await sendAgentToCrm(input)).toBe("fixture-crm-id");
-  const [payload] = vi.mocked(postToCrm).mock.calls[0];
+  const [payload] = vi.mocked(postToCrm).mock.calls[0]!;
   expect(payload).toEqual([
     expect.objectContaining({ externalid: input.externalId, emails: [input.email] }),
   ]);

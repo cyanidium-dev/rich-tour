@@ -27,7 +27,8 @@ export async function scanClientSecrets(
   if (!existsSync(build) || !existsSync(staticDirectory))
     throw new Error("run npm run build first");
   const keys = [...(await readFile(envFile, "utf8")).matchAll(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=/gm)]
-    .map((match) => match[1])
+    // The key group is not optional, so every match has it.
+    .flatMap(([, key]) => (key === undefined ? [] : [key]))
     .filter((key) => !key.startsWith("NEXT_PUBLIC_"));
   const values = keys
     .map((key): [string, string | undefined] => [key, environment[key]])

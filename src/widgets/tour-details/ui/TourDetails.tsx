@@ -45,6 +45,8 @@ export default function TourDetails({
   ...userData
 }: TourDetailsProps) {
   const hotels = (tour.hotels ?? []).filter((hotel) => hotel.gallery.length > 0);
+  // Hotels are objects, so the first one exists whenever the list is not empty.
+  const [singleHotel] = hotels;
 
   return (
     <>
@@ -79,7 +81,7 @@ export default function TourDetails({
         missingDuration={previewMissing?.duration}
       />
       {tour.benefits.list.length > 0 && <Benefits tour={tour} />}
-      {hotels.length === 1 && <Hotels {...hotels[0]} />}
+      {hotels.length === 1 && singleHotel && <Hotels {...singleHotel} />}
       {hotels.length > 1 && <HotelsList key={tour.selectedDepartureId} hotels={hotels} />}
       {tour.program.list.length > 0 && <Program tour={tour} />}
       {tour.excursions && <Excursions tour={tour} />}

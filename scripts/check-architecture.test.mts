@@ -76,7 +76,7 @@ describe("imports throughout src", () => {
       ["unknown/logic.ts", "@/shared/ui"],
     ];
     for (const [file, specifier] of cases) {
-      expect(checkImport(source(file), specifier)).toMatch(/unclassified/);
+      expect(checkImport(source(file!), specifier!)).toMatch(/unclassified/);
     }
   });
 

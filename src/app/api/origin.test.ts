@@ -95,7 +95,7 @@ for (const mode of ["same", "missing"] as const) {
 it.each(["null", "fixture-invalid-origin", "https://site.example:444"])(
   "rejects malformed or different-port Origin %s",
   async (origin) => {
-    expect((await login(request(routes[0], origin))).status).toBe(403);
+    expect((await login(request(routes[0]!, origin))).status).toBe(403);
     expect(handlers.login).not.toHaveBeenCalled();
   },
 );

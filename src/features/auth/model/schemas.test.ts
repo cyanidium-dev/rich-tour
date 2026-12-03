@@ -45,7 +45,7 @@ describe("stage 4 validation", () => {
     expect(signUpSchema.safeParse(valid).success).toBe(true);
     const result = signUpSchema.safeParse({ ...valid, [field]: value(limit + 1) });
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toBe(`Не більше ${limit} символів`);
+    expect(result.error!.issues[0]!.message).toBe(`Не більше ${limit} символів`);
   });
   it.each(["x".repeat(72), "я".repeat(36)])(
     "accepts new passwords of exactly 72 UTF-8 bytes in registration and password changes",
@@ -64,7 +64,7 @@ describe("stage 4 validation", () => {
         changePasswordRequestSchema.safeParse({ currentPassword: "fixture", password }),
       ]) {
         expect(result.success).toBe(false);
-        expect(result.error?.issues[0].message).toBe("Пароль занадто довгий");
+        expect(result.error!.issues[0]!.message).toBe("Пароль занадто довгий");
       }
     },
   );
@@ -73,14 +73,14 @@ describe("stage 4 validation", () => {
       signUpSchema.safeParse({ ...agent, password: "short" }),
       changePasswordRequestSchema.safeParse({ currentPassword: "fixture", password: "short" }),
     ]) {
-      expect(result.error?.issues[0].message).toBe("password must be at least 6 characters");
+      expect(result.error!.issues[0]!.message).toBe("password must be at least 6 characters");
     }
     const result = changePasswordSchema.safeParse({
       currentPassword: "fixture",
       password: "fixture-one",
       repeatPassword: "fixture-two",
     });
-    expect(result.error?.issues[0].message).toBe("Паролі повинні співпадати");
+    expect(result.error!.issues[0]!.message).toBe("Паролі повинні співпадати");
   });
   it.each([
     ["email", 254],
@@ -99,11 +99,11 @@ describe("stage 4 validation", () => {
   });
   it("keeps required and matching-password messages", () => {
     expect(
-      resetPasswordSchema.safeParse({ password: "x", repeatPassword: "y" }).error?.issues[0]
+      resetPasswordSchema.safeParse({ password: "x", repeatPassword: "y" }).error!.issues[0]!
         .message,
     ).toBe("Паролі повинні співпадати");
     expect(
-      resetPasswordSchema.safeParse({ password: "", repeatPassword: "" }).error?.issues[0].message,
+      resetPasswordSchema.safeParse({ password: "", repeatPassword: "" }).error!.issues[0]!.message,
     ).toBe("Дане поле обов'язкове до заповнення");
   });
   it("preserves masked EDRPOU validation, stripping only for profile persistence — auth", () => {

@@ -30,7 +30,7 @@ it("removes the remembered email when either account signs out", () => {
     expect(getRememberedCredentials()).toEqual({ email: "agent@example.com" });
     const { container, unmount } = render(<TabMenu activeTab="orders" variant={variant} />);
     const buttons = container.querySelectorAll("button");
-    fireEvent.click(buttons[buttons.length - 1]);
+    fireEvent.click(buttons[buttons.length - 1]!);
     expect(getRememberedCredentials()).toBeNull();
     expect(window.localStorage.length).toBe(0);
     expect(fetchMock).toHaveBeenLastCalledWith("/api/auth/logout", {

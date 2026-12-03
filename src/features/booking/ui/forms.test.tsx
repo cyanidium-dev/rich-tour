@@ -120,14 +120,14 @@ function fillTraveler(container: HTMLElement) {
   change(container, "travelers.0.phone", "+38 (067) 123-45-67", true);
   change(container, "travelers.0.birthDate", "01.01.2000", true);
   change(container, "travelers.0.boardingCity", "Kyiv");
-  fireEvent.click(container.querySelectorAll('input[type="checkbox"]')[2]);
+  fireEvent.click(container.querySelectorAll('input[type="checkbox"]')[2]!);
 }
 it("caps rendered travelers at 50 and shows the limit only above 50", async () => {
   const { container, getByLabelText, queryByText } = render(<BookingForm {...props()} />);
   fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "51" } });
   await waitFor(() => expect(queryByText("Не більше 50 туристів в одній заявці")).toBeTruthy());
   expect(container.querySelectorAll('input[name$=".surname"]')).toHaveLength(50);
-  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[49]);
+  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[49]!);
   await waitFor(() =>
     expect((getByLabelText("Кількість туристів") as HTMLInputElement).value).toBe("49"),
   );
@@ -153,7 +153,7 @@ it("shows the booking rate-limit message for a 429 response without JSON", async
 it("keeps the traveler quantity aligned when a passenger is removed", async () => {
   const { container, getByLabelText } = render(<BookingForm {...props()} />);
   fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "2" } });
-  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]);
+  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]!);
   await waitFor(() =>
     expect((getByLabelText("Кількість туристів") as HTMLInputElement).value).toBe("1"),
   );
@@ -210,7 +210,7 @@ it("preselects the exact departure when switching between departures on the same
     ...bookingTour,
     tourDepartures: {
       "2026-12": [
-        bookingTour.tourDepartures["2026-12"][0],
+        bookingTour.tourDepartures["2026-12"]![0]!,
         { day: 15, price: 200, status: [], departureId: "same-day", crmNumber: "202" },
       ],
     },
@@ -261,7 +261,7 @@ it("shows all dates from the booking modal and submits the selected departure in
   vi.mocked(axios.post).mockResolvedValue({ data: {} });
   fireEvent.submit(container.querySelector("form")!);
   await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(1));
-  expect(vi.mocked(axios.post).mock.calls[0][1]).toEqual(
+  expect(vi.mocked(axios.post).mock.calls[0]![1]).toEqual(
     expect.objectContaining({
       date: "25.12.2026",
       tourId: "303",
@@ -298,7 +298,7 @@ it("preserves initial date, array additions, deletion and surviving field values
   fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "3" } });
   expect(container.querySelectorAll('[placeholder="Прізвище латиницею"]').length).toBe(3);
   change(container, "travelers.2.surname", "Last");
-  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]);
+  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]!);
   expect(container.querySelectorAll('[placeholder="Прізвище латиницею"]').length).toBe(2);
   expect((container.querySelector('[name="travelers.1.surname"]') as HTMLInputElement).value).toBe(
     "Last",
@@ -348,7 +348,7 @@ it("keeps requestId after errors, blocks duplicate requests and rotates after su
       expect.stringContaining("Не вдалося відправити заявку."),
     ),
   );
-  const first = vi.mocked(axios.post).mock.calls[0][1] as {
+  const first = vi.mocked(axios.post).mock.calls[0]![1] as {
     requestId: string;
   };
   expect(p.setErrorText).toHaveBeenCalledWith(
@@ -367,7 +367,7 @@ it("keeps requestId after errors, blocks duplicate requests and rotates after su
   fireEvent.submit(container.querySelector("form")!);
   fireEvent.submit(container.querySelector("form")!);
   await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(2));
-  expect(vi.mocked(axios.post).mock.calls[1][1]).toEqual(
+  expect(vi.mocked(axios.post).mock.calls[1]![1]).toEqual(
     expect.objectContaining({ requestId: first.requestId, tourId: "tour", date: "20.12.2026" }),
   );
   finish({ data: { status: "ok" } });
@@ -387,7 +387,7 @@ it("keeps requestId after errors, blocks duplicate requests and rotates after su
   await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(3));
   expect(
     (
-      vi.mocked(axios.post).mock.calls[2][1] as {
+      vi.mocked(axios.post).mock.calls[2]![1] as {
         requestId: string;
       }
     ).requestId,
@@ -486,7 +486,7 @@ it("blocks missing and invalid codes, then submits a corrected leading-zero code
   vi.mocked(axios.post).mockResolvedValue({ data: {} });
   fireEvent.submit(container.querySelector("form")!);
   await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(1));
-  expect(vi.mocked(axios.post).mock.calls[0][1]).toEqual(
+  expect(vi.mocked(axios.post).mock.calls[0]![1]).toEqual(
     expect.objectContaining({
       travelers: [expect.objectContaining({ identificationCode: "0123456781" })],
     }),
@@ -510,7 +510,7 @@ it("revalidates the whole group when a code is edited, a traveler is removed or 
   fireEvent.focus(container.querySelector('[name="travelers.1.surname"]')!);
   change(container, "travelers.1.identificationCode", "0123456781", true);
   await waitFor(() => expect(queryByRole("alert")).toBeNull());
-  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]);
+  fireEvent.click(container.querySelectorAll('button[aria-label="icon button"]')[1]!);
   await waitFor(() => expect(getByRole("alert").textContent).toBe(insuranceCodeRequired));
   fireEvent.focus(container.querySelector('[name="travelers.0.surname"]')!);
   fireEvent.click(getByLabelText("Страховка"));

@@ -40,7 +40,7 @@ it.each([
     const value = validBooking();
     const text = field === "email" ? "a".repeat(size - 12) + "@example.com" : "A".repeat(size);
     if (field === "name" || field === "surname" || field === "boardingCity")
-      value.travelers[0][field] = text;
+      value.travelers[0]![field] = text;
     else value[field] = text;
     return { ...value, requestId: "fixture-request", tourId: "fixture-tour" };
   };
@@ -66,12 +66,12 @@ it("accepts 50 travelers and rejects 51 in browser and API schemas", () => {
 it("validates conditional passport fields and existing date rules", () => {
   const v = validBooking();
   expect(bookingSchema.safeParse(v).success).toBe(true);
-  v.travelers[0].passport = "bad";
+  v.travelers[0]!.passport = "bad";
   expect(bookingSchema.safeParse(v).success).toBe(false);
-  v.travelers[0].passportInProgress = true;
-  v.travelers[0].passportExpiration = "";
+  v.travelers[0]!.passportInProgress = true;
+  v.travelers[0]!.passportExpiration = "";
   expect(bookingSchema.safeParse(v).success).toBe(true);
-  v.travelers[0].birthDate = "01.01.2099";
+  v.travelers[0]!.birthDate = "01.01.2099";
   expect(bookingSchema.safeParse(v).success).toBe(false);
 });
 it("keeps quantity, contact, message and server numeric coercion rules", () => {
@@ -97,8 +97,8 @@ it("requires one valid insured adult code across browser and server schemas", ()
     requestId: "request",
     tourId: "tour",
   };
-  v.travelers[0].insurance = true;
-  v.travelers.push({ ...v.travelers[0] });
+  v.travelers[0]!.insurance = true;
+  v.travelers.push({ ...v.travelers[0]! });
   v.travelersQty = 2;
   for (const schema of [bookingSchema, bookingRequestSchema]) {
     const missing = schema.safeParse(v);
@@ -111,10 +111,10 @@ it("requires one valid insured adult code across browser and server schemas", ()
         }),
       );
   }
-  v.travelers[1].identificationCode = "0123456781";
+  v.travelers[1]!.identificationCode = "0123456781";
   for (const schema of [bookingSchema, bookingRequestSchema])
     expect(schema.safeParse(v).success).toBe(true);
-  v.travelers[0].identificationCode = "1759013770";
+  v.travelers[0]!.identificationCode = "1759013770";
   for (const schema of [bookingSchema, bookingRequestSchema]) {
     const result = schema.safeParse(v);
     expect(result.success).toBe(false);
@@ -130,9 +130,9 @@ it("requires one valid insured adult code across browser and server schemas", ()
 
 it("rejects invalid code lengths, letters and numeric JSON values", () => {
   const v = validBooking();
-  v.travelers[0].insurance = true;
+  v.travelers[0]!.insurance = true;
   for (const identificationCode of ["123456789", "12345678901", "123456789a", 1234567899]) {
-    const travelers = [{ ...v.travelers[0], identificationCode }];
+    const travelers = [{ ...v.travelers[0]!, identificationCode }];
     const result = bookingRequestSchema.safeParse({
       ...v,
       travelers,
@@ -147,11 +147,11 @@ it("rejects invalid code lengths, letters and numeric JSON values", () => {
 
 it("allows child-only insurance and strips ineligible codes from server data", () => {
   const v = validBooking();
-  v.travelers[0].insurance = true;
+  v.travelers[0]!.insurance = true;
   const now = new Date();
-  v.travelers[0].birthDate = `01.01.${now.getFullYear() - 5}`;
-  v.travelers[0].identificationCode = "invalid";
-  v.travelers.push({ ...v.travelers[0], insurance: false, birthDate: "01.01.2000" });
+  v.travelers[0]!.birthDate = `01.01.${now.getFullYear() - 5}`;
+  v.travelers[0]!.identificationCode = "invalid";
+  v.travelers.push({ ...v.travelers[0]!, insurance: false, birthDate: "01.01.2000" });
   v.travelersQty = 2;
   expect(bookingSchema.safeParse(v).success).toBe(true);
   const parsed = bookingRequestSchema.parse({ ...v, requestId: "request", tourId: "tour" });

@@ -64,7 +64,7 @@ it("writes open agent profile fields on creation", async () => {
       displayIdentity: "agent@example.com",
     }),
   );
-  expect(vi.mocked(sanityUsersClient.create).mock.calls[0][0]).not.toHaveProperty("site");
+  expect(vi.mocked(sanityUsersClient.create).mock.calls[0]![0]).not.toHaveProperty("site");
 });
 
 it.each([

@@ -124,7 +124,7 @@ it.each(["noSeats", "noDeparture"])(
   (status) => {
     const unavailable = {
       ...tour,
-      tourDepartures: { "2027-06": [{ ...tour.tourDepartures["2027-06"][0], status: [status] }] },
+      tourDepartures: { "2027-06": [{ ...tour.tourDepartures["2027-06"]![0]!, status: [status] }] },
     };
     render(
       <Calendar

@@ -11,7 +11,7 @@ it.each(["production", "development"])(
     const rules = await config.headers!();
     const index = rules.findIndex((rule) => rule.source === "/:path*");
     expect(index).toBeGreaterThanOrEqual(0);
-    const headers = Object.fromEntries(rules[index].headers.map(({ key, value }) => [key, value]));
+    const headers = Object.fromEntries(rules[index]!.headers.map(({ key, value }) => [key, value]));
     expect(headers).toEqual({
       "Content-Security-Policy": [
         "default-src 'self'",
@@ -36,7 +36,7 @@ it.each(["production", "development"])(
     expect(previewIndex).toBeGreaterThan(index);
     const preview = {
       ...headers,
-      ...Object.fromEntries(rules[previewIndex].headers.map(({ key, value }) => [key, value])),
+      ...Object.fromEntries(rules[previewIndex]!.headers.map(({ key, value }) => [key, value])),
     };
     expect(preview["Referrer-Policy"]).toBe("no-referrer");
     expect(preview["Cache-Control"]).toBe("private, no-store, max-age=0");

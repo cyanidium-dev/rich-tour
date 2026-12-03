@@ -71,8 +71,8 @@ it("shows two hotels under one heading and opens the selected hotel's details", 
   expect(screen.queryByRole("navigation", { name: "Сторінки готелів" })).toBeNull();
 
   const detailsButton = screen.getAllByRole("button", { name: "Детальніше" })[1];
-  detailsButton.focus();
-  fireEvent.click(detailsButton);
+  detailsButton!.focus();
+  fireEvent.click(detailsButton!);
   expect(screen.getByRole("dialog", { name: /Hotel 2/ })).toBeTruthy();
   expect(screen.getByText("Подробиці: Hotel 2")).toBeTruthy();
 
@@ -124,7 +124,7 @@ it("scrolls to the new hotel when a page is selected on a phone", () => {
 
   const grid = screen.getByRole("article").parentElement;
   const nextPageButton = screen.getAllByRole("button", { name: /2$/ })[0];
-  fireEvent.click(nextPageButton);
+  fireEvent.click(nextPageButton!);
 
   expect(screen.getByRole("article").textContent).toContain("Hotel 2");
   expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
@@ -132,20 +132,24 @@ it("scrolls to the new hotel when a page is selected on a phone", () => {
 });
 
 it("omits missing stars in the single hotel and hotel card headings", () => {
-  const hotel = { ...makeHotels(1)[0], stars: undefined };
+  const hotel = { ...makeHotels(1)[0]!, stars: undefined };
 
   const single = render(<Hotels {...hotel} />);
   expect(screen.getByRole("heading", { name: "Hotel 1" })).toBeTruthy();
   single.unmount();
 
-  render(<HotelsList hotels={[hotel, makeHotels(2)[1]]} />);
+  render(<HotelsList hotels={[hotel, makeHotels(2)[1]!]} />);
   expect(screen.getByRole("heading", { name: "Hotel 1" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Hotel 2 3★" })).toBeTruthy();
 });
 
 it("keeps cards compact and opens short-description videos in the selected hotel's modal", () => {
   const hotels = makeHotels(2);
-  hotels[1].shortDescription.push({ _type: "hotelYoutube", _key: "video", videoId: "dQw4w9WgXcQ" });
+  hotels[1]!.shortDescription.push({
+    _type: "hotelYoutube",
+    _key: "video",
+    videoId: "dQw4w9WgXcQ",
+  });
   render(<HotelsList hotels={hotels} />);
   expect(screen.queryByRole("button", { name: "Відео: Hotel 1" })).toBeNull();
   expect(screen.queryByTestId("hotel-details")).toBeNull();
@@ -154,6 +158,6 @@ it("keeps cards compact and opens short-description videos in the selected hotel
   expect(screen.getByTestId("hotel-details").getAttribute("data-video-count")).toBe("1");
   expect(screen.getByTestId("hotel-details").getAttribute("data-focus-videos")).toBe("true");
   fireEvent.keyDown(document, { key: "Escape" });
-  fireEvent.click(screen.getAllByRole("button", { name: "Детальніше" })[1]);
+  fireEvent.click(screen.getAllByRole("button", { name: "Детальніше" })[1]!);
   expect(screen.getByTestId("hotel-details").getAttribute("data-focus-videos")).toBe("false");
 });

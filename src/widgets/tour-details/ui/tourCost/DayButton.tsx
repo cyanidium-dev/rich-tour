@@ -63,14 +63,14 @@ export default function DayButton(props: BtnProps) {
     !hasPrice || borderStatus === "noDeparture"
       ? "transparent"
       : borderStatus
-        ? calendarStatuses[borderStatus].borderColor
+        ? calendarStatuses[borderStatus]?.borderColor
         : "transparent";
 
   const backgroundColor =
     !hasPrice || borderStatus === "noDeparture"
       ? "transparent"
       : borderStatus
-        ? (calendarStatuses[borderStatus].backgroundColor ?? "transparent")
+        ? (calendarStatuses[borderStatus]?.backgroundColor ?? "transparent")
         : "transparent";
 
   const isSelected = modifiers.selected;
@@ -152,7 +152,10 @@ export default function DayButton(props: BtnProps) {
       {showIcons.length > 0 && (
         <div className={styles.statusIcons}>
           {showIcons.map((s) => {
-            const { image, label } = calendarStatuses[s];
+            // showIcons keeps only statuses defined in calendarStatuses.
+            const info = calendarStatuses[s];
+            if (!info) return null;
+            const { image, label } = info;
             return (
               <span key={s} title={label}>
                 <Image src={image} alt="" width={10} height={10} />

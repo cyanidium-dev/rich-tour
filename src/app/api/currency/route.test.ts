@@ -98,6 +98,6 @@ it("formats currency API failures instead of logging raw error objects", async (
     new Error("Fixture query failure", { cause: { token: "fixture-private-token" } }),
   );
   expect((await GET()).status).toBe(503);
-  expect(log.mock.calls[0][1]).toEqual(expect.any(String));
-  expect(String(log.mock.calls[0][1])).not.toContain("fixture-private-token");
+  expect(log.mock.calls[0]![1]).toEqual(expect.any(String));
+  expect(String(log.mock.calls[0]![1])).not.toContain("fixture-private-token");
 });

@@ -47,6 +47,8 @@ function getErrorDetails(error: unknown) {
 
 function getNextRetryAt(attempts: number) {
   const delayDays = RETRY_DAYS[Math.min(attempts - 1, RETRY_DAYS.length - 1)];
+  // An index outside the list made the date NaN, and toISOString threw this error.
+  if (delayDays === undefined) throw new RangeError("Invalid time value");
   return new Date(Date.now() + delayDays * 86_400_000).toISOString();
 }
 

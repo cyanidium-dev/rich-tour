@@ -95,7 +95,7 @@ it.each([
   expect(await response.json()).toEqual({ error: "Невірний email або пароль." });
   expect(bcrypt.compare).toHaveBeenCalledOnce();
   if (kind === "unknown" || kind.endsWith("without-hash"))
-    expect(vi.mocked(bcrypt.compare).mock.calls[0][1]).toMatch(/^\$2[aby]\$10\$/);
+    expect(vi.mocked(bcrypt.compare).mock.calls[0]![1]).toMatch(/^\$2[aby]\$10\$/);
 });
 it.each([true, false])("checks approval only after password validity=%s", async (valid) => {
   vi.mocked(getAgentByEmail).mockResolvedValue({ ...agent, isApproved: false });
@@ -127,7 +127,7 @@ it("passes the HMAC lookup key and SDK timeout to the account limiter", async ()
     rateLimitKey: getUserIdentityLookup(agent.email),
     timeout: 1500,
   });
-  expect(vi.mocked(checkRateLimit).mock.calls[0][1]?.rateLimitKey).not.toContain(agent.email);
+  expect(vi.mocked(checkRateLimit).mock.calls[0]![1]?.rateLimitKey).not.toContain(agent.email);
 });
 it.each([new Error("fixture-sdk-error"), new DOMException("fixture-timeout", "TimeoutError")])(
   "fails open on limiter errors without logging identity",

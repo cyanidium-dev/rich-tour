@@ -134,16 +134,16 @@ it.each([
   render(<OrdersContent mode={mode} />);
   const table = await screen.findByRole("table");
   const rows = within(table).getAllByRole("row").slice(1);
-  expect(rows.map((row) => within(row).getAllByRole("cell")[0].textContent)).toEqual(expected);
-  const cells = within(rows[0]).getAllByRole("cell");
-  expect(cells[4].textContent).toBe("123 €");
-  expect(cells[5].textContent).toBe("12.3 €");
+  expect(rows.map((row) => within(row).getAllByRole("cell")[0]!.textContent)).toEqual(expected);
+  const cells = within(rows[0]!).getAllByRole("cell");
+  expect(cells[4]!.textContent).toBe("123 €");
+  expect(cells[5]!.textContent).toBe("12.3 €");
   expect(within(table).getByRole("columnheader", { name: "Повна вартість заявки" })).toBeTruthy();
   expect(within(table).getByRole("columnheader", { name: "Комісія" })).toBeTruthy();
   expect(
     within(table).queryByRole("columnheader", { name: "Вартість без комісії агента" }),
   ).toBeNull();
-  fireEvent.click(rows[0]);
+  fireEvent.click(rows[0]!);
   expect(screen.getByRole("dialog").textContent).toContain(`Details ${expected[0].slice(1)}`);
   expect(axios.get).toHaveBeenCalledWith("/api/agent/tours", { withCredentials: true });
 });
@@ -159,11 +159,11 @@ it("retains agency names, skipped-agent notice and displayed values", async () =
   render(<OrdersContent variant="agency" apiUrl="/api/agency/tours" />);
   const table = await screen.findByRole("table");
   const cells = within(table).getAllByRole("row")[1];
-  expect(within(cells).getAllByRole("cell")[0].textContent).toBe("Test agent");
-  expect(within(cells).getAllByRole("cell")[5].textContent).toBe("12.3 €");
+  expect(within(cells!).getAllByRole("cell")[0]!.textContent).toBe("Test agent");
+  expect(within(cells!).getAllByRole("cell")[5]!.textContent).toBe("12.3 €");
   expect(within(table).getByRole("columnheader", { name: "Комісія" })).toBeTruthy();
-  expect(cells.textContent).toContain("#10");
-  expect(cells.textContent).toContain("Повна оплата");
+  expect(cells!.textContent).toContain("#10");
+  expect(cells!.textContent).toContain("Повна оплата");
   expect(screen.getByText(/Unlinked agent/)).toBeTruthy();
   expect(axios.get).toHaveBeenCalledWith("/api/agency/tours", { withCredentials: true });
 });
@@ -179,7 +179,10 @@ it("applies search immediately to prepared orders and restores the descending li
   expect(screen.getByText("#2")).toBeTruthy();
   fireEvent.change(screen.getByLabelText("Fixture search"), { target: { value: "" } });
   const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
-  expect(rows.map((row) => within(row).getAllByRole("cell")[0].textContent)).toEqual(["#10", "#2"]);
+  expect(rows.map((row) => within(row).getAllByRole("cell")[0]!.textContent)).toEqual([
+    "#10",
+    "#2",
+  ]);
 });
 
 it("keeps the retry action for transport or response-validation failures", async () => {
@@ -271,7 +274,7 @@ it.each(
     expect(within(costTable).queryByRole("columnheader", { name: "Кондиціонер" })).toBeNull();
     const priceRow = within(costTable).getAllByRole("row")[1];
     expect(
-      within(priceRow)
+      within(priceRow!)
         .getAllByRole("cell")
         .map((cell) => cell.textContent),
     ).toEqual([
@@ -301,9 +304,9 @@ it.each(
     const legacyRow = within(
       within(dialog).getByRole("table", { name: "Деталізація вартості" }),
     ).getAllByRole("row")[1];
-    expect(within(legacyRow).getByRole("rowheader").textContent).toBe("Іван");
+    expect(within(legacyRow!).getByRole("rowheader").textContent).toBe("Іван");
     expect(
-      within(legacyRow)
+      within(legacyRow!)
         .getAllByRole("cell")
         .map((cell) => cell.textContent),
     ).toEqual(Array.from({ length: 11 }, (_, index) => (index === 4 ? "Standard" : "—")));

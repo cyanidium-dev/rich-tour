@@ -106,17 +106,20 @@ export async function findAgentCrmIdByEmail(email: string, phone?: string): Prom
       )
     : [];
 
-  if (phoneMatchedContacts.length === 1) {
-    return String(phoneMatchedContacts[0].id);
+  // Contacts are parsed objects, so a one-element list always has its element.
+  const [phoneMatchedContact] = phoneMatchedContacts;
+  if (phoneMatchedContacts.length === 1 && phoneMatchedContact) {
+    return String(phoneMatchedContact.id);
   }
 
   if (phoneMatchedContacts.length > 1 || activeContacts.length > 1) {
     throw new CrmIdentityConflictError();
   }
 
-  const selectedContact = activeContacts[0];
+  // Exactly one active contact is left here: an empty list returned null and a longer one threw.
+  const [selectedContact] = activeContacts;
 
-  return selectedContact.id ? String(selectedContact.id) : null;
+  return selectedContact?.id ? String(selectedContact.id) : null;
 }
 
 export async function findAgentCrmId({

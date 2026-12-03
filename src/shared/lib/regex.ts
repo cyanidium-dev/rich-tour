@@ -16,7 +16,8 @@ export const dateFormatRegex = /^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.(19|
 export const isValidBirthDate = (value?: string): boolean => {
   if (!value || !dateFormatRegex.test(value)) return false;
 
-  const [day, month, year] = value.split(".").map(Number);
+  // The format check guarantees three parts; a missing part would read as NaN either way.
+  const [day = NaN, month = NaN, year = NaN] = value.split(".").map(Number);
   const birthDate = new Date(year, month - 1, day);
   if (
     birthDate.getFullYear() !== year ||
@@ -39,7 +40,8 @@ export const isValidBirthDate = (value?: string): boolean => {
 export const isValidPassportExpirationDate = (value?: string, minMonths = 6): boolean => {
   if (!value || !dateFormatRegex.test(value)) return false;
 
-  const [day, month, year] = value.split(".").map(Number);
+  // The format check guarantees three parts; a missing part would read as NaN either way.
+  const [day = NaN, month = NaN, year = NaN] = value.split(".").map(Number);
   const expirationDate = new Date(year, month - 1, day);
 
   const minValidDate = new Date();

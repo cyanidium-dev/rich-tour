@@ -27,12 +27,12 @@ it("retains pagination, request fields, deduplication and CRM order values", asy
       },
   );
   expect(requests).toHaveLength(2);
-  expect(requests[0][1]).toMatchObject({
+  expect(requests[0]![1]).toMatchObject({
     limit: 200,
     filter: { clientid: "client-1", workflowid: "5" },
   });
-  expect(payloads[0].filter).not.toHaveProperty("lastid");
-  expect(payloads[0].fields).toEqual(
+  expect(payloads[0]!.filter).not.toHaveProperty("lastid");
+  expect(payloads[0]!.fields).toEqual(
     expect.arrayContaining([
       "customfields.Zagalnasumapozayavtsi",
       "customfields.zagalsumabezkomisi",
@@ -40,7 +40,7 @@ it("retains pagination, request fields, deduplication and CRM order values", asy
       "customfields.PosilannyanaPidtverdzhennya",
     ]),
   );
-  expect(payloads[0].orderproductfields).toEqual(
+  expect(payloads[0]!.orderproductfields).toEqual(
     expect.arrayContaining([
       "name",
       "customfields.Pasport",
@@ -61,10 +61,10 @@ it("retains pagination, request fields, deduplication and CRM order values", asy
       ].map((key) => `customfields.${key}`),
     ]),
   );
-  expect(payloads[1].filter).toEqual({ clientid: "client-1", workflowid: "5", lastid: 200 });
-  expect(payloads[1].fields).toEqual(payloads[0].fields);
-  expect(payloads[1].orderproductfields).toEqual(payloads[0].orderproductfields);
-  expect(requests[0][2]?.headers).toEqual({
+  expect(payloads[1]!.filter).toEqual({ clientid: "client-1", workflowid: "5", lastid: 200 });
+  expect(payloads[1]!.fields).toEqual(payloads[0]!.fields);
+  expect(payloads[1]!.orderproductfields).toEqual(payloads[0]!.orderproductfields);
+  expect(requests[0]![2]?.headers).toEqual({
     token: "test-token",
     "Content-Type": "application/json",
   });

@@ -38,6 +38,12 @@ export default function PassengerSection({
   const hasInsuredAdults = values.travelers.some(needsInsuranceCode);
   const insuranceError = formState.errors.travelers?.root?.message;
   const [focusedTravelerIndex, setFocusedTravelerIndex] = useState<number | null>(null);
+  // fields and the watched values describe the same travelers; reading a missing one threw a TypeError before.
+  const travelerAt = (index: number) => {
+    const traveler = values.travelers[index];
+    if (!traveler) throw new TypeError(`Missing values for traveler ${index}`);
+    return traveler;
+  };
   const setFieldValue = <Name extends FieldPath<BookingValues>>(
     name: Name,
     value: FieldPathValue<BookingValues, Name>,
@@ -106,7 +112,7 @@ export default function PassengerSection({
                       onFocus={() => setFocusedTravelerIndex(index)}
                       labelClassName="lg:w-[276px]"
                       fieldFontSize="text-10reg lg:text-12reg"
-                      disabled={values.travelers[index].passportInProgress}
+                      disabled={travelerAt(index).passportInProgress}
                       onChange={(e) => {
                         const cleaned = e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
                         setFieldValue(`travelers.${index}.passport`, cleaned);
@@ -129,7 +135,7 @@ export default function PassengerSection({
                       onFocus={() => setFocusedTravelerIndex(index)}
                       labelClassName="lg:w-[208px]"
                       fieldFontSize="text-10reg lg:text-12reg"
-                      disabled={values.travelers[index].passportInProgress}
+                      disabled={travelerAt(index).passportInProgress}
                     />
                     <CustomizedInput
                       fieldName={`travelers.${index}.boardingCity`}
@@ -141,7 +147,7 @@ export default function PassengerSection({
                   </div>
                   <div className="flex flex-col gap-x-6 gap-y-4 lg:flex-row">
                     <BookingCheckbox
-                      isSelected={values.travelers[index].insurance}
+                      isSelected={travelerAt(index).insurance}
                       onChange={(value) => {
                         setFieldValue(`travelers.${index}.insurance`, value);
                       }}
@@ -149,7 +155,7 @@ export default function PassengerSection({
                       Страховка
                     </BookingCheckbox>
                     <BookingCheckbox
-                      isSelected={values.travelers[index].frontSeats}
+                      isSelected={travelerAt(index).frontSeats}
                       onChange={(value) => {
                         setFieldValue(`travelers.${index}.frontSeats`, value);
                       }}
@@ -158,7 +164,7 @@ export default function PassengerSection({
                     </BookingCheckbox>
                     <BookingCheckbox
                       emphasized
-                      isSelected={values.travelers[index].passportInProgress}
+                      isSelected={travelerAt(index).passportInProgress}
                       onChange={(value) => {
                         setFieldValue(`travelers.${index}.passportInProgress`, value);
                         if (value) {
@@ -170,7 +176,7 @@ export default function PassengerSection({
                       Паспорт виготовляється
                     </BookingCheckbox>
                   </div>
-                  {needsInsuranceCode(values.travelers[index]) && (
+                  {needsInsuranceCode(travelerAt(index)) && (
                     <CustomizedInput
                       fieldName={`travelers.${index}.identificationCode`}
                       placeholder="Ідентифікаційний код"

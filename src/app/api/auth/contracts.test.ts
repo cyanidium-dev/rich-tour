@@ -113,7 +113,7 @@ it.each(["synced", "failed"] as const)(
     );
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({ success: true });
-    const [documentId, payload, publicFields] = vi.mocked(createAgentUser).mock.calls[0];
+    const [documentId, payload, publicFields] = vi.mocked(createAgentUser).mock.calls[0]!;
     expect(documentId).toMatch(/^agent\./);
     expect(payload).toMatchObject({ ...agentValues, site: undefined });
     expect(payload).not.toHaveProperty("agencyCrmId");
@@ -234,7 +234,7 @@ it("persists optional nulls and normalized profile values through the existing c
   expect(await agentResponse.json()).toEqual({ success: true });
   const agentUpdate = vi
     .mocked(updateAgentUser)
-    .mock.calls[0][1]({ ...agentValues, password: originalPassword });
+    .mock.calls[0]![1]({ ...agentValues, password: originalPassword });
   expect(agentUpdate).toMatchObject({
     email: "agent@example.com",
     edrpou: "12345678",
@@ -252,7 +252,7 @@ it("persists optional nulls and normalized profile values through the existing c
   );
   expect(await agencyResponse.json()).toEqual({ success: true });
   expect(
-    vi.mocked(updateAgencyUser).mock.calls[0][1]({ ...agencyValues, password: originalPassword }),
+    vi.mocked(updateAgencyUser).mock.calls[0]![1]({ ...agencyValues, password: originalPassword }),
   ).toMatchObject({
     login: "agency",
     agencyEdrpou: null,

@@ -183,8 +183,8 @@ export async function checkServerOnly(
   );
   const reachable = new Set<string>();
   const clientQueue = clients.map(([file, ast]) => ({ file, ast, chain: [relativePath(file)] }));
-  for (let index = 0; index < clientQueue.length; index++) {
-    const { file, ast, chain } = clientQueue[index];
+  // The array iterator re-reads the length, so entries pushed below are visited too.
+  for (const { file, ast, chain } of clientQueue) {
     if (reachable.has(file)) continue;
     reachable.add(file);
     const imports = runtimeImports(ast);

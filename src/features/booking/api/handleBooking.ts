@@ -123,7 +123,9 @@ export async function POST(req: Request) {
     crmStarted = true;
     const crmTravelerIds = await sendTravelersToCrm(body.travelers, body.requestId);
     stage = "Створення замовлення у CRM (включно з отриманням токена)";
-    const firstTraveler = body.travelers[0];
+    const [firstTraveler] = body.travelers;
+    // The request schema requires at least one traveler; reading a missing one threw a TypeError here.
+    if (!firstTraveler) throw new TypeError("Booking request has no travelers");
     const crmOrderId = await sendOrderToCrm({
       requestId: body.requestId,
       tourId: departure.crmNumber,

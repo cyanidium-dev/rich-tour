@@ -9,7 +9,7 @@ import { fadeInAnimation } from "./animationVariants";
 
 type AnimatedWrapperProps = {
   as?: ElementType;
-  className?: string;
+  className?: string | undefined;
   animation?: Variants | undefined;
   viewport?: { once?: boolean; amount?: number };
 } & PropsWithChildren;

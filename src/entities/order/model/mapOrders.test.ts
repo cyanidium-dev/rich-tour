@@ -25,7 +25,7 @@ describe("CRM orders", () => {
     const [row] = transformOrders(
       parseCrmOrders([{ id: 1, customfields: { PosilannyanaPidtverdzhennya: { value } } }]),
     );
-    expect(row.confirmationUrl).toBe(expected);
+    expect(row!.confirmationUrl).toBe(expected);
   });
 
   it("keeps orders without a confirmation field or custom fields", () => {
@@ -65,7 +65,7 @@ describe("CRM orders", () => {
       { id: "9", statusid: "999", statusname: "CRM label" },
     ];
     const parsed = parseCrmOrders(input);
-    expect(parsed[0].extra).toBe("keep");
+    expect(parsed[0]!.extra).toBe("keep");
     const rows = transformOrders(parsed);
     expect(rows.map((row) => row.id)).toEqual([12, "9"]);
     expect(rows[0]).toMatchObject({
@@ -81,7 +81,7 @@ describe("CRM orders", () => {
       status: "Повна оплата",
       tourists: "Іван",
     });
-    expect(rows[0].details?.[0]).toMatchObject({
+    expect(rows[0]!.details?.[0]).toMatchObject({
       index: 1,
       pib: "Іван",
       birthday: "03.02.1990",
@@ -104,13 +104,13 @@ describe("CRM orders", () => {
         ]),
       );
 
-      expect(row.id).toBe(id);
-      expect(row.orderNumber).toBe("#10268");
+      expect(row!.id).toBe(id);
+      expect(row!.orderNumber).toBe("#10268");
     },
   );
 
   it("retains unknown status fallback and rejects malformed external data", () => {
-    expect(transformOrders(parseCrmOrders([{ id: "1", statusid: "999" }]))[0].status).toBe(
+    expect(transformOrders(parseCrmOrders([{ id: "1", statusid: "999" }]))[0]!.status).toBe(
       "Статус CRM #999",
     );
     expect(() => parseCrmOrders([{ id: 1, orderproducts: { name: "wrong" } }])).toThrow();
@@ -151,7 +151,7 @@ describe("CRM orders", () => {
       ]),
     );
     expect(row).toMatchObject({ totalCost: 999, commission: 38, mealType: "HB" });
-    expect(row.details?.[0].cost).toEqual({
+    expect(row!.details?.[0]!.cost).toEqual({
       tariff: 418,
       accommodation: 35,
       meals: 12.5,
@@ -190,8 +190,8 @@ describe("CRM orders", () => {
         },
       ]),
     );
-    expect(row.commission).toBe(expected);
-    expect(row.details?.[0].cost?.tariff).toBe(expected);
+    expect(row!.commission).toBe(expected);
+    expect(row!.details?.[0]!.cost?.tariff).toBe(expected);
   });
 
   it("keeps missing prices and options unknown for legacy orders", () => {
@@ -203,8 +203,8 @@ describe("CRM orders", () => {
         },
       ]),
     );
-    expect(row.commission).toBeNull();
-    expect(row.mealType).toBeNull();
-    expect(Object.values(row.details?.[0].cost ?? {})).toEqual(Array(13).fill(null));
+    expect(row!.commission).toBeNull();
+    expect(row!.mealType).toBeNull();
+    expect(Object.values(row!.details?.[0]!.cost ?? {})).toEqual(Array(13).fill(null));
   });
 });

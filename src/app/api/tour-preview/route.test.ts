@@ -54,7 +54,7 @@ it("exchanges only an administrator's Sanity token for a tour-scoped preview coo
       "departure-2",
     ),
   ).toBe(false);
-  expect(vi.mocked(fetch).mock.calls[0][1]).toMatchObject({
+  expect(vi.mocked(fetch).mock.calls[0]![1]).toMatchObject({
     headers: { Authorization: "Bearer personal-sanity-token" },
     cache: "no-store",
   });

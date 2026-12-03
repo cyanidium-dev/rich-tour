@@ -41,7 +41,8 @@ function HotelCard({
     <article className="flex h-full min-h-[390px] flex-col overflow-hidden rounded-xl bg-white shadow-card">
       <div className="relative h-[150px] shrink-0 overflow-hidden">
         <Image
-          src={hotel.galleryVariants?.[0]?.card ?? hotel.gallery[0]}
+          // next/image reads a missing src as an empty string.
+          src={hotel.galleryVariants?.[0]?.card ?? hotel.gallery[0] ?? ""}
           alt={hotel.title}
           fill
           className="object-cover"
@@ -84,7 +85,12 @@ function HotelCard({
 export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
   const [pageSize, setPageSize] = useState(4);
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedHotel, setSelectedHotel] = useState<TourHotel>(hotels[0]);
+  const [selectedHotel, setSelectedHotel] = useState<TourHotel>(() => {
+    // The list is shown only for several hotels; an empty one failed on the first render before.
+    const [firstHotel] = hotels;
+    if (!firstHotel) throw new TypeError("HotelsList needs at least one hotel");
+    return firstHotel;
+  });
   const [isPopUpShown, setIsPopUpShown] = useState(false);
   const [focusVideos, setFocusVideos] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -116,7 +122,9 @@ export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     if (pageSize !== 1) return;
+    // touchstart and touchend always carry at least one touch.
     const touch = event.touches[0];
+    if (!touch) return;
     touchStart.current = { x: touch.clientX, y: touch.clientY };
   };
 
@@ -126,6 +134,7 @@ export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
     if (pageSize !== 1 || !start) return;
 
     const touch = event.changedTouches[0];
+    if (!touch) return;
     const deltaX = touch.clientX - start.x;
     const deltaY = touch.clientY - start.y;
     if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;

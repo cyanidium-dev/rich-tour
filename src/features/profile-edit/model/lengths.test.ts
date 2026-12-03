@@ -43,7 +43,7 @@ it.each([
     expect(schema.safeParse({ ...agent, [field]: text(field, limit) }).success).toBe(true);
     const result = schema.safeParse({ ...agent, [field]: text(field, limit + 1) });
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toBe(`Не більше ${limit} символів`);
+    expect(result.error!.issues[0]!.message).toBe(`Не більше ${limit} символів`);
   }
 });
 it.each([
@@ -59,6 +59,6 @@ it.each([
     expect(schema.safeParse({ ...agency, [field]: text(field, limit) }).success).toBe(true);
     const result = schema.safeParse({ ...agency, [field]: text(field, limit + 1) });
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toBe(`Не більше ${limit} символів`);
+    expect(result.error!.issues[0]!.message).toBe(`Не більше ${limit} символів`);
   }
 });

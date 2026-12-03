@@ -29,7 +29,9 @@ export function summarizeResetFlagRemoval(plan: ResetFlagRemoval[]) {
 
 export function resetFlagConfirmation(args: string[]): number | undefined {
   if (!args.length) return undefined;
-  const match = args.length === 1 && /^--confirm-remove-(0|[1-9]\d*)$/.exec(args[0]);
+  const [argument] = args;
+  const match =
+    args.length === 1 && argument !== undefined && /^--confirm-remove-(0|[1-9]\d*)$/.exec(argument);
   if (!match || !Number.isSafeInteger(Number(match[1]))) {
     throw new Error("Use plan mode without arguments or --confirm-remove-N with an exact count");
   }

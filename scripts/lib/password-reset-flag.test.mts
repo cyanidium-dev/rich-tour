@@ -31,7 +31,7 @@ it.each([true, false, null, 0, "", undefined, { fixture: true }])(
         payload: { email: payload.email, password: payload.password, nested: payload.nested },
       },
     ]);
-    expect(hasLegacyPasswordResetFlag(plan[0].payload)).toBe(false);
+    expect(hasLegacyPasswordResetFlag(plan[0]!.payload)).toBe(false);
     expect(Object.hasOwn(payload, "passwordResetRequired")).toBe(true);
   },
 );
@@ -70,12 +70,12 @@ it("requires revisions and completes backup before any write", async () => {
   await applyResetFlagRemoval(plan, 1, backup, patch);
   expect(backup).toHaveBeenCalledWith([document]);
   expect(patch).toHaveBeenCalledWith(plan[0]);
-  expect(backup.mock.invocationCallOrder[0]).toBeLessThan(patch.mock.invocationCallOrder[0]);
+  expect(backup.mock.invocationCallOrder[0]).toBeLessThan(patch.mock.invocationCallOrder[0]!);
   backup.mockClear();
   patch.mockClear();
   await expect(
     applyResetFlagRemoval(
-      [{ ...plan[0], document: { ...document, _rev: undefined } }],
+      [{ ...plan[0]!, document: { ...document, _rev: undefined } }],
       1,
       backup,
       patch,

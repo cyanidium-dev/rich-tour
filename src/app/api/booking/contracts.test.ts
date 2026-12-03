@@ -190,7 +190,7 @@ it("preserves traveler-before-order sequence, auth mapping and success contract"
     }),
   );
   expect(vi.mocked(sendTravelersToCrm).mock.invocationCallOrder[0]).toBeLessThan(
-    vi.mocked(sendOrderToCrm).mock.invocationCallOrder[0],
+    vi.mocked(sendOrderToCrm).mock.invocationCallOrder[0]!,
   );
 });
 
@@ -321,7 +321,7 @@ it("keeps CRM diagnostics in one sanitized server log and returns only requestId
   expect(JSON.stringify(json)).not.toContain("order/set/");
   expect(JSON.stringify(json)).not.toContain("Client does not exist");
   expect(console.error).toHaveBeenCalledOnce();
-  const details = String(vi.mocked(console.error).mock.calls[0][0]);
+  const details = String(vi.mocked(console.error).mock.calls[0]![0]);
   expect(details).toContain("request");
   expect(details).toContain("Створення замовлення у CRM");
   expect(details).toContain("order/set/");
@@ -340,7 +340,7 @@ it("logs failed stages for CRM business errors without returning response detail
   );
   const json: unknown = await (await POST(request(body()))).json();
   expect(json).not.toHaveProperty("details");
-  const details = String(vi.mocked(console.error).mock.calls[0][0]);
+  const details = String(vi.mocked(console.error).mock.calls[0]![0]);
   expect(details).toContain("Створення туристів у CRM");
   expect(details).toContain("contact/set/");
   expect(details).toContain("Invalid contact field");
@@ -367,7 +367,7 @@ it.each(["", "1759013770"])(
   "rejects the insured adult code '%s' before auth or CRM calls",
   async (identificationCode) => {
     const value = body();
-    value.travelers[0] = { ...value.travelers[0], insurance: true, identificationCode };
+    value.travelers[0] = { ...value.travelers[0]!, insurance: true, identificationCode };
     const response = await POST(request(value));
     expect(response.status).toBe(400);
     const error = await readError(response);
@@ -390,7 +390,11 @@ it("preserves an adult's code and excludes ineligible codes before sending conta
   vi.mocked(sendOrderToCrm).mockResolvedValue("7");
   const value = body();
   value.travelersQty = 3;
-  value.travelers[0] = { ...value.travelers[0], insurance: true, identificationCode: "0123456781" };
+  value.travelers[0] = {
+    ...value.travelers[0]!,
+    insurance: true,
+    identificationCode: "0123456781",
+  };
   value.travelers.push(
     {
       ...value.travelers[0],
@@ -401,8 +405,8 @@ it("preserves an adult's code and excludes ineligible codes before sending conta
   );
   const response = await POST(request(value));
   expect(response.status).toBe(200);
-  const travelers = vi.mocked(sendTravelersToCrm).mock.calls[0][0];
-  expect(travelers[0].identificationCode).toBe("0123456781");
+  const travelers = vi.mocked(sendTravelersToCrm).mock.calls[0]![0];
+  expect(travelers[0]!.identificationCode).toBe("0123456781");
   expect(travelers[1]).not.toHaveProperty("identificationCode");
   expect(travelers[2]).not.toHaveProperty("identificationCode");
   expect(sendOrderToCrm).toHaveBeenCalledWith(

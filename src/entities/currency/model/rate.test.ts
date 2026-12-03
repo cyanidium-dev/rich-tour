@@ -12,8 +12,8 @@ it("formats currency persistence failures without exposing secrets", async () =>
   expect(
     await resolveEurRate(0, 49, async () => [{ ccy: "EUR", base_ccy: "UAH", sale: "50" }], save),
   ).toBe(50);
-  expect(log.mock.calls[0][1]).toEqual(expect.any(String));
-  expect(String(log.mock.calls[0][1])).not.toContain("fixture-private-token");
+  expect(log.mock.calls[0]![1]).toEqual(expect.any(String));
+  expect(String(log.mock.calls[0]![1])).not.toContain("fixture-private-token");
   log.mockRestore();
 });
 

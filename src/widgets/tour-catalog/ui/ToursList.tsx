@@ -20,7 +20,8 @@ export default function ToursList({ tours }: { tours: TourShortInfo[] }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // The observer always reports at least one entry.
+        if (entry?.isIntersecting) {
           observer.disconnect();
           setLoadedBatches((count) => count + 1);
         }

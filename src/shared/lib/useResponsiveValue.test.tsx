@@ -68,7 +68,7 @@ it("recalculates after resizing in both directions", () => {
     [375, 3],
   ]) {
     act(() => {
-      setWidth(width);
+      setWidth(width!);
       window.dispatchEvent(new Event("resize"));
     });
     expect(result.current).toBe(expected);
@@ -82,5 +82,5 @@ it("removes the same resize listener on unmount", () => {
   const resizeCalls = add.mock.calls.filter(([name]) => name === "resize");
   expect(resizeCalls).toHaveLength(1);
   unmount();
-  expect(remove).toHaveBeenCalledWith("resize", resizeCalls[0][1]);
+  expect(remove).toHaveBeenCalledWith("resize", resizeCalls[0]![1]);
 });

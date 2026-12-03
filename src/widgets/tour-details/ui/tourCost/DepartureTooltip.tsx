@@ -139,7 +139,8 @@ export function DepartureTooltipProvider({
           placement="bottom"
           offset={6}
           containerPadding={12}
-          className={styles.tooltip}
+          // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- the CSS module defines .tooltip; Next types CSS modules with an index signature, which reads as possibly undefined
+          className={styles.tooltip as string}
           onMouseEnter={() => {
             cancelClose();
             overTooltip.current = true;
@@ -172,15 +173,20 @@ export function DepartureDetails({
       <ul className={styles.statuses}>
         {pricing.status
           .filter((status) => calendarStatuses[status])
-          .map((status) => (
-            <li key={status}>
-              <Image src={calendarStatuses[status].image} alt="" width={18} height={18} />
-              <span>
-                {calendarStatuses[status].label}
-                {status === "discount" && until ? ` до ${until} включно` : ""}
-              </span>
-            </li>
-          ))}
+          .map((status) => {
+            // The filter above keeps only statuses defined in calendarStatuses.
+            const info = calendarStatuses[status];
+            if (!info) return null;
+            return (
+              <li key={status}>
+                <Image src={info.image} alt="" width={18} height={18} />
+                <span>
+                  {info.label}
+                  {status === "discount" && until ? ` до ${until} включно` : ""}
+                </span>
+              </li>
+            );
+          })}
       </ul>
       {pricing.options.length > 0 && (
         <div className={styles.options}>

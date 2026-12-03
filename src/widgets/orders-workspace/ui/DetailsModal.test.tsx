@@ -44,13 +44,13 @@ it("formats Ukrainian amounts, preserves an unknown option and displays CRM tota
     ]),
   );
   render(
-    <DetailsModal isPopUpShown setIsPopUpShown={() => {}} details={order.details} totalCost={0} />,
+    <DetailsModal isPopUpShown setIsPopUpShown={() => {}} details={order!.details} totalCost={0} />,
   );
   const table = screen.getByRole("table", { name: "Деталізація вартості" });
-  const cells = within(within(table).getAllByRole("row")[1]).getAllByRole("cell");
-  expect(cells[0].textContent).toBe("1\u00a0234,57 €");
-  expect(cells[5].textContent).toBe("— · 0 €");
-  expect(cells[6].textContent).toBe("Так · —");
-  expect(cells[8].textContent).toBe("999 €");
+  const cells = within(within(table).getAllByRole("row")[1]!).getAllByRole("cell");
+  expect(cells[0]!.textContent).toBe("1\u00a0234,57 €");
+  expect(cells[5]!.textContent).toBe("— · 0 €");
+  expect(cells[6]!.textContent).toBe("Так · —");
+  expect(cells[8]!.textContent).toBe("999 €");
   expect(screen.getByText("Повна вартість заявки").parentElement?.textContent).toContain("0 €");
 });

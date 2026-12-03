@@ -14,7 +14,7 @@ const paragraph = (text: string, style = "normal"): PortableTextBlock => ({
 });
 
 const classLists = (html: string) =>
-  [...html.matchAll(/class="([^"]*)"/g)].map((match) => match[1].split(/\s+/).sort());
+  [...html.matchAll(/class="([^"]*)"/g)].map((match) => match[1]!.split(/\s+/).sort());
 
 it("keeps headings, paragraph and bullet styles in program text", () => {
   const bullet = { ...paragraph("Bullet"), listItem: "bullet", level: 1 };

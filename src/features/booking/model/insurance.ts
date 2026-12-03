@@ -18,7 +18,8 @@ type InsuranceTraveler = {
 
 export function needsInsuranceCode(traveler: InsuranceTraveler): boolean {
   if (!traveler.insurance || !isValidBirthDate(traveler.birthDate)) return false;
-  const [day, month, year] = traveler.birthDate.split(".").map(Number);
+  // isValidBirthDate guarantees three parts; a missing part would read as NaN either way.
+  const [day = NaN, month = NaN, year = NaN] = traveler.birthDate.split(".").map(Number);
   const today = new Date();
   let age = today.getFullYear() - year;
   if (today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day))

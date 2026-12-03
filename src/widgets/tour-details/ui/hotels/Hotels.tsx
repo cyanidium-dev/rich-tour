@@ -61,7 +61,8 @@ export default function Hotels({
                 <Image
                   fill
                   alt={title}
-                  src={galleryVariants?.[activeIndex]?.feature ?? gallery[activeIndex]}
+                  // next/image reads a missing src as an empty string.
+                  src={galleryVariants?.[activeIndex]?.feature ?? gallery[activeIndex] ?? ""}
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 645px"
                   priority

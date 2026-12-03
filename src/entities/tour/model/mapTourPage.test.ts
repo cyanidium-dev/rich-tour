@@ -137,7 +137,7 @@ const raw = {
 describe("mapTourPage", () => {
   it("maps compact calendar hotel prices for every departure and prefers current preview data", () => {
     const departure = preview({
-      ...raw.departures[0],
+      ...raw.departures[0]!,
       discount: true,
       earlyBookingPrice: 750,
       earlyBookingUntil: "2027-04-30",
@@ -157,7 +157,7 @@ describe("mapTourPage", () => {
       { ...departure, earlyBookingPrice: 799, hotels: [] },
     ])?.tour;
     for (const tour of [publicTour, previewTour]) {
-      const calendar = tour?.tourDepartures["2027-05"][0];
+      const calendar = tour!.tourDepartures["2027-05"]![0]!;
       expect(calendar).toMatchObject({
         price: 800,
         earlyBookingPrice: 750,
@@ -178,7 +178,7 @@ describe("mapTourPage", () => {
 
   it("preserves independent calendar labels in public pages and departure previews", () => {
     const departure = preview({
-      ...raw.departures[0],
+      ...raw.departures[0]!,
       availability: "available",
       hot: true,
       discount: true,
@@ -189,7 +189,7 @@ describe("mapTourPage", () => {
     const previewTour = mapTourPreview({ ...departure, basicTour })?.tour;
 
     for (const tour of [publicTour, previewTour]) {
-      expect(tour?.tourDepartures["2027-05"][0].status).toEqual([
+      expect(tour!.tourDepartures["2027-05"]![0]!.status).toEqual([
         "available",
         "guaranteed",
         "hot",
@@ -230,8 +230,8 @@ describe("mapTourPage", () => {
     expect(tour?.benefits.image?.url).toContain("rect=480%2C0%2C1440%2C1200");
     expect(tour?.costImages.short?.url).toContain("rect=240%2C0%2C1920%2C1200");
     expect(tour?.costImages.tall?.url).toContain("rect=480%2C0%2C1440%2C1200");
-    expect(tour?.hotels?.[0].galleryVariants?.[0].card).toContain("rect=480%2C0%2C1440%2C1200");
-    expect(tour?.hotels?.[0].galleryVariants?.[0].modal).toContain("rect=240%2C0%2C1920%2C1200");
+    expect(tour!.hotels?.[0]!.galleryVariants?.[0]!.card).toContain("rect=480%2C0%2C1440%2C1200");
+    expect(tour!.hotels?.[0]!.galleryVariants?.[0]!.modal).toContain("rect=240%2C0%2C1920%2C1200");
   });
 
   it("keeps the selected departure and maps dates and content for booking", () => {

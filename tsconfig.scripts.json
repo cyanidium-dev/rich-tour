@@ -11,6 +11,7 @@
     "verbatimModuleSyntax": true,
     "noImplicitReturns": true,
     "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
     "noImplicitAny": true,
     "allowJs": false,
     "noEmit": true,

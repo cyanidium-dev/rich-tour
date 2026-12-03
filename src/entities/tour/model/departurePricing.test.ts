@@ -27,7 +27,7 @@ describe("calendar presentation prices", () => {
     const result = getDeparturePricing(departure, new Date("2026-10-27T22:00:00Z"));
     expect(result.price).toBe(300);
     expect(result.status).toEqual(["available", "guaranteed", "hot"]);
-    expect(result.options[0].discounted).toBe(false);
+    expect(result.options[0]!.discounted).toBe(false);
   });
 
   it("never applies a stored early price when the flag is disabled", () => {
@@ -57,7 +57,7 @@ describe("calendar presentation prices", () => {
     );
     expect(result.status).toContain("discount");
     expect(result.price).toBe(300);
-    expect(result.options[0].discounted).toBe(false);
+    expect(result.options[0]!.discounted).toBe(false);
   });
 
   it("takes the smallest effective hotel price and never mixes in the departure price", () => {

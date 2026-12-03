@@ -98,7 +98,7 @@ it("preserves agency role and login limiter identity when agency data contains a
   expect(response.status).toBe(200);
   const session = await verifySessionToken(response.cookies.get("auth_token")!.value);
   expect(session).toMatchObject({ sub: agency._id, role: "agency", login: agency.login });
-  expect(vi.mocked(checkRateLimit).mock.calls[0][1]?.rateLimitKey).toBe(
+  expect(vi.mocked(checkRateLimit).mock.calls[0]![1]?.rateLimitKey).toBe(
     getUserIdentityLookup(agency.login),
   );
 });

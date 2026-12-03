@@ -53,8 +53,9 @@ function mapBenefits(blocks: RawTextBlock[] | null): TourBenefitListItem[] {
     const text = blockText(block);
     if (!text) continue;
 
-    if ((block.level ?? 1) > 1 && result.length > 0) {
-      const parent = result[result.length - 1];
+    // Items are objects, so the last item exists exactly when the list is not empty.
+    const parent = result[result.length - 1];
+    if ((block.level ?? 1) > 1 && parent) {
       parent.sublist = [...(parent.sublist ?? []), text];
     } else {
       result.push({ text });

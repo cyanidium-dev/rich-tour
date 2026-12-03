@@ -44,9 +44,9 @@ it("formats review submission errors without logging raw errors or contact value
     503,
   );
   expect(log).toHaveBeenCalledOnce();
-  expect(log.mock.calls[0][1]).toEqual(expect.any(String));
-  expect(String(log.mock.calls[0][1])).not.toContain(phone);
-  expect(String(log.mock.calls[0][1])).not.toContain("fixture-private-token");
+  expect(log.mock.calls[0]![1]).toEqual(expect.any(String));
+  expect(String(log.mock.calls[0]![1])).not.toContain(phone);
+  expect(String(log.mock.calls[0]![1])).not.toContain("fixture-private-token");
 });
 
 it("creates a review in Sanity for moderation", async () => {

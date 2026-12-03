@@ -25,7 +25,7 @@ it.each([
         agent: { id: "agent", name: "Agency agent", crmId: 5 },
       },
     ]),
-  )[0];
+  )[0]!;
   for (const variant of ["agent", "agency"] as const) {
     const html = renderToStaticMarkup(
       <table>
