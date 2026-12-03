@@ -13,7 +13,7 @@ type TourCostProps = {
   email: string | undefined;
   phone: string | undefined;
   preview?: boolean;
-  missingDate?: boolean;
+  missingDate?: boolean | undefined;
 };
 
 export default function TourCost({

@@ -10,11 +10,11 @@ type ModalProps = {
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
   className?: string;
   comment?: string;
-  confirmationUrl?: string | null;
-  details?: DetailsItem[];
-  mealType?: string | null;
+  confirmationUrl?: string | null | undefined;
+  details?: DetailsItem[] | undefined;
+  mealType?: string | null | undefined;
   totalCost?: number | null;
-  commission?: number | null;
+  commission?: number | null | undefined;
   costWithoutCommission?: number | null;
 };
 

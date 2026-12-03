@@ -23,7 +23,7 @@ type TourDetailsProps = {
   additionalInfo?: ReactNode;
   preview?: boolean;
   showDraftBanner?: boolean;
-  previewDate?: string;
+  previewDate?: string | undefined;
   previewMissing?: {
     title: boolean;
     duration: boolean;

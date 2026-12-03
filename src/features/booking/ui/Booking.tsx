@@ -13,7 +13,7 @@ type BookingProps = {
   tour: Tour;
   isPopUpShown: boolean;
   setIsPopUpShown: Dispatch<SetStateAction<boolean>>;
-  initialDate?: string | null;
+  initialDate?: (string | null) | undefined;
   companyName: string | undefined;
   email: string | undefined;
   phone: string | undefined;

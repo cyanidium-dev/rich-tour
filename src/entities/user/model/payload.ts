@@ -14,7 +14,7 @@ export type AgentUserPayload = {
   phone: string;
   edrpou: string;
   city: string;
-  site?: string | null;
+  site?: (string | null) | undefined;
   taxForm: "fop" | "tov" | "other";
   agencyCrmId?: string | null;
   crmId?: string | number | null;

@@ -11,7 +11,7 @@ type HeroProps = {
   email: string | undefined;
   phone: string | undefined;
   preview?: boolean;
-  missingDuration?: boolean;
+  missingDuration?: boolean | undefined;
 };
 
 export default function Hero({

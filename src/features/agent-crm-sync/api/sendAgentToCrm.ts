@@ -9,7 +9,7 @@ type SendAgentToCrmParams = {
   phone: string;
   email: string;
 
-  website?: string;
+  website?: string | undefined;
   license?: string;
   city?: string;
   taxForm?: string;

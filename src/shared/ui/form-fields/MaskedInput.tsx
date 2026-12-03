@@ -6,7 +6,7 @@ import { IMaskInput } from "react-imask";
 
 export type InputMask = "phone" | "date" | "passport" | "edrpou" | "identificationCode";
 
-type MaskedInputTarget = { name?: string; type: string; value: string };
+type MaskedInputTarget = { name?: string | undefined; type: string; value: string };
 type MaskedInputChangeEvent = {
   target: MaskedInputTarget;
   currentTarget: MaskedInputTarget;

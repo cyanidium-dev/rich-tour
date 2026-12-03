@@ -10,7 +10,7 @@ type SendOrderParams = {
   crmTravelerIds: string[];
   date: string;
   travelersQty: number;
-  message?: string;
+  message?: string | undefined;
   crmUserId?: number | null;
   name: string;
   email: string;

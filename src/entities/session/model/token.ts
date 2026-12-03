@@ -4,7 +4,7 @@ import { jwtVerify, SignJWT, type JWTPayload } from "jose";
 export type AuthUser = {
   sub: string;
   role: "agent" | "agency";
-  crmId?: number | string | null;
+  crmId?: (number | string | null) | undefined;
   email?: string;
   login?: string;
   rm?: boolean;

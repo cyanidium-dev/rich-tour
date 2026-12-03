@@ -38,8 +38,8 @@ export function validateTraveler(
     "insurance" | "frontSeats" | "passportInProgress" | "passport" | "passportExpiration"
   > & {
     passportInProgress?: unknown;
-    passport?: string | null;
-    passportExpiration?: string | null;
+    passport?: (string | null) | undefined;
+    passportExpiration?: (string | null) | undefined;
   },
   ctx: z.RefinementCtx,
 ) {

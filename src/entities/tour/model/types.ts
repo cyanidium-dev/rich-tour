@@ -19,27 +19,33 @@ export type TourProgramListItem = {
 
 export type InspirationItem = {
   text: string;
-  images?: { url: string; mobileUrl?: string; alt: string }[];
+  images?:
+    | {
+        url: string;
+        mobileUrl?: string | undefined;
+        alt: string;
+      }[]
+    | undefined;
 };
 
 export type CalendarHotelPrice = {
   title: string;
-  stars?: number;
+  stars?: number | undefined;
   price: number;
   // Sanity returns null for an empty value; departure pricing reads null and undefined alike.
-  earlyBookingPrice?: number | null;
-  placementDescription?: string | null;
+  earlyBookingPrice?: (number | null) | undefined;
+  placementDescription?: (string | null) | undefined;
 };
 
 export type TourDepartureDay = {
   day: number;
-  price?: number;
+  price?: number | undefined;
   status: string[];
   crmNumber: string;
   departureId: string;
   // Sanity returns null for an empty value; departure pricing reads null and undefined alike.
-  earlyBookingPrice?: number | null;
-  earlyBookingUntil?: string | null;
+  earlyBookingPrice?: (number | null) | undefined;
+  earlyBookingUntil?: (string | null) | undefined;
   hotels?: CalendarHotelPrice[];
 };
 
@@ -75,7 +81,7 @@ export type HotelDescriptionBlock = PortableTextBlock | HotelVideoBlock;
 
 export type TourHotel = {
   title: string;
-  stars?: number;
+  stars?: number | undefined;
   price: number;
   shortDescription: HotelDescriptionBlock[];
   fullDescription: HotelDescriptionBlock[];
@@ -85,7 +91,7 @@ export type TourHotel = {
 
 export type TourPageImage = {
   url: string;
-  mobileUrl?: string;
+  mobileUrl?: string | undefined;
   alt: string;
 };
 
@@ -99,23 +105,23 @@ export type Tour = {
   duration: number;
   category?: Category;
   earlyBooking: boolean;
-  agencyCommission?: { type?: string; value: number };
+  agencyCommission?: { type?: string; value: number } | undefined;
   heroImages: {
-    main?: TourPageImage;
-    left?: TourPageImage;
-    right?: TourPageImage;
+    main?: TourPageImage | undefined;
+    left?: TourPageImage | undefined;
+    right?: TourPageImage | undefined;
   };
   costImages: {
-    short?: TourPageImage;
-    tall?: TourPageImage;
+    short?: TourPageImage | undefined;
+    tall?: TourPageImage | undefined;
   };
   benefits: {
-    image?: TourPageImage;
+    image?: TourPageImage | undefined;
     list: TourBenefitListItem[];
   };
   program: { url: string; list: TourProgramListItem[] };
-  excursions?: { url: string; list: TourProgramListItem[] };
-  programUpload?: { url: string };
+  excursions?: { url: string; list: TourProgramListItem[] } | undefined;
+  programUpload?: { url: string } | undefined;
   hotels?: TourHotel[];
   points: string[];
   includedInCost: string[];

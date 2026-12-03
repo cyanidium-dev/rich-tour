@@ -13,8 +13,8 @@ export default function Search({
 }: {
   countries: SearchOption[];
   tours: TourShortInfo[];
-  country?: string;
-  month?: string;
+  country?: string | undefined;
+  month?: string | undefined;
 }) {
   return (
     <section className="mb-[148px] pt-[34px] xl:mb-[180px] xl:pt-[44px]">

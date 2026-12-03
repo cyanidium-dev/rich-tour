@@ -4,7 +4,7 @@ import { isBookableDeparture } from "@/entities/tour";
 import { getBookingDeparture } from "@/entities/tour/server";
 
 export async function resolveBookingDeparture(booking: {
-  departureId?: string;
+  departureId?: string | undefined;
   tourId: string;
   date: string;
 }) {

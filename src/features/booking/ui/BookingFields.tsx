@@ -47,7 +47,13 @@ export function BookingTravelerCount({
   onChange: (value: number | undefined) => void;
 }) {
   return (
-    <NumberField aria-label="Кількість туристів" minValue={1} value={value} onChange={onChange}>
+    <NumberField
+      aria-label="Кількість туристів"
+      minValue={1}
+      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- HeroUI accepts undefined for the controlled NumberField value; preserve the existing empty input prop at this library boundary.
+      value={value as number}
+      onChange={onChange}
+    >
       <NumberField.Group className="h-10 rounded-[6px] border border-black bg-white px-4 shadow-none focus-within:outline-2 focus-within:outline-main">
         <NumberField.Input
           inputMode="numeric"

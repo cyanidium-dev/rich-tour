@@ -24,7 +24,7 @@ export type TourPageSource = Pick<
 > & {
   slug: Pick<TourPageDocument["slug"], "current">;
   // Boolean() reads a missing preview basic tour (undefined) like null.
-  earlyBooking?: TourPageDocument["earlyBooking"];
+  earlyBooking?: TourPageDocument["earlyBooking"] | undefined;
 };
 
 type PreviewDepartureDocument = NonNullable<PreviewTourDepartureQueryResult>;

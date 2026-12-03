@@ -10,7 +10,7 @@ import BurgerMenuButton from "@/widgets/site-header/ui/BurgerMenuButton";
 
 type HeaderMobProps = {
   isAuthenticated: boolean;
-  role?: "agent" | "agency";
+  role?: ("agent" | "agency") | undefined;
   showSmartTours: boolean;
 };
 

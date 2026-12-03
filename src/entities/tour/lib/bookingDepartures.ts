@@ -15,7 +15,7 @@ export type BookingDepartureOption = {
 };
 
 export function isBookableDeparture(
-  departure: { startDate: string; crmNumber: string; price?: number; status: string[] },
+  departure: { startDate: string; crmNumber: string; price?: number | undefined; status: string[] },
   now = new Date(),
 ): boolean {
   const today = kyivDateFormatter.format(now);

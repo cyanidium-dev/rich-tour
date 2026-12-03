@@ -24,7 +24,7 @@ type BookingFormProps = {
   className?: string;
   variant?: "red" | "black";
   setErrorText: Dispatch<SetStateAction<string | null>>;
-  initialDate?: string | null;
+  initialDate?: (string | null) | undefined;
   initialDepartureId?: string;
   companyName: string | undefined;
   email: string | undefined;

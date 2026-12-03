@@ -6,7 +6,7 @@ import NavMenu from "@/widgets/site-header/ui/navMenu/NavMenu";
 
 type HeaderDeskProps = {
   isAuthenticated: boolean;
-  role?: "agent" | "agency";
+  role?: ("agent" | "agency") | undefined;
   showSmartTours: boolean;
 };
 

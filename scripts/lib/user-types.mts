@@ -10,4 +10,9 @@ export type EncryptedEnvelope = Pick<EncryptedPayload, "version" | "iv" | "tag" 
 
 // Raw dataset documents: the scripts check only the fields they rely on (scripts/user-documents.mts);
 // any other stored field is read as unknown.
-export type UserDocument = { _id: string; _rev?: string; _type: string; [key: string]: unknown };
+export type UserDocument = {
+  _id: string;
+  _rev?: string | undefined;
+  _type: string;
+  [key: string]: unknown;
+};

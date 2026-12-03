@@ -13,7 +13,7 @@ export const insuranceCodeChecksumError =
 type InsuranceTraveler = {
   birthDate: string;
   insurance?: unknown;
-  identificationCode?: string;
+  identificationCode?: string | undefined;
 };
 
 export function needsInsuranceCode(traveler: InsuranceTraveler): boolean {

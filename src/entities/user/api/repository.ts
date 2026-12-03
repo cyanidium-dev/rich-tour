@@ -50,8 +50,9 @@ type AgencyDocument = NonNullable<AgencyByIdQueryResult>;
 // Sanity returns null for an empty public field; readers treat null and a missing field alike
 // (`isApproved !== true`, `crmSync?.`).
 export type AgentUser = AgentUserPayload &
-  Pick<AgentDocument, "_id" | "_rev"> &
-  Partial<Pick<AgentDocument, "isApproved" | "agency" | "crmSync">>;
+  Pick<AgentDocument, "_id" | "_rev"> & {
+    [Key in "isApproved" | "agency" | "crmSync"]?: AgentDocument[Key] | undefined;
+  };
 
 export type AgencyUser = AgencyUserPayload & Pick<AgencyDocument, "_id" | "_rev">;
 

@@ -13,8 +13,8 @@ import { months, searchHref, type SearchOption, type SearchValues } from "../mod
 type SearchFormProps = {
   variant?: "red" | "black";
   countries: SearchOption[];
-  initialCountry?: string;
-  initialMonth?: string;
+  initialCountry?: string | undefined;
+  initialMonth?: string | undefined;
 };
 
 export default function SearchForm({
@@ -86,7 +86,8 @@ export default function SearchForm({
             }
           >
             <Input
-              placeholder={variant === "black" ? "Країна" : undefined}
+              // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- HeroUI accepts undefined for the native placeholder; preserve the explicit prop at this library boundary.
+              placeholder={(variant === "black" ? "Країна" : undefined) as string}
               className={
                 variant === "black"
                   ? "h-full min-w-0 border-0 bg-transparent p-0 text-14reg text-black placeholder:text-black hover:bg-transparent focus:bg-transparent focus:ring-0"
@@ -136,7 +137,8 @@ export default function SearchForm({
             }
           >
             <Input
-              placeholder={variant === "black" ? "Місяць" : undefined}
+              // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- HeroUI accepts undefined for the native placeholder; preserve the explicit prop at this library boundary.
+              placeholder={(variant === "black" ? "Місяць" : undefined) as string}
               className={
                 variant === "black"
                   ? "h-full min-w-0 border-0 bg-transparent p-0 text-14reg text-black placeholder:text-black hover:bg-transparent focus:bg-transparent focus:ring-0"

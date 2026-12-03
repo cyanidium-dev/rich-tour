@@ -34,7 +34,7 @@ export default function ReviewFieldsForm({
   honeypot = false,
 }: ReviewFieldsFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const methods = useForm<ValuesReviewFormType & { website?: string }>({
+  const methods = useForm<ValuesReviewFormType & { website?: string | undefined }>({
     resolver: zodResolver(validationSchema),
     defaultValues: { name: "", phone: "", message: "", ...(honeypot ? { website: "" } : {}) },
     mode: "onChange",

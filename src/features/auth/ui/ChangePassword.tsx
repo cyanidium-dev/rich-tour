@@ -18,7 +18,7 @@ type ChangePasswordFormProps = {
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
   setErrorMessage?: Dispatch<SetStateAction<string>>;
-  className?: string;
+  className?: string | undefined;
   variant?: "red" | "black";
 };
 

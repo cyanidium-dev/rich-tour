@@ -78,7 +78,7 @@ function block(text: string, level?: number) {
     _key: text,
     level,
     children: [{ _type: "span" as const, _key: text, text }],
-  };
+  } as NonNullable<SelectedDeparture["benefits"]>[number];
 }
 
 function preview(
@@ -317,7 +317,12 @@ describe("mapTourPage", () => {
       selectedDeparture: {
         ...raw.selectedDeparture,
         hotels: [
-          hotel({ title: "Unrated hotel", stars, price: 200, gallery: [image("hotel.jpg")] }),
+          hotel({
+            title: "Unrated hotel",
+            stars,
+            price: 200,
+            gallery: [image("hotel.jpg")],
+          } as PreviewHotel),
         ],
       },
     });

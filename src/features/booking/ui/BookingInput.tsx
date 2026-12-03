@@ -17,7 +17,7 @@ type Props = {
   inlineError?: boolean;
   labelClassName?: string;
   fieldFontSize?: string;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
   onFocus?: (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onChange?: ComponentProps<typeof MaskedInput>["onChange"];
 };

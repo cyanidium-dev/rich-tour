@@ -17,7 +17,7 @@ type AgencyInfoFormProps = {
   initialValues: ValuesAgencyInfoFormType;
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
-  className?: string;
+  className?: string | undefined;
   variant?: "red" | "black";
 };
 

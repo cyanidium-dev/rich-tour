@@ -19,10 +19,12 @@ type BtnProps = DayButtonProps & {
   tourDepartures: TourDepartures;
   openBooking?: (date: string, departureId: string) => void;
   readOnly?: boolean;
-  agencyCommission?: {
-    type?: string;
-    value: number;
-  };
+  agencyCommission?:
+    | {
+        type?: string;
+        value: number;
+      }
+    | undefined;
 };
 
 export default function DayButton(props: BtnProps) {

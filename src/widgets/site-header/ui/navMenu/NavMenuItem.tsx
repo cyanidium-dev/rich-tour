@@ -8,7 +8,7 @@ import { listItemVariants } from "@/shared/ui";
 
 type NavMenuItemProps = {
   menuItem: { title: string; link: string };
-  setIsHeaderMenuOpened?: Dispatch<SetStateAction<boolean>>;
+  setIsHeaderMenuOpened?: Dispatch<SetStateAction<boolean>> | undefined;
   isAnimated?: boolean;
 };
 

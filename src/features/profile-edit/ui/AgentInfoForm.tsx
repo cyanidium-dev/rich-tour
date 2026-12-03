@@ -18,7 +18,7 @@ type AgentInfoFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
   setIsNotificationShown: Dispatch<SetStateAction<boolean>>;
   setIsPopUpShown?: Dispatch<SetStateAction<boolean>>;
-  className?: string;
+  className?: string | undefined;
   variant?: "red" | "black";
 };
 

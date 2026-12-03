@@ -30,7 +30,7 @@ type PriceFormatting = {
 type Source = "hover" | "focus";
 const DetailsContext = createContext<{
   id: string;
-  anchor?: HTMLButtonElement;
+  anchor?: HTMLButtonElement | undefined;
   show: (details: Details, source: Source) => void;
   leave: (anchor: HTMLButtonElement, source: Source) => void;
   close: () => void;

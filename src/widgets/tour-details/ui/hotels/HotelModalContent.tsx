@@ -15,7 +15,7 @@ import HotelVideo from "./HotelVideo";
 
 type HotelModalContentProps = {
   title: string;
-  stars?: number;
+  stars?: number | undefined;
   description: TourHotel["fullDescription"];
   gallery: string[];
   shortDescriptionVideos?: HotelVideoBlock[];
