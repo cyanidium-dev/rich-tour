@@ -434,4 +434,11 @@ describe("lint directives", () => {
     ].join("\n");
     expect(checkLintDirectives(file, text)).toEqual([violation(4), violation(5)]);
   });
+
+  it.each([
+    "const a = <div>// eslint-disable foo</div>;",
+    "const b = <div>/* eslint-disable foo */</div>;",
+  ])("ignores directive-like JSX text: %s", (text) => {
+    expect(checkLintDirectives(file, text)).toEqual([]);
+  });
 });

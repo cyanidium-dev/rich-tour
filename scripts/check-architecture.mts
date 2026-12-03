@@ -289,7 +289,10 @@ const allowedLintDirective = new RegExp(
 export function checkLintDirectives(sourceFile: string, source: string) {
   const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
   const comments = new Map<number, ts.CommentRange>();
+  const jsxTextRanges: Array<{ start: number; end: number }> = [];
   const visit = (node: ts.Node) => {
+    if (node.kind === ts.SyntaxKind.JsxText)
+      jsxTextRanges.push({ start: node.getFullStart(), end: node.end });
     for (const comment of [
       ...(ts.getLeadingCommentRanges(source, node.getFullStart()) ?? []),
       ...(ts.getTrailingCommentRanges(source, node.end) ?? []),
@@ -300,6 +303,7 @@ export function checkLintDirectives(sourceFile: string, source: string) {
   visit(ast);
   const violations: string[] = [];
   for (const comment of comments.values()) {
+    if (jsxTextRanges.some(({ start, end }) => comment.pos >= start && comment.pos < end)) continue;
     const text = source.slice(comment.pos, comment.end);
     const content = text
       .slice(2)
