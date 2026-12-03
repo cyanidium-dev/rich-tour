@@ -83,6 +83,7 @@ export default function ChangePasswordForm({
       setIsLoading(false);
       setIsNotificationShown(true);
     }
+    return undefined;
   };
 
   return (

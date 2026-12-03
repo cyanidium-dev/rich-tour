@@ -29,6 +29,7 @@ export default function BenefitItem({ benefit }: BenefitItemProps) {
       });
       return () => controls.stop();
     }
+    return undefined;
   }, [inView, count, number]);
 
   return (

@@ -58,6 +58,7 @@ export default function ResetPasswordForm({
       setIsLoading(false);
       setIsNotificationShown(true);
     }
+    return undefined;
   };
 
   return (

@@ -34,6 +34,7 @@ function envName(node: ts.Node): string | undefined {
     ts.isStringLiteral(node.argumentExpression)
   )
     return node.argumentExpression.text;
+  return undefined;
 }
 function runtimeImports(ast: ts.SourceFile) {
   const imports: string[] = [];
@@ -142,6 +143,7 @@ export async function checkServerOnly(
       const found = lookup.get(process.platform === "win32" ? candidate.toLowerCase() : candidate);
       if (found) return found;
     }
+    return undefined;
   }
   const proxyFiles = new Set<string>();
   const queue = [path.join(srcRoot, "proxy.ts")];

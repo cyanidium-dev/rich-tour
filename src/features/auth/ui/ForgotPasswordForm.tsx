@@ -57,6 +57,7 @@ export default function ForgotPasswordForm({
       setIsLoading(false);
       setIsNotificationShown(true);
     }
+    return undefined;
   };
 
   return (

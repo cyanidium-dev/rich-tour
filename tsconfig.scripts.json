@@ -9,6 +9,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
     "verbatimModuleSyntax": true,
+    "noImplicitReturns": true,
     "noImplicitAny": true,
     "allowJs": false,
     "noEmit": true,
