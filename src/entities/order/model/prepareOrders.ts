@@ -1,6 +1,6 @@
 import { transformOrders } from "./mapOrders";
 import type { CrmOrder } from "./schema";
-import { completedOrderStatusIds } from "./statuses";
+import { completedOrderStatusIds, isOrderStatusId } from "./statuses";
 import type { OrderTableRow } from "./types";
 
 export type OrdersMode = "active" | "archive" | "all";
@@ -25,7 +25,9 @@ export function prepareOrders(orders: CrmOrder[], mode: OrdersMode): OrderTableR
   let preparedOrders = orders;
   if (mode === "active") {
     preparedOrders = orders
-      .filter(({ statusid }) => !completedOrderStatusIds.has(statusid))
+      .filter(
+        ({ statusid }) => !(isOrderStatusId(statusid) && completedOrderStatusIds.has(statusid)),
+      )
       .filter((item) => {
         const value = item.customfields?.Datazakinchennyaturu?.value;
 
@@ -37,7 +39,8 @@ export function prepareOrders(orders: CrmOrder[], mode: OrdersMode): OrderTableR
 
   if (mode === "archive") {
     preparedOrders = orders.filter((item) => {
-      const isArchivedByStatus = completedOrderStatusIds.has(item.statusid);
+      const isArchivedByStatus =
+        isOrderStatusId(item.statusid) && completedOrderStatusIds.has(item.statusid);
 
       const endDate = item.customfields?.Datazakinchennyaturu?.value;
       const isPastTour = endDate ? !isTodayOrFuture(endDate) : false;

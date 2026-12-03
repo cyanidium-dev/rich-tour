@@ -1,6 +1,11 @@
 import { expect, it } from "vitest";
 
-import { completedOrderStatusIds, getOrderStatusName, orderStatusFilterOptions } from "./statuses";
+import {
+  completedOrderStatusIds,
+  getOrderStatusName,
+  isOrderStatusId,
+  orderStatusFilterOptions,
+} from "./statuses";
 
 const legacyStatuses = [
   ["36", "Нова заявка"],
@@ -29,7 +34,13 @@ it("keeps the fallback for an unknown CRM status", () => {
 
 it("archives exactly the three string status ids", () => {
   expect([...completedOrderStatusIds]).toEqual(["42", "48", "84"]);
-  expect(completedOrderStatusIds.has(42)).toBe(false);
+  expect((completedOrderStatusIds as ReadonlySet<unknown>).has(42)).toBe(false);
+});
+
+it("recognizes exactly the supported string status ids", () => {
+  for (const [id] of legacyStatuses) expect(isOrderStatusId(id)).toBe(true);
+  for (const value of [42, "999", "", null, undefined, {}, true])
+    expect(isOrderStatusId(value)).toBe(false);
 });
 
 it("keeps all filter options in their legacy order", () => {

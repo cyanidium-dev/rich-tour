@@ -33,3 +33,21 @@ it("sorts numerically by descending CRM ID without changing the source list", ()
   expect(sortOrdersByIdDesc(rows).map((row) => row.id)).toEqual([100, "11", "2"]);
   expect(rows.map((row) => row.id)).toEqual(["2", 100, "11"]);
 });
+
+it.each([
+  ["42", true],
+  [42, false],
+  ["999", false],
+])("preserves archive membership for CRM status %j", (statusid, archived) => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026, 9, 2, 12));
+  const orders = parseCrmOrders([
+    {
+      id: "fixture-order",
+      statusid,
+      customfields: { Datazakinchennyaturu: { value: "2026-10-03" } },
+    },
+  ]);
+  expect(prepareOrders(orders, "archive")).toHaveLength(archived ? 1 : 0);
+  expect(prepareOrders(orders, "active")).toHaveLength(archived ? 0 : 1);
+});

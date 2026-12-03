@@ -59,7 +59,13 @@ export const ORDER_STATUSES = [
     label: "Кошти повернуто",
     completed: true,
   },
-];
+] as const satisfies readonly { id: string; label: string; completed: boolean }[];
+
+export type OrderStatusId = (typeof ORDER_STATUSES)[number]["id"];
+
+export function isOrderStatusId(value: unknown): value is OrderStatusId {
+  return ORDER_STATUSES.some(({ id }) => id === value);
+}
 
 const labels: Record<string, string> = Object.fromEntries(
   ORDER_STATUSES.map(({ id, label }) => [id, label]),
@@ -69,7 +75,7 @@ export function getOrderStatusName(statusId: string | number) {
   return labels[statusId] || `Статус CRM #${statusId}`;
 }
 
-export const completedOrderStatusIds: ReadonlySet<unknown> = new Set(
+export const completedOrderStatusIds: ReadonlySet<OrderStatusId> = new Set(
   ORDER_STATUSES.filter(({ completed }) => completed).map(({ id }) => id),
 );
 
