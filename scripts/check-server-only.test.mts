@@ -47,29 +47,19 @@ it("excludes Next route handlers and tests by their features", async () => {
     'ordinary.ts: missing import "server-only" for PRIVATE_FIXTURE',
   ]);
 });
-it("follows direct and transitive proxy imports, aliases, JS extensions and cycles without excluding unrelated files", async () => {
+it("checks the proxy and the modules it imports like any other source file", async () => {
   const root = await fixture({
-    "proxy.ts": 'import "@/lib/direct"',
+    "proxy.ts": 'import "@/lib/direct"; const own = process.env.PROXY_FIXTURE',
     "lib/direct.ts": 'export { x } from "./indirect.js"; const a = process.env.DIRECT_FIXTURE',
     "lib/indirect.ts": 'import "./direct"; export const x = process.env.INDIRECT_FIXTURE',
-    "unrelated.ts": "const x = process.env.PRIVATE_FIXTURE",
+    "lib/marked.ts": 'import "server-only"; export const x = process.env.MARKED_FIXTURE',
   });
-  const result = await checkServerOnly(root);
-  expect(result.proxyFiles).toBe(3);
-  expect(result.violations).toEqual([
-    'unrelated.ts: missing import "server-only" for PRIVATE_FIXTURE',
+  expect((await checkServerOnly(root)).violations).toEqual([
+    'lib/direct.ts: missing import "server-only" for DIRECT_FIXTURE',
+    'lib/indirect.ts: missing import "server-only" for INDIRECT_FIXTURE',
+    'proxy.ts: missing import "server-only" for PROXY_FIXTURE',
   ]);
 });
-it.each(['import type { T } from "./private"', 'export { type T } from "./private"'])(
-  "does not treat a type-only import/export as a runtime proxy dependency: %s",
-  async (statement) => {
-    const root = await fixture({
-      "proxy.ts": statement,
-      "private.ts": "export type T = string; const x = process.env.PRIVATE_FIXTURE",
-    });
-    expect((await checkServerOnly(root)).violations).toHaveLength(1);
-  },
-);
 it("checks bracket access and ignores comments and string literals", async () => {
   const root = await fixture({
     "private.ts": 'const x = process.env["PRIVATE_FIXTURE"]',

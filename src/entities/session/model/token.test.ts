@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createSessionToken, verifySessionToken } from "./token";
 
+vi.mock("server-only", () => ({}));
+
 const fixtureSecret = "fixture-session-key-for-security-tests-only";
 const fixtureHash = "fixture-bcrypt-hash";
 beforeEach(() => vi.stubEnv("JWT_SECRET", fixtureSecret));

@@ -145,25 +145,13 @@ export async function checkServerOnly(
     }
     return undefined;
   }
-  const proxyFiles = new Set<string>();
-  const queue = [path.join(srcRoot, "proxy.ts")];
-  for (let file = queue.pop(); file !== undefined; file = queue.pop()) {
-    const ast = asts.get(file);
-    if (proxyFiles.has(file) || !ast) continue;
-    proxyFiles.add(file);
-    for (const specifier of runtimeImports(ast)) {
-      const target = resolve(file, specifier);
-      if (target) queue.push(target.file);
-    }
-  }
   const violations: string[] = [];
   let checked = 0;
   for (const [file, ast] of asts) {
     const relative = path.relative(srcRoot, file).split(path.sep).join("/");
     if (isTest(relative)) continue;
     checked++;
-    if ((relative.startsWith("app/") && path.basename(file) === "route.ts") || proxyFiles.has(file))
-      continue;
+    if (relative.startsWith("app/") && path.basename(file) === "route.ts") continue;
     const marked = ast.statements.some(
       (node) =>
         ts.isImportDeclaration(node) &&
@@ -214,7 +202,6 @@ export async function checkServerOnly(
   }
   return {
     checked,
-    proxyFiles: proxyFiles.size,
     clientFiles: reachable.size,
     violations: violations.sort(),
   };
@@ -225,7 +212,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const result = await checkServerOnly();
     for (const violation of result.violations) console.error(violation);
     console.log(
-      `Server-only: checked ${result.checked} source files; ${result.proxyFiles} proxy files; ${result.violations.length} violations.`,
+      `Server-only: checked ${result.checked} source files; ${result.violations.length} violations.`,
     );
     console.log(`Client graph: checked ${result.clientFiles} reachable source files.`);
     if (result.violations.length) process.exitCode = 1;
