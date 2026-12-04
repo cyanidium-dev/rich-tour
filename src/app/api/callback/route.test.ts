@@ -1,0 +1,188 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { z } from "zod";
+
+import { getSiteContacts } from "@/entities/site-content/server";
+
+import { POST } from "./route";
+
+vi.mock("server-only", () => ({}));
+vi.mock("@/entities/site-content/server", () => ({ getSiteContacts: vi.fn() }));
+
+const name = "Тестовий Клієнт";
+const phone = "+38 (067) 123-45-67";
+const message = "Вигадане повідомлення для тесту";
+const apiKey = "re_fixture_private_key";
+const recipient = "office@example.invalid";
+const valid = { name, phone, message, website: "" };
+
+const fetchMock = vi.fn<typeof fetch>();
+const contacts = (email: string) => ({
+  address: "Вигадана адреса",
+  map: null,
+  phone_1: "+380000000000",
+  phone_2: null,
+  phone_3: null,
+  email,
+  working: "Пн-Пт",
+  weekend: null,
+  instagram: null,
+  facebook: null,
+});
+const request = (body: string, headers: Record<string, string> = {}) =>
+  new Request("http://localhost:3000/api/callback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body,
+  });
+const send = (value: unknown) => POST(request(JSON.stringify(value)));
+const logged = (log: { mock: { calls: unknown[][] } }) =>
+  log.mock.calls.map((call) => call.map(String).join(" ")).join("\n");
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.stubGlobal("fetch", fetchMock);
+  vi.stubEnv("RESEND_API_KEY", apiKey);
+  vi.stubEnv("CALLBACK_EMAIL_FROM", "Rich Tour <noreply@example.invalid>");
+  vi.mocked(getSiteContacts).mockResolvedValue(contacts(` ${recipient} `));
+  fetchMock.mockResolvedValue(new Response(JSON.stringify({ id: "email-1" }), { status: 200 }));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+
+it("rejects a body that is not JSON", async () => {
+  const response = await POST(request("{"));
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({ error: "INVALID_BODY" });
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("answers a filled honeypot like a success without sending an email", async () => {
+  const response = await send({ ...valid, website: "fixture-bot" });
+  expect(response.status).toBe(201);
+  expect(await response.json()).toEqual({ ok: true });
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(getSiteContacts).not.toHaveBeenCalled();
+});
+
+it.each([
+  { ...valid, name: "" },
+  { ...valid, phone: "+38 (150) 123-45-67" },
+  { ...valid, message: "x".repeat(201) },
+  null,
+  [],
+])("rejects values the callback form would not send: %j", async (value) => {
+  const response = await send(value);
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({ error: "VALIDATION_FAILED" });
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it.each([null, "", "   "])("is unavailable without a recipient email (%j)", async (email) => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.mocked(getSiteContacts).mockResolvedValue(email === null ? null : contacts(email));
+  const response = await send(valid);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_UNAVAILABLE" });
+  expect(logged(log)).toBe("Callback email is not configured: recipient");
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("is unavailable when the recipient cannot be loaded", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.mocked(getSiteContacts).mockRejectedValue(new Error("Sanity unavailable"));
+  const response = await send(valid);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_UNAVAILABLE" });
+  expect(logged(log)).toContain("Callback email is not configured: recipient");
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it.each(["RESEND_API_KEY", "CALLBACK_EMAIL_FROM"])(
+  "is unavailable without %s and logs only the variable name",
+  async (variable) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubEnv(variable, "");
+    const response = await send(valid);
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "CALLBACK_UNAVAILABLE" });
+    expect(logged(log)).toBe(`Callback email is not configured: ${variable}`);
+    expect(fetchMock).not.toHaveBeenCalled();
+  },
+);
+
+it.each([
+  [
+    "an error response",
+    () => fetchMock.mockResolvedValue(new Response(`bad ${phone}`, { status: 422 })),
+  ],
+  ["a network error", () => fetchMock.mockRejectedValue(new TypeError(`fetch failed for ${name}`))],
+  [
+    "a timeout",
+    () => fetchMock.mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError")),
+  ],
+])("reports a failed send after %s without logging contact values or the key", async (_, fail) => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fail();
+  const response = await send(valid);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_SEND_FAILED" });
+  expect(log).toHaveBeenCalledOnce();
+  const text = logged(log);
+  expect(text).toContain("Callback email failed:");
+  for (const value of [name, phone, message, apiKey, recipient]) expect(text).not.toContain(value);
+});
+
+it("logs the Resend status of a failed send", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockResolvedValue(new Response('{"message":"domain not verified"}', { status: 403 }));
+  expect((await send(valid)).status).toBe(503);
+  expect(logged(log)).toContain("403");
+  expect(logged(log)).toContain("domain not verified");
+});
+
+it.each([
+  ["2026-12-04T21:30:00Z", "04.12.2026 23:30"],
+  ["2026-07-01T21:30:00Z", "02.07.2026 00:30"],
+])("sends one email through Resend at %s", async (now, kyivTime) => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(now));
+  const response = await send(valid);
+  expect(response.status).toBe(201);
+  expect(await response.json()).toEqual({ ok: true });
+  expect(fetchMock).toHaveBeenCalledOnce();
+  const [url, init] = fetchMock.mock.calls[0] ?? [];
+  expect(url).toBe("https://api.resend.com/emails");
+  expect(init?.method).toBe("POST");
+  expect(init?.headers).toEqual({
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  });
+  expect(init?.signal).toBeInstanceOf(AbortSignal);
+  expect(JSON.parse(String(init?.body))).toEqual({
+    from: "Rich Tour <noreply@example.invalid>",
+    to: [recipient],
+    subject: "Зворотний дзвінок з сайту",
+    text: `Ім'я: ${name}\nТелефон: ${phone}\nПовідомлення: ${message}\nЧас: ${kyivTime}`,
+  });
+});
+
+it("writes a dash for an empty message", async () => {
+  await send({ ...valid, message: "  " });
+  const body = z
+    .object({ text: z.string() })
+    .parse(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)));
+  expect(body.text.split("\n")).toContain("Повідомлення: —");
+});
+
+it("rejects a request from another site without sending", async () => {
+  const response = await POST(
+    request(JSON.stringify(valid), { origin: "https://evil.example", host: "localhost:3000" }),
+  );
+  expect(response.status).toBe(403);
+  expect(fetchMock).not.toHaveBeenCalled();
+});
