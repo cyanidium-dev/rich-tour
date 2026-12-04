@@ -6,6 +6,9 @@ import ts from "typescript";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcRoot = path.join(root, "src");
+const crmRoot = path.join(srcRoot, "shared", "api", "crm");
+const crmEntry = path.join(srcRoot, "shared", "api", "crm-server.ts");
+const insideCrm = (file: string) => file === crmRoot || file.startsWith(crmRoot + path.sep);
 const layers = ["app", "widgets", "features", "entities", "shared"];
 const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".mts", ".cts", ".cjs", ".css"]);
 
@@ -35,6 +38,8 @@ export function checkImport(sourceFile: string, specifier: string) {
   const targetFile = targetPath(sourceFile, specifier);
   const target = targetFile ? location(targetFile) : null;
   if (!source) return null;
+  if (targetFile && insideCrm(targetFile) && !insideCrm(sourceFile) && sourceFile !== crmEntry)
+    return "private CRM import; use shared/api/crm-server";
   if (source.layer === "unclassified" || target?.layer === "unclassified")
     return "unclassified source path";
   if (specifier.endsWith("/index")) return "explicit /index import; use the slice entry path";
@@ -491,6 +496,60 @@ export function checkLintDirectives(sourceFile: string, source: string) {
   return violations.sort();
 }
 
+function isProcessEnv(node: ts.Node): boolean {
+  return (
+    (ts.isPropertyAccessExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === "process" &&
+      node.name.text === "env") ||
+    (ts.isElementAccessExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === "process" &&
+      ts.isStringLiteral(node.argumentExpression) &&
+      node.argumentExpression.text === "env")
+  );
+}
+
+/** CRM configuration belongs to the CRM transport, including destructured aliases. */
+export function checkCrmEnvironment(sourceFile: string, source: string) {
+  if (insideCrm(sourceFile)) return [];
+  const ast = ts.createSourceFile(sourceFile, source, ts.ScriptTarget.Latest, true);
+  const violations: string[] = [];
+  const report = (key: string, node: ts.Node) => {
+    if (!key.startsWith("CRM_")) return;
+    const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+    violations.push(
+      `${path.relative(root, sourceFile)}:${line}: ${key}: CRM environment must be read only in shared/api/crm`,
+    );
+  };
+  const visit = (node: ts.Node) => {
+    if (ts.isPropertyAccessExpression(node) && isProcessEnv(node.expression))
+      report(node.name.text, node);
+    if (
+      ts.isElementAccessExpression(node) &&
+      isProcessEnv(node.expression) &&
+      ts.isStringLiteral(node.argumentExpression)
+    )
+      report(node.argumentExpression.text, node);
+    if (
+      ts.isVariableDeclaration(node) &&
+      node.initializer &&
+      isProcessEnv(node.initializer) &&
+      ts.isObjectBindingPattern(node.name)
+    ) {
+      for (const element of node.name.elements) {
+        const key = element.propertyName ?? element.name;
+        if (ts.isIdentifier(key) || ts.isStringLiteral(key)) report(key.text, element);
+        if (ts.isComputedPropertyName(key) && ts.isStringLiteral(key.expression))
+          report(key.expression.text, element);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return violations;
+}
+
 export async function checkArchitecture() {
   const files: string[] = [];
   for await (const file of sourceFiles(srcRoot)) files.push(file);
@@ -504,6 +563,7 @@ export async function checkArchitecture() {
         ...checkSanityClientImports(file, sourceText),
         ...checkSliceEntryExports(file, sourceText),
         ...(file.endsWith(".css") ? [] : checkLintDirectives(file, sourceText)),
+        ...(file.endsWith(".css") ? [] : checkCrmEnvironment(file, sourceText)),
       ];
       if (location(file)?.layer === "unclassified")
         violations.push(`${path.relative(root, file)}: unclassified source path`);
@@ -528,7 +588,9 @@ export async function checkArchitecture() {
   const mockResults = await Promise.all(
     mockFiles.map(async (file) => {
       const text = await readFile(file, "utf8");
-      const directives = file.startsWith(srcRoot) ? [] : checkLintDirectives(file, text);
+      const directives = file.startsWith(srcRoot)
+        ? []
+        : [...checkLintDirectives(file, text), ...checkCrmEnvironment(file, text)];
       const result = checkMockTargets(file, text);
       return { ...result, violations: [...result.violations, ...directives] };
     }),
