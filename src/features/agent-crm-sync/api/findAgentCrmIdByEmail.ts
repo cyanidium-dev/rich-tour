@@ -1,14 +1,18 @@
-import { crmInstance, getCrmToken } from "@/shared/api/crm-server";
+import { z } from "zod";
 
-type CrmContact = {
-  id?: string | number;
-  phones?: string[];
-  emails?: string[];
-};
+import { crmRead } from "@/shared/api/crm-server";
 
-type CrmContactResponse = {
-  dataArray?: CrmContact[];
-};
+const responseSchema = z.object({ dataArray: z.unknown().optional() });
+const contactSchema = z.object({
+  id: z.union([z.string(), z.number()]),
+  phones: z.array(z.unknown()).nullish(),
+});
+
+function rowsFromResponse(response: unknown): unknown[] {
+  const parsed = responseSchema.safeParse(response);
+  const rows = parsed.success ? parsed.data.dataArray : undefined;
+  return Array.isArray(rows) ? z.array(z.unknown()).parse(rows) : [];
+}
 
 export class CrmIdentityConflictError extends Error {
   constructor() {
@@ -25,79 +29,36 @@ function normalizeEmail(email: unknown): string {
 
 function normalizePhone(phone: unknown): string {
   const digits = String(phone ?? "").replace(/\D/g, "");
-
-  if (digits.length === 10 && digits.startsWith("0")) {
-    return `38${digits}`;
-  }
-
-  return digits;
+  return digits.length === 10 && digits.startsWith("0") ? `38${digits}` : digits;
 }
 
-async function isDeletedCrmContact(contactId: string | number, token: string): Promise<boolean> {
-  const { data } = await crmInstance.post<CrmContactResponse>(
-    "contact/get/",
-    {
-      limit: 1,
-      filter: {
-        deleted: "1",
-        id: contactId,
-      },
-    },
-    {
-      headers: {
-        token,
-        "Content-Type": "application/json",
-      },
-    },
-  );
-
-  return Array.isArray(data?.dataArray) && data.dataArray.length > 0;
+async function isDeletedCrmContact(contactId: string | number): Promise<boolean> {
+  const data = await crmRead("contact/get/", {
+    limit: 1,
+    filter: { deleted: "1", id: contactId },
+  });
+  // Deletion is indicated by any row, even one without an id.
+  return rowsFromResponse(data).length > 0;
 }
 
 export async function findAgentCrmIdByEmail(email: string, phone?: string): Promise<string | null> {
   const normalizedEmail = normalizeEmail(email);
+  if (!normalizedEmail) return null;
 
-  if (!normalizedEmail) {
-    return null;
+  const data = await crmRead("contact/get/", {
+    fields: ["id", "phones", "emails"],
+    limit: 50,
+    filter: { emails: [normalizedEmail] },
+  });
+  const contacts = rowsFromResponse(data).flatMap((row) => {
+    const parsed = contactSchema.safeParse(row);
+    return parsed.success ? [parsed.data] : [];
+  });
+  const activeContacts: z.infer<typeof contactSchema>[] = [];
+  for (const contact of contacts) {
+    if (!(await isDeletedCrmContact(contact.id))) activeContacts.push(contact);
   }
-
-  const token = await getCrmToken();
-  const { data } = await crmInstance.post<CrmContactResponse>(
-    "contact/get/",
-    {
-      fields: ["id", "phones", "emails"],
-      limit: 50,
-      filter: {
-        emails: [normalizedEmail],
-      },
-    },
-    {
-      headers: {
-        token,
-        "Content-Type": "application/json",
-      },
-    },
-  );
-
-  const contacts = Array.isArray(data?.dataArray) ? data.dataArray : [];
-  const contactsWithIds = contacts.filter(
-    (contact): contact is CrmContact & { id: string | number } =>
-      contact.id !== undefined && contact.id !== null,
-  );
-
-  const contactsWithDeletedState = await Promise.all(
-    contactsWithIds.map(async (contact) => ({
-      contact,
-      isDeleted: await isDeletedCrmContact(contact.id, token),
-    })),
-  );
-  const activeContacts = contactsWithDeletedState
-    .filter(({ isDeleted }) => !isDeleted)
-    .map(({ contact }) => contact);
-
-  if (!activeContacts.length) {
-    return null;
-  }
+  if (!activeContacts.length) return null;
 
   const normalizedPhone = normalizePhone(phone);
   const phoneMatchedContacts = normalizedPhone
@@ -105,20 +66,13 @@ export async function findAgentCrmIdByEmail(email: string, phone?: string): Prom
         contact.phones?.some((contactPhone) => normalizePhone(contactPhone) === normalizedPhone),
       )
     : [];
-
-  // Contacts are parsed objects, so a one-element list always has its element.
   const [phoneMatchedContact] = phoneMatchedContacts;
-  if (phoneMatchedContacts.length === 1 && phoneMatchedContact) {
+  if (phoneMatchedContacts.length === 1 && phoneMatchedContact)
     return String(phoneMatchedContact.id);
-  }
-
-  if (phoneMatchedContacts.length > 1 || activeContacts.length > 1) {
+  if (phoneMatchedContacts.length > 1 || activeContacts.length > 1)
     throw new CrmIdentityConflictError();
-  }
 
-  // Exactly one active contact is left here: an empty list returned null and a longer one threw.
   const [selectedContact] = activeContacts;
-
   return selectedContact?.id ? String(selectedContact.id) : null;
 }
 
@@ -131,21 +85,13 @@ export async function findAgentCrmId({
   email: string;
   phone?: string;
 }): Promise<string | null> {
-  const token = await getCrmToken();
-  const { data } = await crmInstance.post<CrmContactResponse>(
-    "contact/get/",
-    {
-      fields: ["id"],
-      limit: 1,
-      filter: { externalid: externalId },
-    },
-    { headers: { token, "Content-Type": "application/json" } },
-  );
-
-  const byExternalId = data?.dataArray?.[0]?.id;
-  if (byExternalId !== undefined && byExternalId !== null) {
-    return String(byExternalId);
-  }
-
+  const data = await crmRead("contact/get/", {
+    fields: ["id"],
+    limit: 1,
+    filter: { externalid: externalId },
+  });
+  const [first] = rowsFromResponse(data);
+  const parsed = contactSchema.safeParse(first);
+  if (parsed.success) return String(parsed.data.id);
   return findAgentCrmIdByEmail(email, phone);
 }

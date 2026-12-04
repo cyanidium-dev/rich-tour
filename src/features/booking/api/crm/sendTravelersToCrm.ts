@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { postToCrm } from "@/shared/api/crm-server";
+import { crmWrite } from "@/shared/api/crm-server";
 
 import type { BookingRequestTraveler } from "../../model/bookingRequest";
 import { mapTravelerToCrmPayload } from "./mapTravelerToCrmPayload";
@@ -18,7 +18,7 @@ export async function sendTravelersToCrm(
     mapTravelerToCrmPayload(traveler, requestId, index),
   );
 
-  const data = await postToCrm(payload, "contact/set/");
+  const data = await crmWrite("contact/set/", payload);
 
   const parsed = contactsResponseSchema.safeParse(data);
   const crmIds = parsed.success ? parsed.data.dataArray : undefined;

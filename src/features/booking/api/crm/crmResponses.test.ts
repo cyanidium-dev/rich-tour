@@ -1,13 +1,13 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
-import { postToCrm } from "@/shared/api/crm-server";
+import { crmWrite } from "@/shared/api/crm-server";
 
 import { emptyTraveler } from "../../model/schemas";
 import { sendOrderToCrm } from "./sendOrderToCrm";
 import { sendTravelersToCrm } from "./sendTravelersToCrm";
 
-vi.mock("@/shared/api/crm-server", () => ({ postToCrm: vi.fn() }));
-beforeEach(() => vi.mocked(postToCrm).mockReset());
+vi.mock("@/shared/api/crm-server", () => ({ crmWrite: vi.fn() }));
+beforeEach(() => vi.mocked(crmWrite).mockReset());
 
 const order = {
   requestId: "request-fixture",
@@ -29,14 +29,14 @@ const traveler = {
 const invalid = [null, {}, { dataArray: null }, { dataArray: [0] }, { dataArray: [""] }];
 
 it("reads the created order id from a valid CRM response", async () => {
-  vi.mocked(postToCrm).mockResolvedValue({ dataArray: [7, "ignored"] });
+  vi.mocked(crmWrite).mockResolvedValue({ dataArray: [7, "ignored"] });
   expect(await sendOrderToCrm(order)).toBe("7");
 });
 
 it.each([...invalid, { dataArray: [] }, { dataArray: "789" }, { dataArray: { "0": 7 } }])(
   "rejects an order response without an id (%j) on the existing error path",
   async (response) => {
-    vi.mocked(postToCrm).mockResolvedValue(response);
+    vi.mocked(crmWrite).mockResolvedValue(response);
     await expect(sendOrderToCrm(order)).rejects.toMatchObject({
       message: "CRM did not return order id",
       cause: { endpoint: "order/set/", response },
@@ -45,14 +45,14 @@ it.each([...invalid, { dataArray: [] }, { dataArray: "789" }, { dataArray: { "0"
 );
 
 it("reads traveler contact ids from a valid CRM response", async () => {
-  vi.mocked(postToCrm).mockResolvedValue({ dataArray: [11, "12"] });
+  vi.mocked(crmWrite).mockResolvedValue({ dataArray: [11, "12"] });
   expect(await sendTravelersToCrm([traveler, traveler], "request-fixture")).toEqual(["11", "12"]);
 });
 
 it.each([...invalid, { dataArray: ["11"] }, { dataArray: "12" }])(
   "rejects a contacts response (%j) that does not list every traveler",
   async (response) => {
-    vi.mocked(postToCrm).mockResolvedValue(response);
+    vi.mocked(crmWrite).mockResolvedValue(response);
     await expect(sendTravelersToCrm([traveler, traveler], "request-fixture")).rejects.toMatchObject(
       {
         message: "CRM did not return correct travelers crmIds",

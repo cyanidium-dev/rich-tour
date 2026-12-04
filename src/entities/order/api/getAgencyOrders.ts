@@ -27,17 +27,26 @@ export async function getAgencyOrders(agencyId: string) {
     .filter((agent) => !agent.crmId)
     .map((agent) => ({ id: agent._id, name: getAgentLabel(agent) }));
 
-  const orderGroups = await Promise.all(
-    agentsWithCrmId.map(async (agent) => {
-      const orders = await getCrmOrdersByClientId(agent.crmId);
-      return orders.map((order) => ({
-        ...order,
-        agent: {
-          id: agent._id,
-          name: getAgentLabel(agent),
-          crmId: agent.crmId,
-        },
-      }));
+  const loadAgentOrders = async (agent: AgencyAgent & { crmId: string | number }) => {
+    const orders = await getCrmOrdersByClientId(agent.crmId);
+    return orders.map((order) => ({
+      ...order,
+      agent: {
+        id: agent._id,
+        name: getAgentLabel(agent),
+        crmId: agent.crmId,
+      },
+    }));
+  };
+  const orderGroups: Awaited<ReturnType<typeof loadAgentOrders>>[] = [];
+  let nextIndex = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(3, agentsWithCrmId.length) }, async () => {
+      while (nextIndex < agentsWithCrmId.length) {
+        const index = nextIndex++;
+        const agent = agentsWithCrmId[index];
+        if (agent) orderGroups[index] = await loadAgentOrders(agent);
+      }
     }),
   );
 

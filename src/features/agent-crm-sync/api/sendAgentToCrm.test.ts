@@ -1,13 +1,13 @@
 import { expect, it, vi } from "vitest";
 
-import { postToCrm } from "@/shared/api/crm-server";
+import { crmWrite } from "@/shared/api/crm-server";
 
 import { sendAgentToCrm } from "./sendAgentToCrm";
 
-vi.mock("@/shared/api/crm-server", () => ({ postToCrm: vi.fn() }));
+vi.mock("@/shared/api/crm-server", () => ({ crmWrite: vi.fn() }));
 
 it("does not send companys even when legacy callers supply an agency CRM id", async () => {
-  vi.mocked(postToCrm).mockResolvedValue({ dataArray: ["fixture-crm-id"] });
+  vi.mocked(crmWrite).mockResolvedValue({ dataArray: ["fixture-crm-id"] });
   const input = {
     externalId: "agent.fixture",
     fullName: "Fixture",
@@ -16,7 +16,7 @@ it("does not send companys even when legacy callers supply an agency CRM id", as
     agencyCrmId: 999,
   };
   expect(await sendAgentToCrm(input)).toBe("fixture-crm-id");
-  const [payload] = vi.mocked(postToCrm).mock.calls[0]!;
+  const [, payload] = vi.mocked(crmWrite).mock.calls[0]!;
   expect(payload).toEqual([
     expect.objectContaining({ externalid: input.externalId, emails: [input.email] }),
   ]);
@@ -33,7 +33,7 @@ it.each([
   { dataArray: "789" },
   { dataArray: { "0": 7 } },
 ])("rejects a contact response without an id (%j) on the existing error path", async (response) => {
-  vi.mocked(postToCrm).mockResolvedValue(response);
+  vi.mocked(crmWrite).mockResolvedValue(response);
   await expect(
     sendAgentToCrm({
       externalId: "agent.fixture",

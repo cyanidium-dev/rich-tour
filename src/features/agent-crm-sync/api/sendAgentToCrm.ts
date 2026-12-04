@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { postToCrm } from "@/shared/api/crm-server";
+import { crmWrite } from "@/shared/api/crm-server";
 
 type SendAgentToCrmParams = {
   externalId: string;
@@ -58,7 +58,7 @@ export async function sendAgentToCrm({
     },
   };
 
-  const data = await postToCrm([payloadItem], "contact/set/");
+  const data = await crmWrite("contact/set/", [payloadItem]);
 
   // A response without an id list takes the existing "did not return agent crmId" path.
   const parsed = contactResponseSchema.safeParse(data);

@@ -1,23 +1,23 @@
-import axios from "axios";
 import { beforeEach, expect, it, vi } from "vitest";
+
+import { crmRead } from "@/shared/api/crm-server";
 
 import { getCrmOrdersByClientId } from "./getCrmOrdersByClientId";
 
 vi.mock("server-only", () => ({}));
-vi.mock("axios", () => ({ default: { post: vi.fn(), isAxiosError: vi.fn(() => false) } }));
-vi.mock("@/shared/api/crm-server", () => ({ getCrmToken: vi.fn(async () => "test-token") }));
+vi.mock("@/shared/api/crm-server", () => ({ crmRead: vi.fn() }));
 
 beforeEach(() => vi.clearAllMocks());
 
 it("retains pagination, request fields, deduplication and CRM order values", async () => {
   const first = Array.from({ length: 200 }, (_, index) => ({ id: index + 1, clientname: "Agent" }));
-  vi.mocked(axios.post).mockResolvedValueOnce({ data: { dataArray: first } });
-  vi.mocked(axios.post).mockResolvedValueOnce({
-    data: { dataArray: [{ id: 200 }, { id: "201", extra: "kept" }] },
+  vi.mocked(crmRead).mockResolvedValueOnce({ dataArray: first });
+  vi.mocked(crmRead).mockResolvedValueOnce({
+    dataArray: [{ id: 200 }, { id: "201", extra: "kept" }],
   });
   const orders = await getCrmOrdersByClientId("client-1");
   expect(orders).toEqual([...first, { id: "201", extra: "kept" }]);
-  const requests = vi.mocked(axios.post).mock.calls;
+  const requests = vi.mocked(crmRead).mock.calls;
   const payloads = requests.map(
     ([, payload]) =>
       payload as {
@@ -64,14 +64,11 @@ it("retains pagination, request fields, deduplication and CRM order values", asy
   expect(payloads[1]!.filter).toEqual({ clientid: "client-1", workflowid: "5", lastid: 200 });
   expect(payloads[1]!.fields).toEqual(payloads[0]!.fields);
   expect(payloads[1]!.orderproductfields).toEqual(payloads[0]!.orderproductfields);
-  expect(requests[0]![2]?.headers).toEqual({
-    token: "test-token",
-    "Content-Type": "application/json",
-  });
+  expect(requests[0]![0]).toBe("order/get/");
 });
 
 it("retains an empty result for missing CRM dataArray", async () => {
-  vi.mocked(axios.post).mockResolvedValue({ data: {} });
+  vi.mocked(crmRead).mockResolvedValue({});
   expect(await getCrmOrdersByClientId("client-1")).toEqual([]);
-  expect(axios.post).toHaveBeenCalledTimes(1);
+  expect(crmRead).toHaveBeenCalledTimes(1);
 });

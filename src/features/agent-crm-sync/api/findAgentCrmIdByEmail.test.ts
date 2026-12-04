@@ -1,19 +1,18 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
-import { crmInstance, getCrmToken } from "@/shared/api/crm-server";
+import { crmRead } from "@/shared/api/crm-server";
 
 import { CrmIdentityConflictError, findAgentCrmIdByEmail } from "./findAgentCrmIdByEmail";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/shared/api/crm-server", () => ({
-  crmInstance: { post: vi.fn() },
-  getCrmToken: vi.fn(),
+  crmRead: vi.fn(),
 }));
 
 type Contact = { id: string | number; phones?: string[] };
 
 function respond(contacts: Contact[], deletedIds: (string | number)[] = []) {
-  vi.mocked(crmInstance.post).mockImplementation((_url, body) => {
+  vi.mocked(crmRead).mockImplementation((_url, body) => {
     const filter = (body as { filter: { deleted?: string; id?: string | number } }).filter;
     const dataArray =
       filter.deleted === "1"
@@ -21,13 +20,12 @@ function respond(contacts: Contact[], deletedIds: (string | number)[] = []) {
           ? [{ id: filter.id }]
           : []
         : contacts;
-    return Promise.resolve({ data: { dataArray } });
+    return Promise.resolve({ dataArray });
   });
 }
 
 beforeEach(() => {
   vi.resetAllMocks();
-  vi.mocked(getCrmToken).mockResolvedValue("fixture-token");
 });
 
 it("returns the only contact whose phone matches among several active contacts", async () => {

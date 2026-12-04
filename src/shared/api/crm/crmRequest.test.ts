@@ -92,6 +92,10 @@ it("propagates the second token refusal without a third endpoint attempt", async
   const { crmWrite } = await import("./crmRequest");
   await expect(crmWrite("order/set/", {})).rejects.toBe(error);
   expect(calls).toHaveLength(2);
+  expect(post.mock.lastCall?.[2]?.headers).toEqual({
+    token: "private-token-2",
+    "Content-Type": "application/json",
+  });
   expect(tokenCount).toBe(2);
 });
 it("retains a token obtained while an older request was in flight", async () => {

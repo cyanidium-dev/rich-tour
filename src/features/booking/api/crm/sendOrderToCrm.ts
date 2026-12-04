@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { postToCrm } from "@/shared/api/crm-server";
+import { crmWrite } from "@/shared/api/crm-server";
 
 import { mapBookingToCrmOrder } from "./mapBookingToCrmOrder";
 
@@ -22,7 +22,7 @@ const orderResponseSchema = z.object({ dataArray: z.array(z.unknown()) });
 
 export async function sendOrderToCrm(params: SendOrderParams) {
   const payload = mapBookingToCrmOrder(params);
-  const data = await postToCrm(payload, "order/set/");
+  const data = await crmWrite("order/set/", payload);
 
   const parsed = orderResponseSchema.safeParse(data);
   const orderId = parsed.success ? parsed.data.dataArray[0] : undefined;
