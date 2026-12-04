@@ -79,7 +79,7 @@ export default function PassengerSection({
                   <CustomizedInput
                     fieldName={`travelers.${index}.surname`}
                     placeholder="Прізвище латиницею"
-                    labelClassName="w-[calc(100%-40px-12px-2px)] lg:w-[296px]"
+                    labelClassName="lg:w-[296px]"
                     onFocus={() => setFocusedTravelerIndex(index)}
                     fieldFontSize="text-10reg lg:text-12reg"
                   />

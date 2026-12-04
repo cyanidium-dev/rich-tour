@@ -57,6 +57,15 @@ describe("cn", () => {
     expect(cn(c("section", "spacing"), c("mt", "4"))).toBe(
       `${c("section", "spacing")} ${c("mt", "4")}`,
     );
+    // An earlier margin on several sides keeps the sides section spacing does not set.
+    expect(cn(c("my", "4"), c("section", "spacing"))).toBe(
+      `${c("my", "4")} ${c("section", "spacing")}`,
+    );
+    expect(cn(c("m", "4"), c("section", "spacing"))).toBe(
+      `${c("m", "4")} ${c("section", "spacing")}`,
+    );
+    expect(cn(c("section", "spacing"), c("my", "4"))).toBe(c("my", "4"));
+    expect(cn(c("section", "spacing"), c("m", "4"))).toBe(c("m", "4"));
   });
 
   it("knows every text style, shadow and gradient of the site theme", () => {

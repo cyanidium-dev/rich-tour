@@ -69,8 +69,9 @@ const twMerge = extendTailwindMerge<"section-spacing">({
       "section-spacing": ["section-spacing"],
     },
     conflictingClassGroups: {
-      // section-spacing sets margin-bottom: a later margin class replaces it and the reverse.
-      "section-spacing": ["m", "my", "mb"],
+      // section-spacing sets only margin-bottom: it replaces an earlier mb-*, but an earlier
+      // m-* or my-* keeps its other sides. A later m-*, my-* or mb-* replaces it.
+      "section-spacing": ["mb"],
       m: ["section-spacing"],
       my: ["section-spacing"],
       mb: ["section-spacing"],
