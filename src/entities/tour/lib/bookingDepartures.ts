@@ -1,4 +1,4 @@
-import type { TourDepartures } from "../model/types";
+import type { TourDepartureDay, TourDepartures } from "../model/types";
 
 const kyivDateFormatter = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Kyiv",
@@ -30,6 +30,16 @@ export function isBookableDeparture(
   );
 }
 
+/** Bookability of a calendar departure in month `YYYY-MM`: the calendar and the booking form use it. */
+export function isBookableDepartureDay(
+  month: string,
+  departure: TourDepartureDay,
+  now = new Date(),
+): boolean {
+  const startDate = `${month}-${String(departure.day).padStart(2, "0")}`;
+  return !!departure.departureId && isBookableDeparture({ ...departure, startDate }, now);
+}
+
 export function getBookingDepartureOptions(
   departures: TourDepartures,
   now = new Date(),
@@ -37,9 +47,8 @@ export function getBookingDepartureOptions(
   return Object.entries(departures)
     .flatMap(([month, days]) =>
       days.flatMap((departure) => {
+        if (!isBookableDepartureDay(month, departure, now)) return [];
         const startDate = `${month}-${String(departure.day).padStart(2, "0")}`;
-        if (!departure.departureId || !isBookableDeparture({ ...departure, startDate }, now))
-          return [];
         return [
           {
             key: departure.departureId,
