@@ -73,6 +73,7 @@ export type HotelDescription = Array<
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
+      alt?: string;
       _type: "image";
       _key: string;
     }
@@ -83,6 +84,25 @@ export type HotelDescription = Array<
       _key: string;
     } & HotelYoutube)
 >;
+
+export type ListBlockContent = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal" | "h1" | "h2" | "h3" | "h4" | "blockquote";
+  listItem?: "bullet";
+  markDefs?: Array<{
+    href?: string;
+    _type: "link";
+    _key: string;
+  }>;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
 
 export type BlockContent = Array<
   | {
@@ -108,6 +128,7 @@ export type BlockContent = Array<
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
+      alt?: string;
       _type: "image";
       _key: string;
     }
@@ -217,7 +238,7 @@ export type TourToDate = {
     };
     _type: "image";
   };
-  benefits?: BlockContent;
+  benefits?: ListBlockContent;
   benefitsImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -323,10 +344,10 @@ export type TourToDate = {
     }>;
     _key: string;
   }>;
-  route?: BlockContent;
-  additionalConditions?: BlockContent;
-  includes?: BlockContent;
-  unincludes?: BlockContent;
+  route?: ListBlockContent;
+  additionalConditions?: ListBlockContent;
+  includes?: ListBlockContent;
+  unincludes?: ListBlockContent;
   inspiration?: Array<{
     title?: string;
     description?: string;
@@ -692,6 +713,11 @@ export type SiteSettings = {
     media?: unknown;
     _type: "file";
   };
+  allDocuments?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
   telegram?: string;
   contacts?: {
     address: string;
@@ -777,6 +803,7 @@ export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | HotelVideoFile
   | HotelDescription
+  | ListBlockContent
   | BlockContent
   | TourBasicReference
   | TourToDate
@@ -1179,6 +1206,7 @@ export type TourQueryResult = {
           media?: unknown;
           hotspot?: SanityImageHotspot;
           crop?: SanityImageCrop;
+          alt?: string;
           _type: "image";
           _key: string;
         }
@@ -1231,6 +1259,7 @@ export type TourQueryResult = {
           media?: unknown;
           hotspot?: SanityImageHotspot;
           crop?: SanityImageCrop;
+          alt?: string;
           _type: "image";
           _key: string;
         }
@@ -1267,7 +1296,7 @@ export type TourQueryResult = {
       } | null;
     }>;
   }> | null;
-  additionalConditions: BlockContent | null;
+  additionalConditions: ListBlockContent | null;
   heroMainImage: {
     url: string | null;
     displayCrops: {
@@ -1363,7 +1392,7 @@ export type TourQueryResult = {
     originalFilename: null;
     mimeType: null;
   } | null;
-  benefits: BlockContent | null;
+  benefits: ListBlockContent | null;
   sections: Array<{
     title?: string;
     content?: BlockContent;
@@ -1374,9 +1403,9 @@ export type TourQueryResult = {
     content?: BlockContent;
     _key: string;
   }> | null;
-  route: BlockContent | null;
-  includes: BlockContent | null;
-  unincludes: BlockContent | null;
+  route: ListBlockContent | null;
+  includes: ListBlockContent | null;
+  unincludes: ListBlockContent | null;
   inspiration: Array<{
     title?: string;
     description?: string;
@@ -1591,6 +1620,7 @@ export type TourPageQueryResult = {
             media?: unknown;
             hotspot?: SanityImageHotspot;
             crop?: SanityImageCrop;
+            alt?: string;
             _type: "image";
             _key: string;
           }
@@ -1643,6 +1673,7 @@ export type TourPageQueryResult = {
             media?: unknown;
             hotspot?: SanityImageHotspot;
             crop?: SanityImageCrop;
+            alt?: string;
             _type: "image";
             _key: string;
           }
@@ -1677,7 +1708,7 @@ export type TourPageQueryResult = {
         } | null;
       }>;
     }> | null;
-    additionalConditions: BlockContent | null;
+    additionalConditions: ListBlockContent | null;
     heroMainImage: {
       url: string | null;
       displayCrops: {
@@ -1773,7 +1804,7 @@ export type TourPageQueryResult = {
       originalFilename: null;
       mimeType: null;
     } | null;
-    benefits: BlockContent | null;
+    benefits: ListBlockContent | null;
     sections: Array<{
       title?: string;
       content?: BlockContent;
@@ -1784,9 +1815,9 @@ export type TourPageQueryResult = {
       content?: BlockContent;
       _key: string;
     }> | null;
-    route: BlockContent | null;
-    includes: BlockContent | null;
-    unincludes: BlockContent | null;
+    route: ListBlockContent | null;
+    includes: ListBlockContent | null;
+    unincludes: ListBlockContent | null;
     inspiration: Array<{
       title: string | null;
       description: string | null;
@@ -1941,6 +1972,7 @@ export type PreviewTourDepartureQueryResult = {
           media?: unknown;
           hotspot?: SanityImageHotspot;
           crop?: SanityImageCrop;
+          alt?: string;
           _type: "image";
           _key: string;
         }
@@ -1993,6 +2025,7 @@ export type PreviewTourDepartureQueryResult = {
           media?: unknown;
           hotspot?: SanityImageHotspot;
           crop?: SanityImageCrop;
+          alt?: string;
           _type: "image";
           _key: string;
         }
@@ -2027,7 +2060,7 @@ export type PreviewTourDepartureQueryResult = {
       } | null;
     }>;
   }> | null;
-  additionalConditions: BlockContent | null;
+  additionalConditions: ListBlockContent | null;
   heroMainImage: {
     url: string | null;
     displayCrops: {
@@ -2123,7 +2156,7 @@ export type PreviewTourDepartureQueryResult = {
     originalFilename: null;
     mimeType: null;
   } | null;
-  benefits: BlockContent | null;
+  benefits: ListBlockContent | null;
   sections: Array<{
     title?: string;
     content?: BlockContent;
@@ -2134,9 +2167,9 @@ export type PreviewTourDepartureQueryResult = {
     content?: BlockContent;
     _key: string;
   }> | null;
-  route: BlockContent | null;
-  includes: BlockContent | null;
-  unincludes: BlockContent | null;
+  route: ListBlockContent | null;
+  includes: ListBlockContent | null;
+  unincludes: ListBlockContent | null;
   inspiration: Array<{
     title: string | null;
     description: string | null;
