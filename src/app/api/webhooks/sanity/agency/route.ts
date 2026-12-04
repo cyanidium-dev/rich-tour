@@ -65,3 +65,5 @@ export async function POST(req: NextRequest) {
   const result = await syncAgentToCrm(payload._id);
   return NextResponse.json({ ok: true, result });
 }
+
+export const maxDuration = 300;

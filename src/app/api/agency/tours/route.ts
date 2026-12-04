@@ -17,3 +17,5 @@ export async function GET() {
     return NextResponse.json({ error: "FAILED_TO_FETCH_ORDERS" }, { status: 500 });
   }
 }
+
+export const maxDuration = 300;

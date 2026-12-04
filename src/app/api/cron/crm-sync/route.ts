@@ -24,3 +24,5 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({ processed: results.length, results });
 }
+
+export const maxDuration = 300;
