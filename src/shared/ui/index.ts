@@ -19,6 +19,7 @@ export { default as NotificationModal } from "./modals/NotificationModal";
 export { default as NotificationPopUp } from "./notification-popup/NotificationPopUp";
 export { default as Pagination } from "./pagination/Pagination";
 export { default as BlockContent } from "./block-content/BlockContent";
+export { default as RichTextImage } from "./block-content/RichTextImage";
 export { default as ArrowHeadIcon } from "./icons/ArrowHeadIcon";
 export { default as ArrowInCircleIcon } from "./icons/ArrowInCircleIcon";
 export { default as ArrowReverseHeadIcon } from "./icons/ArrowReverseHeadIcon";

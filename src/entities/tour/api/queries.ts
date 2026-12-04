@@ -70,6 +70,19 @@ export const basicTourBySlugQuery =
   }
 }`);
 
+// An image inside rich text: its file URL and size for next/image, the Studio crop and alt text.
+const richTextImageProjection = `_type == "image" => {
+    alt,
+    crop,
+    hotspot,
+    "asset": asset->{ url, metadata { dimensions { width, height } } }
+  }`;
+
+const richTextProjection = `[]{
+  ...,
+  ${richTextImageProjection}
+}`;
+
 const hotelDescriptionProjection = `[]{
   ...,
   _type == "hotelVideoFile" => {
@@ -77,7 +90,13 @@ const hotelDescriptionProjection = `[]{
     "mimeType": asset->mimeType,
     "size": asset->size,
     "posterUrl": poster.asset->url
-  }
+  },
+  ${richTextImageProjection}
+}`;
+
+const programSectionsProjection = `[]{
+  ...,
+  content${richTextProjection}
 }`;
 
 export const tourQuery =
@@ -116,8 +135,8 @@ costTallImage { "url": asset->url, displayCrops },
     mimeType
   },
   benefits,
-  sections,
-  excursions,
+  sections${programSectionsProjection},
+  excursions${programSectionsProjection},
   route,
   includes,
   unincludes,
@@ -220,8 +239,8 @@ export const tourPageQuery = defineQuery(`*[_type == "tour-basic" && slug.curren
     costTallImage { "url": asset->url, displayCrops },
     programUpload { "url": asset->url, originalFilename, mimeType },
     benefits,
-    sections,
-    excursions,
+    sections${programSectionsProjection},
+    excursions${programSectionsProjection},
     route,
     includes,
     unincludes,
@@ -268,8 +287,8 @@ export const previewTourDepartureQuery = defineQuery(`*[_type == "tour-to-date" 
   costTallImage { "url": asset->url, displayCrops },
   programUpload { "url": asset->url, originalFilename, mimeType },
   benefits,
-  sections,
-  excursions,
+  sections${programSectionsProjection},
+  excursions${programSectionsProjection},
   route,
   includes,
   unincludes,

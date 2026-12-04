@@ -2,6 +2,7 @@ import {
   PortableText,
   type PortableTextComponents,
   type PortableTextMarkComponentProps,
+  type PortableTextTypeComponentProps,
 } from "@portabletext/react";
 import type { ReactNode } from "react";
 
@@ -9,6 +10,10 @@ import type { PortableTextBlock } from "@/shared/lib";
 import { cn } from "@/shared/lib";
 
 import styles from "./BlockContent.module.css";
+import RichTextImage from "./RichTextImage";
+
+/** Program and excursion text spans the container: full width up to the 1120px text column. */
+const textImageSizes = "(max-width: 1279px) 100vw, 1120px";
 
 function renderHeader(children: ReactNode, largeBullet = false) {
   return (
@@ -77,6 +82,12 @@ const components: Partial<PortableTextComponents> = {
   },
 
   block: blockComponents,
+
+  types: {
+    image: ({ value }: PortableTextTypeComponentProps<unknown>) => (
+      <RichTextImage value={value} sizes={textImageSizes} />
+    ),
+  },
 
   list: {
     bullet: ({ children }) => <ul className="ml-6 list-disc space-y-2">{children}</ul>,

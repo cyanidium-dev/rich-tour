@@ -27,3 +27,24 @@ it("keeps hotel paragraphs and list markup", () => {
   expect(html).toContain('class="mb-4 text-base font-normal"');
   expect(html).toContain("<li>Bullet</li>");
 });
+
+it("shows an image from the hotel description and skips one without a file", () => {
+  const url = "https://cdn.sanity.io/images/project/production/image-hotel-800x600.jpg";
+  const html = renderToStaticMarkup(
+    <HotelContent
+      value={[
+        {
+          _type: "image",
+          _key: "photo",
+          alt: "Басейн",
+          asset: { url, metadata: { dimensions: { width: 800, height: 600 } } },
+        },
+        { _type: "image", _key: "empty" },
+      ]}
+    />,
+  );
+  expect(html.match(/<img /g)).toHaveLength(1);
+  expect(html).toContain('alt="Басейн"');
+  expect(html).toContain('sizes="(max-width: 1023px) 100vw, 645px"');
+  expect(html).toContain(encodeURIComponent(url));
+});

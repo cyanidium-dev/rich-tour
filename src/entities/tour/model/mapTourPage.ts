@@ -8,6 +8,7 @@ import type {
   TourBenefitListItem,
   TourDepartures,
   TourHotel,
+  TourProgramListItem,
 } from "./types";
 
 type RawTextBlock = Partial<PortableTextBlock>;
@@ -63,6 +64,15 @@ function mapBenefits(blocks: RawTextBlock[] | null): TourBenefitListItem[] {
   }
 
   return result;
+}
+
+type ProgramSection = NonNullable<SelectedDeparture["sections"]>[number];
+
+/** The projection returns null for a section without text; such a section keeps no content, as before. */
+function mapProgramSections(sections: ProgramSection[] | null): TourProgramListItem[] {
+  return (sections ?? []).map(({ content, ...section }) =>
+    content ? { ...section, content } : section,
+  );
 }
 
 function mapDepartures(departures: Departure[]): TourDepartures {
@@ -204,9 +214,11 @@ export function mapTourPage(raw: TourPageSource): Tour | null {
     },
     program: {
       url: departure.programUpload?.url ?? "",
-      list: departure.sections ?? [],
+      list: mapProgramSections(departure.sections),
     },
-    excursions: departure.excursions?.length ? { url: "", list: departure.excursions } : undefined,
+    excursions: departure.excursions?.length
+      ? { url: "", list: mapProgramSections(departure.excursions) }
+      : undefined,
     programUpload: departure.programUpload?.url ? { url: departure.programUpload.url } : undefined,
     hotels: (departure.hotels ?? []).flatMap((hotel) => {
       const mapped = mapHotel(hotel);

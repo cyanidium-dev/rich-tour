@@ -1135,7 +1135,7 @@ export type BasicTourBySlugQueryResult = {
 
 // Source: ../rich-tour/src/entities/tour/api/queries.ts
 // Variable: tourQuery
-// Query: *[_type == "tour-to-date" && basic._ref == $tourBasicId] | order(dateRange.startDate asc)[0] {_id,title,dateRange,guaranteed,hot,crmNumber,agencyCommission,discount,specialPrice,tourInRecruitment,availability, hotels[]{    title,    stars,    price,    shortDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  }},    fullDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  }},    gallery[]{      asset->{url}, displayCrops    }  },additionalConditions,heroMainImage { "url": asset->url, displayCrops },heroLeftImage { "url": asset->url, displayCrops },heroRightImage { "url": asset->url, displayCrops },benefitsImage { "url": asset->url, displayCrops },costShortImage { "url": asset->url, displayCrops },costTallImage { "url": asset->url, displayCrops },  programUpload {    "url": asset->url,    originalFilename,    mimeType  },  benefits,  sections,  excursions,  route,  includes,  unincludes,  inspiration,}
+// Query: *[_type == "tour-to-date" && basic._ref == $tourBasicId] | order(dateRange.startDate asc)[0] {_id,title,dateRange,guaranteed,hot,crmNumber,agencyCommission,discount,specialPrice,tourInRecruitment,availability, hotels[]{    title,    stars,    price,    shortDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  },  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }},    fullDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  },  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }},    gallery[]{      asset->{url}, displayCrops    }  },additionalConditions,heroMainImage { "url": asset->url, displayCrops },heroLeftImage { "url": asset->url, displayCrops },heroRightImage { "url": asset->url, displayCrops },benefitsImage { "url": asset->url, displayCrops },costShortImage { "url": asset->url, displayCrops },costTallImage { "url": asset->url, displayCrops },  programUpload {    "url": asset->url,    originalFilename,    mimeType  },  benefits,  sections[]{  ...,  content[]{  ...,  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }}},  excursions[]{  ...,  content[]{  ...,  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }}},  route,  includes,  unincludes,  inspiration,}
 export type TourQueryResult = {
   _id: string;
   title: string;
@@ -1202,11 +1202,19 @@ export type TourQueryResult = {
           title?: string;
         }
       | {
-          asset?: SanityImageAssetReference;
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
           media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
           _type: "image";
           _key: string;
         }
@@ -1255,11 +1263,19 @@ export type TourQueryResult = {
           title?: string;
         }
       | {
-          asset?: SanityImageAssetReference;
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
           media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
           _type: "image";
           _key: string;
         }
@@ -1395,12 +1411,84 @@ export type TourQueryResult = {
   benefits: ListBlockContent | null;
   sections: Array<{
     title?: string;
-    content?: BlockContent;
+    content: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+          media?: unknown;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+          _type: "image";
+          _key: string;
+        }
+    > | null;
     _key: string;
   }> | null;
   excursions: Array<{
     title?: string;
-    content?: BlockContent;
+    content: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+          media?: unknown;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+          _type: "image";
+          _key: string;
+        }
+    > | null;
     _key: string;
   }> | null;
   route: ListBlockContent | null;
@@ -1487,7 +1575,7 @@ export type BookingDepartureQueryResult = {
 
 // Source: ../rich-tour/src/entities/tour/api/queries.ts
 // Variable: tourPageQuery
-// Query: *[_type == "tour-basic" && slug.current == $slug][0]{  _id,  title,  slug,  description,  duration,  earlyBooking,  image { asset->{ url }, displayCrops },  "departures": *[    _type == "tour-to-date" &&    basic._ref == ^._id &&    dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())  ] | order(dateRange.startDate asc) {    _id,    crmNumber,    dateRange,    price,        earlyBookingPrice,    earlyBookingUntil,    hotels[]{title, stars, price, earlyBookingPrice, placementDescription},    availability,    guaranteed,    hot,    discount,    specialPrice,    tourInRecruitment  },  "selectedDeparture": *[    _type == "tour-to-date" &&    basic._ref == ^._id &&    (      (defined($departureId) && _id == $departureId) ||      (!defined($departureId) && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now()))    )  ] | order(dateRange.startDate asc)[0] {    _id,    title,    dateRange,    guaranteed,    hot,    crmNumber,    agencyCommission,    discount,    specialPrice,    tourInRecruitment,    availability,    hotels[]{      title,      stars,      price,      shortDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  }},      fullDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  }},      gallery[]{ "url": asset->url, displayCrops }    },    additionalConditions,    heroMainImage { "url": asset->url, displayCrops },    heroLeftImage { "url": asset->url, displayCrops },    heroRightImage { "url": asset->url, displayCrops },    benefitsImage { "url": asset->url, displayCrops },    costShortImage { "url": asset->url, displayCrops },    costTallImage { "url": asset->url, displayCrops },    programUpload { "url": asset->url, originalFilename, mimeType },    benefits,    sections,    excursions,    route,    includes,    unincludes,    inspiration[]{      title,      description,      image { "url": asset->url, displayCrops }    }  }}
+// Query: *[_type == "tour-basic" && slug.current == $slug][0]{  _id,  title,  slug,  description,  duration,  earlyBooking,  image { asset->{ url }, displayCrops },  "departures": *[    _type == "tour-to-date" &&    basic._ref == ^._id &&    dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())  ] | order(dateRange.startDate asc) {    _id,    crmNumber,    dateRange,    price,        earlyBookingPrice,    earlyBookingUntil,    hotels[]{title, stars, price, earlyBookingPrice, placementDescription},    availability,    guaranteed,    hot,    discount,    specialPrice,    tourInRecruitment  },  "selectedDeparture": *[    _type == "tour-to-date" &&    basic._ref == ^._id &&    (      (defined($departureId) && _id == $departureId) ||      (!defined($departureId) && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now()))    )  ] | order(dateRange.startDate asc)[0] {    _id,    title,    dateRange,    guaranteed,    hot,    crmNumber,    agencyCommission,    discount,    specialPrice,    tourInRecruitment,    availability,    hotels[]{      title,      stars,      price,      shortDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  },  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }},      fullDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  },  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }},      gallery[]{ "url": asset->url, displayCrops }    },    additionalConditions,    heroMainImage { "url": asset->url, displayCrops },    heroLeftImage { "url": asset->url, displayCrops },    heroRightImage { "url": asset->url, displayCrops },    benefitsImage { "url": asset->url, displayCrops },    costShortImage { "url": asset->url, displayCrops },    costTallImage { "url": asset->url, displayCrops },    programUpload { "url": asset->url, originalFilename, mimeType },    benefits,    sections[]{  ...,  content[]{  ...,  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }}},    excursions[]{  ...,  content[]{  ...,  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }}},    route,    includes,    unincludes,    inspiration[]{      title,      description,      image { "url": asset->url, displayCrops }    }  }}
 export type TourPageQueryResult = {
   _id: string;
   title: string;
@@ -1616,11 +1704,19 @@ export type TourPageQueryResult = {
             title?: string;
           }
         | {
-            asset?: SanityImageAssetReference;
+            asset: {
+              url: string;
+              metadata: {
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
             media?: unknown;
-            hotspot?: SanityImageHotspot;
-            crop?: SanityImageCrop;
-            alt?: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            alt: string | null;
             _type: "image";
             _key: string;
           }
@@ -1669,11 +1765,19 @@ export type TourPageQueryResult = {
             title?: string;
           }
         | {
-            asset?: SanityImageAssetReference;
+            asset: {
+              url: string;
+              metadata: {
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
             media?: unknown;
-            hotspot?: SanityImageHotspot;
-            crop?: SanityImageCrop;
-            alt?: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            alt: string | null;
             _type: "image";
             _key: string;
           }
@@ -1807,12 +1911,84 @@ export type TourPageQueryResult = {
     benefits: ListBlockContent | null;
     sections: Array<{
       title?: string;
-      content?: BlockContent;
+      content: Array<
+        | {
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+            listItem?: "bullet";
+            markDefs?: Array<{
+              href?: string;
+              _type: "link";
+              _key: string;
+            }>;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }
+        | {
+            asset: {
+              url: string;
+              metadata: {
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+            media?: unknown;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            alt: string | null;
+            _type: "image";
+            _key: string;
+          }
+      > | null;
       _key: string;
     }> | null;
     excursions: Array<{
       title?: string;
-      content?: BlockContent;
+      content: Array<
+        | {
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+            listItem?: "bullet";
+            markDefs?: Array<{
+              href?: string;
+              _type: "link";
+              _key: string;
+            }>;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }
+        | {
+            asset: {
+              url: string;
+              metadata: {
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+            media?: unknown;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            alt: string | null;
+            _type: "image";
+            _key: string;
+          }
+      > | null;
       _key: string;
     }> | null;
     route: ListBlockContent | null;
@@ -1856,7 +2032,7 @@ export type TourPageQueryResult = {
 
 // Source: ../rich-tour/src/entities/tour/api/queries.ts
 // Variable: previewTourDepartureQuery
-// Query: *[_type == "tour-to-date" && _id == $id][0]{  _id,  "basicId": basic._ref,  "basicTour": basic->{    _id, title, slug, description, duration, earlyBooking,    image { asset->{ url }, displayCrops }  },  title,  crmNumber,  dateRange,  price,  earlyBookingPrice,  earlyBookingUntil,  availability,  guaranteed,  hot,  agencyCommission,  discount,  specialPrice,  tourInRecruitment,  hotels[]{    title, stars, price, earlyBookingPrice, placementDescription,    shortDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  }},    fullDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  }},    gallery[]{ "url": asset->url, displayCrops }  },  additionalConditions,  heroMainImage { "url": asset->url, displayCrops },  heroLeftImage { "url": asset->url, displayCrops },  heroRightImage { "url": asset->url, displayCrops },  benefitsImage { "url": asset->url, displayCrops },  costShortImage { "url": asset->url, displayCrops },  costTallImage { "url": asset->url, displayCrops },  programUpload { "url": asset->url, originalFilename, mimeType },  benefits,  sections,  excursions,  route,  includes,  unincludes,  inspiration[]{    title, description, image { "url": asset->url, displayCrops }  }}
+// Query: *[_type == "tour-to-date" && _id == $id][0]{  _id,  "basicId": basic._ref,  "basicTour": basic->{    _id, title, slug, description, duration, earlyBooking,    image { asset->{ url }, displayCrops }  },  title,  crmNumber,  dateRange,  price,  earlyBookingPrice,  earlyBookingUntil,  availability,  guaranteed,  hot,  agencyCommission,  discount,  specialPrice,  tourInRecruitment,  hotels[]{    title, stars, price, earlyBookingPrice, placementDescription,    shortDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  },  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }},    fullDescription[]{  ...,  _type == "hotelVideoFile" => {    "url": asset->url,    "mimeType": asset->mimeType,    "size": asset->size,    "posterUrl": poster.asset->url  },  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }},    gallery[]{ "url": asset->url, displayCrops }  },  additionalConditions,  heroMainImage { "url": asset->url, displayCrops },  heroLeftImage { "url": asset->url, displayCrops },  heroRightImage { "url": asset->url, displayCrops },  benefitsImage { "url": asset->url, displayCrops },  costShortImage { "url": asset->url, displayCrops },  costTallImage { "url": asset->url, displayCrops },  programUpload { "url": asset->url, originalFilename, mimeType },  benefits,  sections[]{  ...,  content[]{  ...,  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }}},  excursions[]{  ...,  content[]{  ...,  _type == "image" => {    alt,    crop,    hotspot,    "asset": asset->{ url, metadata { dimensions { width, height } } }  }}},  route,  includes,  unincludes,  inspiration[]{    title, description, image { "url": asset->url, displayCrops }  }}
 export type PreviewTourDepartureQueryResult = {
   _id: string;
   basicId: string;
@@ -1968,11 +2144,19 @@ export type PreviewTourDepartureQueryResult = {
           title?: string;
         }
       | {
-          asset?: SanityImageAssetReference;
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
           media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
           _type: "image";
           _key: string;
         }
@@ -2021,11 +2205,19 @@ export type PreviewTourDepartureQueryResult = {
           title?: string;
         }
       | {
-          asset?: SanityImageAssetReference;
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
           media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
           _type: "image";
           _key: string;
         }
@@ -2159,12 +2351,84 @@ export type PreviewTourDepartureQueryResult = {
   benefits: ListBlockContent | null;
   sections: Array<{
     title?: string;
-    content?: BlockContent;
+    content: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+          media?: unknown;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+          _type: "image";
+          _key: string;
+        }
+    > | null;
     _key: string;
   }> | null;
   excursions: Array<{
     title?: string;
-    content?: BlockContent;
+    content: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          asset: {
+            url: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+          media?: unknown;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+          _type: "image";
+          _key: string;
+        }
+    > | null;
     _key: string;
   }> | null;
   route: ListBlockContent | null;
@@ -2508,11 +2772,11 @@ declare global {
     '*[_type == "tour-category" && active == true] | order(publishedAt desc) {\n  _id,\n  title,\n  image {\n    displayCrops,\n    asset->{\n      url\n    }\n  }\n}': AllActiveTourCategoriesQueryResult;
     '*[\n  _type == "tour-basic" &&\n  ($categoryId == null || $categoryId in categories[]._ref) &&\n  count(*[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())\n  ]) > 0\n] | order(_updatedAt desc) {\n  _id,\n  title,\n  slug,\n  description,\n  categories,\n  duration,\n  earlyBooking,\n  "isOnPromo": count(*[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    promotion == true &&\n    dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())\n  ]) > 0,\n  image {\n    displayCrops,\n    asset->{\n      url\n    }\n  }\n}': BasicToursQueryResult;
     '*[_type == "tour-basic" && slug.current == $slug][0] {\n _id,\n title,\n slug,\n description,\n  categories,\n  duration,\n  image {\n    displayCrops,\n    asset->{\n      url\n    }\n  }\n}': BasicTourBySlugQueryResult;
-    '*[_type == "tour-to-date" && basic._ref == $tourBasicId] | order(dateRange.startDate asc)[0] {\n_id,\ntitle,\ndateRange,\nguaranteed,\nhot,\ncrmNumber,\nagencyCommission,\ndiscount,\nspecialPrice,\ntourInRecruitment,\navailability,\n hotels[]{\n    title,\n    stars,\n    price,\n    shortDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  }\n},\n    fullDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  }\n},\n    gallery[]{\n      asset->{url}, displayCrops\n    }\n  },\nadditionalConditions,\nheroMainImage { "url": asset->url, displayCrops },\nheroLeftImage { "url": asset->url, displayCrops },\nheroRightImage { "url": asset->url, displayCrops },\nbenefitsImage { "url": asset->url, displayCrops },\ncostShortImage { "url": asset->url, displayCrops },\ncostTallImage { "url": asset->url, displayCrops },\n  programUpload {\n    "url": asset->url,\n    originalFilename,\n    mimeType\n  },\n  benefits,\n  sections,\n  excursions,\n  route,\n  includes,\n  unincludes,\n  inspiration,\n}': TourQueryResult;
+    '*[_type == "tour-to-date" && basic._ref == $tourBasicId] | order(dateRange.startDate asc)[0] {\n_id,\ntitle,\ndateRange,\nguaranteed,\nhot,\ncrmNumber,\nagencyCommission,\ndiscount,\nspecialPrice,\ntourInRecruitment,\navailability,\n hotels[]{\n    title,\n    stars,\n    price,\n    shortDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  },\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n},\n    fullDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  },\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n},\n    gallery[]{\n      asset->{url}, displayCrops\n    }\n  },\nadditionalConditions,\nheroMainImage { "url": asset->url, displayCrops },\nheroLeftImage { "url": asset->url, displayCrops },\nheroRightImage { "url": asset->url, displayCrops },\nbenefitsImage { "url": asset->url, displayCrops },\ncostShortImage { "url": asset->url, displayCrops },\ncostTallImage { "url": asset->url, displayCrops },\n  programUpload {\n    "url": asset->url,\n    originalFilename,\n    mimeType\n  },\n  benefits,\n  sections[]{\n  ...,\n  content[]{\n  ...,\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n}\n},\n  excursions[]{\n  ...,\n  content[]{\n  ...,\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n}\n},\n  route,\n  includes,\n  unincludes,\n  inspiration,\n}': TourQueryResult;
     '*[_type == "tour-to-date" && basic._ref == $tourBasicId && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())] | order(dateRange.startDate asc) {\n    _id,\n    crmNumber,\n    dateRange,\n    price,\n    \n    earlyBookingPrice,\n    earlyBookingUntil,\n    hotels[]{title, stars, price, earlyBookingPrice, placementDescription},\n\n    availability,\n    guaranteed,\n    hot,\n    discount,\n    specialPrice,\n    tourInRecruitment,\n}': TourDatesQueryResult;
     '*[\n  _type == "tour-to-date" &&\n  (\n    (defined($departureId) && _id == $departureId) ||\n    (!defined($departureId) && crmNumber == $crmNumber && dateRange.startDate == $startDate)\n  )\n][0]{\n  _id,\n  crmNumber,\n  "startDate": dateRange.startDate,\n  price,\n  availability\n}': BookingDepartureQueryResult;
-    '*[_type == "tour-basic" && slug.current == $slug][0]{\n  _id,\n  title,\n  slug,\n  description,\n  duration,\n  earlyBooking,\n  image { asset->{ url }, displayCrops },\n  "departures": *[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())\n  ] | order(dateRange.startDate asc) {\n    _id,\n    crmNumber,\n    dateRange,\n    price,\n    \n    earlyBookingPrice,\n    earlyBookingUntil,\n    hotels[]{title, stars, price, earlyBookingPrice, placementDescription},\n\n    availability,\n    guaranteed,\n    hot,\n    discount,\n    specialPrice,\n    tourInRecruitment\n  },\n  "selectedDeparture": *[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    (\n      (defined($departureId) && _id == $departureId) ||\n      (!defined($departureId) && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now()))\n    )\n  ] | order(dateRange.startDate asc)[0] {\n    _id,\n    title,\n    dateRange,\n    guaranteed,\n    hot,\n    crmNumber,\n    agencyCommission,\n    discount,\n    specialPrice,\n    tourInRecruitment,\n    availability,\n    hotels[]{\n      title,\n      stars,\n      price,\n      shortDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  }\n},\n      fullDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  }\n},\n      gallery[]{ "url": asset->url, displayCrops }\n    },\n    additionalConditions,\n    heroMainImage { "url": asset->url, displayCrops },\n    heroLeftImage { "url": asset->url, displayCrops },\n    heroRightImage { "url": asset->url, displayCrops },\n    benefitsImage { "url": asset->url, displayCrops },\n    costShortImage { "url": asset->url, displayCrops },\n    costTallImage { "url": asset->url, displayCrops },\n    programUpload { "url": asset->url, originalFilename, mimeType },\n    benefits,\n    sections,\n    excursions,\n    route,\n    includes,\n    unincludes,\n    inspiration[]{\n      title,\n      description,\n      image { "url": asset->url, displayCrops }\n    }\n  }\n}': TourPageQueryResult;
-    '*[_type == "tour-to-date" && _id == $id][0]{\n  _id,\n  "basicId": basic._ref,\n  "basicTour": basic->{\n    _id, title, slug, description, duration, earlyBooking,\n    image { asset->{ url }, displayCrops }\n  },\n  title,\n  crmNumber,\n  dateRange,\n  price,\n  earlyBookingPrice,\n  earlyBookingUntil,\n  availability,\n  guaranteed,\n  hot,\n  agencyCommission,\n  discount,\n  specialPrice,\n  tourInRecruitment,\n  hotels[]{\n    title, stars, price, earlyBookingPrice, placementDescription,\n    shortDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  }\n},\n    fullDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  }\n},\n    gallery[]{ "url": asset->url, displayCrops }\n  },\n  additionalConditions,\n  heroMainImage { "url": asset->url, displayCrops },\n  heroLeftImage { "url": asset->url, displayCrops },\n  heroRightImage { "url": asset->url, displayCrops },\n  benefitsImage { "url": asset->url, displayCrops },\n  costShortImage { "url": asset->url, displayCrops },\n  costTallImage { "url": asset->url, displayCrops },\n  programUpload { "url": asset->url, originalFilename, mimeType },\n  benefits,\n  sections,\n  excursions,\n  route,\n  includes,\n  unincludes,\n  inspiration[]{\n    title, description, image { "url": asset->url, displayCrops }\n  }\n}': PreviewTourDepartureQueryResult;
+    '*[_type == "tour-basic" && slug.current == $slug][0]{\n  _id,\n  title,\n  slug,\n  description,\n  duration,\n  earlyBooking,\n  image { asset->{ url }, displayCrops },\n  "departures": *[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now())\n  ] | order(dateRange.startDate asc) {\n    _id,\n    crmNumber,\n    dateRange,\n    price,\n    \n    earlyBookingPrice,\n    earlyBookingUntil,\n    hotels[]{title, stars, price, earlyBookingPrice, placementDescription},\n\n    availability,\n    guaranteed,\n    hot,\n    discount,\n    specialPrice,\n    tourInRecruitment\n  },\n  "selectedDeparture": *[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    (\n      (defined($departureId) && _id == $departureId) ||\n      (!defined($departureId) && dateTime(dateRange.startDate + "T23:59:59Z") >= dateTime(now()))\n    )\n  ] | order(dateRange.startDate asc)[0] {\n    _id,\n    title,\n    dateRange,\n    guaranteed,\n    hot,\n    crmNumber,\n    agencyCommission,\n    discount,\n    specialPrice,\n    tourInRecruitment,\n    availability,\n    hotels[]{\n      title,\n      stars,\n      price,\n      shortDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  },\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n},\n      fullDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  },\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n},\n      gallery[]{ "url": asset->url, displayCrops }\n    },\n    additionalConditions,\n    heroMainImage { "url": asset->url, displayCrops },\n    heroLeftImage { "url": asset->url, displayCrops },\n    heroRightImage { "url": asset->url, displayCrops },\n    benefitsImage { "url": asset->url, displayCrops },\n    costShortImage { "url": asset->url, displayCrops },\n    costTallImage { "url": asset->url, displayCrops },\n    programUpload { "url": asset->url, originalFilename, mimeType },\n    benefits,\n    sections[]{\n  ...,\n  content[]{\n  ...,\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n}\n},\n    excursions[]{\n  ...,\n  content[]{\n  ...,\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n}\n},\n    route,\n    includes,\n    unincludes,\n    inspiration[]{\n      title,\n      description,\n      image { "url": asset->url, displayCrops }\n    }\n  }\n}': TourPageQueryResult;
+    '*[_type == "tour-to-date" && _id == $id][0]{\n  _id,\n  "basicId": basic._ref,\n  "basicTour": basic->{\n    _id, title, slug, description, duration, earlyBooking,\n    image { asset->{ url }, displayCrops }\n  },\n  title,\n  crmNumber,\n  dateRange,\n  price,\n  earlyBookingPrice,\n  earlyBookingUntil,\n  availability,\n  guaranteed,\n  hot,\n  agencyCommission,\n  discount,\n  specialPrice,\n  tourInRecruitment,\n  hotels[]{\n    title, stars, price, earlyBookingPrice, placementDescription,\n    shortDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  },\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n},\n    fullDescription[]{\n  ...,\n  _type == "hotelVideoFile" => {\n    "url": asset->url,\n    "mimeType": asset->mimeType,\n    "size": asset->size,\n    "posterUrl": poster.asset->url\n  },\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n},\n    gallery[]{ "url": asset->url, displayCrops }\n  },\n  additionalConditions,\n  heroMainImage { "url": asset->url, displayCrops },\n  heroLeftImage { "url": asset->url, displayCrops },\n  heroRightImage { "url": asset->url, displayCrops },\n  benefitsImage { "url": asset->url, displayCrops },\n  costShortImage { "url": asset->url, displayCrops },\n  costTallImage { "url": asset->url, displayCrops },\n  programUpload { "url": asset->url, originalFilename, mimeType },\n  benefits,\n  sections[]{\n  ...,\n  content[]{\n  ...,\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n}\n},\n  excursions[]{\n  ...,\n  content[]{\n  ...,\n  _type == "image" => {\n    alt,\n    crop,\n    hotspot,\n    "asset": asset->{ url, metadata { dimensions { width, height } } }\n  }\n}\n},\n  route,\n  includes,\n  unincludes,\n  inspiration[]{\n    title, description, image { "url": asset->url, displayCrops }\n  }\n}': PreviewTourDepartureQueryResult;
     'count(*[_type == "tour-to-date" && _id == $id]) > 0': PublishedTourDepartureExistsQueryResult;
     'count(*[\n  _type == "tour-basic" &&\n  "53499507-30ed-4085-b861-f34fc0749408" in categories[]._ref &&\n  count(*[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    dateRange.startDate >= $today\n  ]) > 0\n]) > 0': HasBasicSMARTToursQueryResult;
     '*[\n  \n  _type == "tour-basic" &&\n  "53499507-30ed-4085-b861-f34fc0749408" in categories[]._ref &&\n  count(*[\n    _type == "tour-to-date" &&\n    basic._ref == ^._id &&\n    dateRange.startDate >= $today\n  ]) > 0\n\n] | order(_updatedAt desc) {\n  _id,\n  title,\n  slug,\n  description,\n  categories,\n  duration,\n  earlyBooking,\n  image {\n    displayCrops,\n    asset->{\n      url\n    }\n  }\n}': AllBasicSMARTToursQueryResult;

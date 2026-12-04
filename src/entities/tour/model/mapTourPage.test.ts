@@ -261,6 +261,26 @@ describe("mapTourPage", () => {
     });
   });
 
+  it("keeps program and excursion sections and drops the null text of an empty section", () => {
+    const content = [block("Day text")];
+    const tour = mapTourPage({
+      ...raw,
+      selectedDeparture: {
+        ...raw.selectedDeparture,
+        sections: [
+          { _key: "day-1", title: "День 1", content },
+          { _key: "day-2", title: "День 2", content: null },
+        ],
+        excursions: [{ _key: "excursion", title: "Екскурсія", content: null }],
+      },
+    });
+    expect(tour?.program.list).toEqual([
+      { _key: "day-1", title: "День 1", content },
+      { _key: "day-2", title: "День 2" },
+    ]);
+    expect(tour?.excursions?.list).toEqual([{ _key: "excursion", title: "Екскурсія" }]);
+  });
+
   it("leaves missing image slots empty without substituting the basic-tour image", () => {
     const tour = mapTourPage({
       ...raw,
