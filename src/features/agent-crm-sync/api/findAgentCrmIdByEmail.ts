@@ -8,6 +8,18 @@ const contactSchema = z.object({
   phones: z.array(z.unknown()).nullish(),
 });
 
+type EmailCrmContact = {
+  id: z.infer<typeof contactSchema>["id"];
+  phones?: unknown;
+};
+
+function isEmailCrmContact(row: unknown): row is EmailCrmContact {
+  if (row === null || row === undefined) {
+    throw new TypeError("CRM contact row must not be null or undefined");
+  }
+  return typeof row === "object" && "id" in row && contactSchema.shape.id.safeParse(row.id).success;
+}
+
 function rowsFromResponse(response: unknown): unknown[] {
   const parsed = responseSchema.safeParse(response);
   const rows = parsed.success ? parsed.data.dataArray : undefined;
@@ -32,6 +44,12 @@ function normalizePhone(phone: unknown): string {
   return digits.length === 10 && digits.startsWith("0") ? `38${digits}` : digits;
 }
 
+function matchesPhone(phones: unknown, phone: string): boolean {
+  const parsed = contactSchema.shape.phones.safeParse(phones);
+  if (!parsed.success) throw new TypeError("CRM contact phones must be an array");
+  return parsed.data?.some((value) => normalizePhone(value) === phone) ?? false;
+}
+
 async function isDeletedCrmContact(contactId: string | number): Promise<boolean> {
   const data = await crmRead("contact/get/", {
     limit: 1,
@@ -50,11 +68,8 @@ export async function findAgentCrmIdByEmail(email: string, phone?: string): Prom
     limit: 50,
     filter: { emails: [normalizedEmail] },
   });
-  const contacts = rowsFromResponse(data).flatMap((row) => {
-    const parsed = contactSchema.safeParse(row);
-    return parsed.success ? [parsed.data] : [];
-  });
-  const activeContacts: z.infer<typeof contactSchema>[] = [];
+  const contacts = rowsFromResponse(data).filter(isEmailCrmContact);
+  const activeContacts: EmailCrmContact[] = [];
   for (const contact of contacts) {
     if (!(await isDeletedCrmContact(contact.id))) activeContacts.push(contact);
   }
@@ -62,9 +77,7 @@ export async function findAgentCrmIdByEmail(email: string, phone?: string): Prom
 
   const normalizedPhone = normalizePhone(phone);
   const phoneMatchedContacts = normalizedPhone
-    ? activeContacts.filter((contact) =>
-        contact.phones?.some((contactPhone) => normalizePhone(contactPhone) === normalizedPhone),
-      )
+    ? activeContacts.filter((contact) => matchesPhone(contact.phones, normalizedPhone))
     : [];
   const [phoneMatchedContact] = phoneMatchedContacts;
   if (phoneMatchedContacts.length === 1 && phoneMatchedContact)

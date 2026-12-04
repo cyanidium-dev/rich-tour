@@ -1,4 +1,5 @@
-import { beforeEach, expect, it, vi } from "vitest";
+import { isAxiosError } from "axios";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { findAgentCrmId, findAgentCrmIdByEmail } from "./findAgentCrmIdByEmail";
 
@@ -73,4 +74,97 @@ it("checks deleted contacts one at a time and keeps the active result", async ()
   });
   expect(await findAgentCrmIdByEmail("fixture@example.invalid")).toBe("1");
   expect(peak).toBe(1);
+});
+
+describe("run 2 malformed contact parity", () => {
+  const email = "fixture@example.invalid";
+  const phone = "+38 000 000 00 07";
+  const malformedPhones = ["fixture-phone-value", {}, 17, false];
+
+  async function expectLookupTypeError(lookup: Promise<string | null>) {
+    const error: unknown = await lookup.catch((reason: unknown) => reason);
+    expect(error).toBeInstanceOf(TypeError);
+    expect(isAxiosError(error)).toBe(false);
+  }
+
+  it.each([null, undefined])("rejects a nullish row %j before deletion checks", async (row) => {
+    read
+      .mockResolvedValueOnce({ dataArray: [{ id: 7 }, row] })
+      .mockResolvedValue({ dataArray: [] });
+    await expectLookupTypeError(findAgentCrmIdByEmail(email));
+    expect(read).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(malformedPhones)(
+    "rejects active contact phones %j when matching a phone",
+    async (phones) => {
+      read
+        .mockResolvedValueOnce({ dataArray: [{ id: 7, phones }] })
+        .mockResolvedValue({ dataArray: [] });
+      await expectLookupTypeError(findAgentCrmIdByEmail(email, phone));
+      expect(read).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it.each(malformedPhones)("keeps contact phones %j when no phone was supplied", async (phones) => {
+    read
+      .mockResolvedValueOnce({ dataArray: [{ id: 7, phones }] })
+      .mockResolvedValue({ dataArray: [] });
+    await expect(findAgentCrmIdByEmail(email)).resolves.toBe("7");
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(["", "no digits"])(
+    "does not inspect phones when normalized input %j is empty",
+    async (input) => {
+      read
+        .mockResolvedValueOnce({ dataArray: [{ id: 7, phones: "fixture-phone-value" }] })
+        .mockResolvedValue({ dataArray: [] });
+      await expect(findAgentCrmIdByEmail(email, input)).resolves.toBe("7");
+      expect(read).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it.each(malformedPhones)(
+    "checks deletion before considering malformed phones %j",
+    async (phones) => {
+      read
+        .mockResolvedValueOnce({ dataArray: [{ id: 7, phones }] })
+        .mockResolvedValue({ dataArray: [{}] });
+      await expect(findAgentCrmIdByEmail(email, phone)).resolves.toBeNull();
+      expect(read).toHaveBeenCalledTimes(2);
+      expect(read).toHaveBeenLastCalledWith("contact/get/", {
+        limit: 1,
+        filter: { deleted: "1", id: 7 },
+      });
+    },
+  );
+
+  it.each([5, "fixture-row", true])("discards primitive row %j without throwing", async (row) => {
+    read.mockResolvedValue({ dataArray: [row] });
+    await expect(findAgentCrmIdByEmail(email, phone)).resolves.toBeNull();
+    expect(read).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([undefined, null, []])("accepts absent, null or array phones %j", async (phones) => {
+    read
+      .mockResolvedValueOnce({ dataArray: [{ id: 7, phones }] })
+      .mockResolvedValue({ dataArray: [] });
+    await expect(findAgentCrmIdByEmail(email, phone)).resolves.toBe("7");
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it("falls back to email for a null first external id row", async () => {
+    read
+      .mockResolvedValueOnce({ dataArray: [null] })
+      .mockResolvedValueOnce({ dataArray: [{ id: 7 }] })
+      .mockResolvedValue({ dataArray: [] });
+    await expect(findAgentCrmId({ externalId: "fixture-id", email })).resolves.toBe("7");
+    expect(read).toHaveBeenCalledTimes(3);
+    expect(read).toHaveBeenNthCalledWith(2, "contact/get/", {
+      fields: ["id", "phones", "emails"],
+      limit: 50,
+      filter: { emails: [email] },
+    });
+  });
 });
