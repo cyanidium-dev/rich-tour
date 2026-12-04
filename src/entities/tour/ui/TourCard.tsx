@@ -19,7 +19,7 @@ export default function TourCard({ tour }: TourCardProps) {
   return (
     <Link
       href={`/tours/${slug.current}`}
-      className="relative block min-h-full overflow-hidden rounded-[12px] shadow-card"
+      className="relative block min-h-full overflow-hidden rounded-xl shadow-card"
     >
       <div className="absolute top-0 left-0 -z-10 aspect-[210/129] w-full xl:aspect-[265/170]">
         <div className="absolute top-5 left-4 z-10 flex flex-col items-start gap-2 xl:top-[18px] xl:right-[18px] xl:left-auto xl:items-end">
@@ -47,7 +47,7 @@ export default function TourCard({ tour }: TourCardProps) {
           />
         </picture>
       </div>
-      <div className="mt-[105px] rounded-[12px] bg-white px-4 py-7 xl:mt-[139px] xl:py-[30px]">
+      <div className="mt-[105px] rounded-xl bg-white px-4 py-7 xl:mt-[139px] xl:py-[30px]">
         <h3 className="mb-[19px] line-clamp-1 text-16semi xl:text-20semi">{title}</h3>
         <p className="mb-[14px] line-clamp-5 min-h-[74px] text-12light xl:mb-[22px]">
           {description}

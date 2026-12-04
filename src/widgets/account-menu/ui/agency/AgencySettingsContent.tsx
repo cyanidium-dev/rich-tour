@@ -26,7 +26,7 @@ export default function AgencySettingsContent({ user }: { user: AgencyProfile })
         </AnimatedWrapper>
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-          className="relative h-[221px] w-full overflow-hidden rounded-[12px] md:h-[342px]"
+          className="relative h-[221px] w-full overflow-hidden rounded-xl md:h-[342px]"
         >
           <Image
             src={settingsImage}

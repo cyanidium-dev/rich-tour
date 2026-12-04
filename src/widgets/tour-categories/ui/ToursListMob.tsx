@@ -17,7 +17,7 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[0].title}&page=1`}
-            className="relative flex aspect-[325/178] items-end overflow-hidden rounded-[12px] px-[18px] py-5"
+            className="relative flex aspect-[325/178] items-end overflow-hidden rounded-xl px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[0].image, "mobile") || ""}
@@ -35,7 +35,7 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[1].title}&page=1`}
-            className="relative flex aspect-[325/178] items-end justify-end overflow-hidden rounded-[12px] px-[18px] py-5"
+            className="relative flex aspect-[325/178] items-end justify-end overflow-hidden rounded-xl px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[1].image, "mobile") || ""}
@@ -52,7 +52,7 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[2].title}&page=1`}
-            className="relative block aspect-[325/178] overflow-hidden rounded-[12px] px-[18px] py-5"
+            className="relative block aspect-[325/178] overflow-hidden rounded-xl px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[2].image, "mobile") || ""}
@@ -69,7 +69,7 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[3].title}&page=1`}
-            className="relative block aspect-[325/178] overflow-hidden rounded-[12px] px-[18px] py-5"
+            className="relative block aspect-[325/178] overflow-hidden rounded-xl px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[3].image, "mobile") || ""}
@@ -87,7 +87,7 @@ export default function ToursListMob({ categories }: { categories: HomeTourCateg
         <AnimatedListItem>
           <Link
             href={`/tours?category=${categories[4].title}&page=1`}
-            className="relative flex aspect-[325/178] items-end overflow-hidden rounded-[12px] px-[18px] py-5"
+            className="relative flex aspect-[325/178] items-end overflow-hidden rounded-xl px-[18px] py-5"
           >
             <Image
               src={tourImageUrl(categories[4].image, "mobile") || ""}

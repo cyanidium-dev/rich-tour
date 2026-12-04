@@ -13,7 +13,7 @@ export default function OffersListDesk() {
       {/* Ліва колонка: велике зображення з круглим червоним блоком */}
       <AnimatedWrapper
         animation={fadeInAnimation({ x: -30, delay: 0.8 })}
-        className="relative flex aspect-[360/484] w-[calc(33%-10px)] items-end overflow-hidden rounded-[12px] p-5 lg:p-8"
+        className="relative flex aspect-[360/484] w-[calc(33%-10px)] items-end overflow-hidden rounded-xl p-5 lg:p-8"
       >
         <Image
           src={imageOneDesk}
@@ -31,7 +31,7 @@ export default function OffersListDesk() {
         {/* Правий блок */}
         <AnimatedWrapper
           animation={fadeInAnimation({ x: 30, delay: 1.2 })}
-          className="relative flex aspect-[740/194] items-end overflow-hidden rounded-[12px] p-5 lg:p-8"
+          className="relative flex aspect-[740/194] items-end overflow-hidden rounded-xl p-5 lg:p-8"
         >
           <Image
             src={imageTwoDesk}
@@ -49,7 +49,7 @@ export default function OffersListDesk() {
           className="flex gap-x-5"
         >
           {/* Нижній середній блок */}
-          <div className="relative flex aspect-[360/264] w-[calc(50%-10px)] items-end overflow-hidden rounded-[12px] p-5 lg:p-8">
+          <div className="relative flex aspect-[360/264] w-[calc(50%-10px)] items-end overflow-hidden rounded-xl p-5 lg:p-8">
             <Image
               src={imageFourDesk}
               alt="background"
@@ -62,7 +62,7 @@ export default function OffersListDesk() {
           </div>
 
           {/* Нижній правий блок з круглим червоним текстом */}
-          <div className="relative aspect-[360/264] w-[calc(50%-10px)] overflow-hidden rounded-[12px] p-5 lg:p-8">
+          <div className="relative aspect-[360/264] w-[calc(50%-10px)] overflow-hidden rounded-xl p-5 lg:p-8">
             <Image
               src={imageThreeDesk}
               alt="background"

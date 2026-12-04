@@ -47,7 +47,7 @@ export default function BookingInput({
     autoComplete: "on",
     disabled,
     onFocus,
-    className: `relative w-full px-4 py-3 h-10 text-black placeholder-black border rounded-[6px] outline-none resize-none transition duration-300 ease-out ${as === "textarea" ? "h-[105px]" : ""} ${fieldFontSize} ${visible ? "border-red" : "border-black"} ${disabled ? "opacity-50 cursor-not-allowed bg-gray-100" : ""}`,
+    className: `relative w-full px-4 py-3 h-10 text-black placeholder-black border rounded-md outline-none resize-none transition duration-300 ease-out ${as === "textarea" ? "h-[105px]" : ""} ${fieldFontSize} ${visible ? "border-red" : "border-black"} ${disabled ? "opacity-50 cursor-not-allowed bg-gray-100" : ""}`,
   };
   return (
     <label className={`relative flex w-full flex-col ${labelClassName}`}>

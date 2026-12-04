@@ -28,7 +28,7 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
   const socialList = getSocialList(socials);
 
   return (
-    <div className="relative flex h-full min-h-[450px] w-full max-w-[325px] flex-col overflow-hidden rounded-[12px] bg-white shadow-card md:min-h-0 md:max-w-[226px] lg:max-w-[228px] xl:max-w-[265px]">
+    <div className="relative flex h-full min-h-[450px] w-full max-w-[325px] flex-col overflow-hidden rounded-xl bg-white shadow-card md:min-h-0 md:max-w-[226px] lg:max-w-[228px] xl:max-w-[265px]">
       <div className="absolute top-0 left-0 aspect-[325/346] w-full md:aspect-[265/314]">
         <Image
           src={photo?.url}
@@ -38,7 +38,7 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
           className="object-cover"
         />
       </div>
-      <div className="relative z-10 mt-[319px] flex-1 rounded-t-[12px] bg-white py-[19px] md:mt-[166px] lg:mt-[236px] xl:mt-[275px]">
+      <div className="relative z-10 mt-[319px] flex-1 rounded-t-xl bg-white py-[19px] md:mt-[166px] lg:mt-[236px] xl:mt-[275px]">
         <h3 className="mb-[6px] text-center text-20semi break-words md:text-16semi lg:text-20semi">
           {name}
         </h3>
@@ -47,7 +47,7 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
         </p>
       </div>
       {!socialList || !socialList.length ? null : (
-        <ul className="relative z-10 flex items-center justify-center gap-x-4 rounded-b-[12px] bg-main py-2">
+        <ul className="relative z-10 flex items-center justify-center gap-x-4 rounded-b-xl bg-main py-2">
           {socialList.map((social, idx) => (
             <li key={idx}>
               <a

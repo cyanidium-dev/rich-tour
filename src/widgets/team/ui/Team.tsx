@@ -14,7 +14,7 @@ export default async function Team() {
   }
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <TeamInfo />
       <Container>
         <TeamListDesk teamMembers={teamMembers} />

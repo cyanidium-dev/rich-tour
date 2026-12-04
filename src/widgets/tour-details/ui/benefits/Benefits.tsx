@@ -19,7 +19,7 @@ export default function Benefits({ tour }: BenefitsProps) {
   const { image, list } = benefits;
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container className="relative flex flex-col gap-y-10 md:flex-row-reverse md:gap-x-8 xl:gap-x-16">
         {image && <AnimatedArrowMob />}
         {image && <AnimatedArrowDesk />}
@@ -36,7 +36,7 @@ export default function Benefits({ tour }: BenefitsProps) {
         {image && (
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-            className="relative h-[234px] w-full overflow-hidden rounded-[12px] md:h-auto md:w-[48.4%] md:flex-1"
+            className="relative h-[234px] w-full overflow-hidden rounded-xl md:h-auto md:w-[48.4%] md:flex-1"
           >
             <picture>
               <source media="(max-width: 767px)" srcSet={image.mobileUrl || image.url} />

@@ -14,7 +14,7 @@ export default function OffersListMob() {
       animation={listVariants({ staggerChildren: 0.5, delayChildren: 0.4 })}
       className="flex flex-col gap-y-5 text-20med text-white md:hidden xl:text-24med"
     >
-      <AnimatedListItem className="relative flex h-[448px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
+      <AnimatedListItem className="relative flex h-[448px] w-full items-end overflow-hidden rounded-xl p-[26px]">
         <Image
           src={imageOneMob}
           alt="background"
@@ -25,7 +25,7 @@ export default function OffersListMob() {
         <div className="absolute bottom-[-162px] left-[-50px] -z-10 aspect-[1/1] w-[320px] rounded-full bg-main"></div>
         <p className="max-w-[194px]">Корпоративні тури та тимбілдинги</p>
       </AnimatedListItem>
-      <AnimatedListItem className="relative flex h-[194px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
+      <AnimatedListItem className="relative flex h-[194px] w-full items-end overflow-hidden rounded-xl p-[26px]">
         <Image
           src={imageTwoMob}
           alt="background"
@@ -35,7 +35,7 @@ export default function OffersListMob() {
         />
         <p className="max-w-[200px]">Участь у виставках та конференціях</p>
       </AnimatedListItem>
-      <AnimatedListItem className="relative h-[264px] w-full overflow-hidden rounded-[12px] p-[26px]">
+      <AnimatedListItem className="relative h-[264px] w-full overflow-hidden rounded-xl p-[26px]">
         <Image
           src={imageThreeMob}
           alt="background"
@@ -46,7 +46,7 @@ export default function OffersListMob() {
         <div className="absolute top-[-168px] left-[-76px] -z-10 aspect-[1/1] w-[320px] rounded-full bg-main"></div>
         <p className="max-w-[158px]">Організація ділових подорожей</p>
       </AnimatedListItem>
-      <AnimatedListItem className="relative flex h-[264px] w-full items-end overflow-hidden rounded-[12px] p-[26px]">
+      <AnimatedListItem className="relative flex h-[264px] w-full items-end overflow-hidden rounded-xl p-[26px]">
         <Image
           src={imageFourMob}
           alt="background"

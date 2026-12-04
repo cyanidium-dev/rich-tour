@@ -35,7 +35,7 @@ export default function NotificationPopUp({
         height="143"
         className="absolute top-[18px] left-[17px] h-auto w-[92px] scale-x-[-1] md:top-[62px] md:right-[38px] md:left-auto md:w-[141px] md:scale-x-[1]"
       />
-      <div className="relative h-[182px] w-full overflow-hidden rounded-[16px]">
+      <div className="relative h-[182px] w-full overflow-hidden rounded-2xl">
         <Image
           src={seaImage}
           alt="sea"

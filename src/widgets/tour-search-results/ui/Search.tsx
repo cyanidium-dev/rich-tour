@@ -17,7 +17,7 @@ export default function Search({
   month?: string | undefined;
 }) {
   return (
-    <section className="mb-[148px] pt-[34px] xl:mb-[180px] xl:pt-[44px]">
+    <section className="section-spacing pt-[34px] xl:pt-[44px]">
       <div className="w-screen items-center justify-center md:flex md:gap-x-[50px]">
         <AnimatedWrapper
           animation={fadeInAnimation({ x: -30, delay: 0.8 })}

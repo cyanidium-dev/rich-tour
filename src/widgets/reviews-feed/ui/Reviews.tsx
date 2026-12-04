@@ -9,7 +9,7 @@ export default async function Reviews() {
   const reviews = await getReviews();
 
   return (
-    <section className="mb-[148px] pt-9 md:pt-16 xl:mb-[180px]">
+    <section className="section-spacing pt-9 md:pt-16">
       <Container className="relative">
         <AnimatedWrapper
           as="h1"

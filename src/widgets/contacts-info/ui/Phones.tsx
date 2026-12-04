@@ -8,7 +8,7 @@ export default function Phones({ contacts }: { contacts: SiteContacts | null }) 
   }
 
   return (
-    <div className="rounded-[12px] bg-white px-10 py-8 shadow-card">
+    <div className="rounded-xl bg-white px-10 py-8 shadow-card">
       <h3 className="mb-3 text-24semi">Номери</h3>
       <ul className="flex flex-col gap-y-2 text-16reg">
         {phoneNumbers.map((number, idx) => (

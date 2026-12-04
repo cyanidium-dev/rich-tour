@@ -19,7 +19,7 @@ export default function TourCostDetails({ tour }: TourCostDetailsProps) {
   const fullWidth = hasStrongIncludedMajority || !hasIncluded || !hasNotIncluded;
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container
         className={`flex flex-col ${fullWidth ? "gap-y-8 lg:gap-y-10" : "gap-y-[70px] md:flex-row"}`}
       >

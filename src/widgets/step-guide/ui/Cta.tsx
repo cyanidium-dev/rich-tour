@@ -5,7 +5,7 @@ export default function Cta() {
   return (
     <AnimatedWrapper
       animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-      className="flex-col justify-between overflow-hidden rounded-[12px] border-main md:flex md:w-[50%]"
+      className="flex-col justify-between overflow-hidden rounded-xl border-main md:flex md:w-[50%]"
     >
       <div className="items-center gap-x-5 px-7 py-7 sm:flex md:flex-col md:items-start md:px-6 lg:px-7">
         <p className="mx-auto mb-[22px] text-center text-24med sm:mx-0 sm:mb-0 sm:text-left md:mb-[22px]">

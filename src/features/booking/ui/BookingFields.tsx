@@ -22,11 +22,11 @@ export function BookingDateSelect({
       value={value || null}
       onChange={(key) => onChange(String(key ?? ""))}
     >
-      <Select.Trigger className="h-10 rounded-[6px] border border-black bg-white px-4 shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-main">
+      <Select.Trigger className="h-10 rounded-md border border-black bg-white px-4 shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-main">
         <Select.Value className="text-10reg text-black lg:text-12reg" />
         <Select.Indicator />
       </Select.Trigger>
-      <Select.Popover className="rounded-[6px] border border-black bg-white shadow-none">
+      <Select.Popover className="rounded-md border border-black bg-white shadow-none">
         <ListBox className="text-10reg font-normal text-black lg:text-12reg">
           {options.map((option) => (
             <ListBox.Item key={option.key} id={option.key} textValue={option.label}>
@@ -54,7 +54,7 @@ export function BookingTravelerCount({
       value={value as number}
       onChange={onChange}
     >
-      <NumberField.Group className="h-10 rounded-[6px] border border-black bg-white px-4 shadow-none focus-within:outline-2 focus-within:outline-main">
+      <NumberField.Group className="h-10 rounded-md border border-black bg-white px-4 shadow-none focus-within:outline-2 focus-within:outline-main">
         <NumberField.Input
           inputMode="numeric"
           placeholder="Кількість туристів"

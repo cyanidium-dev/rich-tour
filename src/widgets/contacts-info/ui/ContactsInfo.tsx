@@ -14,7 +14,7 @@ import SocialList from "./SocialList";
 
 export default function ContactsInfo({ contacts }: { contacts: SiteContacts | null }) {
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container className="relative">
         <AnimatedArrow />
         <AnimatedWrapper
@@ -34,7 +34,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ scale: 0.95, delay: 0.4 })}
-            className="relative h-[229px] w-full overflow-hidden rounded-[12px] lg:aspect-[265/398] lg:h-auto lg:w-[calc(25%-15px)]"
+            className="relative h-[229px] w-full overflow-hidden rounded-xl lg:aspect-[265/398] lg:h-auto lg:w-[calc(25%-15px)]"
           >
             <Image
               src={imageOne}
@@ -48,7 +48,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
             className="flex flex-col gap-y-5 lg:w-[calc(33.5%-15px)]"
           >
-            <div className="relative hidden overflow-hidden rounded-[12px] lg:block lg:aspect-[311/253] xl:aspect-[360/253]">
+            <div className="relative hidden overflow-hidden rounded-xl lg:block lg:aspect-[311/253] xl:aspect-[360/253]">
               <Image
                 src={imageThree}
                 alt="mountains"
@@ -64,7 +64,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             className="relative flex flex-col justify-end gap-y-5 lg:w-[calc(16.5%-15px)]"
           >
             <SocialList contacts={contacts} />
-            <div className="relative h-[229px] w-full overflow-hidden rounded-[12px] lg:h-[209px]">
+            <div className="relative h-[229px] w-full overflow-hidden rounded-xl lg:h-[209px]">
               <Image
                 src={imageTwo}
                 alt="european town"

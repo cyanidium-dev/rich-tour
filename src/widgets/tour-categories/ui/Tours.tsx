@@ -16,7 +16,7 @@ export default async function Tours() {
   }
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container className="relative gap-x-5 md:flex">
         <AnimatedArrowDesk />
         <AnimatedArrowMob />
@@ -54,7 +54,7 @@ export default async function Tours() {
             >
               {mainTourCategories[0] && (
                 <Link href={`/tours?category=${mainTourCategories[0].title}&page=1`}>
-                  <div className="relative flex aspect-[360/178] items-end overflow-hidden rounded-[12px] px-[18px] py-5">
+                  <div className="relative flex aspect-[360/178] items-end overflow-hidden rounded-xl px-[18px] py-5">
                     <Image
                       src={tourImageUrl(mainTourCategories[0].image, "wide") || ""}
                       alt="background"
@@ -71,7 +71,7 @@ export default async function Tours() {
               )}
               {mainTourCategories[1] && (
                 <Link href={`/tours?category=${mainTourCategories[1].title}&page=1`}>
-                  <div className="relative flex aspect-[360/201] items-end justify-end overflow-hidden rounded-[12px] px-[18px] py-5">
+                  <div className="relative flex aspect-[360/201] items-end justify-end overflow-hidden rounded-xl px-[18px] py-5">
                     <Image
                       src={tourImageUrl(mainTourCategories[1].image, "medium") || ""}
                       alt="background"
@@ -90,7 +90,7 @@ export default async function Tours() {
             {mainTourCategories[2] && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-                className="relative aspect-[360/399] overflow-hidden rounded-[12px] px-[18px] py-5 md:w-[calc(50%-10px)]"
+                className="relative aspect-[360/399] overflow-hidden rounded-xl px-[18px] py-5 md:w-[calc(50%-10px)]"
               >
                 <Link href={`/tours?category=${mainTourCategories[2].title}&page=1`}>
                   <Image
@@ -114,7 +114,7 @@ export default async function Tours() {
         >
           {mainTourCategories[3] && (
             <Link href={`/tours?category=${mainTourCategories[3].title}&page=1`}>
-              <div className="relative flex aspect-[360/399] items-end overflow-hidden rounded-[12px] px-[18px] py-5">
+              <div className="relative flex aspect-[360/399] items-end overflow-hidden rounded-xl px-[18px] py-5">
                 <Image
                   src={tourImageUrl(mainTourCategories[3].image, "portrait") || ""}
                   alt="background"
@@ -128,7 +128,7 @@ export default async function Tours() {
           )}
           {mainTourCategories[4] && (
             <Link href={`/tours?category=${mainTourCategories[4].title}&page=1`}>
-              <div className="relative aspect-[360/165] overflow-hidden rounded-[12px] px-[18px] py-5">
+              <div className="relative aspect-[360/165] overflow-hidden rounded-xl px-[18px] py-5">
                 <Image
                   src={tourImageUrl(mainTourCategories[4].image, "banner") || ""}
                   alt="background"

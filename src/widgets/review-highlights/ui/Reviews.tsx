@@ -58,7 +58,7 @@ export default async function Reviews() {
         </div>
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-          className="relative mt-9 hidden aspect-[325/217] overflow-hidden rounded-[12px] md:mt-0 md:block md:w-[40.6%]"
+          className="relative mt-9 hidden aspect-[325/217] overflow-hidden rounded-xl md:mt-0 md:block md:w-[40.6%]"
         >
           <Image
             src={balloonsImage}
@@ -73,7 +73,7 @@ export default async function Reviews() {
       <Container>
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-          className="relative mt-9 aspect-[325/217] overflow-hidden rounded-[12px] md:hidden"
+          className="relative mt-9 aspect-[325/217] overflow-hidden rounded-xl md:hidden"
         >
           <Image
             src={balloonsImage}

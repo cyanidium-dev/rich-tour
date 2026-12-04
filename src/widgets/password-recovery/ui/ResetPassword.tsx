@@ -4,9 +4,9 @@ import ResetPasswordFormWithNotifications from "./ResetPasswordFormWithNotificat
 
 export default function ResetPassword() {
   return (
-    <section className="mt-[18px] mb-[148px] xl:mb-[180px]">
+    <section className="mt-[18px] section-spacing">
       <Container>
-        <div className="mx-auto max-w-[740px] rounded-[16px] border-black pt-[120px] pb-[178px] sm:border sm:px-8 xl:py-[74px]">
+        <div className="mx-auto max-w-[740px] rounded-2xl border-black pt-[120px] pb-[178px] sm:border sm:px-8 xl:py-[74px]">
           <AnimatedWrapper
             as="h1"
             animation={fadeInAnimation({ y: 30 })}

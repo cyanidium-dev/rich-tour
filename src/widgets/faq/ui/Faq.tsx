@@ -9,7 +9,7 @@ export default async function Faq() {
   const faqItems = await getFaq();
 
   return (
-    <section id={SECTION_ID} className="mb-[148px] xl:mb-[180px]">
+    <section id={SECTION_ID} className="section-spacing">
       <Container>
         <AnimatedWrapper
           as="h2"

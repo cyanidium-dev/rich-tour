@@ -15,7 +15,7 @@ export default function Mission() {
   const { partOne, partTwo } = content;
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container className="relative">
         <AnimatedArrowMob />
         <AnimatedArrowDesk />
@@ -44,7 +44,7 @@ export default function Mission() {
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
-              className="relative h-[184px] w-full overflow-hidden rounded-[12px]"
+              className="relative h-[184px] w-full overflow-hidden rounded-xl"
             >
               <Image
                 src={partOne?.image?.url}
@@ -65,7 +65,7 @@ export default function Mission() {
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
-              className="relative h-[222px] w-full overflow-hidden rounded-[12px]"
+              className="relative h-[222px] w-full overflow-hidden rounded-xl"
             >
               <Image
                 src={partTwo?.image?.url}

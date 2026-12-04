@@ -130,7 +130,7 @@ export default function OrdersContent({
       />
 
       {variant === "agency" && skippedAgents.length > 0 && (
-        <div className="mr-4 rounded-[8px] border border-main/40 bg-main/5 px-4 py-3 text-14reg xs:mr-[25px] xl:mr-[80px]">
+        <div className="mr-4 rounded-lg border border-main/40 bg-main/5 px-4 py-3 text-14reg xs:mr-[25px] xl:mr-[80px]">
           <p className="text-14semi">Не всі агенти потрапили у вибірку заявок</p>
           <p className="mt-1">
             У цих агентів не заповнений CRM ID:{" "}

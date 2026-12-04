@@ -34,7 +34,7 @@ export default function Tours({
   );
 
   return (
-    <section className="mb-[148px] pt-[33px] xl:mb-[180px]">
+    <section className="section-spacing pt-[33px]">
       <Container>
         <AnimatedWrapper
           as="h1"

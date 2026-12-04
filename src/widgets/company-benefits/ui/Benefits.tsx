@@ -10,7 +10,7 @@ import BenefitsList from "./BenefitsList";
 
 export default function Benefits() {
   return (
-    <section className="relative mb-[148px] xl:mb-[180px]">
+    <section className="relative section-spacing">
       <AnimatedArrow />
       <Container className="gap-x-5 md:flex">
         <div className="mb-10 md:mb-0 md:w-[40.6%]">
@@ -39,10 +39,10 @@ export default function Benefits() {
           <BenefitsList />
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-            className="rounded-[12px] p-5 shadow-benefits xl:py-[22px]"
+            className="rounded-xl p-5 shadow-benefits xl:py-[22px]"
           >
             <div className="items-center gap-5 md:flex">
-              <div className="mb-5 h-[94px] w-full overflow-hidden rounded-[6px] md:mb-0 md:min-h-full md:w-[56px] lg:w-[146px]">
+              <div className="mb-5 h-[94px] w-full overflow-hidden rounded-md md:mb-0 md:min-h-full md:w-[56px] lg:w-[146px]">
                 <Image
                   src={imageSecond}
                   alt="sea"

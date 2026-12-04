@@ -13,7 +13,7 @@ export default function AdditionalInfo({ text }: { text: string }) {
     .filter(Boolean);
 
   return (
-    <section className="relative mb-[148px] xl:mb-[180px]">
+    <section className="relative section-spacing">
       <Container className="md:flex md:justify-end">
         <Image
           alt="additional info arrow"

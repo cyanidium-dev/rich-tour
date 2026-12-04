@@ -179,6 +179,14 @@
   }
 }
 
+/* Space below a page section. */
+@utility section-spacing {
+  margin-bottom: 148px;
+  @variant xl {
+    margin-bottom: 180px;
+  }
+}
+
 @layer base {
   *,
   ::before,
@@ -303,14 +311,14 @@
   }
 
   :where(.swiper:not(.hotel-modal-gallery)) .swiper-slide {
-    @apply h-[332px]! w-[210px]! overflow-hidden! rounded-[12px]! shadow-card! xl:h-[408px]! xl:w-[265px]!;
+    @apply h-[332px]! w-[210px]! overflow-hidden! rounded-xl! shadow-card! xl:h-[408px]! xl:w-[265px]!;
   }
 
   .reviews .swiper-slide {
-    @apply h-[185px]! w-[325px]! overflow-hidden! rounded-[12px]! shadow-card!;
+    @apply h-[185px]! w-[325px]! overflow-hidden! rounded-xl! shadow-card!;
   }
   .team .swiper-slide {
-    @apply h-auto! w-[325px]! overflow-hidden! rounded-[12px]! shadow-card!;
+    @apply h-auto! w-[325px]! overflow-hidden! rounded-xl! shadow-card!;
   }
   .documents .swiper-slide {
     @apply h-[377px]! w-[265px]! overflow-hidden! rounded-none!;

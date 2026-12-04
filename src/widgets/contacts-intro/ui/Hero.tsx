@@ -6,7 +6,7 @@ import bgImage from "../assets/contacts/hero/bgImage.webp";
 
 export default function Hero() {
   return (
-    <section className="relative mb-[148px] xl:mb-[180px]">
+    <section className="relative section-spacing">
       <Image
         src={bgImage}
         alt="background"

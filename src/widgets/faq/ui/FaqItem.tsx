@@ -20,7 +20,7 @@ export default function FaqItem({ faqItem }: FaqItemProps) {
   return (
     <AnimatedListItem
       onClick={toggleShowMore}
-      className="laptop:px-[50px] cursor-pointer rounded-[8px] px-[27px] py-[18px] shadow-card lg:px-10"
+      className="laptop:px-[50px] cursor-pointer rounded-lg px-[27px] py-[18px] shadow-card lg:px-10"
     >
       <div className={`flex items-center`}>
         <h3 className="max-w-[calc(100%-38px-12px)] text-14semi xl:text-20semi">{title}</h3>

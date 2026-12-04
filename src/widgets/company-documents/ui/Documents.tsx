@@ -13,7 +13,7 @@ export default async function Documents() {
   }
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <div className="mb-10 bg-black pt-[65px] pb-[55px] xl:mb-6 xl:pt-12 xl:pb-[73px]">
         <DocumentsTitle />
         <Container>

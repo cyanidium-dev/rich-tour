@@ -15,7 +15,7 @@ export default function Inspiration({ tour }: InspirationProps) {
   const { programUpload, inspiration } = tour;
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container>
         <AnimatedWrapper
           as="h2"

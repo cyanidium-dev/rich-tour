@@ -8,7 +8,7 @@ import AnimatedArrowMob from "./AnimatedArrowMob";
 
 export default function Hero() {
   return (
-    <section className="relative mb-[148px] overflow-hidden text-white xl:mb-[180px]">
+    <section className="relative section-spacing overflow-hidden text-white">
       <Image
         src={bgImage}
         alt="background"

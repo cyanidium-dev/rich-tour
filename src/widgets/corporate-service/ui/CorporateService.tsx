@@ -8,11 +8,11 @@ import AnimatedArrow from "./AnimatedArrow";
 
 export default function CorporateService() {
   return (
-    <section className="mb-[148px] text-white xl:mb-[180px]">
+    <section className="section-spacing text-white">
       <Container>
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30 })}
-          className="relative overflow-hidden rounded-[12px]"
+          className="relative overflow-hidden rounded-xl"
         >
           <Image
             src={corporateBgImage}

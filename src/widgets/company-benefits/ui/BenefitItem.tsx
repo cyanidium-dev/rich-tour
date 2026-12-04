@@ -36,7 +36,7 @@ export default function BenefitItem({ benefit }: BenefitItemProps) {
     <motion.li
       ref={ref}
       variants={listItemVariants}
-      className="rounded-[12px] bg-main p-[30px] text-white sm:w-[calc(33%-13.3px)] sm:px-5 md:w-[calc(33%-10.6px)] xl:w-[calc(33%-13.3px)]"
+      className="rounded-xl bg-main p-[30px] text-white sm:w-[calc(33%-13.3px)] sm:px-5 md:w-[calc(33%-10.6px)] xl:w-[calc(33%-13.3px)]"
     >
       <p className="mb-2 text-center text-64semi sm:text-52semi md:text-32semi xl:text-64semi">
         <motion.span>{rounded}</motion.span>

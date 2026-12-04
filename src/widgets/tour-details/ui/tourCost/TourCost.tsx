@@ -27,7 +27,7 @@ export default function TourCost({
   const tallImage = isLogin ? undefined : costImages.tall;
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <Container
         className={`md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] ${tallImage ? "lg:grid-cols-3" : ""} items-stretch gap-x-5 xl:gap-x-10`}
       >
@@ -49,7 +49,7 @@ export default function TourCost({
           {costImages.short && (
             <AnimatedWrapper
               animation={fadeInAnimation({ y: 30, delay: 0.8 })}
-              className="relative h-[544px] overflow-hidden rounded-[12px]"
+              className="relative h-[544px] overflow-hidden rounded-xl"
             >
               <Image
                 src={costImages.short.url}
@@ -74,7 +74,7 @@ export default function TourCost({
             <AnimatedWrapper
               animation={fadeInAnimation({ y: 30, delay: 0.4 })}
               viewport={{ once: true, amount: 0.4 }}
-              className="relative h-[702px] overflow-hidden rounded-[12px]"
+              className="relative h-[702px] overflow-hidden rounded-xl"
             >
               <Image
                 src={tallImage.url}

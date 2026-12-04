@@ -24,7 +24,7 @@ export default function Hero({
   const hasLowerImages = Boolean(heroImages.left || heroImages.right);
 
   return (
-    <section className="mb-[148px] pt-6 xl:mb-[180px] xl:pt-[18px]">
+    <section className="section-spacing pt-6 xl:pt-[18px]">
       <Container>
         <div className="flex flex-col gap-x-5 gap-y-8 md:flex-row md:items-stretch md:justify-between">
           <div
@@ -81,7 +81,7 @@ export default function Hero({
           {heroImages.main && (
             <AnimatedWrapper
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
-              className="relative h-[184px] w-full overflow-hidden rounded-[12px] md:h-auto md:w-[57.6%] md:flex-1"
+              className="relative h-[184px] w-full overflow-hidden rounded-xl md:h-auto md:w-[57.6%] md:flex-1"
             >
               <picture>
                 <source
@@ -104,7 +104,7 @@ export default function Hero({
             {heroImages.left && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ x: -30, delay: 0.8 })}
-                className={`relative w-full ${heroImages.right ? "md:w-[40.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-[12px] md:h-[244px]`}
+                className={`relative w-full ${heroImages.right ? "md:w-[40.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-xl md:h-[244px]`}
               >
                 <picture>
                   <source
@@ -124,7 +124,7 @@ export default function Hero({
             {heroImages.right && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ x: 30, delay: 0.8 })}
-                className={`relative w-full ${heroImages.left ? "md:w-[57.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-[12px] md:h-[244px]`}
+                className={`relative w-full ${heroImages.left ? "md:w-[57.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-xl md:h-[244px]`}
               >
                 <picture>
                   <source

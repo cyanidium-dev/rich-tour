@@ -22,7 +22,7 @@ export default function Menu(props: AccountMenuProps) {
   }, [router, searchParams]);
 
   return (
-    <section className="mb-[148px] xl:mb-[180px]">
+    <section className="section-spacing">
       <TabMenu activeTab={menu} variant={variant} />
       <MenuContent {...props} />
     </section>

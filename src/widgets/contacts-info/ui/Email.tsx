@@ -6,7 +6,7 @@ export default function Email({ contacts }: { contacts: SiteContacts | null }) {
   }
 
   return (
-    <div className="rounded-[12px] bg-white px-10 py-8 shadow-card">
+    <div className="rounded-xl bg-white px-10 py-8 shadow-card">
       <h3 className="mb-3 text-24semi">Email</h3>
       <a
         href={`mailto:${contacts.email}`}

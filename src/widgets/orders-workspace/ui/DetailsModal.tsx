@@ -67,7 +67,7 @@ function TableHeader({ headers }: { headers: string[] }) {
           <th
             key={header}
             scope="col"
-            className="px-3 py-[18px] text-left font-normal first:rounded-l-[8px] last:rounded-r-[8px]"
+            className="px-3 py-[18px] text-left font-normal first:rounded-l-lg last:rounded-r-lg"
           >
             {header}
           </th>
@@ -109,7 +109,7 @@ export default function DetailsModal({
         isPopUpShown
           ? "-translate-y-1/2 scale-100 opacity-100"
           : "pointer-events-none -translate-y-1/2 scale-90 opacity-0"
-      } fixed top-1/2 left-1/2 z-[60] flex max-h-[calc(100dvh-32px)] w-[92%] max-w-[1100px] -translate-x-1/2 flex-col rounded-[16px] border border-main bg-white p-4 transition duration-[600ms] ease-out sm:max-h-[calc(100dvh-80px)] sm:p-[25px] xl:p-[40px] ${className}`}
+      } fixed top-1/2 left-1/2 z-[60] flex max-h-[calc(100dvh-32px)] w-[92%] max-w-[1100px] -translate-x-1/2 flex-col rounded-2xl border border-main bg-white p-4 transition duration-[600ms] ease-out sm:max-h-[calc(100dvh-80px)] sm:p-[25px] xl:p-[40px] ${className}`}
     >
       <div className="flex shrink-0 items-start justify-between gap-4">
         <h3 id={titleId} className="text-24semi text-[#18181B] xl:text-32semi">
@@ -244,7 +244,7 @@ export default function DetailsModal({
           </table>
         </div>
 
-        <dl className="mt-6 grid gap-4 rounded-[12px] bg-gray-50 p-4 text-14semi sm:grid-cols-3">
+        <dl className="mt-6 grid gap-4 rounded-xl bg-gray-50 p-4 text-14semi sm:grid-cols-3">
           {totals.map(({ label, amount }) => (
             <div key={label}>
               <dt className="font-normal">{label}</dt>

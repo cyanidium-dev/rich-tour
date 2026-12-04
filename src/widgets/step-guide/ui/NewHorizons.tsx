@@ -8,7 +8,7 @@ export default function NewHorizons() {
   return (
     <AnimatedWrapper
       animation={fadeInAnimation({ y: 30 })}
-      className="relative overflow-hidden rounded-[12px] text-white md:w-[50%]"
+      className="relative overflow-hidden rounded-xl text-white md:w-[50%]"
     >
       <Image
         src={newHorizonsImage}

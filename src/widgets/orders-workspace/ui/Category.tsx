@@ -35,12 +35,12 @@ export default function Category({ showTourDetails, category, variant = "agent" 
           <thead>
             <tr className="bg-main text-[12px] font-normal text-white uppercase">
               {isAgency && (
-                <th className="rounded-tl-[8px] rounded-bl-[8px] px-2 py-[18px] text-left font-normal">
+                <th className="rounded-tl-lg rounded-bl-lg px-2 py-[18px] text-left font-normal">
                   Агент
                 </th>
               )}
               <th
-                className={`${isAgency ? "" : "rounded-tl-[8px] rounded-bl-[8px]"} px-2 py-[18px] text-left font-normal`}
+                className={`${isAgency ? "" : "rounded-tl-lg rounded-bl-lg"} px-2 py-[18px] text-left font-normal`}
               >
                 Номер замовлення
               </th>
@@ -61,7 +61,7 @@ export default function Category({ showTourDetails, category, variant = "agent" 
               <th className="px-2 py-[18px] text-left font-normal">Залишок до сплати</th>
               <th className="px-2 py-[18px] text-left font-normal">Дата початку і завершення</th>
               <th className="px-2 py-[18px] text-left font-normal">Статус заявки</th>
-              <th className="rounded-tr-[8px] rounded-br-[8px] px-2 py-[18px] text-left font-normal">
+              <th className="rounded-tr-lg rounded-br-lg px-2 py-[18px] text-left font-normal">
                 Коментар
               </th>
             </tr>
