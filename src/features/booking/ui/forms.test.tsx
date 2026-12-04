@@ -532,3 +532,25 @@ it("submits child-only insurance without an identification code", async () => {
   fireEvent.submit(container.querySelector("form")!);
   await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(1));
 });
+
+it("shows a repeated passport error under the second traveler passport", async () => {
+  const { container, getByLabelText } = render(<BookingForm {...props()} />);
+  fireEvent.change(getByLabelText("Кількість туристів"), { target: { value: "2" } });
+  for (const index of [0, 1]) {
+    fireEvent.focus(container.querySelector(`[name="travelers.${index}.surname"]`)!);
+    change(container, `travelers.${index}.surname`, "Smith");
+    change(container, `travelers.${index}.name`, "Anna");
+    change(container, `travelers.${index}.phone`, "+38 (067) 123-45-67", true);
+    change(container, `travelers.${index}.birthDate`, "01.01.2000", true);
+    change(container, `travelers.${index}.boardingCity`, "Kyiv");
+    change(container, `travelers.${index}.passport`, "AA123456", true);
+    change(container, `travelers.${index}.passportExpiration`, "01.01.2030", true);
+  }
+  fireEvent.submit(container.querySelector("form")!);
+  await waitFor(() =>
+    expect(
+      container.querySelector('[name="travelers.1.passport"]')?.closest("label")?.textContent,
+    ).toContain("Цей номер паспорта вже вказано для іншого туриста"),
+  );
+  expect(axios.post).not.toHaveBeenCalled();
+});

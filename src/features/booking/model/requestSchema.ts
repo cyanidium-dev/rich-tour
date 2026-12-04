@@ -2,6 +2,9 @@ import { z } from "zod";
 
 import { needsInsuranceCode, validateInsuranceTravelers } from "./insurance";
 import { bookingSchema, travelerBase, validateTraveler } from "./schemas";
+import { validateUniquePassports } from "./uniquePassports";
+
+export const bookingRequestIdSchema = z.string().uuid();
 
 // Preserve extra payload fields and numeric form-value casting.
 const castString = (value: unknown) =>
@@ -28,7 +31,7 @@ const requestTraveler = travelerBase
   });
 export const bookingRequestSchema = bookingSchema
   .extend({
-    requestId: z.custom<string>((value) => !!value),
+    requestId: bookingRequestIdSchema,
     tourId: z.custom<string>((value) => !!value),
     departureId: z.string().min(1).optional(),
     companyName: z.preprocess(castString, bookingSchema.shape.companyName),
@@ -48,7 +51,8 @@ export const bookingRequestSchema = bookingSchema
       .array(requestTraveler, { error: "Має бути хоча б один турист" })
       .min(1, "Має бути хоча б один турист")
       .max(50, "Не більше 50 туристів в одній заявці")
-      .superRefine(validateInsuranceTravelers),
+      .superRefine(validateInsuranceTravelers)
+      .superRefine(validateUniquePassports),
   })
   .passthrough()
   .superRefine((value, ctx) => {

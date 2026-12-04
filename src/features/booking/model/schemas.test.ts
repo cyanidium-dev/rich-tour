@@ -42,7 +42,7 @@ it.each([
     if (field === "name" || field === "surname" || field === "boardingCity")
       value.travelers[0]![field] = text;
     else value[field] = text;
-    return { ...value, requestId: "fixture-request", tourId: "fixture-tour" };
+    return { ...value, requestId: "550e8400-e29b-41d4-a716-446655440000", tourId: "fixture-tour" };
   };
   for (const schema of [bookingSchema, bookingRequestSchema]) {
     expect(schema.safeParse(candidate(limit)).success).toBe(true);
@@ -55,8 +55,11 @@ it("accepts 50 travelers and rejects 51 in browser and API schemas", () => {
     const candidate = (qty: number) => ({
       ...value,
       travelersQty: qty,
-      travelers: Array.from({ length: qty }, () => ({ ...value.travelers[0] })),
-      requestId: "fixture-request",
+      travelers: Array.from({ length: qty }, (_, index) => ({
+        ...value.travelers[0],
+        passport: `AA${String(index).padStart(6, "0")}`,
+      })),
+      requestId: "550e8400-e29b-41d4-a716-446655440000",
       tourId: "fixture-tour",
     });
     expect(schema.safeParse(candidate(50)).success).toBe(true);
@@ -82,7 +85,7 @@ it("keeps quantity, contact, message and server numeric coercion rules", () => {
   expect(bookingSchema.safeParse({ ...v, phone: "+38 (167) 123-45-67" }).success).toBe(false);
   const result = bookingRequestSchema.parse({
     ...v,
-    requestId: "request",
+    requestId: "550e8400-e29b-41d4-a716-446655440000",
     tourId: "tour",
     travelersQty: "1",
     extra: "retained",
@@ -94,11 +97,11 @@ it("keeps quantity, contact, message and server numeric coercion rules", () => {
 it("requires one valid insured adult code across browser and server schemas", () => {
   const v = {
     ...validBooking(),
-    requestId: "request",
+    requestId: "550e8400-e29b-41d4-a716-446655440000",
     tourId: "tour",
   };
   v.travelers[0]!.insurance = true;
-  v.travelers.push({ ...v.travelers[0]! });
+  v.travelers.push({ ...v.travelers[0]!, passport: "BB123456" });
   v.travelersQty = 2;
   for (const schema of [bookingSchema, bookingRequestSchema]) {
     const missing = schema.safeParse(v);
@@ -136,7 +139,7 @@ it("rejects invalid code lengths, letters and numeric JSON values", () => {
     const result = bookingRequestSchema.safeParse({
       ...v,
       travelers,
-      requestId: "request",
+      requestId: "550e8400-e29b-41d4-a716-446655440000",
       tourId: "tour",
     });
     expect(result.success).toBe(false);
@@ -151,10 +154,19 @@ it("allows child-only insurance and strips ineligible codes from server data", (
   const now = new Date();
   v.travelers[0]!.birthDate = `01.01.${now.getFullYear() - 5}`;
   v.travelers[0]!.identificationCode = "invalid";
-  v.travelers.push({ ...v.travelers[0]!, insurance: false, birthDate: "01.01.2000" });
+  v.travelers.push({
+    ...v.travelers[0]!,
+    passport: "BB123456",
+    insurance: false,
+    birthDate: "01.01.2000",
+  });
   v.travelersQty = 2;
   expect(bookingSchema.safeParse(v).success).toBe(true);
-  const parsed = bookingRequestSchema.parse({ ...v, requestId: "request", tourId: "tour" });
+  const parsed = bookingRequestSchema.parse({
+    ...v,
+    requestId: "550e8400-e29b-41d4-a716-446655440000",
+    tourId: "tour",
+  });
   for (const traveler of parsed.travelers)
     expect(traveler).not.toHaveProperty("identificationCode");
 });

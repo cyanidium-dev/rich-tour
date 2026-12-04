@@ -1,6 +1,6 @@
 import type { BookingRequestTraveler } from "../../model/bookingRequest";
 import { needsInsuranceCode } from "../../model/insurance";
-import { yesNo } from "./helpers";
+import { toCrmDate, yesNo } from "./helpers";
 
 export const CRM_IDENTIFICATION_CODE_FIELD = "Identifikatsiiniikod";
 
@@ -72,15 +72,4 @@ export function mapTravelerToCrmPayload(
   }
 
   return payload;
-}
-
-function toCrmDate(date: string) {
-  // ожидаем DD.MM.YYYY
-  const [day, month, year] = date.split(".");
-
-  if (!day || !month || !year) {
-    throw new Error(`Invalid date format: ${date}`);
-  }
-
-  return `${year}-${month}-${day}`;
 }

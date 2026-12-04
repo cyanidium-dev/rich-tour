@@ -73,7 +73,7 @@ it.each(["deleted", "not-approved"])(
           },
     );
     const body = {
-      requestId: "fixture-request",
+      requestId: "550e8400-e29b-41d4-a716-446655440000",
       tourId: "fixture-tour",
       date: "15.12.2026",
       travelersQty: 1,

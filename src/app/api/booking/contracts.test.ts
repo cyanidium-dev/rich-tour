@@ -27,7 +27,7 @@ type ErrorBody = { error?: unknown; fields?: unknown };
 const readError = async (response: Response) => (await response.json()) as ErrorBody;
 
 const body = () => ({
-  requestId: "request",
+  requestId: "550e8400-e29b-41d4-a716-446655440000",
   tourId: "tour",
   date: "15.12.2026",
   travelersQty: 1,
@@ -107,7 +107,9 @@ it("preserves JSON, identifier and validation error responses without CRM calls"
   expect(getAuthUser).not.toHaveBeenCalled();
 });
 it("preserves required-field error text for incomplete requests", async () => {
-  const response = await POST(request({ requestId: "request", tourId: "tour" }));
+  const response = await POST(
+    request({ requestId: "550e8400-e29b-41d4-a716-446655440000", tourId: "tour" }),
+  );
   expect(await response.json()).toEqual({
     error: "VALIDATION_FAILED",
     fields: [
@@ -178,11 +180,11 @@ it("preserves traveler-before-order sequence, auth mapping and success contract"
   expect(await response.json()).toEqual({ status: "ok", crmOrderId: "7" });
   expect(sendTravelersToCrm).toHaveBeenCalledWith(
     body().travelers.map(({ identificationCode: _identificationCode, ...traveler }) => traveler),
-    "request",
+    "550e8400-e29b-41d4-a716-446655440000",
   );
   expect(sendOrderToCrm).toHaveBeenCalledWith(
     expect.objectContaining({
-      requestId: "request",
+      requestId: "550e8400-e29b-41d4-a716-446655440000",
       crmTravelerIds: ["1"],
       crmUserId: 42,
       name: "Anna Smith",
@@ -285,7 +287,7 @@ it("preserves CRM failures and does not create an order after a traveler failure
   expect(response.status).toBe(502);
   expect(await response.json()).toEqual({
     error: "CRM_BOOKING_FAILED",
-    requestId: "request",
+    requestId: "550e8400-e29b-41d4-a716-446655440000",
   });
   expect(sendOrderToCrm).not.toHaveBeenCalled();
   vi.mocked(sendTravelersToCrm).mockResolvedValue(["1"]);
@@ -317,12 +319,15 @@ it("keeps CRM diagnostics in one sanitized server log and returns only requestId
   const response = await POST(request(body()));
   const json: unknown = await response.json();
   expect(response.status).toBe(502);
-  expect(json).toEqual({ error: "CRM_BOOKING_FAILED", requestId: "request" });
+  expect(json).toEqual({
+    error: "CRM_BOOKING_FAILED",
+    requestId: "550e8400-e29b-41d4-a716-446655440000",
+  });
   expect(JSON.stringify(json)).not.toContain("order/set/");
   expect(JSON.stringify(json)).not.toContain("Client does not exist");
   expect(console.error).toHaveBeenCalledOnce();
   const details = String(vi.mocked(console.error).mock.calls[0]![0]);
-  expect(details).toContain("request");
+  expect(details).toContain("550e8400-e29b-41d4-a716-446655440000");
   expect(details).toContain("Створення замовлення у CRM");
   expect(details).toContain("order/set/");
   expect(details).toContain('"status": 422');

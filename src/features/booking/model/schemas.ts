@@ -9,6 +9,7 @@ import {
 } from "@/shared/lib";
 
 import { insuranceCodeFormatError, validateInsuranceTravelers } from "./insurance";
+import { validateUniquePassports } from "./uniquePassports";
 
 const required = (message: string) => z.string({ error: message }).min(1, message);
 export const travelerBase = z.object({
@@ -97,7 +98,8 @@ export const bookingSchema = z.object({
     .array(travelerSchema, { error: "Має бути хоча б один турист" })
     .min(1, "Має бути хоча б один турист")
     .max(50, "Не більше 50 туристів в одній заявці")
-    .superRefine(validateInsuranceTravelers),
+    .superRefine(validateInsuranceTravelers)
+    .superRefine(validateUniquePassports),
 });
 export type BookingValues = z.infer<typeof bookingSchema>;
 export type TravelerInfo = z.infer<typeof travelerBase>;

@@ -85,3 +85,24 @@ it("shows the rate-limit message for 429", async () => {
   const { message } = await submitWithError(429, { error: "RATE_LIMITED" });
   expect(message).toBe("Забагато заявок. Спробуйте ще раз через 10 хвилин.");
 });
+
+it("pins the request id after a failed submission and replaces it after success", async () => {
+  const post = vi
+    .spyOn(axios, "post")
+    .mockRejectedValueOnce(new AxiosError("Fixture network failure", "ERR_NETWORK"))
+    .mockResolvedValue({ data: {} });
+  const { result } = renderHook(() =>
+    useBookingSubmission({
+      reset: vi.fn(),
+      setIsError: vi.fn(),
+      setIsNotificationShown: vi.fn(),
+      setIsPopUpShown: vi.fn(),
+      resolveDeparture: () => departure,
+    }),
+  );
+  for (let attempt = 0; attempt < 3; attempt++) await act(() => result.current.submitForm(values));
+  const ids = post.mock.calls.map(([, payload]) => (payload as { requestId: string }).requestId);
+  expect(ids).toHaveLength(3);
+  expect(ids[1]).toBe(ids[0]);
+  expect(ids[2]).not.toBe(ids[0]);
+});

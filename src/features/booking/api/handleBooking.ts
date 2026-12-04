@@ -8,7 +8,7 @@ import { formatErrorDetails } from "@/shared/lib";
 import { getAuthUser } from "@/entities/session/server";
 
 import type { BookingRequest } from "../model/bookingRequest";
-import { bookingRequestSchema } from "../model/requestSchema";
+import { bookingRequestIdSchema, bookingRequestSchema } from "../model/requestSchema";
 import { sendOrderToCrm } from "./crm/sendOrderToCrm";
 import { sendTravelersToCrm } from "./crm/sendTravelersToCrm";
 import { resolveBookingDeparture } from "./resolveBookingDeparture";
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
   }
   const requestId = "requestId" in rawBody ? rawBody.requestId : undefined;
   const tourId = "tourId" in rawBody ? rawBody.tourId : undefined;
-  if (!requestId || !tourId) {
+  if (!bookingRequestIdSchema.safeParse(requestId).success || !tourId) {
     return NextResponse.json({ error: "MISSING_BOOKING_IDENTIFIERS" }, { status: 400 });
   }
   const result = bookingRequestSchema.safeParse(rawBody);
