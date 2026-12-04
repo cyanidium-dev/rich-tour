@@ -916,7 +916,7 @@ export type AllTeamQueryResult = Array<{
 
 // Source: ../rich-tour/src/entities/site-content/api/queries.ts
 // Variable: siteSettingsQuery
-// Query: *[_type == "siteSettings"][0]{  agentContract {    asset->{      url    }  },  touristContract {    asset->{      url    }  },  telegram}
+// Query: *[_type == "siteSettings"][0]{  agentContract {    asset->{      url    }  },  touristContract {    asset->{      url    }  },  allDocuments {    asset->{      url    }  },  telegram}
 export type SiteSettingsQueryResult = {
   agentContract: {
     asset: {
@@ -924,6 +924,11 @@ export type SiteSettingsQueryResult = {
     } | null;
   } | null;
   touristContract: {
+    asset: {
+      url: string;
+    } | null;
+  } | null;
+  allDocuments: {
     asset: {
       url: string;
     } | null;
@@ -2766,7 +2771,7 @@ declare global {
     '*[_type == "faq"] | order(_updatedAt desc, _id asc) {\n  _id,\n  title,\n  text,\n}': AllFaqQueryResult;
     '*[_type == "doc"] | order(publishedAt desc) {\n  _id,\n  name,\n  doc {\n    asset->{\n      url\n    }\n  }\n}': AllDocQueryResult;
     '*[_type == "team"] | order(_updatedAt desc, _id asc) {\n  _id,\n  name,\n  role,\n  instagram,\n  telegram,\n  tiktok,\n  photo {\n    asset->{\n      url\n    }\n  }\n}': AllTeamQueryResult;
-    '*[_type == "siteSettings"][0]{\n  agentContract {\n    asset->{\n      url\n    }\n  },\n  touristContract {\n    asset->{\n      url\n    }\n  },\n  telegram\n}': SiteSettingsQueryResult;
+    '*[_type == "siteSettings"][0]{\n  agentContract {\n    asset->{\n      url\n    }\n  },\n  touristContract {\n    asset->{\n      url\n    }\n  },\n  allDocuments {\n    asset->{\n      url\n    }\n  },\n  telegram\n}': SiteSettingsQueryResult;
     '*[_id == "siteSettings" && _type == "siteSettings"][0].contacts{\n  address,\n  map,\n  phone_1,\n  phone_2,\n  phone_3,\n  email,\n  working,\n  weekend,\n  instagram,\n  facebook\n}': SiteContactsQueryResult;
     '*[_type == "tour-category" && main == true] | order(publishedAt desc)[0...5] {\n  _id,\n  title,\n  image {\n    displayCrops,\n    asset->{\n      url\n    }\n  }\n}': MainTourCategoriesQueryResult;
     '*[_type == "tour-category" && active == true] | order(publishedAt desc) {\n  _id,\n  title,\n  image {\n    displayCrops,\n    asset->{\n      url\n    }\n  }\n}': AllActiveTourCategoriesQueryResult;

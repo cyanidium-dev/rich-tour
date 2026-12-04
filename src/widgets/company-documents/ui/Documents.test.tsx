@@ -1,0 +1,68 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, expect, it, vi } from "vitest";
+
+import Documents from "./Documents";
+
+const data = vi.hoisted(() => ({
+  documents: [] as { _id: string; name: string; doc: { asset: { url: string } | null } }[],
+  settings: null as null | {
+    agentContract: null;
+    touristContract: null;
+    telegram: null;
+    allDocuments: { asset: { url: string } | null } | null;
+  },
+}));
+vi.mock("@/entities/site-content/server", () => ({
+  getDocuments: async () => data.documents,
+  getSiteSettings: async () => data.settings,
+}));
+vi.mock("./DocumentsSwiper", () => ({
+  default: ({ items }: { items: unknown[] }) => <div data-carousel={items.length} />,
+}));
+
+const settings = (allDocuments: { asset: { url: string } | null } | null) => ({
+  agentContract: null,
+  touristContract: null,
+  telegram: null,
+  allDocuments,
+});
+
+beforeEach(() => {
+  data.documents = [
+    { _id: "doc-1", name: "Ліцензія", doc: { asset: { url: "https://cdn.sanity.io/l.jpg" } } },
+  ];
+  data.settings = null;
+});
+
+async function render() {
+  return renderToStaticMarkup(await Documents());
+}
+
+it("links the download button to the uploaded documents file", async () => {
+  data.settings = settings({ asset: { url: "https://cdn.sanity.io/files/all.zip" } });
+  const html = await render();
+  expect(html).toContain('data-carousel="1"');
+  expect(html).toMatch(
+    /<a href="https:\/\/cdn\.sanity\.io\/files\/all\.zip" target="_blank" rel="noopener noreferrer nofollow"/,
+  );
+  expect(html).toContain("Завантажити документи");
+});
+
+it.each([
+  ["no settings", null],
+  ["no file", settings(null)],
+  ["a file without an asset", settings({ asset: null })],
+  ["an empty URL", settings({ asset: { url: "" } })],
+])("keeps the carousel without the button for %s", async (_, value) => {
+  data.settings = value;
+  const html = await render();
+  expect(html).toContain('data-carousel="1"');
+  expect(html).not.toContain("Завантажити документи");
+  expect(html).not.toContain("<a ");
+});
+
+it("shows no section without documents, as before", async () => {
+  data.documents = [];
+  data.settings = settings({ asset: { url: "https://cdn.sanity.io/files/all.zip" } });
+  expect(await render()).toBe("");
+});

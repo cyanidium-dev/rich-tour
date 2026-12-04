@@ -1,16 +1,17 @@
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
-import { getDocuments } from "@/entities/site-content/server";
+import { getDocuments, getSiteSettings } from "@/entities/site-content/server";
 
-import { allDocumentsUrl } from "../model/content";
 import { toDocumentItems } from "../model/documentItems";
 import DocumentsSwiper from "./DocumentsSwiper";
 import DocumentsTitle from "./DocumentsTitle";
 
 export default async function Documents() {
-  const items = toDocumentItems(await getDocuments());
+  const [documents, settings] = await Promise.all([getDocuments(), getSiteSettings()]);
+  const items = toDocumentItems(documents);
   if (!items.length) {
     return null;
   }
+  const allDocumentsUrl = settings?.allDocuments?.asset?.url;
 
   return (
     <section className="section-spacing">
@@ -20,20 +21,22 @@ export default async function Documents() {
           <DocumentsSwiper items={items} />
         </Container>
       </div>
-      <Container>
-        <AnimatedWrapper animation={fadeInAnimation({ y: 30 })}>
-          <a
-            href={allDocumentsUrl || ""}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="mx-auto block w-full max-w-[346px]"
-          >
-            <MainButton variant="black" className="h-[62px] w-full text-16med">
-              Завантажити документи
-            </MainButton>
-          </a>
-        </AnimatedWrapper>
-      </Container>
+      {allDocumentsUrl && (
+        <Container>
+          <AnimatedWrapper animation={fadeInAnimation({ y: 30 })}>
+            <a
+              href={allDocumentsUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="mx-auto block w-full max-w-[346px]"
+            >
+              <MainButton variant="black" className="h-[62px] w-full text-16med">
+                Завантажити документи
+              </MainButton>
+            </a>
+          </AnimatedWrapper>
+        </Container>
+      )}
     </section>
   );
 }
