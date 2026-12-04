@@ -1,6 +1,6 @@
 .form input,
 .form textarea {
-  background-color: var(--white);
+  background-color: var(--color-white);
 }
 
 .form textarea {

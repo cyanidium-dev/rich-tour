@@ -1,6 +1,168 @@
 @import "tailwindcss";
 @import "@heroui/styles";
-@config "../../tailwind.config.ts";
+
+/* Site design tokens. white and black replace the Tailwind defaults. */
+@theme static {
+  --color-white: #ffffff;
+  --color-black: #18181b;
+  --color-main: #e43a3a;
+  --color-red: #fd0000;
+  --color-grey: #ededed;
+  --color-lightGrey: #d4d4d8;
+  --color-semiGray: #a1a1aa;
+}
+
+@theme {
+  --breakpoint-xs: 375px;
+
+  --text-9reg: 9px;
+  --text-9reg--line-height: 1.23;
+  --text-9reg--font-weight: 400;
+  --text-10reg: 10px;
+  --text-10reg--line-height: 1.23;
+  --text-10reg--font-weight: 400;
+  --text-10med: 10px;
+  --text-10med--line-height: 1.23;
+  --text-10med--font-weight: 500;
+  --text-10semi: 10px;
+  --text-10semi--line-height: 1.23;
+  --text-10semi--font-weight: 600;
+  --text-10bold: 10px;
+  --text-10bold--line-height: 1.23;
+  --text-10bold--font-weight: 700;
+  --text-12light: 12px;
+  --text-12light--line-height: 1.23;
+  --text-12light--font-weight: 300;
+  --text-12reg: 12px;
+  --text-12reg--line-height: 1.23;
+  --text-12reg--font-weight: 400;
+  --text-12med: 12px;
+  --text-12med--line-height: 1.23;
+  --text-12med--font-weight: 500;
+  --text-12semi: 12px;
+  --text-12semi--line-height: 1.23;
+  --text-12semi--font-weight: 600;
+  --text-12bold: 12px;
+  --text-12bold--line-height: 1.23;
+  --text-12bold--font-weight: 700;
+  --text-14light: 14px;
+  --text-14light--line-height: 1.23;
+  --text-14light--font-weight: 300;
+  --text-14reg: 14px;
+  --text-14reg--line-height: 1.23;
+  --text-14reg--font-weight: 400;
+  --text-14med: 14px;
+  --text-14med--line-height: 1.23;
+  --text-14med--font-weight: 500;
+  --text-14semi: 14px;
+  --text-14semi--line-height: 1.23;
+  --text-14semi--font-weight: 600;
+  --text-16light: 16px;
+  --text-16light--line-height: 1.23;
+  --text-16light--font-weight: 300;
+  --text-16reg: 16px;
+  --text-16reg--line-height: 1.23;
+  --text-16reg--font-weight: 400;
+  --text-16med: 16px;
+  --text-16med--line-height: 1.23;
+  --text-16med--font-weight: 500;
+  --text-18reg: 18px;
+  --text-18reg--line-height: 1.23;
+  --text-18reg--font-weight: 400;
+  --text-18med: 18px;
+  --text-18med--line-height: 1.23;
+  --text-18med--font-weight: 500;
+  --text-16semi: 16px;
+  --text-16semi--line-height: 1.23;
+  --text-16semi--font-weight: 600;
+  --text-20reg: 20px;
+  --text-20reg--line-height: 1.23;
+  --text-20reg--font-weight: 400;
+  --text-20med: 20px;
+  --text-20med--line-height: 1.23;
+  --text-20med--font-weight: 500;
+  --text-20semi: 20px;
+  --text-20semi--line-height: 1.23;
+  --text-20semi--font-weight: 600;
+  --text-24reg: 24px;
+  --text-24reg--line-height: 1.23;
+  --text-24reg--font-weight: 400;
+  --text-24med: 24px;
+  --text-24med--line-height: 1.23;
+  --text-24med--font-weight: 500;
+  --text-24semi: 24px;
+  --text-24semi--line-height: 1.23;
+  --text-24semi--font-weight: 600;
+  --text-24bold: 24px;
+  --text-24bold--line-height: 1.23;
+  --text-24bold--font-weight: 700;
+  --text-28med: 28px;
+  --text-28med--line-height: 1.23;
+  --text-28med--font-weight: 500;
+  --text-32med: 32px;
+  --text-32med--line-height: 1.23;
+  --text-32med--font-weight: 500;
+  --text-32semi: 32px;
+  --text-32semi--line-height: 1.23;
+  --text-32semi--font-weight: 600;
+  --text-32bold: 32px;
+  --text-32bold--line-height: 1.23;
+  --text-32bold--font-weight: 700;
+  --text-36med: 36px;
+  --text-36med--line-height: 1.23;
+  --text-36med--font-weight: 500;
+  --text-40med: 40px;
+  --text-40med--line-height: 1.23;
+  --text-40med--font-weight: 500;
+  --text-40semi: 40px;
+  --text-40semi--line-height: 1.23;
+  --text-40semi--font-weight: 600;
+  --text-40bold: 40px;
+  --text-40bold--line-height: 1.23;
+  --text-40bold--font-weight: 700;
+  --text-48med: 48px;
+  --text-48med--line-height: 1.23;
+  --text-48med--font-weight: 500;
+  --text-52semi: 52px;
+  --text-52semi--line-height: 1.23;
+  --text-52semi--font-weight: 600;
+  --text-64semi: 64px;
+  --text-64semi--line-height: 1.23;
+  --text-64semi--font-weight: 600;
+
+  --background-image-hero: linear-gradient(
+    359deg,
+    rgba(0, 0, 0, 0.8) -17.45%,
+    rgba(0, 0, 0, 0) 16.94%,
+    rgba(0, 0, 0, 0.8) 78.79%
+  );
+  --background-image-inspiration: linear-gradient(
+    167deg,
+    rgba(0, 0, 0, 0) -0.81%,
+    rgba(24, 24, 27, 0.82) 166.11%
+  );
+
+  --shadow-benefits: 0px 0px 28px 1px rgba(27, 27, 27, 0.12);
+  --shadow-card: 0px 0px 19.3px 1px rgba(92, 92, 92, 0.08);
+  --shadow-pagination: 0px 10px 56px 2px rgba(121, 121, 121, 0.12);
+  --shadow-category: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+  --animate-rotation: rotate 1600ms linear infinite;
+
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* next/font sets --font-montserrat on <html>; the utility reads it directly. */
+@theme inline {
+  --font-montserrat: var(--font-montserrat);
+}
 @plugin "tailwind-scrollbar" {
   nocompatible: true;
   preferredstrategy: "pseudoelements";
@@ -26,16 +188,6 @@
     border-color: var(--color-gray-200, currentColor);
   }
 
-  :root {
-    --white: #ffffff;
-    --black: #18181b;
-    --main: #e43a3a;
-    --red: #fd0000;
-    --grey: #ededed;
-    --light-grey: #d4d4d8;
-    --semi-gray: #a1a1aa;
-  }
-
   :root:has(.no-doc-scroll) {
     overflow: hidden;
     scrollbar-gutter: stable;
@@ -48,8 +200,8 @@
   }
 
   body {
-    background: var(--white);
-    color: var(--black);
+    background: var(--color-white);
+    color: var(--color-black);
     font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
   }
 
@@ -89,7 +241,7 @@
     height: 32px;
     position: relative;
     border-radius: 50%;
-    color: var(--main);
+    color: var(--color-main);
     animation: fill 1s ease-in infinite alternate;
   }
   .loader::before,

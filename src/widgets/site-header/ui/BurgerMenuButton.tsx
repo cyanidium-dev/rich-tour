@@ -26,7 +26,7 @@ export default function BurgerMenuButton({
             top: "2px",
             left: "0",
             opacity: 1,
-            backgroundColor: "var(--black)",
+            backgroundColor: "var(--color-black)",
           }}
           animate={
             isHeaderMenuOpened
@@ -34,13 +34,13 @@ export default function BurgerMenuButton({
                   top: "9px", // Переміщаємо в центр
                   left: "0",
                   opacity: 0,
-                  backgroundColor: "var(--black)",
+                  backgroundColor: "var(--color-black)",
                 }
               : {
                   top: "2px", // Повертаємо на початкове місце
                   left: "0",
                   opacity: 1,
-                  backgroundColor: "var(--black)",
+                  backgroundColor: "var(--color-black)",
                 }
           }
           transition={{ duration: 0.7, ease: "easeOut" }} // Плавний перехід
@@ -52,12 +52,12 @@ export default function BurgerMenuButton({
           initial={{
             top: "9px",
             left: "0",
-            backgroundColor: "var(--black)",
+            backgroundColor: "var(--color-black)",
           }}
           animate={
             isHeaderMenuOpened
-              ? { rotate: "45deg", backgroundColor: "var(--black)" } // Обертання при відкритому меню
-              : { rotate: "0deg", backgroundColor: "var(--black)" } // Повертаємо назад
+              ? { rotate: "45deg", backgroundColor: "var(--color-black)" } // Обертання при відкритому меню
+              : { rotate: "0deg", backgroundColor: "var(--color-black)" } // Повертаємо назад
           }
           transition={{ duration: 0.7, ease: "easeOut" }}
         />
@@ -68,19 +68,19 @@ export default function BurgerMenuButton({
           initial={{
             top: "16px",
             left: "0",
-            backgroundColor: "var(--black)",
+            backgroundColor: "var(--color-black)",
           }}
           animate={
             isHeaderMenuOpened
               ? {
                   rotate: "-45deg",
                   top: "9px",
-                  backgroundColor: "var(--black)",
+                  backgroundColor: "var(--color-black)",
                 } // Обертання і переміщення при відкритому меню
               : {
                   rotate: "0deg",
                   top: "16px",
-                  backgroundColor: "var(--black)",
+                  backgroundColor: "var(--color-black)",
                 } // Повертаємо назад
           }
           transition={{ duration: 0.7, ease: "easeOut" }}
