@@ -92,6 +92,10 @@ it("propagates the second token refusal without a third endpoint attempt", async
   const { crmWrite } = await import("./crmRequest");
   await expect(crmWrite("order/set/", {})).rejects.toBe(error);
   expect(calls).toHaveLength(2);
+  expect(console.error).toHaveBeenCalledWith(
+    "CRM request failed",
+    expect.objectContaining({ kind: "token", attempt: 1, willRetry: true }),
+  );
   expect(post.mock.lastCall?.[2]?.headers).toEqual({
     token: "private-token-2",
     "Content-Type": "application/json",
@@ -143,6 +147,8 @@ it.each([
     .mockResolvedValue(response({ ok: true }));
   const { crmRead } = await import("./crmRequest");
   const pending = crmRead("order/get/", {});
+  // Keep the rejection observed during regression runs against the original non-retrying code.
+  void pending.catch(() => {});
   await vi.advanceTimersByTimeAsync(0);
   expect(calls).toHaveLength(1);
   await vi.advanceTimersByTimeAsync(999);
@@ -150,6 +156,15 @@ it.each([
   await vi.advanceTimersByTimeAsync(1);
   expect(await pending).toEqual({ ok: true });
   expect(calls).toHaveLength(2);
+  expect(console.error).toHaveBeenCalledWith(
+    "CRM request failed",
+    expect.objectContaining({
+      kind: code === "ECONNABORTED" ? "timeout" : status === undefined ? "network" : "http",
+      status,
+      attempt: 1,
+      willRetry: true,
+    }),
+  );
 });
 it("does not retry HTTP 400", async () => {
   const error = failure(400);
@@ -179,6 +194,15 @@ it.each([
     const { crmWrite } = await import("./crmRequest");
     await expect(crmWrite("contact/set/", {})).rejects.toBe(error);
     expect(calls).toHaveLength(1);
+    expect(console.error).toHaveBeenCalledWith(
+      "CRM request failed",
+      expect.objectContaining({
+        kind: code === "ECONNABORTED" ? "timeout" : status === undefined ? "network" : "http",
+        status,
+        attempt: 1,
+        willRetry: false,
+      }),
+    );
   },
 );
 it.each([
@@ -192,6 +216,7 @@ it.each([
     .mockResolvedValue(response({ ok: true }));
   const { crmRead } = await import("./crmRequest");
   const pending = crmRead("order/get/", {});
+  void pending.catch(() => {});
   await vi.runAllTimersAsync();
   expect(await pending).toEqual({ ok: true });
   expect(calls).toHaveLength(3);
