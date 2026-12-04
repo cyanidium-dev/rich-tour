@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
+import { AnimatedWrapper, carouselClassNames, fadeInAnimation, Loader } from "@/shared/ui";
 
 import type { TeamMember } from "../model/types";
 import TeamCard from "./TeamCard";
@@ -29,10 +29,13 @@ export default function TeamSwiperMob({ teamMembers }: TeamSwiperMobProps) {
             loop={true}
             speed={1000}
             modules={[Navigation]}
-            className="team"
+            className={carouselClassNames.root}
           >
             {teamMembers.map((teamMember, idx) => (
-              <SwiperSlide key={idx}>
+              <SwiperSlide
+                key={idx}
+                className="h-auto! w-[325px]! overflow-hidden rounded-xl shadow-card"
+              >
                 <TeamCard teamMember={teamMember} />
               </SwiperSlide>
             ))}

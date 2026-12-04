@@ -13,6 +13,7 @@ export { default as SplashGate } from "./splash-screen/SplashGate";
 export { default as Backdrop } from "./backdrop/Backdrop";
 export { default as IconButton } from "./buttons/IconButton";
 export { default as Loader } from "./loader/Loader";
+export { carouselClassNames } from "./carousel/carouselClassNames";
 export { default as LogoLink } from "./logo-link/LogoLink";
 export { default as NotificationModal } from "./modals/NotificationModal";
 export { default as NotificationPopUp } from "./notification-popup/NotificationPopUp";

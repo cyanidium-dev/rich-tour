@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
+import { AnimatedWrapper, carouselClassNames, fadeInAnimation, Loader } from "@/shared/ui";
 import type { TourShortInfo } from "@/entities/tour";
 import { TourCard } from "@/entities/tour";
 
@@ -26,9 +26,10 @@ export default function PromotionSwiperMob({ tours }: { tours: TourShortInfo[] }
           loop={true}
           speed={1000}
           modules={[Navigation]}
+          className={`${carouselClassNames.root} ${carouselClassNames.inset}`}
         >
           {tours.map((tour) => (
-            <SwiperSlide key={tour._id}>
+            <SwiperSlide key={tour._id} className={carouselClassNames.slide}>
               <TourCard tour={tour} />
             </SwiperSlide>
           ))}

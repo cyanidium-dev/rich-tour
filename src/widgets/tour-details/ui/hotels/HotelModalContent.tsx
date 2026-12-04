@@ -72,7 +72,7 @@ export default function HotelModalContent({
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
           }}
-          className={`${styles.hotelModalSwiper} hotel-modal-gallery`}
+          className={styles.hotelModalSwiper}
         >
           {gallery.map((url, index) => (
             <SwiperSlide key={`${url}-${index}`}>

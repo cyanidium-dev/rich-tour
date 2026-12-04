@@ -9,7 +9,7 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
+import { AnimatedWrapper, carouselClassNames, fadeInAnimation, Loader } from "@/shared/ui";
 
 import DocumentCard from "./DocumentCard";
 
@@ -43,10 +43,10 @@ export default function DocumentsSwiper({ items }: { items: Document[] }) {
           loop={true}
           speed={1000}
           modules={[Navigation]}
-          className="documents"
+          className={carouselClassNames.root}
         >
           {items.map((document, idx) => (
-            <SwiperSlide key={idx}>
+            <SwiperSlide key={idx} className="h-[377px]! w-[265px]! overflow-hidden shadow-card">
               <DocumentCard document={document} />
             </SwiperSlide>
           ))}

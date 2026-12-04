@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { AnimatedWrapper, fadeInAnimation, Loader } from "@/shared/ui";
+import { AnimatedWrapper, carouselClassNames, fadeInAnimation, Loader } from "@/shared/ui";
 import { ReviewCard, type Review } from "@/entities/review";
 
 export default function ReviewsSwiperMob({ items }: { items: Review[] }) {
@@ -22,10 +22,13 @@ export default function ReviewsSwiperMob({ items }: { items: Review[] }) {
           loop={true}
           speed={1000}
           modules={[Navigation]}
-          className="reviews"
+          className={`${carouselClassNames.root} pt-4!`}
         >
           {items.map((review, idx) => (
-            <SwiperSlide key={idx}>
+            <SwiperSlide
+              key={idx}
+              className="h-[185px]! w-[325px]! overflow-hidden rounded-xl shadow-card"
+            >
               <ReviewCard review={review} />
             </SwiperSlide>
           ))}

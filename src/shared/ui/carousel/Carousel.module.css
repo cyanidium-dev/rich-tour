@@ -1,0 +1,76 @@
+@reference "../../../app/globals.css";
+
+/*
+ * Swiper's own stylesheet is not in a cascade layer. The properties it sets itself —
+ * padding of the container, width and height of slides and arrows, top/left/right of
+ * the arrows — need !important here to win over it. Everything else does not.
+ */
+
+/* Container of every site carousel: room for the arrows below the slides. */
+.carousel {
+  padding-bottom: 74px !important;
+}
+
+@media screen and (min-width: 1280px) {
+  .carousel {
+    padding-bottom: 78px !important;
+  }
+}
+
+/* Carousels whose first slide lines up with the page padding on phones. */
+.inset {
+  padding-left: 16px !important;
+}
+
+@media screen and (min-width: 375px) {
+  .inset {
+    padding-left: 25px !important;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .inset {
+    padding-left: 0px !important;
+  }
+}
+
+/* The default slide: a tour card. */
+.slide {
+  @apply h-[332px]! w-[210px]! overflow-hidden rounded-xl shadow-card xl:h-[408px]! xl:w-[265px]!;
+}
+
+.carousel :global(:is(.swiper-button-next, .swiper-button-prev)) {
+  @apply h-[42px]! w-[42px]! rounded-[7.64px] bg-main transition duration-300 ease-in-out hover:brightness-125 focus-visible:brightness-125 active:scale-95;
+  top: calc(100% - 32px) !important;
+}
+
+/* Swiper adds SVG arrows alongside our ::after icons. */
+.carousel :global(:is(.swiper-button-next, .swiper-button-prev) > .swiper-navigation-icon) {
+  display: none;
+}
+
+@media screen and (min-width: 1280px) {
+  .carousel :global(:is(.swiper-button-next, .swiper-button-prev)) {
+    top: calc(100% - 20px) !important;
+  }
+}
+
+.carousel :global(.swiper-button-prev) {
+  left: calc(50% - 59px) !important;
+}
+
+.carousel :global(.swiper-button-next) {
+  right: calc(50% - 59px) !important;
+}
+
+.carousel :global(.swiper-button-prev)::after {
+  content: "";
+  @apply flex h-full w-full;
+  background: url("./assets/arrowInCircleLeft.svg") center no-repeat;
+}
+
+.carousel :global(.swiper-button-next)::after {
+  content: "";
+  @apply flex h-full w-full;
+  background: url("./assets/arrowInCircleRight.svg") center no-repeat;
+}
