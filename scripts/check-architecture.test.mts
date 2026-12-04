@@ -280,6 +280,21 @@ describe("color tokens", () => {
       file: "widgets/example/ui/Example.module.css",
       text: ".a { box-shadow: 0 3px 22px rgb(7 21 44 / 25%); }",
     },
+    {
+      name: "named color in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a {\n  color: Red;\n}",
+    },
+    {
+      name: "named color in a shorthand",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a { border: 1px solid white }",
+    },
+    {
+      name: "palette class in @apply",
+      file: "widgets/example/ui/Example.module.css",
+      text: `.a { @apply rounded-xl ${cls("bg", "gray", "50")}; }`,
+    },
   ])("rejects $name", ({ file, text }) => {
     expect(checkColorTokens(source(file), text)).toEqual([
       expect.stringContaining("raw color; use a theme color from src/app/globals.css"),
@@ -306,6 +321,31 @@ describe("color tokens", () => {
       file: "widgets/example/ui/Example.module.css",
       text: "/* was #e43a3a */ .a { color: var(--color-main); }",
     },
+    {
+      name: "url fragment in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a { fill: url(#abc); mask: url(#fade) }",
+    },
+    {
+      name: "url fragment in a class",
+      file: "widgets/example/ui/Example.tsx",
+      text: `"${cls("fill", "[url(#abc)]")}"`,
+    },
+    {
+      name: "transparent, currentColor and variables in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a { background: transparent; border-color: currentColor; color: var(--color-white); }",
+    },
+    {
+      name: "color word in a property without colors",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a { animation-name: tan; grid-area: gold; }",
+    },
+    {
+      name: "pseudo-class in a selector",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a:hover .red { color: var(--color-main); }",
+    },
     { name: "globals.css", file: "app/globals.css", text: "@theme { --color-main: #e43a3a; }" },
     {
       name: "test fixture",
@@ -326,9 +366,28 @@ describe("className joins", () => {
     { name: "+ join", text: '<p className={"item " + extra} />' },
     { name: "prop ending in ClassName", text: "<Card titleClassName={`item ${extra}`} />" },
     { name: "object property", text: "const styles = { className: `item ${extra}` };" },
+    { name: "&& join", text: '<p className={open && "item-open"} />' },
+    { name: "|| join", text: '<p className={extra || "item"} />' },
+    { name: ".join()", text: '<p className={["item", extra].join(" ")} />' },
+    {
+      name: "conditional in a classNames slot",
+      text: '<Calendar classNames={{ months: open ? "item-open" : "item" }} />',
+    },
+    {
+      name: "template literal in a classNames object property",
+      text: "const slots = { classNames: { day: `item ${extra}` } };",
+    },
   ])("rejects $name", ({ text }) => {
     expect(checkClassNameJoins(file, text)).toEqual([
       expect.stringContaining("joins classes by hand; use cn() from @/shared/lib"),
+    ]);
+  });
+  it.each([
+    { name: "clsx", text: 'import { clsx } from "clsx";' },
+    { name: "tailwind-merge", text: 'import { twMerge } from "tailwind-merge";' },
+  ])("rejects $name outside cn()", ({ text }) => {
+    expect(checkClassNameJoins(file, text)).toEqual([
+      expect.stringContaining("is used only inside cn(); import cn from @/shared/lib"),
     ]);
   });
   it.each([
@@ -341,6 +400,21 @@ describe("className joins", () => {
     { name: "identifier", file, text: "<p className={styles.item} />" },
     { name: "template literal without values", file, text: "<p className={`item`} />" },
     { name: "conditional in another prop", file, text: '<p title={open ? "a" : "b"} />' },
+    {
+      name: "cn() in a classNames slot",
+      file,
+      text: '<Calendar classNames={{ months: cn(open ? "item-open" : "item") }} />',
+    },
+    {
+      name: "clsx and tailwind-merge inside cn()",
+      file: source("shared/lib/cn.ts"),
+      text: 'import { clsx } from "clsx";\nimport { extendTailwindMerge } from "tailwind-merge";',
+    },
+    {
+      name: "a file whose name contains test",
+      file: source("widgets/example/ui/latest.tsx"),
+      text: '<p className="item" />',
+    },
     {
       name: "test file",
       file: source("widgets/example/ui/Example.test.tsx"),

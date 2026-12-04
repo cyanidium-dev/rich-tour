@@ -177,7 +177,7 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
               className={cn("pr-3 pl-3", isLogin && "rdp-full")}
               classNames={{
                 ...(isLogin ? calendarClassNamesLoggedIn : calendarClassNamesGuest),
-                months: isLogin ? "w-full max-w-none" : defaultClassNames.months,
+                months: cn(isLogin ? "w-full max-w-none" : defaultClassNames.months),
               }}
             />
           </CalendarDayContext.Provider>

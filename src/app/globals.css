@@ -4,6 +4,8 @@
 /* cn() and its test list theme keys and sample classes, not markup: do not emit them. */
 @source not "../shared/lib/cn.ts";
 @source not "../shared/lib/cn.test.ts";
+/* Documentation quotes class names as examples. */
+@source not "../../*.md";
 
 /* Site design tokens. white and black replace the Tailwind defaults. */
 @theme static {

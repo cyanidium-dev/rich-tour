@@ -190,11 +190,27 @@ const rawColorClass = new RegExp(
     String.raw`|(?:${colorUtility})-(?:${paletteName})-(?:50|[1-9]00|950)\b)`,
   "g",
 );
-/** A CSS declaration value with a hex color or a color function. */
-const rawColorDeclaration = new RegExp(
-  String.raw`:([^;{}]*(?:#[0-9a-fA-F]{3,8}\b|${colorFunction})[^;{}]*);`,
-  "g",
+const rawColorValue = new RegExp(String.raw`#[0-9a-fA-F]{3,8}\b|${colorFunction}`);
+/** CSS named colors except transparent and currentColor. */
+const namedColor = new RegExp(
+  String.raw`(?<![\w-])(?:aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgray|darkgreen|darkgrey|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategray|darkslategrey|darkturquoise|darkviolet|deeppink|deepskyblue|dimgray|dimgrey|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gray|green|greenyellow|grey|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgray|lightgreen|lightgrey|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategray|lightslategrey|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategray|slategrey|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)(?![\w-])`,
+  "i",
 );
+/** Properties whose value is a color or contains one. */
+const colorProperty =
+  /^(?:color|background(?:-color)?|border(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?(?:-color)?|outline(?:-color)?|fill|stroke|(?:box|text)-shadow|text-decoration(?:-color)?|caret-color|accent-color|column-rule(?:-color)?|stop-color|flood-color|lighting-color|scrollbar-color)$/i;
+const cssDeclaration = /([\w-]+)\s*:\s*([^;{}]+)(?=[;}])/g;
+const cssApply = /@apply\s+([^;{}]+)(?=[;}])/g;
+
+/** Blanks out comments and the inside of url(...), keeping offsets: they may hold # and color words. */
+function blankNonColorText(text: string, isCss: boolean) {
+  const blank = (part: string) => part.replace(/[^\n]/g, " ");
+  const withoutComments = isCss ? text.replace(/\/\*[\s\S]*?\*\//g, blank) : text;
+  return withoutComments.replace(
+    /url\([^)]*\)/g,
+    (part) => "url(" + blank(part.slice(4, -1)) + ")",
+  );
+}
 
 /** Colors in classes and CSS modules come from the theme in src/app/globals.css. */
 export function checkColorTokens(sourceFile: string, source: string) {
@@ -209,30 +225,53 @@ export function checkColorTokens(sourceFile: string, source: string) {
   )
     return [];
   const isCss = sourceFile.endsWith(".css");
-  // Comments may mention colors; blank them out but keep line numbers.
-  const text = isCss
-    ? source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "))
-    : source;
-  const pattern = isCss ? rawColorDeclaration : rawColorClass;
-  return [...text.matchAll(pattern)].map((match) => {
-    const line = text.slice(0, match.index).split("\n").length;
-    const found = isCss ? (match[1] ?? "").trim() : match[0];
-    return `${path.relative(root, sourceFile)}:${line}: ${found}: raw color; use a theme color from src/app/globals.css`;
-  });
+  const text = blankNonColorText(source, isCss);
+  const found: Array<{ index: number; value: string }> = [];
+  if (isCss) {
+    for (const match of text.matchAll(cssDeclaration)) {
+      const property = match[1] ?? "";
+      const value = (match[2] ?? "").trim();
+      if (rawColorValue.test(value) || (colorProperty.test(property) && namedColor.test(value)))
+        found.push({ index: match.index, value });
+    }
+    // @apply takes classes, so the class rule applies to it.
+    for (const match of text.matchAll(cssApply)) {
+      const classes = match[1] ?? "";
+      for (const inner of classes.matchAll(rawColorClass))
+        found.push({ index: match.index, value: inner[0] });
+    }
+  } else {
+    for (const match of text.matchAll(rawColorClass))
+      found.push({ index: match.index, value: match[0] });
+  }
+  return found
+    .sort((a, b) => a.index - b.index)
+    .map(({ index, value }) => {
+      const line = text.slice(0, index).split("\n").length;
+      return `${path.relative(root, sourceFile)}:${line}: ${value}: raw color; use a theme color from src/app/globals.css`;
+    });
 }
+
+const classJoinOperators = new Set([
+  ts.SyntaxKind.PlusToken,
+  ts.SyntaxKind.AmpersandAmpersandToken,
+  ts.SyntaxKind.BarBarToken,
+]);
 
 /**
  * Classes are joined with cn() from @/shared/lib: it drops empty values and resolves
  * Tailwind conflicts, so a className passed from outside wins. A template literal,
- * a conditional or a + join directly in className keeps both conflicting classes.
+ * a conditional, +, && or || or .join() directly in a class prop (className, *ClassName,
+ * the values of a classNames object) keeps both conflicting classes. clsx and
+ * tailwind-merge are used only inside cn().
  */
 export function checkClassNameJoins(sourceFile: string, source: string) {
-  const relative = path.relative(srcRoot, sourceFile);
+  const relative = path.relative(srcRoot, sourceFile).split(path.sep).join("/");
   if (
     relative.startsWith("..") ||
     path.isAbsolute(relative) ||
-    !/.(ts|tsx)$/.test(sourceFile) ||
-    /.(test|spec).[^.]+$/.test(sourceFile) ||
+    !/\.(ts|tsx)$/.test(sourceFile) ||
+    /\.(test|spec)\.[^.]+$/.test(sourceFile) ||
     relative.endsWith("sanity.types.ts")
   )
     return [];
@@ -244,30 +283,57 @@ export function checkClassNameJoins(sourceFile: string, source: string) {
     sourceFile.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   );
   const violations: string[] = [];
+  const report = (node: ts.Node, message: string) => {
+    const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+    violations.push(`${path.relative(root, sourceFile)}:${line}: ${message}`);
+  };
   const isClassName = (name: string) => name === "className" || name.endsWith("ClassName");
   const check = (name: string, value: ts.Expression | undefined) => {
-    if (!value || !isClassName(name)) return;
+    if (!value) return;
     let inner = value;
     while (ts.isParenthesizedExpression(inner)) inner = inner.expression;
     if (
       ts.isTemplateExpression(inner) ||
       ts.isConditionalExpression(inner) ||
-      (ts.isBinaryExpression(inner) && inner.operatorToken.kind === ts.SyntaxKind.PlusToken)
-    ) {
-      const line = ast.getLineAndCharacterOfPosition(inner.getStart(ast)).line + 1;
-      violations.push(
-        `${path.relative(root, sourceFile)}:${line}: ${name} joins classes by hand; use cn() from @/shared/lib`,
-      );
-    }
+      (ts.isBinaryExpression(inner) && classJoinOperators.has(inner.operatorToken.kind)) ||
+      (ts.isCallExpression(inner) &&
+        ts.isPropertyAccessExpression(inner.expression) &&
+        inner.expression.name.text === "join")
+    )
+      report(inner, `${name} joins classes by hand; use cn() from @/shared/lib`);
   };
+  const checkProp = (name: string, value: ts.Expression | undefined) => {
+    if (isClassName(name)) check(name, value);
+    let inner = value;
+    while (inner && ts.isParenthesizedExpression(inner)) inner = inner.expression;
+    if (name === "classNames" && inner && ts.isObjectLiteralExpression(inner))
+      for (const slot of inner.properties)
+        if (
+          ts.isPropertyAssignment(slot) &&
+          (ts.isIdentifier(slot.name) || ts.isStringLiteral(slot.name))
+        )
+          check(`classNames.${slot.name.text}`, slot.initializer);
+  };
+  const ownsMerge = relative === "shared/lib/cn.ts";
   const visit = (node: ts.Node) => {
     if (ts.isJsxAttribute(node) && node.initializer && ts.isJsxExpression(node.initializer))
-      check(node.name.getText(ast), node.initializer.expression);
+      checkProp(node.name.getText(ast), node.initializer.expression);
     if (
       ts.isPropertyAssignment(node) &&
       (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))
     )
-      check(node.name.text, node.initializer);
+      checkProp(node.name.text, node.initializer);
+    if (
+      !ownsMerge &&
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteral(node.moduleSpecifier) &&
+      ["clsx", "tailwind-merge"].includes(node.moduleSpecifier.text)
+    )
+      report(
+        node,
+        `${node.moduleSpecifier.text} is used only inside cn(); import cn from @/shared/lib`,
+      );
     ts.forEachChild(node, visit);
   };
   visit(ast);
