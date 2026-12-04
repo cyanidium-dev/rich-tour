@@ -16,6 +16,8 @@ export const callBackValidation = () =>
       .regex(phoneRegex, "Вкажіть правильний номер телефону")
       .refine((value) => value.length >= 6 && value[5] === "0", "Після +38 має бути цифра 0"),
     message: z.string().max(200, "Повинно містити не більше 200 символів"),
+    // The hidden honeypot stays in the form values, so the server can recognise bots.
+    website: z.string().optional(),
   });
 
 export type ValuesCallBackFormType = z.infer<ReturnType<typeof callBackValidation>>;

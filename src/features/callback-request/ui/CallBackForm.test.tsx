@@ -6,9 +6,15 @@ import CallBackForm from "./CallBackForm";
 
 afterEach(cleanup);
 
-it("does not add the review honeypot to the footer callback form", () => {
+it("adds the hidden honeypot only when the form asks for it", () => {
+  const plain = render(<CallBackForm setIsError={vi.fn()} setIsNotificationShown={vi.fn()} />);
+  expect(plain.container.querySelector('[name="website"]')).toBeNull();
+  cleanup();
   const { container } = render(
-    <CallBackForm setIsError={vi.fn()} setIsNotificationShown={vi.fn()} />,
+    <CallBackForm honeypot setIsError={vi.fn()} setIsNotificationShown={vi.fn()} />,
   );
-  expect(container.querySelector('[name="website"]')).toBeNull();
+  const trap = container.querySelector('[name="website"]');
+  expect(trap).toBeInstanceOf(HTMLInputElement);
+  expect(trap?.getAttribute("tabindex")).toBe("-1");
+  expect(trap?.getAttribute("aria-hidden")).toBe("true");
 });

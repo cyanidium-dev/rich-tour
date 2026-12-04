@@ -18,7 +18,6 @@ type CallBackFormProps = {
   variant?: "red" | "black";
   fieldsClassName?: string;
   onSubmit?: (values: ValuesCallBackFormType) => Promise<void>;
-  validationSchema?: ReturnType<typeof callBackValidation>;
   honeypot?: boolean;
 };
 
@@ -30,12 +29,11 @@ export default function CallBackForm({
   variant = "red",
   fieldsClassName = "flex flex-col w-full h-full gap-y-5 mb-[18px]",
   onSubmit,
-  validationSchema,
   honeypot = false,
 }: CallBackFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const methods = useForm<ValuesCallBackFormType & { website?: string }>({
-    resolver: zodResolver(validationSchema ?? callBackValidation()),
+  const methods = useForm<ValuesCallBackFormType>({
+    resolver: zodResolver(callBackValidation()),
     defaultValues: { name: "", phone: "", message: "", ...(honeypot ? { website: "" } : {}) },
     mode: "onChange",
   });
