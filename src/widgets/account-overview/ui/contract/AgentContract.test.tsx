@@ -10,7 +10,25 @@ const settings = vi.hoisted(() => ({
     telegram: string | null;
   },
 }));
-vi.mock("@/entities/site-content/server", () => ({ getSiteSettings: async () => settings.value }));
+const contacts = vi.hoisted(() => ({ email: null as string | null }));
+vi.mock("@/entities/site-content/server", () => ({
+  getSiteSettings: async () => settings.value,
+  getSiteContacts: async () =>
+    contacts.email === null
+      ? null
+      : {
+          address: "Вигадана адреса",
+          map: null,
+          phone_1: "+380000000000",
+          phone_2: null,
+          phone_3: null,
+          email: contacts.email,
+          working: "Пн-Пт",
+          weekend: null,
+          instagram: null,
+          facebook: null,
+        },
+}));
 
 async function links() {
   const html = renderToStaticMarkup(await AgentContract());
@@ -36,3 +54,35 @@ it("keeps the contract and Telegram links", async () => {
   };
   expect(await links()).toEqual(["/agent.pdf", "/tourist.pdf", "https://t.me/example"]);
 });
+
+const text = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&quot;", '"')
+    .replace(/\s+/g, " ");
+
+it("links the contract request to the company email from site settings", async () => {
+  settings.value = null;
+  contacts.email = " office@example.invalid ";
+  const html = renderToStaticMarkup(await AgentContract());
+  expect(html).toMatch(
+    /<a href="mailto:office@example\.invalid" class="text-hyperlink underline hover:text-hyperlink-hover">office@example\.invalid<\/a>/,
+  );
+  expect(text(html)).toContain(
+    '(для підписання договору через "Вчасно" напишіть запит на пошту office@example.invalid для присвоєння номеру договору)',
+  );
+  expect(html).not.toContain("richtourfamily@gmail.com");
+});
+
+it.each([null, "", "   "])(
+  "sends agents to a Rich Tour manager without a company email (%j)",
+  async (email) => {
+    settings.value = null;
+    contacts.email = email;
+    const html = renderToStaticMarkup(await AgentContract());
+    expect(html).not.toContain("mailto:");
+    expect(text(html)).toContain(
+      '(для підписання договору через "Вчасно" зверніться до менеджера Rich Tour для присвоєння номеру договору)',
+    );
+  },
+);
