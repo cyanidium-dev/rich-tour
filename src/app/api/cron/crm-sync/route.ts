@@ -6,6 +6,7 @@ import type { AgentSyncResult } from "@/features/agent-crm-sync/server";
 import { findAgentsReadyForSync, syncAgentToCrm } from "@/features/agent-crm-sync/server";
 
 export async function GET(request: NextRequest) {
+  const startedAt = Date.now();
   const expectedSecret = process.env.CRON_SECRET;
   const authorization = request.headers.get("authorization");
   const expected = Buffer.from(`Bearer ${expectedSecret}`);
@@ -19,10 +20,15 @@ export async function GET(request: NextRequest) {
   const results: Array<{ agentId: string } & AgentSyncResult> = [];
 
   for (const agent of agents) {
+    if (Date.now() - startedAt > 240_000) break;
     results.push({ agentId: agent._id, ...(await syncAgentToCrm(agent._id)) });
   }
 
-  return NextResponse.json({ processed: results.length, results });
+  return NextResponse.json({
+    processed: results.length,
+    results,
+    deferred: agents.length - results.length,
+  });
 }
 
 export const maxDuration = 300;
