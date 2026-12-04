@@ -43,7 +43,11 @@ export const crmOrderSchema = z
     id: z.union([z.string(), z.number()]),
     externalid: z.union([z.string(), z.number()]).nullish(),
     number: z.union([z.string(), z.number()]).nullish(),
-    statusid: z.union([z.string(), z.number()]).nullish(),
+    statusid: z
+      .union([z.string(), z.number()])
+      .nullish()
+      .transform((value) => (value == null ? undefined : String(value)))
+      .optional(),
     statusname: z.string().nullish(),
     customfields: fields.nullish(),
     orderproducts: z.array(crmOrderProductSchema).nullish(),

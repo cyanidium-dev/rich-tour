@@ -1,5 +1,10 @@
 export const ORDER_STATUSES = [
   {
+    id: "35",
+    label: "Нова заявка",
+    completed: false,
+  },
+  {
     id: "36",
     label: "Нова заявка",
     completed: false,
@@ -79,4 +84,6 @@ export const completedOrderStatusIds: ReadonlySet<OrderStatusId> = new Set(
   ORDER_STATUSES.filter(({ completed }) => completed).map(({ id }) => id),
 );
 
-export const orderStatusFilterOptions = ORDER_STATUSES.map(({ label }) => ({ key: label, label }));
+export const orderStatusFilterOptions = [...new Set(ORDER_STATUSES.map(({ label }) => label))].map(
+  (label) => ({ key: label, label }),
+);

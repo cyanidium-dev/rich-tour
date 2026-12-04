@@ -1,5 +1,5 @@
 import type { CrmOrder, CrmOrderProduct } from "./schema";
-import { getOrderStatusName } from "./statuses";
+import { getOrderStatusName, isOrderStatusId } from "./statuses";
 import type { OrderTableRow } from "./types";
 
 function parseAmount(value: string | number | null | undefined): number | null {
@@ -44,6 +44,7 @@ const formatDate = (dateStr?: string | null): string => {
   return dateStr;
 };
 function getStatusLabel(item: CrmOrder): string {
+  if (isOrderStatusId(item.statusid)) return getOrderStatusName(item.statusid);
   if (item.statusname) return item.statusname;
   if (item.statusid) return getOrderStatusName(item.statusid);
   return "Невідомий статус";

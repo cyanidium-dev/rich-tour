@@ -23,8 +23,8 @@ it("keeps today's tours active, archived statuses and past tours in the archive,
     order(7, "47", "invalid"),
     order(8, 42, "2026-10-03"),
   ]);
-  expect(prepareOrders(orders, "active").map((row) => row.id)).toEqual([1, 8]);
-  expect(prepareOrders(orders, "archive").map((row) => row.id)).toEqual([2, 3, 4, 5, 7]);
+  expect(prepareOrders(orders, "active").map((row) => row.id)).toEqual([1]);
+  expect(prepareOrders(orders, "archive").map((row) => row.id)).toEqual([2, 3, 4, 5, 7, 8]);
   expect(prepareOrders(orders, "all").map((row) => row.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
 });
 
@@ -36,7 +36,7 @@ it("sorts numerically by descending CRM ID without changing the source list", ()
 
 it.each([
   ["42", true],
-  [42, false],
+  [42, true],
   ["999", false],
 ])("preserves archive membership for CRM status %j", (statusid, archived) => {
   vi.useFakeTimers();
