@@ -112,14 +112,14 @@ export default function DetailsModal({
       } fixed top-1/2 left-1/2 z-[60] flex max-h-[calc(100dvh-32px)] w-[92%] max-w-[1100px] -translate-x-1/2 flex-col rounded-2xl border border-main bg-white p-4 transition duration-[600ms] ease-out sm:max-h-[calc(100dvh-80px)] sm:p-[25px] xl:p-[40px] ${className}`}
     >
       <div className="flex shrink-0 items-start justify-between gap-4">
-        <h3 id={titleId} className="text-24semi text-[#18181B] xl:text-32semi">
+        <h3 id={titleId} className="text-24semi text-black xl:text-32semi">
           Інформація про заявку
         </h3>
         <button
           type="button"
           aria-label="Закрити інформацію про заявку"
           onClick={() => setIsPopUpShown(false)}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-main"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-panel-strong focus-visible:outline-2 focus-visible:outline-main"
         >
           <CloseModalIcon className="size-[18px]" />
         </button>
@@ -151,7 +151,7 @@ export default function DetailsModal({
       <div className="popup-scroll scrollbar min-h-0 scrollbar-thumb-main scrollbar-track-transparent overflow-y-auto overscroll-contain pt-6 pr-1 scrollbar-thumb-rounded-full scrollbar-w-[3px]">
         {comment && (
           <div className="mb-7">
-            <p className="text-16med text-[#18181B] xl:text-20med">Коментар</p>
+            <p className="text-16med text-black xl:text-20med">Коментар</p>
             <p className="mt-2 break-words whitespace-pre-wrap">{comment}</p>
           </div>
         )}
@@ -169,7 +169,7 @@ export default function DetailsModal({
             <TableHeader headers={touristHeaders} />
             <tbody>
               {details.map((item) => (
-                <tr key={item.index} className="border-b border-gray-200 text-14semi">
+                <tr key={item.index} className="border-b border-line text-14semi">
                   {[
                     item.index,
                     item.pib,
@@ -210,7 +210,7 @@ export default function DetailsModal({
             <TableHeader headers={costHeaders} />
             <tbody>
               {details.map((item) => (
-                <tr key={item.index} className="border-b border-gray-200 text-14semi">
+                <tr key={item.index} className="border-b border-line text-14semi">
                   <th scope="row" className="min-w-[180px] px-3 py-5 text-left font-semibold">
                     {item.pib || "—"}
                   </th>
@@ -244,7 +244,7 @@ export default function DetailsModal({
           </table>
         </div>
 
-        <dl className="mt-6 grid gap-4 rounded-xl bg-gray-50 p-4 text-14semi sm:grid-cols-3">
+        <dl className="mt-6 grid gap-4 rounded-xl bg-panel p-4 text-14semi sm:grid-cols-3">
           {totals.map(({ label, amount }) => (
             <div key={label}>
               <dt className="font-normal">{label}</dt>

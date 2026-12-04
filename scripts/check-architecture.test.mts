@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import {
   checkArchitecture,
+  checkColorTokens,
   checkImport,
   checkLintDirectives,
   checkMockTargets,
@@ -235,6 +236,83 @@ describe("public image paths", () => {
     },
   ])("allows $name", ({ file, text }) => {
     expect(checkPublicImagePaths(source(file), text)).toEqual([]);
+  });
+});
+
+// Class fixtures are built from parts so that Tailwind does not see them as utilities.
+const cls = (...parts: string[]) => parts.join("-");
+
+describe("color tokens", () => {
+  it.each([
+    {
+      name: "hex class",
+      file: "widgets/example/ui/Example.tsx",
+      text: `<p className="${cls("text", "[#E43A3A]")}" />`,
+    },
+    {
+      name: "rgb class with a variant",
+      file: "widgets/example/ui/Example.tsx",
+      text: `"md:${cls("bg", "[rgb(0_0_0/50%)]")}"`,
+    },
+    {
+      name: "color inside another arbitrary value",
+      file: "widgets/example/ui/Example.tsx",
+      text: `"${cls("sha" + "dow", "[0_0_4px_#000]")}"`,
+    },
+    {
+      name: "palette class",
+      file: "widgets/example/ui/Example.tsx",
+      text: `"hover:${cls("bg", "gray", "50")}"`,
+    },
+    {
+      name: "palette border side",
+      file: "widgets/example/model/example.ts",
+      text: `"${cls("border", "l", "amber", "300")}"`,
+    },
+    {
+      name: "hex in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a {\n  color: #07152c;\n}",
+    },
+    {
+      name: "color function in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a { box-shadow: 0 3px 22px rgb(7 21 44 / 25%); }",
+    },
+  ])("rejects $name", ({ file, text }) => {
+    expect(checkColorTokens(source(file), text)).toEqual([
+      expect.stringContaining("raw color; use a theme color from src/app/globals.css"),
+    ]);
+  });
+  it.each([
+    {
+      name: "theme classes",
+      file: "widgets/example/ui/Example.tsx",
+      text: `"${cls("text", "main")} ${cls("bg", "panel")} ${cls("border", "line")} ${cls("text", "red")}"`,
+    },
+    {
+      name: "SVG attribute",
+      file: "widgets/example/ui/Example.tsx",
+      text: '<path fill="#E43A3A" />',
+    },
+    {
+      name: "theme variable in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: ".a:hover { color: var(--color-main); }",
+    },
+    {
+      name: "comment in a CSS module",
+      file: "widgets/example/ui/Example.module.css",
+      text: "/* was #e43a3a */ .a { color: var(--color-main); }",
+    },
+    { name: "globals.css", file: "app/globals.css", text: "@theme { --color-main: #e43a3a; }" },
+    {
+      name: "test fixture",
+      file: "widgets/example/ui/Example.test.tsx",
+      text: `"${cls("text", "[#fff]")}"`,
+    },
+  ])("allows $name", ({ file, text }) => {
+    expect(checkColorTokens(source(file), text)).toEqual([]);
   });
 });
 

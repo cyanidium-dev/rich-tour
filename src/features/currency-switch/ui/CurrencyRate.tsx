@@ -11,14 +11,14 @@ export default function CurrencyToggle() {
   const { selected, setSelected, rate, usdRate } = useCurrency();
   const currencySecond = selected === "EUR" ? "UAH" : "USD";
 
-  if (!rate) return <span className="text-sm font-medium text-[#E43A3A]">EUR</span>;
+  if (!rate) return <span className="text-sm font-medium text-main">EUR</span>;
 
   const eurUsdRate = usdRate ? rate / usdRate : null;
   const formatRate = selected === "EUR" ? rate.toFixed(2) : eurUsdRate?.toFixed(4);
 
   return (
     <Dropdown>
-      <Dropdown.Trigger className="flex items-center gap-1 bg-transparent px-0 text-sm font-medium text-[#E43A3A] focus-visible:outline-2 focus-visible:outline-main">
+      <Dropdown.Trigger className="flex items-center gap-1 bg-transparent px-0 text-sm font-medium text-main focus-visible:outline-2 focus-visible:outline-main">
         {selected}/{currencySecond} {formatRate}
         <Image className="ml-[8px]" alt="arrow down" src={arrowDownImage} width={8} height={5} />
       </Dropdown.Trigger>

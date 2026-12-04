@@ -10,6 +10,26 @@
   --color-grey: #ededed;
   --color-lightGrey: #d4d4d8;
   --color-semiGray: #a1a1aa;
+
+  /* Role colors. The values are the Tailwind palette colors these places used before;
+     the names avoid HeroUI's own semantic colors (surface, border, muted, link, warning). */
+  --color-line: oklch(92.8% 0.006 264.531);
+  --color-panel: oklch(98.5% 0.002 247.839);
+  --color-panel-strong: oklch(96.7% 0.003 264.542);
+  --color-disabled: oklch(96.7% 0.003 264.542);
+  --color-quote-line: oklch(70.7% 0.022 261.325);
+  --color-quote-text: oklch(44.6% 0.03 256.802);
+  --color-hyperlink: oklch(54.6% 0.245 262.881);
+  --color-hyperlink-hover: oklch(42.4% 0.199 265.638);
+  --color-notice: oklch(98.7% 0.022 95.277);
+  --color-notice-line: oklch(87.9% 0.169 91.605);
+
+  /* Departure tooltip in the tour calendar. */
+  --color-tooltip-text: #07152c;
+  --color-tooltip-shadow: rgb(7 21 44 / 25%);
+  --color-tooltip-muted: #555e6a;
+  --color-tooltip-discount: #b86300;
+  --color-tooltip-line: #cbd0d7;
 }
 
 @theme {
@@ -193,7 +213,7 @@
   ::after,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-line, currentColor);
   }
 
   :root:has(.no-doc-scroll) {

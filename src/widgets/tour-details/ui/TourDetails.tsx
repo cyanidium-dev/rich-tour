@@ -52,7 +52,7 @@ export default function TourDetails({
     <>
       {preview && showDraftBanner && (
         <Container className="pt-6">
-          <div className="rounded-xl border border-amber-300 bg-amber-50 px-5 py-4">
+          <div className="rounded-xl border border-notice-line bg-notice px-5 py-4">
             <p className="font-semibold">Попередній перегляд чернетки</p>
             {previewDate && <p className="mt-1 text-sm">Дата виїзду: {previewDate}</p>}
             {previewMissing && Object.values(previewMissing).some(Boolean) && (

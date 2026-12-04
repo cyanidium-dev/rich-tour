@@ -179,6 +179,48 @@ export function checkPublicImagePaths(sourceFile: string, source: string) {
   });
 }
 
+const colorFunction = String.raw`(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(`;
+const paletteName =
+  "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
+const colorUtility =
+  "text|bg|border(?:-[xytrblse])?|ring|ring-offset|outline|fill|stroke|from|via|to|decoration|divide|accent|caret|placeholder|shadow|inset-shadow|drop-shadow";
+/** A class with a raw color value, e.g. text-[#fff], or a Tailwind palette color, e.g. bg-gray-50. */
+const rawColorClass = new RegExp(
+  String.raw`(?<![\w-])(?:[\w-]+:)*(?:[\w-]+-\[[^\]\s"'\x60]*(?:#[0-9a-fA-F]{3,8}\b|${colorFunction})[^\]\s"'\x60]*\]` +
+    String.raw`|(?:${colorUtility})-(?:${paletteName})-(?:50|[1-9]00|950)\b)`,
+  "g",
+);
+/** A CSS declaration value with a hex color or a color function. */
+const rawColorDeclaration = new RegExp(
+  String.raw`:([^;{}]*(?:#[0-9a-fA-F]{3,8}\b|${colorFunction})[^;{}]*);`,
+  "g",
+);
+
+/** Colors in classes and CSS modules come from the theme in src/app/globals.css. */
+export function checkColorTokens(sourceFile: string, source: string) {
+  const relative = path.relative(srcRoot, sourceFile).split(path.sep).join("/");
+  if (
+    relative.startsWith("..") ||
+    path.isAbsolute(relative) ||
+    relative === "app/globals.css" ||
+    !/\.(ts|tsx|css)$/.test(sourceFile) ||
+    /\.(test|spec)\.[^.]+$/.test(sourceFile) ||
+    relative.endsWith("sanity.types.ts")
+  )
+    return [];
+  const isCss = sourceFile.endsWith(".css");
+  // Comments may mention colors; blank them out but keep line numbers.
+  const text = isCss
+    ? source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "))
+    : source;
+  const pattern = isCss ? rawColorDeclaration : rawColorClass;
+  return [...text.matchAll(pattern)].map((match) => {
+    const line = text.slice(0, match.index).split("\n").length;
+    const found = isCss ? (match[1] ?? "").trim() : match[0];
+    return `${path.relative(root, sourceFile)}:${line}: ${found}: raw color; use a theme color from src/app/globals.css`;
+  });
+}
+
 export function checkSanityClientImports(sourceFile: string, source: string) {
   const relative = path.relative(srcRoot, sourceFile).split(path.sep).join("/");
   if (
@@ -338,6 +380,7 @@ export async function checkArchitecture() {
       const sourceText = await readFile(file, "utf8");
       const violations = [
         ...checkPublicImagePaths(file, sourceText),
+        ...checkColorTokens(file, sourceText),
         ...checkSanityClientImports(file, sourceText),
         ...checkSliceEntryExports(file, sourceText),
         ...(file.endsWith(".css") ? [] : checkLintDirectives(file, sourceText)),

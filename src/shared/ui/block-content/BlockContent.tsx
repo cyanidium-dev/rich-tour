@@ -44,7 +44,7 @@ const blockComponents: NonNullable<PortableTextComponents["block"]> = {
   h4: ({ children }) => renderHeader(children),
 
   blockquote: ({ children }) => (
-    <blockquote className="my-4 border-l-4 border-gray-400 pl-4 text-gray-600 italic">
+    <blockquote className="my-4 border-l-4 border-quote-line pl-4 text-quote-text italic">
       {children}
     </blockquote>
   ),
@@ -64,7 +64,7 @@ const components: Partial<PortableTextComponents> = {
           href={value.href}
           rel={rel}
           target={rel ? "_blank" : undefined}
-          className="text-blue-600 underline hover:text-blue-800"
+          className="text-hyperlink underline hover:text-hyperlink-hover"
         >
           {children}
         </a>
