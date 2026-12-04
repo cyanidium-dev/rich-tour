@@ -19,7 +19,9 @@ export default async function SmartTours() {
       className="relative section-spacing scroll-mt-[68px] lg:scroll-mt-[77px] xl:scroll-mt-[99px]"
     >
       <div
-        className={`mb-10 w-dvw px-4 xs:px-[25px] sm:mx-[calc((100vw-640px)/2)] sm:max-w-[640px] md:mr-0 md:mb-0 md:ml-[calc((100vw-768px)/2)] md:flex md:max-w-full md:pr-0 lg:ml-[calc((100vw-1024px)/2)] xl:ml-[calc((100vw-1280px)/2)] xl:pl-[80px]`}
+        className={
+          "mb-10 w-dvw px-4 xs:px-[25px] sm:mx-[calc((100vw-640px)/2)] sm:max-w-[640px] md:mr-0 md:mb-0 md:ml-[calc((100vw-768px)/2)] md:flex md:max-w-full md:pr-0 lg:ml-[calc((100vw-1024px)/2)] xl:ml-[calc((100vw-1280px)/2)] xl:pl-[80px]"
+        }
       >
         <AnimatedWrapper
           animation={fadeInAnimation({ y: 30 })}

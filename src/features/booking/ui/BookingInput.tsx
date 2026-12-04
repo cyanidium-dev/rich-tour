@@ -3,6 +3,7 @@
 import type { ComponentProps, FocusEvent, InputHTMLAttributes } from "react";
 import { Controller, useFormContext, type FieldPath } from "react-hook-form";
 
+import { cn } from "@/shared/lib";
 import { MaskedInput, type InputMask } from "@/shared/ui";
 
 import type { BookingValues } from "../model/schemas";
@@ -47,10 +48,16 @@ export default function BookingInput({
     autoComplete: "on",
     disabled,
     onFocus,
-    className: `relative w-full px-4 py-3 h-10 text-black placeholder-black border rounded-md outline-none resize-none transition duration-300 ease-out ${as === "textarea" ? "h-[105px]" : ""} ${fieldFontSize} ${visible ? "border-red" : "border-black"} ${disabled ? "opacity-50 cursor-not-allowed bg-disabled" : ""}`,
+    className: cn(
+      "relative w-full px-4 py-3 h-10 text-black placeholder-black border rounded-md outline-none resize-none transition duration-300 ease-out",
+      as === "textarea" && "h-[105px]",
+      fieldFontSize,
+      visible ? "border-red" : "border-black",
+      disabled && "opacity-50 cursor-not-allowed bg-disabled",
+    ),
   };
   return (
-    <label className={`relative flex w-full flex-col ${labelClassName}`}>
+    <label className={cn("relative flex w-full flex-col", labelClassName)}>
       <div className="relative">
         {mask ? (
           <Controller
@@ -76,7 +83,10 @@ export default function BookingInput({
       </div>
       {visible && (
         <p
-          className={`${inlineError ? "mt-1" : "absolute bottom-[-12px] left-2"} text-9reg text-red`}
+          className={cn(
+            inlineError ? "mt-1" : "absolute bottom-[-12px] left-2",
+            "text-9reg text-red",
+          )}
         >
           {error.message}
         </p>

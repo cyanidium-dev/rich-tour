@@ -7,6 +7,7 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import type { z } from "zod";
 
+import { cn } from "@/shared/lib";
 import { CustomizedInput, SubmitButton } from "@/shared/ui";
 
 import { changePasswordSchema } from "../model/schemas";
@@ -88,7 +89,7 @@ export default function ChangePasswordForm({
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(submitForm)} className={`${className}`}>
+      <form onSubmit={methods.handleSubmit(submitForm)} className={cn(className)}>
         <div className="mb-[18px] flex h-full w-full flex-col gap-y-5">
           <CustomizedInput
             fieldName="currentPassword"

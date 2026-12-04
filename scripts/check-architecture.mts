@@ -221,6 +221,59 @@ export function checkColorTokens(sourceFile: string, source: string) {
   });
 }
 
+/**
+ * Classes are joined with cn() from @/shared/lib: it drops empty values and resolves
+ * Tailwind conflicts, so a className passed from outside wins. A template literal,
+ * a conditional or a + join directly in className keeps both conflicting classes.
+ */
+export function checkClassNameJoins(sourceFile: string, source: string) {
+  const relative = path.relative(srcRoot, sourceFile);
+  if (
+    relative.startsWith("..") ||
+    path.isAbsolute(relative) ||
+    !/.(ts|tsx)$/.test(sourceFile) ||
+    /.(test|spec).[^.]+$/.test(sourceFile) ||
+    relative.endsWith("sanity.types.ts")
+  )
+    return [];
+  const ast = ts.createSourceFile(
+    sourceFile,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    sourceFile.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
+  const violations: string[] = [];
+  const isClassName = (name: string) => name === "className" || name.endsWith("ClassName");
+  const check = (name: string, value: ts.Expression | undefined) => {
+    if (!value || !isClassName(name)) return;
+    let inner = value;
+    while (ts.isParenthesizedExpression(inner)) inner = inner.expression;
+    if (
+      ts.isTemplateExpression(inner) ||
+      ts.isConditionalExpression(inner) ||
+      (ts.isBinaryExpression(inner) && inner.operatorToken.kind === ts.SyntaxKind.PlusToken)
+    ) {
+      const line = ast.getLineAndCharacterOfPosition(inner.getStart(ast)).line + 1;
+      violations.push(
+        `${path.relative(root, sourceFile)}:${line}: ${name} joins classes by hand; use cn() from @/shared/lib`,
+      );
+    }
+  };
+  const visit = (node: ts.Node) => {
+    if (ts.isJsxAttribute(node) && node.initializer && ts.isJsxExpression(node.initializer))
+      check(node.name.getText(ast), node.initializer.expression);
+    if (
+      ts.isPropertyAssignment(node) &&
+      (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))
+    )
+      check(node.name.text, node.initializer);
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return violations;
+}
+
 export function checkSanityClientImports(sourceFile: string, source: string) {
   const relative = path.relative(srcRoot, sourceFile).split(path.sep).join("/");
   if (
@@ -381,6 +434,7 @@ export async function checkArchitecture() {
       const violations = [
         ...checkPublicImagePaths(file, sourceText),
         ...checkColorTokens(file, sourceText),
+        ...(file.endsWith(".css") ? [] : checkClassNameJoins(file, sourceText)),
         ...checkSanityClientImports(file, sourceText),
         ...checkSliceEntryExports(file, sourceText),
         ...(file.endsWith(".css") ? [] : checkLintDirectives(file, sourceText)),

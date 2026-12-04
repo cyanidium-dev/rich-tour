@@ -10,6 +10,7 @@ import {
   type UseFieldArrayRemove,
 } from "react-hook-form";
 
+import { cn } from "@/shared/lib";
 import { IconButton, TrashIcon } from "@/shared/ui";
 
 import { insuranceCodeNotice, needsInsuranceCode } from "../model/insurance";
@@ -59,17 +60,19 @@ export default function PassengerSection({
         {fields.map((traveler, index) => (
           <div
             key={traveler.id}
-            className={`flex gap-x-[6px] lg:gap-x-3 ${
-              index === focusedTravelerIndex ? "lg:rounded-md lg:border lg:border-black lg:p-5" : ""
-            }`}
+            className={cn(
+              "flex gap-x-[6px] lg:gap-x-3",
+              index === focusedTravelerIndex && "lg:rounded-md lg:border lg:border-black lg:p-5",
+            )}
           >
             <div className="flex w-[calc(100%-6px-24px)] flex-col gap-y-4 lg:w-full">
               <div className="flex flex-col gap-y-4 lg:flex-row lg:gap-x-3">
                 <div className="flex gap-x-3">
                   <p
-                    className={`flex h-10 w-10 items-center justify-center rounded-md border border-black text-16med lg:w-[43px] ${
-                      index === focusedTravelerIndex ? "lg:hidden" : ""
-                    }`}
+                    className={cn(
+                      "flex h-10 w-10 items-center justify-center rounded-md border border-black text-16med lg:w-[43px]",
+                      index === focusedTravelerIndex && "lg:hidden",
+                    )}
                   >
                     {index + 1}
                   </p>
@@ -85,9 +88,9 @@ export default function PassengerSection({
                   fieldName={`travelers.${index}.name`}
                   placeholder="Ім’я латиницею"
                   onFocus={() => setFocusedTravelerIndex(index)}
-                  labelClassName={` ${
-                    index === focusedTravelerIndex ? "lg:w-[276px]" : "lg:w-[269px]"
-                  }`}
+                  labelClassName={cn(
+                    index === focusedTravelerIndex ? "lg:w-[276px]" : "lg:w-[269px]",
+                  )}
                   fieldFontSize="text-10reg lg:text-12reg"
                 />
               </div>

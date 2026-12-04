@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import type { Dispatch, SetStateAction } from "react";
 
+import { cn } from "@/shared/lib";
 import { Container } from "@/shared/ui";
 import AnimatedArrow from "@/widgets/site-header/ui/AnimatedArrow";
 import NavMenu from "@/widgets/site-header/ui/navMenu/NavMenu";
@@ -39,9 +40,10 @@ export default function BurgerMenu({
           animate="visible"
           exit="exit"
           variants={burgerMenuVariants}
-          className={`${
-            isHeaderMenuOpened ? "no-doc-scroll" : ""
-          } absolute top-[68px] right-0 z-50 h-[calc(100dvh-68px)] w-[100vw] overflow-y-auto bg-white py-4 sm:py-10 lg:hidden`}
+          className={cn(
+            isHeaderMenuOpened && "no-doc-scroll",
+            "absolute top-[68px] right-0 z-50 h-[calc(100dvh-68px)] w-[100vw] overflow-y-auto bg-white py-4 sm:py-10 lg:hidden",
+          )}
         >
           <Container>
             <NavMenu

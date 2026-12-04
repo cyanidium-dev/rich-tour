@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { Dispatch, SetStateAction } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
+import { cn } from "@/shared/lib";
 import { SubmitButton } from "@/shared/ui";
 import { getBookingDepartureOptions, type TourDepartures } from "@/entities/tour";
 
@@ -78,7 +79,7 @@ export default function BookingForm({
   });
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(submitForm)} className={`${className}`}>
+      <form onSubmit={methods.handleSubmit(submitForm)} className={cn(className)}>
         <input
           {...methods.register("website")}
           className="absolute -left-[10000px] h-px w-px"

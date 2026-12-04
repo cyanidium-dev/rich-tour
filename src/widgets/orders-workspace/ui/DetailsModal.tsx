@@ -1,5 +1,6 @@
 import { useId, type Dispatch, type SetStateAction } from "react";
 
+import { cn } from "@/shared/lib";
 import { CloseModalIcon } from "@/shared/ui";
 import type { OrderTableRow } from "@/entities/order";
 
@@ -105,11 +106,13 @@ export default function DetailsModal({
       aria-hidden={!isPopUpShown}
       aria-labelledby={titleId}
       inert={!isPopUpShown}
-      className={`${
+      className={cn(
         isPopUpShown
           ? "-translate-y-1/2 scale-100 opacity-100"
-          : "pointer-events-none -translate-y-1/2 scale-90 opacity-0"
-      } fixed top-1/2 left-1/2 z-[60] flex max-h-[calc(100dvh-32px)] w-[92%] max-w-[1100px] -translate-x-1/2 flex-col rounded-2xl border border-main bg-white p-4 transition duration-[600ms] ease-out sm:max-h-[calc(100dvh-80px)] sm:p-[25px] xl:p-[40px] ${className}`}
+          : "pointer-events-none -translate-y-1/2 scale-90 opacity-0",
+        "fixed top-1/2 left-1/2 z-[60] flex max-h-[calc(100dvh-32px)] w-[92%] max-w-[1100px] -translate-x-1/2 flex-col rounded-2xl border border-main bg-white p-4 transition duration-[600ms] ease-out sm:max-h-[calc(100dvh-80px)] sm:p-[25px] xl:p-[40px]",
+        className,
+      )}
     >
       <div className="flex shrink-0 items-start justify-between gap-4">
         <h3 id={titleId} className="text-24semi text-black xl:text-32semi">

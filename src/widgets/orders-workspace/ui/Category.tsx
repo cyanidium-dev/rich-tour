@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import type { OrderTableRow } from "@/entities/order";
 
@@ -16,20 +17,22 @@ export default function Category({ showTourDetails, category, variant = "agent" 
   return (
     <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.4 })} className="relative">
       <div className="scrollbar w-full overflow-x-auto scrollbar-h-[2.5px]">
-        <table className={`${isAgency ? "w-[1224px]" : "w-[1240px]"} table-fixed border-collapse`}>
+        <table
+          className={cn(isAgency ? "w-[1224px]" : "w-[1240px]", "table-fixed border-collapse")}
+        >
           <colgroup>
             {isAgency && <col className="w-[105px]" />}
-            <col className={isAgency ? "w-[85px]" : "w-[96px]"} />
-            <col className={isAgency ? "w-[145px]" : "w-[150px]"} />
+            <col className={cn(isAgency ? "w-[85px]" : "w-[96px]")} />
+            <col className={cn(isAgency ? "w-[145px]" : "w-[150px]")} />
             {!isAgency && <col className="w-[70px]" />}
-            <col className={isAgency ? "w-[155px]" : "w-[170px]"} />
+            <col className={cn(isAgency ? "w-[155px]" : "w-[170px]")} />
             <col className="w-[120px]" />
             <col className="w-[130px]" />
-            <col className={isAgency ? "w-[85px]" : "w-[94px]"} />
-            <col className={isAgency ? "w-[95px]" : "w-[100px]"} />
-            <col className={isAgency ? "w-[115px]" : "w-[116px]"} />
-            <col className={isAgency ? "w-[95px]" : "w-[102px]"} />
-            <col className={isAgency ? "w-[93px]" : "w-[90px]"} />
+            <col className={cn(isAgency ? "w-[85px]" : "w-[94px]")} />
+            <col className={cn(isAgency ? "w-[95px]" : "w-[100px]")} />
+            <col className={cn(isAgency ? "w-[115px]" : "w-[116px]")} />
+            <col className={cn(isAgency ? "w-[95px]" : "w-[102px]")} />
+            <col className={cn(isAgency ? "w-[93px]" : "w-[90px]")} />
           </colgroup>
 
           <thead>
@@ -40,7 +43,10 @@ export default function Category({ showTourDetails, category, variant = "agent" 
                 </th>
               )}
               <th
-                className={`${isAgency ? "" : "rounded-tl-lg rounded-bl-lg"} px-2 py-[18px] text-left font-normal`}
+                className={cn(
+                  !isAgency && "rounded-tl-lg rounded-bl-lg",
+                  "px-2 py-[18px] text-left font-normal",
+                )}
               >
                 Номер замовлення
               </th>

@@ -20,7 +20,7 @@ export default function LottieSplashScreen({ visible }: LottieSplashScreenProps)
             transition: { duration: 1, ease: "easeInOut" },
           }}
           transition={{ duration: 1 }}
-          className="no-doc-scroll fixed inset-0 z-50 flex items-center justify-center bg-white"
+          className="fixed inset-0 z-50 flex no-doc-scroll items-center justify-center bg-white"
         >
           <Lottie
             src={animationData}

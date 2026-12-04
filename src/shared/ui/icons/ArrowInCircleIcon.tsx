@@ -1,3 +1,5 @@
+import { cn } from "@/shared/lib";
+
 type ArrowInCircleIconProps = {
   className?: string;
   isShownMore?: boolean;
@@ -23,9 +25,10 @@ export default function ArrowInCircleIcon({ className, isShownMore }: ArrowInCir
         strokeLinejoin="round"
       />
       <g
-        className={`origin-center transform transition-transform duration-500 ease-in-out ${
-          isShownMore ? "rotate-90" : "rotate-0"
-        }`}
+        className={cn(
+          "origin-center transform transition-transform duration-500 ease-in-out",
+          isShownMore ? "rotate-90" : "rotate-0",
+        )}
       >
         <path
           d="M17.0049 24.5885L22.5782 18.9993L17.0049 13.4102"

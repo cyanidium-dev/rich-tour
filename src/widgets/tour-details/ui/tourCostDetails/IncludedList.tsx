@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, fadeInAnimation, listVariants } from "@/shared/ui";
 
 import ListItem from "./ListItem";
@@ -12,7 +13,9 @@ export default function IncludedList({ includedInCost, fullWidth }: IncludedList
 
   return (
     <div
-      className={fullWidth ? "w-full" : "border-black md:w-1/2 md:border-r md:pr-10 xl:pr-[102px]"}
+      className={cn(
+        fullWidth ? "w-full" : "border-black md:w-1/2 md:border-r md:pr-10 xl:pr-[102px]",
+      )}
     >
       <AnimatedWrapper
         as="h2"
@@ -24,11 +27,11 @@ export default function IncludedList({ includedInCost, fullWidth }: IncludedList
       <AnimatedWrapper
         as="ul"
         animation={listVariants({ staggerChildren: 0.5, delayChildren: 0.4 })}
-        className={
+        className={cn(
           fullWidth
             ? "grid grid-cols-1 gap-y-5 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16 xl:gap-y-[26px]"
-            : "flex flex-col gap-y-5 xl:gap-y-[26px]"
-        }
+            : "flex flex-col gap-y-5 xl:gap-y-[26px]",
+        )}
       >
         {includedInCost.map((item, idx) => (
           <ListItem key={idx} item={item} />

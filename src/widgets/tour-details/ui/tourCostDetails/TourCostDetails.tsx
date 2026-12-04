@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { Container } from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
 
@@ -21,7 +22,10 @@ export default function TourCostDetails({ tour }: TourCostDetailsProps) {
   return (
     <section className="section-spacing">
       <Container
-        className={`flex flex-col ${fullWidth ? "gap-y-8 lg:gap-y-10" : "gap-y-[70px] md:flex-row"}`}
+        className={cn(
+          "flex flex-col",
+          fullWidth ? "gap-y-8 lg:gap-y-10" : "gap-y-[70px] md:flex-row",
+        )}
       >
         <IncludedList includedInCost={includedInCost} fullWidth={fullWidth} />
         {hasStrongIncludedMajority && <hr className="w-full border-t border-lightGrey" />}

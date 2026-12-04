@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { getDayWord } from "@/shared/lib";
+import { cn, getDayWord } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
 import { BookingWithButton } from "@/features/booking";
@@ -28,7 +28,10 @@ export default function Hero({
       <Container>
         <div className="flex flex-col gap-x-5 gap-y-8 md:flex-row md:items-stretch md:justify-between">
           <div
-            className={`flex flex-col justify-between ${heroImages.main ? "md:w-[40.6%]" : "w-full"}`}
+            className={cn(
+              "flex flex-col justify-between",
+              heroImages.main ? "md:w-[40.6%]" : "w-full",
+            )}
           >
             <div>
               <AnimatedWrapper
@@ -104,7 +107,11 @@ export default function Hero({
             {heroImages.left && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ x: -30, delay: 0.8 })}
-                className={`relative w-full ${heroImages.right ? "md:w-[40.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-xl md:h-[244px]`}
+                className={cn(
+                  "relative w-full",
+                  heroImages.right ? "md:w-[40.6%]" : "md:w-full",
+                  "h-[184px] overflow-hidden rounded-xl md:h-[244px]",
+                )}
               >
                 <picture>
                   <source
@@ -124,7 +131,11 @@ export default function Hero({
             {heroImages.right && (
               <AnimatedWrapper
                 animation={fadeInAnimation({ x: 30, delay: 0.8 })}
-                className={`relative w-full ${heroImages.left ? "md:w-[57.6%]" : "md:w-full"} h-[184px] overflow-hidden rounded-xl md:h-[244px]`}
+                className={cn(
+                  "relative w-full",
+                  heroImages.left ? "md:w-[57.6%]" : "md:w-full",
+                  "h-[184px] overflow-hidden rounded-xl md:h-[244px]",
+                )}
               >
                 <picture>
                   <source

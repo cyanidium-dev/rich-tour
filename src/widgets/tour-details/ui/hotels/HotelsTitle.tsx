@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, ArrowHeadIcon, fadeInAnimation } from "@/shared/ui";
 
 export default function HotelsTitle({ listMode = false }: { listMode?: boolean }) {
@@ -12,7 +13,10 @@ export default function HotelsTitle({ listMode = false }: { listMode?: boolean }
       </AnimatedWrapper>
       <AnimatedWrapper
         animation={fadeInAnimation({ x: 30 })}
-        className={`absolute top-[6px] w-screen text-black xl:top-5 xl:left-[530px] ${listMode ? "hidden md:left-[350px] md:flex" : "left-[220px] flex"}`}
+        className={cn(
+          "absolute top-[6px] w-screen text-black xl:top-5 xl:left-[530px]",
+          listMode ? "hidden md:left-[350px] md:flex" : "left-[220px] flex",
+        )}
       >
         <ArrowHeadIcon />
         <div className="absolute top-[9.5px] left-[2px] h-[3px] w-full bg-black"></div>

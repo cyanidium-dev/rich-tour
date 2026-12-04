@@ -20,6 +20,7 @@ import Legend from "./Legend";
 
 import "react-day-picker/style.css";
 
+import { cn } from "@/shared/lib";
 import { useCurrency } from "@/entities/currency";
 import type { Tour } from "@/entities/tour";
 
@@ -102,15 +103,19 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
   const calendarClassNamesLoggedIn = {
     month_caption: "px-2 py-[18px] text-14med",
     caption_label: "hidden",
-    dropdown: `bg-white appearance-none ${styles.dropdownBackground} bg-no-repeat bg-[right_8px_center] bg-[length:16px_16px] pr-6 outline-none text-16reg cursor-pointer`,
+    dropdown: cn(
+      "bg-white appearance-none",
+      styles.dropdownBackground,
+      "bg-no-repeat bg-[right_8px_center] bg-[length:16px_16px] pr-6 outline-none text-16reg cursor-pointer",
+    ),
 
     day: "w-full text-16reg",
     weekday: "mt-[10px] py-3 text-16reg",
-    week: isLogin && tour.agencyCommission ? "h-[74px] md:h-[57.5px]" : "h-[57.5px]",
+    week: cn(isLogin && tour.agencyCommission ? "h-[74px] md:h-[57.5px]" : "h-[57.5px]"),
     chevron: "size-[18px]",
     today: "text-main",
     month_grid: "w-full table-fixed",
-    nav: `${defaultClassNames.nav} gap-x-2 pt-[10px] pr-1`,
+    nav: cn(defaultClassNames.nav, "gap-x-2 pt-[10px] pr-1"),
   } satisfies Partial<ClassNames>;
 
   const calendarClassNamesGuest = {
@@ -169,7 +174,7 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
               startMonth={initialMonth}
               endMonth={maxDate}
               components={{ DayButton: CalendarDayButton }}
-              className={`pr-3 pl-3 ${isLogin ? "rdp-full" : ""}`}
+              className={cn("pr-3 pl-3", isLogin && "rdp-full")}
               classNames={{
                 ...(isLogin ? calendarClassNamesLoggedIn : calendarClassNamesGuest),
                 months: isLogin ? "w-full max-w-none" : defaultClassNames.months,

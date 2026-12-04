@@ -1,3 +1,4 @@
+export { cn } from "./cn";
 export { getDayWord } from "./getDayWord";
 export { formatErrorDetails } from "./errorDetails";
 export { formatDate } from "./formatDate";

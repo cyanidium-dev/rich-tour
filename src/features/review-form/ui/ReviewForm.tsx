@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, Backdrop, fadeInAnimation, NotificationPopUp } from "@/shared/ui";
 
 import type { ValuesReviewFormType } from "../model/schema";
@@ -47,7 +48,7 @@ export default function ReviewForm({ className }: ReviewFormProps) {
           validationSchema={reviewValidation}
           setIsError={setIsError}
           setIsNotificationShown={setIsNotificationShown}
-          className={`${styles.form} ${className ?? ""}`}
+          className={cn(styles.form, className ?? "")}
           variant="black"
         />
       </AnimatedWrapper>

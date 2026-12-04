@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import {
   checkArchitecture,
+  checkClassNameJoins,
   checkColorTokens,
   checkImport,
   checkLintDirectives,
@@ -313,6 +314,40 @@ describe("color tokens", () => {
     },
   ])("allows $name", ({ file, text }) => {
     expect(checkColorTokens(source(file), text)).toEqual([]);
+  });
+});
+
+describe("className joins", () => {
+  const file = source("widgets/example/ui/Example.tsx");
+  it.each([
+    { name: "template literal", text: "<p className={`item ${open ? 'item-open' : ''}`} />" },
+    { name: "conditional", text: '<p className={open ? "item-open" : "item"} />' },
+    { name: "parenthesized conditional", text: '<p className={(open ? "item-open" : "item")} />' },
+    { name: "+ join", text: '<p className={"item " + extra} />' },
+    { name: "prop ending in ClassName", text: "<Card titleClassName={`item ${extra}`} />" },
+    { name: "object property", text: "const styles = { className: `item ${extra}` };" },
+  ])("rejects $name", ({ text }) => {
+    expect(checkClassNameJoins(file, text)).toEqual([
+      expect.stringContaining("joins classes by hand; use cn() from @/shared/lib"),
+    ]);
+  });
+  it.each([
+    { name: "plain string", file, text: '<p className="item" />' },
+    {
+      name: "cn() call",
+      file,
+      text: '<p className={cn("item", open && "item-open", className)} />',
+    },
+    { name: "identifier", file, text: "<p className={styles.item} />" },
+    { name: "template literal without values", file, text: "<p className={`item`} />" },
+    { name: "conditional in another prop", file, text: '<p title={open ? "a" : "b"} />' },
+    {
+      name: "test file",
+      file: source("widgets/example/ui/Example.test.tsx"),
+      text: "<p className={`item ${extra}`} />",
+    },
+  ])("allows $name", ({ file: target, text }) => {
+    expect(checkClassNameJoins(target, text)).toEqual([]);
   });
 });
 

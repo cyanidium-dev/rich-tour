@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { cn } from "@/shared/lib";
 import { Backdrop, NotificationPopUp } from "@/shared/ui";
 import { CallBackForm } from "@/features/callback-request";
 
@@ -20,7 +21,7 @@ export default function CallBack({ className }: CallBackProps) {
       <CallBackForm
         setIsError={setIsError}
         setIsNotificationShown={setIsNotificationShown}
-        className={`${styles.form} ${className ?? ""}`}
+        className={cn(styles.form, className ?? "")}
         fieldsClassName="flex flex-col w-full gap-y-2 mb-[18px]"
       />
       <NotificationPopUp

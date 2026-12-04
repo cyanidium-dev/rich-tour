@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { FacebookIcon, InstagramIcon } from "@/shared/ui";
 
 import type { SiteContacts } from "../model/types";
@@ -21,7 +22,7 @@ export default function Socials({ contacts, className }: SocialsProps) {
   ];
 
   return (
-    <ul className={`flex items-center gap-x-[14px] ${className}`}>
+    <ul className={cn("flex items-center gap-x-[14px]", className)}>
       {socialList
         .filter((social) => social.link)
         .map((social, idx) => (

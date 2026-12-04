@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
 
@@ -23,7 +24,7 @@ export default function Benefits({ tour }: BenefitsProps) {
       <Container className="relative flex flex-col gap-y-10 md:flex-row-reverse md:gap-x-8 xl:gap-x-16">
         {image && <AnimatedArrowMob />}
         {image && <AnimatedArrowDesk />}
-        <div className={`${image ? "md:w-[40.8%]" : "w-full"} md:py-[22px]`}>
+        <div className={cn(image ? "md:w-[40.8%]" : "w-full", "md:py-[22px]")}>
           <AnimatedWrapper
             as="h2"
             animation={fadeInAnimation({ y: 30 })}

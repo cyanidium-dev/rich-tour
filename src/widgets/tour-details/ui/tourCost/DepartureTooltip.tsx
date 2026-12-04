@@ -13,6 +13,7 @@ import {
 } from "react";
 import { Tooltip, TooltipTrigger } from "react-aria-components";
 
+import { cn } from "@/shared/lib";
 import type { DeparturePricing } from "@/entities/tour";
 
 import { calendarStatuses } from "./calendarStatuses";
@@ -198,7 +199,7 @@ export function DepartureDetails({
               </p>
               <p className={styles.prices}>
                 {option.discounted && <del>{price(option.regularPrice)}</del>}
-                <strong className={option.discounted ? styles.discount : undefined}>
+                <strong className={cn(option.discounted ? styles.discount : undefined)}>
                   {price(option.price)}
                 </strong>
               </p>

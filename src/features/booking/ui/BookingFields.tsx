@@ -3,6 +3,8 @@
 import { Checkbox, Label, ListBox, NumberField, Select } from "@heroui/react";
 import type { ReactNode } from "react";
 
+import { cn } from "@/shared/lib";
+
 export function BookingDateSelect({
   options,
   value,
@@ -78,7 +80,7 @@ export function BookingCheckbox({
   return (
     <Checkbox isSelected={isSelected} onChange={onChange} className="text-black">
       <Checkbox.Content
-        className={`text-[12px] leading-[120%] ${emphasized ? "font-semibold" : "font-normal"}`}
+        className={cn("text-[12px] leading-[120%]", emphasized ? "font-semibold" : "font-normal")}
       >
         <Checkbox.Control className="size-4 rounded-sm border border-black bg-white data-[selected=true]:border-main data-[selected=true]:bg-main">
           <Checkbox.Indicator />

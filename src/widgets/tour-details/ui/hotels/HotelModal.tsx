@@ -9,6 +9,7 @@ import {
   type SetStateAction,
 } from "react";
 
+import { cn } from "@/shared/lib";
 import { CloseModalIcon } from "@/shared/ui";
 
 type ModalProps = {
@@ -78,11 +79,17 @@ export default function HotelModal({ isPopUpShown, setIsPopUpShown, title, child
 
   return (
     <div
-      className={`fixed inset-0 z-[60] flex items-center justify-center p-4 lg:p-10 ${isPopUpShown ? "no-doc-scroll" : "pointer-events-none"}`}
+      className={cn(
+        "fixed inset-0 z-[60] flex items-center justify-center p-4 lg:p-10",
+        isPopUpShown ? "no-doc-scroll" : "pointer-events-none",
+      )}
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-black/35 transition duration-[1000ms] ease-in-out ${isPopUpShown ? "opacity-100" : "opacity-0"}`}
+        className={cn(
+          "absolute inset-0 bg-black/35 transition duration-[1000ms] ease-in-out",
+          isPopUpShown ? "opacity-100" : "opacity-0",
+        )}
         onMouseDown={() => setIsPopUpShown(false)}
       />
       <div
@@ -93,7 +100,12 @@ export default function HotelModal({ isPopUpShown, setIsPopUpShown, title, child
         aria-hidden={!isPopUpShown}
         aria-label={`Інформація про готель ${title}`}
         inert={!isPopUpShown}
-        className={`relative flex max-h-[calc(100dvh-32px)] w-full max-w-[1045px] flex-col overflow-hidden rounded-2xl bg-white transition duration-[600ms] ease-out outline-none lg:h-[min(676px,calc(100dvh-80px))] ${isPopUpShown ? "translate-y-0 scale-100 opacity-100" : "translate-y-[calc(50dvh-50%)] scale-90 opacity-0"}`}
+        className={cn(
+          "relative flex max-h-[calc(100dvh-32px)] w-full max-w-[1045px] flex-col overflow-hidden rounded-2xl bg-white transition duration-[600ms] ease-out outline-none lg:h-[min(676px,calc(100dvh-80px))]",
+          isPopUpShown
+            ? "translate-y-0 scale-100 opacity-100"
+            : "translate-y-[calc(50dvh-50%)] scale-90 opacity-0",
+        )}
       >
         <div className="relative z-20 flex h-12 shrink-0 items-center justify-end bg-white px-3 lg:absolute lg:top-4 lg:right-4 lg:h-auto lg:p-0">
           <button

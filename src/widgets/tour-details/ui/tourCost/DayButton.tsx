@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { DayButton as DefaultDayButton, type DayButtonProps } from "react-day-picker";
 
+import { cn } from "@/shared/lib";
 import { getDeparturePricing } from "@/entities/tour";
 import type { TourDepartures } from "@/entities/tour";
 
@@ -114,7 +115,12 @@ export default function DayButton(props: BtnProps) {
           openBooking?.(formatBookingDate(date), dayData.departureId);
         }
       }}
-      className={`${buttonProps.className ?? ""} ${styles.dayButton} ${hasPrice ? styles.withPrice : ""} ${hasCommission ? styles.withCommission : ""}`}
+      className={cn(
+        buttonProps.className ?? "",
+        styles.dayButton,
+        hasPrice ? styles.withPrice : "",
+        hasCommission ? styles.withCommission : "",
+      )}
       style={{
         ...buttonProps.style,
         width: isLogin ? "100%" : "44px",
@@ -126,16 +132,22 @@ export default function DayButton(props: BtnProps) {
       disabled={buttonProps.disabled || isDisabled}
     >
       <span
-        className={`${hasPrice ? "text-12med" : "text-16reg"} leading-[14px] ${
-          isSelected ? "font-bold" : ""
-        }`}
+        className={cn(
+          hasPrice ? "text-12med" : "text-16reg",
+          "leading-[14px]",
+          isSelected && "font-bold",
+        )}
       >
         {date.getDate()}
       </span>
 
       {hasPrice && (
         <span
-          className={`${styles.price} text-10semi leading-[12px] text-black ${hasCommission ? "xl:text-12semi" : ""}`}
+          className={cn(
+            styles.price,
+            "text-10semi leading-[12px] text-black",
+            hasCommission && "xl:text-12semi",
+          )}
         >
           <span className={styles.amount} style={amountStyle}>
             {priceText}

@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
+import { cn } from "@/shared/lib";
+
 import type { InputMask } from "./MaskedInput";
 import MaskedInput from "./MaskedInput";
 
@@ -41,7 +43,12 @@ export default function Input({
     placeholder,
     autoComplete,
     "aria-label": placeholder || fieldName,
-    className: `relative w-full px-4 py-3 ${inputType === "password" ? "pr-12" : ""} h-10 text-black placeholder-black border rounded-md outline-none resize-none transition duration-300 ease-out text-12reg ${visible ? "border-red" : "border-black"}`,
+    className: cn(
+      "relative w-full px-4 py-3",
+      inputType === "password" && "pr-12",
+      "h-10 text-black placeholder-black border rounded-md outline-none resize-none transition duration-300 ease-out text-12reg",
+      visible ? "border-red" : "border-black",
+    ),
   };
   const Tag = as ?? "input";
   return (

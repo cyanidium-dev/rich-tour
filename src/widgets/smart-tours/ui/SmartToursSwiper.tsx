@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, carouselClassNames, fadeInAnimation, Loader } from "@/shared/ui";
 import { TourCard, type TourShortInfo } from "@/entities/tour";
 
@@ -29,7 +30,7 @@ export default function SmartToursSwiper({
           loop={true}
           speed={1000}
           modules={[Navigation]}
-          className={`${carouselClassNames.root} ${carouselClassNames.inset}`}
+          className={cn(carouselClassNames.root, carouselClassNames.inset)}
         >
           {toursList.map((tour, idx) => (
             <SwiperSlide key={idx} className={carouselClassNames.slide}>

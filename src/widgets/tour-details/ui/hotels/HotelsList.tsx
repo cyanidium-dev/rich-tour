@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 
+import { cn } from "@/shared/lib";
 import { ArrowInCircleIcon, Container } from "@/shared/ui";
 import { useCurrency } from "@/entities/currency";
 import { hotelDescriptionVideos, type TourHotel } from "@/entities/tour";
@@ -200,7 +201,10 @@ export default function HotelsList({ hotels }: { hotels: TourHotel[] }) {
                   aria-label={`Сторінка готелів ${page}`}
                   aria-current={page === safePage ? "page" : undefined}
                   onClick={() => changePage(page)}
-                  className={`size-8 cursor-pointer rounded-md text-[16px] focus-visible:outline-2 focus-visible:outline-main ${page === safePage ? "font-semibold text-main" : "text-black hover:text-main"}`}
+                  className={cn(
+                    "size-8 cursor-pointer rounded-md text-[16px] focus-visible:outline-2 focus-visible:outline-main",
+                    page === safePage ? "font-semibold text-main" : "text-black hover:text-main",
+                  )}
                 >
                   {page}
                 </button>

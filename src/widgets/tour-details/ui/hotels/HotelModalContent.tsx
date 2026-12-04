@@ -7,6 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
 
+import { cn } from "@/shared/lib";
 import type { HotelVideoBlock, TourHotel } from "@/entities/tour";
 
 import HotelContent from "./HotelContent";
@@ -30,7 +31,7 @@ function GalleryArrow({ previous }: { previous: boolean }) {
       height="22"
       viewBox="0 0 22 22"
       fill="none"
-      className={previous ? "rotate-180" : undefined}
+      className={cn(previous ? "rotate-180" : undefined)}
     >
       <circle cx="11" cy="11" r="8.75" stroke="currentColor" strokeWidth="1.6" />
       <path
@@ -96,7 +97,7 @@ export default function HotelModalContent({
               type="button"
               aria-label="Попереднє фото готелю"
               onClick={() => swiperRef.current?.slidePrev()}
-              className={`${styles.galleryButton} ${styles.previousButton}`}
+              className={cn(styles.galleryButton, styles.previousButton)}
             >
               <GalleryArrow previous />
             </button>
@@ -104,7 +105,7 @@ export default function HotelModalContent({
               type="button"
               aria-label="Наступне фото готелю"
               onClick={() => swiperRef.current?.slideNext()}
-              className={`${styles.galleryButton} ${styles.nextButton}`}
+              className={cn(styles.galleryButton, styles.nextButton)}
             >
               <GalleryArrow previous={false} />
             </button>

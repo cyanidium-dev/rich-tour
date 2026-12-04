@@ -6,6 +6,8 @@ import { Header } from "@/widgets/site-header/server";
 
 import "./globals.css";
 
+import { cn } from "@/shared/lib";
+
 import Providers from "./providers";
 import ScrollToTopOnNavigation from "./ScrollToTopOnNavigation";
 
@@ -30,7 +32,10 @@ export default function RootLayout({
   return (
     <html lang="uk" className="scroll-smooth" data-scroll-behavior="smooth">
       <body
-        className={`${montserrat.variable} isolate flex min-h-screen flex-col text-14light antialiased lg:text-16light`}
+        className={cn(
+          montserrat.variable,
+          "isolate flex min-h-screen flex-col text-14light antialiased lg:text-16light",
+        )}
       >
         <ScrollToTopOnNavigation />
         <Providers>

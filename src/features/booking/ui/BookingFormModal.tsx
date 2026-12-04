@@ -1,5 +1,6 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 
+import { cn } from "@/shared/lib";
 import { CrossInCircleIcon, IconButton } from "@/shared/ui";
 
 type ModalProps = {
@@ -17,11 +18,13 @@ export default function BookingFormModal({
 }: ModalProps) {
   return (
     <div
-      className={`${
+      className={cn(
         isPopUpShown
           ? "-translate-y-[calc(50dvh-50%)] scale-100 opacity-100"
-          : "pointer-events-none scale-90 opacity-0"
-      } fixed bottom-0 left-1/2 z-[60] max-h-[calc(100dvh-80px)] w-[87.8%] max-w-[740px] -translate-x-1/2 transform rounded-2xl bg-white transition duration-[600ms] ease-out xl:max-h-[calc(100dvh-80px)] ${className}`}
+          : "pointer-events-none scale-90 opacity-0",
+        "fixed bottom-0 left-1/2 z-[60] max-h-[calc(100dvh-80px)] w-[87.8%] max-w-[740px] -translate-x-1/2 transform rounded-2xl bg-white transition duration-[600ms] ease-out xl:max-h-[calc(100dvh-80px)]",
+        className,
+      )}
     >
       <div className="relative w-full rounded-2xl bg-main px-6 py-[21px] xl:py-[27px]">
         <h3 className="text-16semi text-white md:text-center xl:text-24semi">

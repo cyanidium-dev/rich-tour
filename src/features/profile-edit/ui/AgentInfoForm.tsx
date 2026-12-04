@@ -7,6 +7,7 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import type { z } from "zod";
 
+import { cn } from "@/shared/lib";
 import { CustomizedInput, SubmitButton } from "@/shared/ui";
 
 import { agentProfileSchema } from "../model/schemas";
@@ -77,7 +78,7 @@ export default function AgentInfoForm({
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(submitForm)}
-        className={`${className} flex flex-col gap-x-5 gap-y-[18px] md:flex-row xl:flex-col`}
+        className={cn("flex flex-col gap-x-5 gap-y-[18px] md:flex-row xl:flex-col", className)}
       >
         {/* Левая колонка */}
         <div className="flex flex-col gap-[18px] md:w-[calc(50%-10px)] xl:w-full">

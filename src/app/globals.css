@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+/* cn() and its test list theme keys and sample classes, not markup: do not emit them. */
+@source not "../shared/lib/cn.ts";
+@source not "../shared/lib/cn.test.ts";
+
 /* Site design tokens. white and black replace the Tailwind defaults. */
 @theme static {
   --color-white: #ffffff;

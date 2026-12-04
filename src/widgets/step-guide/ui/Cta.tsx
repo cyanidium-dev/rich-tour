@@ -14,7 +14,7 @@ export default function Cta() {
         <a href={STEP_URL} target="_blank" rel="noopener noreferrer">
           <MainButton
             variant="ghost red"
-            className="mx-auto block h-12 w-[240px] text-14med sm:mx-0 xl:w-[210px]"
+            className="mx-auto h-12 w-[240px] text-14med sm:mx-0 xl:w-[210px]"
           >
             Переглянути тур
           </MainButton>

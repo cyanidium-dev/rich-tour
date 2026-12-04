@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useState } from "react";
 
+import { cn } from "@/shared/lib";
 import { Container, MainButton } from "@/shared/ui";
 import { useCurrency } from "@/entities/currency";
 import type { TourHotel } from "@/entities/tour";
@@ -87,7 +88,10 @@ export default function Hotels({
                 key={url}
                 type="button"
                 onClick={() => setActiveIndex(i)}
-                className={`relative h-32 w-full overflow-hidden rounded-2xl transition ${isActive ? "scale-[0.97] ring-2 ring-main" : "hover:scale-[0.98]"} `}
+                className={cn(
+                  "relative h-32 w-full overflow-hidden rounded-2xl transition",
+                  isActive ? "scale-[0.97] ring-2 ring-main" : "hover:scale-[0.98]",
+                )}
               >
                 <Image
                   src={galleryVariants?.[i]?.thumb ?? url}

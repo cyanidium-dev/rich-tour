@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { cn } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 import type { Tour } from "@/entities/tour";
 
@@ -29,7 +30,11 @@ export default function TourCost({
   return (
     <section className="section-spacing">
       <Container
-        className={`md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] ${tallImage ? "lg:grid-cols-3" : ""} items-stretch gap-x-5 xl:gap-x-10`}
+        className={cn(
+          "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
+          tallImage && "lg:grid-cols-3",
+          "items-stretch gap-x-5 xl:gap-x-10",
+        )}
       >
         <div className="hidden min-w-0 flex-col justify-between md:flex">
           <AnimatedWrapper

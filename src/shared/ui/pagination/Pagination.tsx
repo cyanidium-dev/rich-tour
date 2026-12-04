@@ -4,6 +4,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
+import { cn } from "@/shared/lib";
+
 import AnimatedWrapper from "../animation/AnimatedWrapper";
 import { fadeInAnimation } from "../animation/animationVariants";
 import ArrowInCircleIcon from "../icons/ArrowInCircleIcon";
@@ -115,7 +117,10 @@ export default function Pagination<T>({
         >
           <button
             aria-label="left"
-            className={`flex size-[42px] cursor-pointer items-center justify-center rounded-[7.6px] p-[10.5] shadow-pagination transition duration-300 ease-in-out enabled:hover:brightness-125 enabled:focus-visible:brightness-125 enabled:active:scale-95 ${safeCurrentPage === 1 ? "bg-white text-black" : "bg-main text-white"}`}
+            className={cn(
+              "flex size-[42px] cursor-pointer items-center justify-center rounded-[7.6px] p-[10.5] shadow-pagination transition duration-300 ease-in-out enabled:hover:brightness-125 enabled:focus-visible:brightness-125 enabled:active:scale-95",
+              safeCurrentPage === 1 ? "bg-white text-black" : "bg-main text-white",
+            )}
             onClick={() => handlePageChange(safeCurrentPage - 1)}
             disabled={safeCurrentPage === 1}
           >
@@ -127,7 +132,10 @@ export default function Pagination<T>({
               <button
                 key={page}
                 aria-label={page.toString()}
-                className={`cursor-pointer px-[8px] py-2 text-16med transition duration-300 ease-in-out ${page === safeCurrentPage ? "text-main" : "xl:hover:text-main"}`}
+                className={cn(
+                  "cursor-pointer px-[8px] py-2 text-16med transition duration-300 ease-in-out",
+                  page === safeCurrentPage ? "text-main" : "xl:hover:text-main",
+                )}
                 onClick={() => handlePageChange(page)}
               >
                 {page}
@@ -137,7 +145,10 @@ export default function Pagination<T>({
 
           <button
             aria-label="right"
-            className={`flex size-[42px] cursor-pointer items-center justify-center rounded-[7.6px] p-[10.5px] shadow-pagination transition duration-300 ease-in-out enabled:hover:brightness-125 enabled:focus-visible:brightness-125 enabled:active:scale-95 ${safeCurrentPage === totalPages ? "bg-white text-black" : "bg-main text-white"}`}
+            className={cn(
+              "flex size-[42px] cursor-pointer items-center justify-center rounded-[7.6px] p-[10.5px] shadow-pagination transition duration-300 ease-in-out enabled:hover:brightness-125 enabled:focus-visible:brightness-125 enabled:active:scale-95",
+              safeCurrentPage === totalPages ? "bg-white text-black" : "bg-main text-white",
+            )}
             onClick={() => handlePageChange(safeCurrentPage + 1)}
             disabled={safeCurrentPage === totalPages}
           >

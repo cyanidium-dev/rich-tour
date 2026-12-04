@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import type { OrderTableRow } from "@/entities/order";
 
 type OrderItemProps = {
@@ -34,7 +35,7 @@ export default function OrderItem({ showTourDetails, order, variant = "agent" }:
       <td className="px-2 py-[20px] capitalize">{order.status}</td>
 
       <td className="px-2 py-[20px]">
-        <span className={isAgency ? "line-clamp-2" : ""}>{order.comment}</span>
+        <span className={cn(isAgency && "line-clamp-2")}>{order.comment}</span>
       </td>
     </tr>
   );

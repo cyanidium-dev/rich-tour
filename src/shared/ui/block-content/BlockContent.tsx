@@ -6,6 +6,7 @@ import {
 import type { ReactNode } from "react";
 
 import type { PortableTextBlock } from "@/shared/lib";
+import { cn } from "@/shared/lib";
 
 import styles from "./BlockContent.module.css";
 
@@ -13,7 +14,10 @@ function renderHeader(children: ReactNode, largeBullet = false) {
   return (
     <div className="mb-4 flex gap-x-5">
       <div
-        className={`${largeBullet ? "size-6" : "size-[18px]"} mt-[4px] shrink-0 rounded-full bg-main`}
+        className={cn(
+          largeBullet ? "size-6" : "size-[18px]",
+          "mt-[4px] shrink-0 rounded-full bg-main",
+        )}
         style={{
           opacity: 1,
           transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1)",
@@ -21,11 +25,11 @@ function renderHeader(children: ReactNode, largeBullet = false) {
         }}
       />
       <p
-        className={
+        className={cn(
           largeBullet
             ? "min-w-0 flex-1 text-[20px] leading-[1.23] font-semibold"
-            : "min-w-0 flex-1 text-20med font-normal"
-        }
+            : "min-w-0 flex-1 text-20med font-normal",
+        )}
       >
         {children}
       </p>

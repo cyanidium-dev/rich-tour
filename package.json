@@ -38,6 +38,7 @@
     "@vercel/firewall": "1.2.6",
     "axios": "^1.21.1",
     "bcryptjs": "^3.0.3",
+    "clsx": "2.1.1",
     "framer-motion": "^13.5.1",
     "groq": "6.24.0",
     "jose": "^6.2.17",
@@ -51,6 +52,7 @@
     "react-hook-form": "7.92.0",
     "react-imask": "7.6.1",
     "swiper": "^14.4.0",
+    "tailwind-merge": "3.7.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

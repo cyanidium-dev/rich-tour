@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { AnimatedListItem, AnimatedWrapper, listVariants } from "@/shared/ui";
 
 import type { TeamMember } from "../model/types";
@@ -36,7 +37,16 @@ export default function TeamListDesk({ teamMembers }: TeamListDeskProps) {
       {membersWithSpans.map(({ teamMember, columnSpan, columnStart }, idx) => (
         <AnimatedListItem
           key={`${teamMember.name}-${idx}`}
-          className={`flex h-full min-w-0 justify-center px-2.5 ${teamMembers.length === 1 ? "md:col-span-12" : "md:col-span-6"} ${columnSpan} ${columnStart} ${teamMembers.length > 1 && teamMembers.length % 2 === 1 && idx === teamMembers.length - 1 ? "md:col-start-4 lg:col-start-auto" : ""}`}
+          className={cn(
+            "flex h-full min-w-0 justify-center px-2.5",
+            teamMembers.length === 1 ? "md:col-span-12" : "md:col-span-6",
+            columnSpan,
+            columnStart,
+            teamMembers.length > 1 &&
+              teamMembers.length % 2 === 1 &&
+              idx === teamMembers.length - 1 &&
+              "md:col-start-4 lg:col-start-auto",
+          )}
         >
           <TeamCard teamMember={teamMember} />
         </AnimatedListItem>

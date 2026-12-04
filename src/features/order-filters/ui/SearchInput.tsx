@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { SearchIcon } from "@/shared/ui";
 
 type SearchInputProps = {
@@ -16,7 +17,7 @@ export default function SearchInput({
   disabled = false,
 }: SearchInputProps) {
   return (
-    <div className={`relative w-full ${className}`}>
+    <div className={cn("relative w-full", className)}>
       <input
         type="text"
         value={value}

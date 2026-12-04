@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib";
 import { AnimatedListItem, AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
 type PointItemProps = {
@@ -9,10 +10,13 @@ export default function PointItem({ point, idx }: PointItemProps) {
   const isEven = idx % 2 === 0;
 
   return (
-    <AnimatedListItem className={`relative flex w-fit flex-col items-center`}>
+    <AnimatedListItem className={"relative flex w-fit flex-col items-center"}>
       {/* Текст над або під кружечком */}
       <div
-        className={`mb-[14px] xl:absolute ${isEven ? "xl:bottom-full xl:mb-[14px]" : "xl:top-full xl:mt-[14px]"} `}
+        className={cn(
+          "mb-[14px] xl:absolute",
+          isEven ? "xl:bottom-full xl:mb-[14px]" : "xl:top-full xl:mt-[14px]",
+        )}
       >
         <p className="rounded-full border border-black bg-white px-8 py-2 text-18reg whitespace-nowrap xl:px-5 xl:text-12reg">
           {point}
