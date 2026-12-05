@@ -1,3 +1,4 @@
+import { formatErrorDetails } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getDocuments, getSiteSettings } from "@/entities/site-content/server";
 
@@ -5,13 +6,22 @@ import { toDocumentItems } from "../model/documentItems";
 import DocumentsSwiper from "./DocumentsSwiper";
 import DocumentsTitle from "./DocumentsTitle";
 
+/** The button is optional: without settings the carousel is still shown, as before the button. */
+async function loadAllDocumentsUrl(): Promise<string | undefined> {
+  try {
+    return (await getSiteSettings())?.allDocuments?.asset?.url;
+  } catch (error) {
+    console.error("Documents file could not be loaded:", formatErrorDetails(error));
+    return undefined;
+  }
+}
+
 export default async function Documents() {
-  const [documents, settings] = await Promise.all([getDocuments(), getSiteSettings()]);
+  const [documents, allDocumentsUrl] = await Promise.all([getDocuments(), loadAllDocumentsUrl()]);
   const items = toDocumentItems(documents);
   if (!items.length) {
     return null;
   }
-  const allDocumentsUrl = settings?.allDocuments?.asset?.url;
 
   return (
     <section className="section-spacing">

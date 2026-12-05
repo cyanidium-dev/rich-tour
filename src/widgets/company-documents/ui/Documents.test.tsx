@@ -11,10 +11,14 @@ const data = vi.hoisted(() => ({
     telegram: null;
     allDocuments: { asset: { url: string } | null } | null;
   },
+  settingsError: null as Error | null,
 }));
 vi.mock("@/entities/site-content/server", () => ({
   getDocuments: async () => data.documents,
-  getSiteSettings: async () => data.settings,
+  getSiteSettings: async () => {
+    if (data.settingsError) throw data.settingsError;
+    return data.settings;
+  },
 }));
 vi.mock("./DocumentsSwiper", () => ({
   default: ({ items }: { items: unknown[] }) => <div data-carousel={items.length} />,
@@ -32,6 +36,7 @@ beforeEach(() => {
     { _id: "doc-1", name: "Ліцензія", doc: { asset: { url: "https://cdn.sanity.io/l.jpg" } } },
   ];
   data.settings = null;
+  data.settingsError = null;
 });
 
 async function render() {
@@ -65,4 +70,23 @@ it("shows no section without documents, as before", async () => {
   data.documents = [];
   data.settings = settings({ asset: { url: "https://cdn.sanity.io/files/all.zip" } });
   expect(await render()).toBe("");
+});
+
+it("keeps the carousel without the button when site settings cannot be loaded", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  data.settingsError = new Error("Sanity unavailable");
+  const html = await render();
+  expect(html).toContain('data-carousel="1"');
+  expect(html).not.toContain("Завантажити документи");
+  expect(log).toHaveBeenCalledOnce();
+  expect(log.mock.calls[0]?.[0]).toBe("Documents file could not be loaded:");
+  log.mockRestore();
+});
+
+it("shows no section without documents even when site settings cannot be loaded", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  data.documents = [];
+  data.settingsError = new Error("Sanity unavailable");
+  expect(await render()).toBe("");
+  log.mockRestore();
 });

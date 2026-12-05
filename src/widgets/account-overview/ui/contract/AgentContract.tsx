@@ -1,9 +1,19 @@
+import { formatErrorDetails } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getSiteContacts, getSiteSettings } from "@/entities/site-content/server";
 
+/** Without contacts the block keeps its contract links and points agents to a manager. */
+async function loadContractEmail(): Promise<string | undefined> {
+  try {
+    return (await getSiteContacts())?.email?.trim() || undefined;
+  } catch (error) {
+    console.error("Contract email could not be loaded:", formatErrorDetails(error));
+    return undefined;
+  }
+}
+
 export default async function AgentContract() {
-  const [data, contacts] = await Promise.all([getSiteSettings(), getSiteContacts()]);
-  const email = contacts?.email?.trim();
+  const [data, email] = await Promise.all([getSiteSettings(), loadContractEmail()]);
 
   const agentUrl = data?.agentContract?.asset?.url;
   const touristUrl = data?.touristContract?.asset?.url;
