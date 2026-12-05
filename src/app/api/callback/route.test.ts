@@ -119,31 +119,89 @@ it.each([
   [
     "an error response",
     () => fetchMock.mockResolvedValue(new Response(`bad ${phone}`, { status: 422 })),
+    { reason: "response", status: 422 },
   ],
-  ["a network error", () => fetchMock.mockRejectedValue(new TypeError(`fetch failed for ${name}`))],
+  [
+    "a network error",
+    () =>
+      fetchMock.mockRejectedValue(
+        new TypeError(`fetch failed for ${name}`, { cause: { code: "ECONNRESET" } }),
+      ),
+    { reason: "network", errorName: "TypeError", causeCode: "ECONNRESET" },
+  ],
   [
     "a timeout",
     () => fetchMock.mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError")),
+    { reason: "timeout" },
   ],
-])("reports a failed send after %s without logging contact values or the key", async (_, fail) => {
+])("reports a failed send after %s with fixed-format details only", async (_, fail, details) => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   fail();
   const response = await send(valid);
   expect(response.status).toBe(503);
   expect(await response.json()).toEqual({ error: "CALLBACK_SEND_FAILED" });
   expect(log).toHaveBeenCalledOnce();
-  const text = logged(log);
-  expect(text).toContain("Callback email failed:");
-  for (const value of [name, phone, message, apiKey, recipient]) expect(text).not.toContain(value);
+  expect(log.mock.calls[0]).toEqual(["Callback email failed:", JSON.stringify(details)]);
 });
 
-it("logs the Resend status of a failed send", async () => {
+it("logs the Resend status and error code but not its message", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
-  fetchMock.mockResolvedValue(new Response('{"message":"domain not verified"}', { status: 403 }));
+  fetchMock.mockResolvedValue(
+    new Response('{"statusCode":403,"name":"validation_error","message":"domain not verified"}', {
+      status: 403,
+    }),
+  );
   expect((await send(valid)).status).toBe(503);
-  expect(logged(log)).toContain("403");
-  expect(logged(log)).toContain("domain not verified");
+  expect(logged(log)).toBe(
+    'Callback email failed: {"reason":"response","status":403,"providerError":"validation_error"}',
+  );
 });
+
+it("keeps short, trimmed and unmasked request values that Resend echoes out of the log", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const echoed = "Ія 380671234567 Тестове питання";
+  fetchMock.mockResolvedValue(
+    new Response(JSON.stringify({ name: "validation_error", message: echoed, detail: echoed }), {
+      status: 422,
+    }),
+  );
+  const response = await send({ ...valid, name: "Ія", message: "  Тестове питання  " });
+  expect(response.status).toBe(503);
+  const text = logged(log);
+  for (const value of ["Ія", "380671234567", "Тестове питання", apiKey, recipient])
+    expect(text).not.toContain(value);
+});
+
+it("does not log a provider error code of an unexpected form", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockResolvedValue(new Response(JSON.stringify({ name: name }), { status: 422 }));
+  await send(valid);
+  expect(logged(log)).toBe('Callback email failed: {"reason":"response","status":422}');
+});
+
+it("limits the Resend request to 10 seconds", async () => {
+  const signal = new AbortController().signal;
+  const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(signal);
+  await send(valid);
+  expect(timeout).toHaveBeenCalledExactlyOnceWith(10_000);
+  expect(fetchMock.mock.calls[0]?.[1]?.signal).toBe(signal);
+});
+
+it("checks the honeypot before the form fields", async () => {
+  const response = await send({ name: "", phone: "", message: "", website: "fixture-bot" });
+  expect(response.status).toBe(201);
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it.each([5, true, null, {}, []])(
+  "rejects a honeypot value that is not a string: %j",
+  async (website) => {
+    const response = await send({ ...valid, website });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "VALIDATION_FAILED" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  },
+);
 
 it.each([
   ["2026-12-04T21:30:00Z", "04.12.2026 23:30"],

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 import { formatErrorDetails } from "@/shared/lib";
 import { getSiteContacts } from "@/entities/site-content/server";
@@ -21,17 +22,40 @@ const kyivTime = new Intl.DateTimeFormat("uk-UA", {
 });
 
 /** DD.MM.YYYY HH:MM in Kyiv, independent of the server time zone. */
-export function formatKyivDateTime(date: Date): string {
+function formatKyivDateTime(date: Date): string {
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     kyivTime.formatToParts(date).find((item) => item.type === type)?.value ?? "";
   return `${part("day")}.${part("month")}.${part("year")} ${part("hour")}:${part("minute")}`;
 }
 
-class ResendResponseError extends Error {
-  constructor(status: number, body: string) {
-    super(`Resend responded with ${status}`, { cause: { status, body } });
-    this.name = "ResendResponseError";
-  }
+// Only fixed-format codes reach the log: provider messages and exception texts may quote the
+// request in any form (trimmed, without the phone mask, shortened), which no redaction can catch.
+const providerErrorSchema = z.object({ name: z.string().regex(/^[a-z_]{1,64}$/) });
+const errorCauseSchema = z.object({
+  cause: z.object({ code: z.string().regex(/^[A-Z_]{1,64}$/) }),
+});
+
+type SendFailure =
+  | { reason: "response"; status: number; providerError?: string }
+  | { reason: "timeout" }
+  | { reason: "network"; errorName: string; causeCode?: string };
+
+async function responseFailure(response: Response): Promise<SendFailure> {
+  const body: unknown = await response.json().catch(() => undefined);
+  const provider = providerErrorSchema.safeParse(body);
+  return provider.success
+    ? { reason: "response", status: response.status, providerError: provider.data.name }
+    : { reason: "response", status: response.status };
+}
+
+function thrownFailure(error: unknown): SendFailure {
+  if (error instanceof Error && error.name === "TimeoutError") return { reason: "timeout" };
+  const errorName =
+    error instanceof Error && /^[A-Za-z]{1,64}$/.test(error.name) ? error.name : "unknown";
+  const cause = errorCauseSchema.safeParse(error);
+  return cause.success
+    ? { reason: "network", errorName, causeCode: cause.data.cause.code }
+    : { reason: "network", errorName };
 }
 
 function failure(error: string, status: number) {
@@ -95,6 +119,7 @@ export async function submitCallbackRequest(request: Request): Promise<NextRespo
     `Час: ${formatKyivDateTime(new Date())}`,
   ].join("\n");
 
+  let sendFailure: SendFailure | undefined;
   try {
     const response = await fetch(RESEND_EMAILS_URL, {
       method: "POST",
@@ -102,13 +127,12 @@ export async function submitCallbackRequest(request: Request): Promise<NextRespo
       body: JSON.stringify({ from, to: [recipient], subject: SUBJECT, text }),
       signal: AbortSignal.timeout(10_000),
     });
-    if (!response.ok)
-      throw new ResendResponseError(response.status, await response.text().catch(() => ""));
+    if (!response.ok) sendFailure = await responseFailure(response);
   } catch (error) {
-    console.error(
-      "Callback email failed:",
-      formatErrorDetails(error, [name, phone, message, apiKey]),
-    );
+    sendFailure = thrownFailure(error);
+  }
+  if (sendFailure) {
+    console.error("Callback email failed:", JSON.stringify(sendFailure));
     return failure("CALLBACK_SEND_FAILED", 503);
   }
 
