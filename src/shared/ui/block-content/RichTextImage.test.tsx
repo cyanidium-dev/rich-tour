@@ -98,3 +98,23 @@ it("renders an image inside program and excursion text", () => {
     });
   }
 });
+
+it.each([
+  ["a blank URL", " "],
+  ["a URL that does not parse", "cdn.sanity.io/images/a.jpg"],
+  ["another host", "https://image.example.invalid/a-1000x500.jpg"],
+  ["plain HTTP", "http://cdn.sanity.io/images/project/production/image-fixture-1000x500.jpg"],
+])("skips an image block with %s, which next/image would refuse", (_, address) => {
+  const block = image({
+    asset: { url: address, metadata: { dimensions: { width: 1000, height: 500 } } },
+  });
+  expect(richTextImageSource(block)).toBeUndefined();
+  expect(renderToStaticMarkup(<RichTextImage value={block} sizes="100vw" />)).toBe("");
+});
+
+it("trims the Sanity CDN URL", () => {
+  const block = image({
+    asset: { url: ` ${url} `, metadata: { dimensions: { width: 1000, height: 500 } } },
+  });
+  expect(richTextImageSource(block)?.src).toBe(url);
+});

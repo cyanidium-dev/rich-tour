@@ -25,17 +25,17 @@ export function richTextImageSource(value: unknown): RichTextImageSource | undef
   const parsed = richTextImageSchema.safeParse(value);
   if (!parsed.success) return undefined;
   const { alt, crop, asset } = parsed.data;
+  const address = asset.url.trim();
+  // next.config.ts allows remote images only over HTTPS from the Sanity CDN; others would fail.
+  if (!URL.canParse(address)) return undefined;
+  const url = new URL(address);
+  if (url.protocol !== "https:" || url.hostname !== "cdn.sanity.io") return undefined;
   const { width, height } = asset.metadata.dimensions;
   const text = alt?.trim() ?? "";
   const rect = cropRect(width, height, crop);
-  if (rect && URL.canParse(asset.url)) {
-    const url = new URL(asset.url);
-    if (url.hostname === "cdn.sanity.io") {
-      url.searchParams.set("rect", rectParameter(rect));
-      return { src: url.toString(), width: rect.width, height: rect.height, alt: text };
-    }
-  }
-  return { src: asset.url, width, height, alt: text };
+  if (!rect) return { src: url.toString(), width, height, alt: text };
+  url.searchParams.set("rect", rectParameter(rect));
+  return { src: url.toString(), width: rect.width, height: rect.height, alt: text };
 }
 
 export default function RichTextImage({ value, sizes }: { value: unknown; sizes: string }) {
