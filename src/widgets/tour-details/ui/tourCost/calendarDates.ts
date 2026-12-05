@@ -1,4 +1,4 @@
-import { isBookableDepartureDay } from "@/entities/tour";
+import { isBookableDepartureDay, isOpenDepartureDay } from "@/entities/tour";
 import type { TourDepartureDay, TourDepartures } from "@/entities/tour";
 
 function dateKey(date: Date): string {
@@ -8,12 +8,7 @@ function dateKey(date: Date): string {
 export function getDayData(date: Date, tourDepartures: TourDepartures): TourDepartureDay | null {
   const [month, day] = [dateKey(date).slice(0, 7), date.getDate()];
   const departures = tourDepartures[month]?.filter((departure) => departure.day === day) ?? [];
-  // All departures of a day share its date, so checking them on that day leaves only the rest of the rule.
-  return (
-    departures.find((departure) => isBookableDepartureDay(month, departure, date)) ??
-    departures[0] ??
-    null
-  );
+  return departures.find(isOpenDepartureDay) ?? departures[0] ?? null;
 }
 
 export function isBookableDay(date: Date, tourDepartures: TourDepartures, today: Date): boolean {

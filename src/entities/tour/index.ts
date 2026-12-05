@@ -21,6 +21,7 @@ export {
   getBookingDepartureOptions,
   isBookableDeparture,
   isBookableDepartureDay,
+  isOpenDepartureDay,
 } from "./lib/bookingDepartures";
 export type { BookingDepartureOption } from "./lib/bookingDepartures";
 export { default as TourCard } from "./ui/TourCard";

@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 
 import { getBookingDepartureOptions, type TourDepartures } from "@/entities/tour";
 
-import { isBookableDay } from "./calendarDates";
+import { getDayData, isBookableDay } from "./calendarDates";
 
 const zone = "Europe/Kyiv";
 const open = (day: number, departureId: string, price = 100) => ({
@@ -76,4 +76,14 @@ it("offers today by Kyiv time and the open departure of a mixed day", () => {
     "2026-11-09",
   ]);
   expect(calendarDays(new Date("2026-10-27T22:30:00Z"))[0]).toBe("2026-10-28");
+});
+
+it("picks the open departure of a day from a date given late in another time zone", () => {
+  // 23:30 in Honolulu is already the next day in Kyiv; the cell is still 27 October.
+  const late = new TZDate(2026, 9, 27, 23, 30, "Pacific/Honolulu");
+  const day = {
+    "2026-10": [{ ...open(27, "full-first"), status: ["noSeats"] }, open(27, "open-second")],
+  };
+  expect(getDayData(late, day)?.departureId).toBe("open-second");
+  expect(isBookableDay(late, day, new TZDate(2026, 9, 27, 12, 0, zone))).toBe(true);
 });

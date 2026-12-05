@@ -14,13 +14,11 @@ export type BookingDepartureOption = {
   crmNumber: string;
 };
 
-export function isBookableDeparture(
-  departure: { startDate: string; crmNumber: string; price?: number | undefined; status: string[] },
-  now = new Date(),
-): boolean {
-  const today = kyivDateFormatter.format(now);
+type DepartureState = { crmNumber: string; price?: number | undefined; status: string[] };
+
+/** Everything in the rule except the date: a CRM number, a valid price and no closing status. */
+function isOpenDeparture(departure: DepartureState): boolean {
   return (
-    departure.startDate >= today &&
     !!departure.crmNumber.trim() &&
     typeof departure.price === "number" &&
     Number.isFinite(departure.price) &&
@@ -30,6 +28,21 @@ export function isBookableDeparture(
   );
 }
 
+export function isBookableDeparture(
+  departure: DepartureState & { startDate: string },
+  now = new Date(),
+): boolean {
+  return departure.startDate >= kyivDateFormatter.format(now) && isOpenDeparture(departure);
+}
+
+/**
+ * A calendar departure open for booking apart from its date. The departures of one day share the
+ * date, so the calendar picks the day's departure by this part of the rule.
+ */
+export function isOpenDepartureDay(departure: TourDepartureDay): boolean {
+  return !!departure.departureId && isOpenDeparture(departure);
+}
+
 /** Bookability of a calendar departure in month `YYYY-MM`: the calendar and the booking form use it. */
 export function isBookableDepartureDay(
   month: string,
@@ -37,7 +50,7 @@ export function isBookableDepartureDay(
   now = new Date(),
 ): boolean {
   const startDate = `${month}-${String(departure.day).padStart(2, "0")}`;
-  return !!departure.departureId && isBookableDeparture({ ...departure, startDate }, now);
+  return isOpenDepartureDay(departure) && isBookableDeparture({ ...departure, startDate }, now);
 }
 
 export function getBookingDepartureOptions(
