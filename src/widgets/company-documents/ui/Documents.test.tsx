@@ -48,7 +48,7 @@ it("links the download button to the uploaded documents file", async () => {
   const html = await render();
   expect(html).toContain('data-carousel="1"');
   expect(html).toMatch(
-    /<a href="https:\/\/cdn\.sanity\.io\/files\/all\.zip" target="_blank" rel="noopener noreferrer nofollow"/,
+    /<a href="https:\/\/cdn\.sanity\.io\/files\/all\.zip\?dl=" target="_blank" rel="noopener noreferrer nofollow"/,
   );
   expect(html).toContain("Завантажити документи");
 });
@@ -58,6 +58,7 @@ it.each([
   ["no file", settings(null)],
   ["a file without an asset", settings({ asset: null })],
   ["an empty URL", settings({ asset: { url: "" } })],
+  ["a blank URL", settings({ asset: { url: "   " } })],
 ])("keeps the carousel without the button for %s", async (_, value) => {
   data.settings = value;
   const html = await render();

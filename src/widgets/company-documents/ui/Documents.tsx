@@ -3,13 +3,14 @@ import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/share
 import { getDocuments, getSiteSettings } from "@/entities/site-content/server";
 
 import { toDocumentItems } from "../model/documentItems";
+import { documentsDownloadUrl } from "../model/downloadUrl";
 import DocumentsSwiper from "./DocumentsSwiper";
 import DocumentsTitle from "./DocumentsTitle";
 
 /** The button is optional: without settings the carousel is still shown, as before the button. */
 async function loadAllDocumentsUrl(): Promise<string | undefined> {
   try {
-    return (await getSiteSettings())?.allDocuments?.asset?.url;
+    return documentsDownloadUrl((await getSiteSettings())?.allDocuments?.asset?.url);
   } catch (error) {
     console.error("Documents file could not be loaded:", formatErrorDetails(error));
     return undefined;
