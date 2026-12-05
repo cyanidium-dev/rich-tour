@@ -7,10 +7,12 @@ import CallBack from "./CallBack";
 vi.mock("../../../shared/ui/notification-popup/NotificationPopUp", () => ({
   default: ({
     isPopUpShown,
+    setIsPopUpShown,
     title,
     description,
   }: {
     isPopUpShown: boolean;
+    setIsPopUpShown: (isShown: boolean) => void;
     title: string;
     description: string;
   }) =>
@@ -18,6 +20,9 @@ vi.mock("../../../shared/ui/notification-popup/NotificationPopUp", () => ({
       <div role="alert">
         <p>{title}</p>
         <p>{description}</p>
+        <button type="button" onClick={() => setIsPopUpShown(false)}>
+          Закрити
+        </button>
       </div>
     ) : null,
 }));
@@ -102,4 +107,47 @@ it("shows the rate-limit message for a 429 response without JSON", async () => {
     ),
   );
   expect(getByRole("alert").textContent).toContain("На жаль, щось пішло не так");
+});
+
+it("resets the message on each attempt: 429, then 503, then success", async () => {
+  const fetch = vi.fn(async (_url: string, _init: RequestInit): Promise<Response> => {
+    throw new Error("Unexpected extra request");
+  });
+  fetch
+    .mockResolvedValueOnce(new Response("", { status: 429 }))
+    .mockResolvedValueOnce(new Response('{"error":"CALLBACK_SEND_FAILED"}', { status: 503 }))
+    .mockResolvedValueOnce(new Response('{"ok":true}', { status: 201 }));
+  vi.stubGlobal("fetch", fetch);
+  const { container, getByRole, queryByRole } = render(<CallBack />);
+  const closePopup = () => {
+    fireEvent.click(getByRole("button", { name: "Закрити" }));
+    expect(queryByRole("alert")).toBeNull();
+  };
+
+  fillAndSubmit(container);
+  await waitFor(() =>
+    expect(getByRole("alert").textContent).toContain(
+      "Забагато заявок. Спробуйте ще раз через 10 хвилин.",
+    ),
+  );
+  closePopup();
+
+  fillAndSubmit(container);
+  await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+  await waitFor(() =>
+    expect(getByRole("alert").textContent).toContain(
+      "Спробуйте відправити форму ще раз або зателефонуйте нам.",
+    ),
+  );
+  expect(getByRole("alert").textContent).toContain("На жаль, щось пішло не так");
+  expect(getByRole("alert").textContent).not.toContain("Забагато заявок");
+  expect(field(container, "name").value).toBe("Тест");
+  closePopup();
+
+  fillAndSubmit(container);
+  await waitFor(() => expect(getByRole("alert").textContent).toContain("Дякуємо за повідомлення!"));
+  expect(getByRole("alert").textContent).toContain("Наш менеджер скоро зв'яжеться з вами.");
+  expect(fetch).toHaveBeenCalledTimes(3);
+  expect(field(container, "name").value).toBe("");
+  expect(field(container, "message").value).toBe("");
 });
