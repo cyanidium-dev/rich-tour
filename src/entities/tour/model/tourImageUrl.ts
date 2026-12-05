@@ -18,12 +18,14 @@ export function tourImageUrl(
   const source = image?.url ?? image?.asset?.url ?? undefined;
   const crop = image?.displayCrops?.[preset];
   if (!source || !crop) return source;
+  // The crop sides are read before the URL is parsed, outside the fallback, as they always were.
+  const { left, top, right, bottom } = crop;
   try {
     const url = new URL(source);
     if (url.hostname !== "cdn.sanity.io") return source;
     const match = url.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i);
     if (!match) return source;
-    const rect = cropRect(Number(match[1]), Number(match[2]), crop);
+    const rect = cropRect(Number(match[1]), Number(match[2]), { left, top, right, bottom });
     if (!rect) return source;
     url.searchParams.set("rect", rectParameter(rect));
     return url.toString();

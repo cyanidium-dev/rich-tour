@@ -40,4 +40,34 @@ describe("tourImageUrl", () => {
     expect(tourImageUrl({ asset: { url: null }, displayCrops: crop }, "wide")).toBeUndefined();
     expect(tourImageUrl({ url: null, asset: { url: original } }, "wide")).toBe(original);
   });
+
+  it("reads the crop sides before the URL, like the original implementation", () => {
+    const read: string[] = [];
+    const crop = Object.fromEntries(["left", "top", "right", "bottom"].map((side) => [side, 0]));
+    const tracked = new Proxy(crop, {
+      get(target, side) {
+        if (typeof side === "string") read.push(side);
+        const value: unknown = Reflect.get(target, side);
+        return value;
+      },
+    });
+    expect(
+      tourImageUrl(
+        { url: "https://image.example.invalid/a.jpg", displayCrops: { wide: tracked } },
+        "wide",
+      ),
+    ).toBe("https://image.example.invalid/a.jpg");
+    expect(read).toEqual(["left", "top", "right", "bottom"]);
+    const failing = new Proxy(crop, {
+      get() {
+        throw new Error("Unreadable crop");
+      },
+    });
+    expect(() =>
+      tourImageUrl(
+        { url: "https://cdn.sanity.io/a-10x10.jpg", displayCrops: { wide: failing } },
+        "wide",
+      ),
+    ).toThrow("Unreadable crop");
+  });
 });
