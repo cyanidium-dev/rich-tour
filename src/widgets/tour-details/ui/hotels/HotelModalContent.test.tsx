@@ -34,3 +34,23 @@ it("omits the star suffix when the rating is missing", () => {
   expect(html).toContain("HOTEL DOLORES</h3>");
   expect(html).not.toContain("undefined*");
 });
+
+it("sizes a description image by the text column of the hotel window", () => {
+  const html = renderToStaticMarkup(
+    <HotelModalContent
+      title="Hotel Dolores"
+      gallery={["/one.jpg"]}
+      description={[
+        {
+          _type: "image",
+          _key: "photo",
+          asset: {
+            url: "https://cdn.sanity.io/images/project/production/image-hotel-800x600.jpg",
+            metadata: { dimensions: { width: 800, height: 600 } },
+          },
+        },
+      ]}
+    />,
+  );
+  expect(html).toContain('sizes="(max-width: 1023px) 100vw, 493px"');
+});

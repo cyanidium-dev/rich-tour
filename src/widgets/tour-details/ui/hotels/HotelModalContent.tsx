@@ -126,7 +126,8 @@ export default function HotelModalContent({
               ))}
             </div>
           )}
-          <HotelContent value={description} />
+          {/* The text column of the 1045px window: 52.5% minus 2 × 28px padding ≈ 493px. */}
+          <HotelContent value={description} imageSizes="(max-width: 1023px) 100vw, 493px" />
         </div>
       </div>
     </div>

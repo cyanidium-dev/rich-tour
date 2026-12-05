@@ -88,6 +88,7 @@ it("keeps the MP4 source available when React Strict Mode replays media cleanup"
 it("preserves the order of paragraphs and multiple videos", () => {
   const view = render(
     <HotelContent
+      imageSizes="100vw"
       value={[
         { _type: "block", _key: "before", children: [{ _type: "span", text: "Перед відео" }] },
         youtube,
@@ -113,7 +114,7 @@ it("omits invalid or unresolved videos and excludes them from the card video act
     { _type: "hotelVideoFile", asset: { _ref: "missing" } },
   ];
   expect(hotelDescriptionVideos(invalid)).toEqual([]);
-  const view = render(<HotelContent value={invalid} />);
+  const view = render(<HotelContent value={invalid} imageSizes="100vw" />);
   expect(view.container.querySelector("iframe, video, script, button")).toBeNull();
 });
 
@@ -121,7 +122,7 @@ it("unmounts both players when the modal closes and resets YouTube on reopening"
   const onClose = vi.fn();
   const modal = (open: boolean) => (
     <HotelModal title="Hotel" isPopUpShown={open} setIsPopUpShown={onClose}>
-      <HotelContent value={[youtube, file]} />
+      <HotelContent value={[youtube, file]} imageSizes="100vw" />
     </HotelModal>
   );
   const view = render(modal(false));
@@ -143,7 +144,7 @@ it("unmounts both players when the modal closes and resets YouTube on reopening"
 it("includes native video controls in the modal keyboard focus loop", () => {
   const view = render(
     <HotelModal title="Hotel" isPopUpShown setIsPopUpShown={vi.fn()}>
-      <HotelContent value={[file]} />
+      <HotelContent value={[file]} imageSizes="100vw" />
     </HotelModal>,
   );
   const close = screen.getByRole("button", { name: "Закрити інформацію про готель" });

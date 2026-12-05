@@ -49,7 +49,11 @@ export default function Hotels({
                 {stars != null && <> {stars}★</>}
               </h2>
 
-              <HotelContent value={shortDescription} />
+              {/* Half of the desktop grid: (1280 - 2 × 80 - 24) / 2 = 548px. */}
+              <HotelContent
+                value={shortDescription}
+                imageSizes="(max-width: 1023px) 100vw, 548px"
+              />
               <MainButton onClick={togglePopUp} className="h-12 text-14med xl:w-[325px]">
                 Дізнатися більше
               </MainButton>

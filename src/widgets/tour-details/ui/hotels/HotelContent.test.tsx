@@ -23,7 +23,7 @@ it("keeps hotel paragraphs and list markup", () => {
       children: [{ _type: "span", text: "Bullet", marks: [] }],
     },
   ];
-  const html = renderToStaticMarkup(<HotelContent value={value} />);
+  const html = renderToStaticMarkup(<HotelContent value={value} imageSizes="100vw" />);
   expect(html).toContain('class="mb-4 text-base font-normal"');
   expect(html).toContain("<li>Bullet</li>");
 });
@@ -41,10 +41,11 @@ it("shows an image from the hotel description and skips one without a file", () 
         },
         { _type: "image", _key: "empty" },
       ]}
+      imageSizes="(max-width: 1023px) 100vw, 548px"
     />,
   );
   expect(html.match(/<img /g)).toHaveLength(1);
   expect(html).toContain('alt="Басейн"');
-  expect(html).toContain('sizes="(max-width: 1023px) 100vw, 645px"');
+  expect(html).toContain('sizes="(max-width: 1023px) 100vw, 548px"');
   expect(html).toContain(encodeURIComponent(url));
 });

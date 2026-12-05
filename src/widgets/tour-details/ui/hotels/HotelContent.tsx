@@ -5,7 +5,14 @@ import type { HotelVideoBlock, TourHotel } from "@/entities/tour";
 
 import HotelVideo from "./HotelVideo";
 
-export default function HotelContent({ value }: { value: TourHotel["fullDescription"] }) {
+export default function HotelContent({
+  value,
+  imageSizes,
+}: {
+  value: TourHotel["fullDescription"];
+  /** `sizes` of an image in the text: the width of the column that shows this description. */
+  imageSizes: string;
+}) {
   return (
     <PortableText
       value={value}
@@ -18,9 +25,8 @@ export default function HotelContent({ value }: { value: TourHotel["fullDescript
           hotelYoutube: ({ value }: PortableTextTypeComponentProps<HotelVideoBlock>) => (
             <HotelVideo value={value} />
           ),
-          // The hotel text column is at most 645px wide (half of the desktop grid or the hotel window).
           image: ({ value }: PortableTextTypeComponentProps<unknown>) => (
-            <RichTextImage value={value} sizes="(max-width: 1023px) 100vw, 645px" />
+            <RichTextImage value={value} sizes={imageSizes} />
           ),
         },
         block: {
