@@ -193,9 +193,9 @@ it("checks the honeypot before the form fields", async () => {
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
-it.each([5, true, null, {}, []])(
-  "rejects a honeypot value that is not a string: %j",
-  async (website) => {
+it.each([5, true, null, {}, []].map((website) => ({ website })))(
+  "rejects a honeypot value that is not a string: $website",
+  async ({ website }) => {
     const response = await send({ ...valid, website });
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ error: "VALIDATION_FAILED" });
