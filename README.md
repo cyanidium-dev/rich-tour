@@ -110,7 +110,7 @@ Studio на вход по токену сотрудникам потребует
 | URL | `https://<домен-сайта>/api/webhooks/sanity/revalidate` |
 | Method | `POST` |
 | Events | `Create`, `Update`, `Delete` |
-| Filter | `_type in ["tour-basic", "tour-to-date", "tour-category", "country", "faq", "doc", "team", "review", "siteSettings"]` |
+| Filter | `_type in ["tour-basic", "tour-to-date", "tour-category", "country", "faq", "doc", "team", "review", "siteSettings", "homePage", "aboutPage", "contactsPage", "corporatePage", "stepPage"]` |
 | Projection | `{_type}` |
 | Secret | То же значение, что `SANITY_REVALIDATE_SECRET` |
 | Drafts / Versions | Выключены |
@@ -119,6 +119,32 @@ Sanity отправляет заголовки `sanity-webhook-signature`, `sani
 `sanity-dataset`; обработчик проверяет подпись и соответствие проекту и dataset. После
 настройки проверьте доставку в истории webhook и изменение на сайте при следующем запросе.
 Служебный документ `currencyRateCache` и профили пользователей в этот webhook не входят.
+
+## Контент страниц
+
+Тексты и фото первых экранов и блоков страниц «Головна», «Про нас», «Контакти»,
+«Корпоративним» и STEP редактируются в Studio (`/site` → «Сторінки»). Каждая страница — один
+документ (`homePage`, `aboutPage`, `contactsPage`, `corporatePage`, `stepPage`), `_id` равен
+типу. Вступ блока «Відгуки» хранится в документе главной и показывается также на «Про нас».
+
+Сайт читает документ страницы функциями `getHomePage` … `getStepPage` из
+`entities/site-content` (теги кэша `home-page` … `step-page`). Если документа нет, поле пустое,
+у фото нет файла или запрос к Sanity не удался, виджет показывает свой текст или фото из
+`model/content.ts` среза; ошибка запроса пишется в журнал сервера. Подписи `alt` фото задаются
+в коде виджета.
+
+Перенос текущих текстов и фото в Sanity — скрипт `scripts/page-content.mts`. Он собирает
+документы из тех же `model/content.ts`, загружая фото через `scripts/lib/image-loader.mts`:
+
+```sh
+node --env-file=.env.local --import ./scripts/lib/image-loader.mts scripts/page-content.mts plan
+node --env-file=.env.local --import ./scripts/lib/image-loader.mts scripts/page-content.mts apply --confirm-create-5
+```
+
+`plan` только читает dataset и печатает отчёт: какие документы уже есть, какие фото уже
+загружены. `apply` отказывается работать, если любой из пяти документов или его черновик уже
+есть; иначе сохраняет резервную копию в `C:\Projects\Rich tour\backups\stage-5g\<время>\`,
+загружает 23 фото и создаёт документы одной транзакцией.
 
 Next.js-приложение публичного сайта, кабинетов агента/агентства и серверной интеграции с OneBox CRM.
 
