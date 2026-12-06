@@ -1,5 +1,6 @@
 import "server-only";
 
+export { isCronAuthorized } from "./cronAuthorization";
 export { withBrowserOrigin } from "./httpOrigin";
 export {
   getIdentityLookupKey,

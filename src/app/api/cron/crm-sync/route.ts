@@ -1,7 +1,7 @@
-import { timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { isCronAuthorized } from "@/shared/lib/server";
 import {
   journalErrorDetails,
   recordJournalEvent,
@@ -13,11 +13,7 @@ import { findAgentsReadyForSync, syncAgentToCrm } from "@/features/agent-crm-syn
 export async function GET(request: NextRequest) {
   const startedAt = Date.now();
   const expectedSecret = process.env.CRON_SECRET;
-  const authorization = request.headers.get("authorization");
-  const expected = Buffer.from(`Bearer ${expectedSecret}`);
-  const actual = Buffer.from(authorization ?? "");
-
-  if (!expectedSecret || actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
+  if (!isCronAuthorized(request, expectedSecret)) {
     recordJournalEvent({
       category: "cron",
       code: "CRON_UNAUTHORIZED",

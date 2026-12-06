@@ -893,6 +893,39 @@ export type CurrencySettingsQueryResult = {
   } | null;
 };
 
+// Source: ../rich-tour/src/entities/error-journal/api/cleanup.ts
+// Variable: expiredJournalEntriesQuery
+// Query: *[_type == "errorJournalEntry" && occurredAt < $cutoff]
+export type ExpiredJournalEntriesQueryResult = Array<{
+  _id: string;
+  _type: "errorJournalEntry";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  occurredAt: string;
+  category:
+    "agentSync" | "booking" | "callback" | "cron" | "login" | "password" | "signup" | "webhook";
+  code: string;
+  requestId?: string;
+  emailLookups?: Array<string>;
+  details: EncryptedJournalPayload;
+}>;
+
+// Source: ../rich-tour/src/entities/error-journal/api/cleanup.ts
+// Variable: expiredJournalDaysQuery
+// Query: *[_type == "errorJournalDay" && day < $cutoffDay]
+export type ExpiredJournalDaysQueryResult = Array<{
+  _id: string;
+  _type: "errorJournalDay";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  day: string;
+  group: "external" | "process";
+  limit: number;
+  count: number;
+}>;
+
 // Source: ../rich-tour/src/entities/review/api/queries.ts
 // Variable: lastReviewsQuery
 // Query: *[_type == "review" && verified == true] | order(_createdAt desc)[0...3] {  _id,  name,  text,  _createdAt,}
@@ -2804,6 +2837,8 @@ export type AgentsReadyForSyncQueryResult = Array<{
 declare global {
   interface SanityQueries {
     '{\n  "settings": *[_id == "siteSettings"][0]{eurMarkupUah, usdMarkupUah},\n  "eurCache": *[_id == "privatEurRateCache"][0]{rate},\n  "usdCache": *[_id == "privatUsdRateCache"][0]{rate}\n}': CurrencySettingsQueryResult;
+    '*[_type == "errorJournalEntry" && occurredAt < $cutoff]': ExpiredJournalEntriesQueryResult;
+    '*[_type == "errorJournalDay" && day < $cutoffDay]': ExpiredJournalDaysQueryResult;
     '*[_type == "review" && verified == true] | order(_createdAt desc)[0...3] {\n  _id,\n  name,\n  text,\n  _createdAt,\n}': LastReviewsQueryResult;
     '*[_type == "review" && verified == true] | order(_createdAt desc) {\n  _id,\n  name,\n  text,\n  _createdAt,\n}': AllReviewsQueryResult;
     '*[_type == "faq"] | order(_updatedAt desc, _id asc) {\n  _id,\n  title,\n  text,\n}': AllFaqQueryResult;
