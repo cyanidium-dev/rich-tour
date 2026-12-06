@@ -3,6 +3,12 @@ import "server-only";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
+import type { JournalCode } from "@/entities/error-journal";
+import {
+  protectJournalSecrets,
+  recordJournalEvent,
+  requestContext,
+} from "@/entities/error-journal/server";
 import { getAuthUser } from "@/entities/session/server";
 import {
   getAgencyById,
@@ -13,6 +19,7 @@ import {
 
 import { changePasswordRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
+import { formSecrets, invalidFields, journalIdentity } from "./authJournal";
 import { createAuthResponse, type AuthAccount } from "./createAuthResponse";
 
 export async function handleChangePassword(req: Request) {
@@ -30,27 +37,60 @@ export async function handleChangePassword(req: Request) {
     return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
   }
 
+  const secrets = formSecrets(body, ["currentPassword", "password"]);
+  const { role, sub: userId } = user;
+  let eventIdentity = journalIdentity(user.role === "agency" ? user.login : user.email, secrets);
+  protectJournalSecrets(req, secrets, eventIdentity);
+  function record(code: JournalCode<"password">, fields?: string[]) {
+    recordJournalEvent({
+      category: "password",
+      code,
+      ...(eventIdentity ? { emailIdentities: [eventIdentity] } : {}),
+      details: {
+        ...(eventIdentity ? { identity: eventIdentity } : {}),
+        role,
+        userId,
+        ...(fields ? { fields } : {}),
+        request: requestContext(req, secrets),
+      },
+    });
+  }
+
   const parsed = changePasswordRequestSchema.safeParse(body);
   if (!parsed.success) {
+    record(
+      "PASSWORD_INVALID_NEW",
+      invalidFields(parsed.error.issues, changePasswordRequestSchema.shape),
+    );
     return NextResponse.json({ error: "MISSING_PASSWORD" }, { status: 400 });
   }
   const { password, currentPassword } = parsed.data;
   let account: AuthAccount;
   if (user.role === "agency") {
     const agency = await getAgencyById(user.sub);
-    if (!agency) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    if (!agency) {
+      record("PASSWORD_ACCOUNT_NOT_FOUND");
+      return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    }
     account = { role: "agency", user: agency };
   } else {
     const agent = await getAgentById(user.sub);
-    if (!agent) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    if (!agent) {
+      record("PASSWORD_ACCOUNT_NOT_FOUND");
+      return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    }
     account = { role: "agent", user: agent };
   }
   const current = account.user;
   const identity = account.role === "agency" ? account.user.login : account.user.email;
+  eventIdentity = journalIdentity(identity, secrets);
+  protectJournalSecrets(req, secrets, eventIdentity);
   if (await isAccountRateLimited(req, identity)) {
+    record("PASSWORD_RATE_LIMITED");
     return NextResponse.json({ error: LOGIN_RATE_LIMIT_MESSAGE }, { status: 429 });
   }
   if (!current.password?.hash || !(await bcrypt.compare(currentPassword, current.password.hash))) {
+    record("PASSWORD_WRONG_CURRENT");
     return NextResponse.json({ error: "Невірний поточний пароль" }, { status: 400 });
   }
 
@@ -67,6 +107,7 @@ export async function handleChangePassword(req: Request) {
       : await updateAgentUser(user.sub, (current) => ({ ...current, ...nextPassword }));
 
   if (!updated) {
+    record("PASSWORD_ACCOUNT_NOT_FOUND");
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
 

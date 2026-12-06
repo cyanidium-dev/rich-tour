@@ -23,10 +23,17 @@ const events = {
   }),
 } as const satisfies Record<ServerErrorCategory, (details: ServerError) => JournalEvent>;
 
-const secrets = new WeakMap<Request, readonly string[]>();
+const contexts = new WeakMap<
+  Request,
+  { values: readonly string[]; identity: string | undefined }
+>();
 
-export function protectJournalSecrets(request: Request, values: readonly string[]) {
-  secrets.set(request, values);
+export function protectJournalSecrets(
+  request: Request,
+  values: readonly string[],
+  identity?: string,
+) {
+  contexts.set(request, { values, identity });
 }
 
 export function withServerErrorJournal<T>(
@@ -37,15 +44,18 @@ export function withServerErrorJournal<T>(
     try {
       return await handler(request);
     } catch (error) {
-      recordJournalEvent(
-        events[category]({
-          error: journalErrorDetails(error, secrets.get(request)),
-          request: requestContext(request),
-        }),
-      );
+      const context = contexts.get(request);
+      const event = events[category]({
+        error: journalErrorDetails(error, context?.values),
+        request: requestContext(request, context?.values),
+      });
+      recordJournalEvent({
+        ...event,
+        ...(context?.identity ? { emailIdentities: [context.identity] } : {}),
+      });
       throw error;
     } finally {
-      secrets.delete(request);
+      contexts.delete(request);
     }
   };
 }
