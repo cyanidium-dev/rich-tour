@@ -84,7 +84,7 @@ const providerErrorSchema = z.object({ name: z.string() });
 const errorCauseSchema = z.object({ cause: z.object({ code: z.string() }) });
 
 type SendFailure =
-  | { reason: "response"; status: number; providerError?: string }
+  | { reason: "response"; status?: number; providerError?: string }
   | { reason: "timeout" }
   | { reason: "network"; causeCode?: string };
 
@@ -92,18 +92,30 @@ function knownCode(value: string, codes: ReadonlySet<string>): string | undefine
   return codes.has(value) ? value : undefined;
 }
 
+/** The HTTP status only when it is one: a substituted response may report anything here. */
+function httpStatus(response: Response): number | undefined {
+  try {
+    const value: unknown = response.status;
+    return typeof value === "number" && Number.isInteger(value) && value >= 100 && value <= 599
+      ? value
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function responseFailure(response: Response): Promise<SendFailure> {
-  const { status } = response;
+  const status = httpStatus(response);
+  const failure: SendFailure =
+    status === undefined ? { reason: "response" } : { reason: "response", status };
   try {
     const provider = providerErrorSchema.safeParse(await response.json());
     const providerError = provider.success
       ? knownCode(provider.data.name, RESEND_ERROR_CODES)
       : undefined;
-    return providerError
-      ? { reason: "response", status, providerError }
-      : { reason: "response", status };
+    return providerError ? { ...failure, providerError } : failure;
   } catch {
-    return { reason: "response", status };
+    return failure;
   }
 }
 
@@ -190,7 +202,8 @@ export async function submitCallbackRequest(request: Request): Promise<NextRespo
       body: JSON.stringify({ from, to: [recipient], subject: SUBJECT, text }),
       signal: AbortSignal.timeout(10_000),
     });
-    if (!response.ok) sendFailure = await responseFailure(response);
+    // Only a real `true` is a success: anything else is reported as a failed send.
+    if (response.ok !== true) sendFailure = await responseFailure(response);
   } catch (error) {
     sendFailure = thrownFailure(error);
   }

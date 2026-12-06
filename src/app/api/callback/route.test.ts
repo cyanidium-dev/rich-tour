@@ -233,6 +233,48 @@ it.each([
   expect(log.mock.calls).toEqual([["Callback email failed:", '{"reason":"network"}']]);
 });
 
+// A substituted response may report values of any type: they must not reach the log or pass
+// for success.
+function substitutedResponse(fields: { ok?: unknown; status?: unknown }) {
+  const response = new Response(JSON.stringify({ name: "validation_error" }), { status: 422 });
+  for (const [key, value] of Object.entries(fields))
+    Object.defineProperty(response, key, { get: () => value });
+  return response;
+}
+
+it("treats only a real true ok as success", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockResolvedValue(substitutedResponse({ ok: "false" }));
+  const response = await send(valid);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_SEND_FAILED" });
+  expect(logged(log)).toBe(
+    'Callback email failed: {"reason":"response","status":422,"providerError":"validation_error"}',
+  );
+});
+
+it.each([
+  ["a string", "CALLBACKNOTE"],
+  [
+    "an object that fails to serialise",
+    {
+      toJSON() {
+        throw new Error("unserialisable status");
+      },
+    },
+  ],
+  ["a number that is not an HTTP status", 42],
+])("logs no status when the response reports %s", async (_, status) => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockResolvedValue(substitutedResponse({ ok: false, status }));
+  const response = await send(codeShaped);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_SEND_FAILED" });
+  expect(log.mock.calls).toEqual([
+    ["Callback email failed:", '{"reason":"response","providerError":"validation_error"}'],
+  ]);
+});
+
 it("still answers 503 when the Resend error body cannot be read", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   fetchMock.mockResolvedValue(new Response("not json", { status: 500 }));
