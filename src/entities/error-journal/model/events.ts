@@ -105,7 +105,7 @@ type DetailsByCategory = {
     dataset?: string;
     projectId?: string;
     documentType?: string;
-    error?: JournalErrorDetails;
+    error?: JournalErrorDetails | undefined;
   };
   callback: BrowserDetails & {
     name: string;
