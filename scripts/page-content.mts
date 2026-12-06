@@ -161,7 +161,10 @@ async function main() {
     transaction.create({ ...document, _id, _type });
   }
   const result = await transaction.commit({ visibility: "sync" });
-  await save("result.json", { transactionId: result.transactionId, documents: ids });
+  await save("result.json", {
+    transactionId: result.transactionId,
+    documents: documents.map(({ _id }) => _id),
+  });
 
   const created = await readExisting();
   const published = created.map(({ _id }) => _id).sort();
