@@ -69,6 +69,29 @@ function redactJson(value: unknown, redact: Redact): unknown {
   );
 }
 
+/** Cleans every string of the booking details; a new field of the details type must be added here. */
+function redactBookingData(data: BookingJournalDetails, redact: Redact): BookingJournalDetails {
+  const { departure, fields, agentCrmId, stage, crmOrderId, crmTravelerIds } = data;
+  const value = <T>(item: T) => (typeof item === "string" ? redact(item) : item);
+  return {
+    ...data,
+    ...(departure
+      ? {
+          departure: {
+            ...departure,
+            ...(departure.crmNumber === undefined ? {} : { crmNumber: value(departure.crmNumber) }),
+            ...(departure.date === undefined ? {} : { date: redact(departure.date) }),
+          },
+        }
+      : {}),
+    ...(fields ? { fields: fields.map(redact) } : {}),
+    ...(agentCrmId === undefined ? {} : { agentCrmId: value(agentCrmId) }),
+    ...(stage === undefined ? {} : { stage: redact(stage) }),
+    ...(crmOrderId === undefined ? {} : { crmOrderId: value(crmOrderId) }),
+    ...(crmTravelerIds ? { crmTravelerIds: crmTravelerIds.map(value) } : {}),
+  };
+}
+
 function bookingJournalForm(form: object, redact: Redact): object {
   const json = JSON.stringify(form, (key, value: unknown) =>
     /^(website|config|headers|request)$/i.test(key) ||
@@ -97,6 +120,10 @@ export async function POST(req: Request) {
   const tourId = "tourId" in rawBody ? rawBody.tourId : undefined;
   const checkedId = bookingRequestIdSchema.safeParse(requestId);
   const email = "email" in rawBody && typeof rawBody.email === "string" ? rawBody.email : undefined;
+  // One cleaning for the form and for every value taken from it into the journal or the log.
+  const redact = privateSettingsRedactor();
+  const journalRequestId =
+    checkedId.success && redact(checkedId.data) === checkedId.data ? checkedId.data : undefined;
 
   function record(
     code: JournalCode<"booking">,
@@ -104,15 +131,13 @@ export async function POST(req: Request) {
     data: BookingJournalDetails = {},
     cause?: unknown,
   ) {
-    // One cleaning for the form and for every value taken from it into its own field.
-    const redact = privateSettingsRedactor();
     recordJournalEvent({
       category: "booking",
       code,
-      ...(checkedId.success ? { requestId: checkedId.data } : {}),
+      ...(journalRequestId ? { requestId: journalRequestId } : {}),
       ...(email ? { emailIdentities: [email] } : {}),
       details: {
-        ...data,
+        ...redactBookingData(data, redact),
         ...(typeof tourId === "string" && tourId ? { tourId: redact(tourId) } : {}),
         get request() {
           return requestContext(req);
@@ -146,7 +171,7 @@ export async function POST(req: Request) {
     status = 502,
   ) => {
     record(code, body, data, cause);
-    console.error(`Booking ${body.requestId}: ${code}`);
+    console.error(`Booking ${journalRequestId ?? "[приховано]"}: ${code}`);
     return NextResponse.json(
       {
         error,

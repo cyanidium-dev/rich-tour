@@ -3,6 +3,10 @@ const hidden = "[приховано]";
 // A scheme-relative address counts only at the start of a word, not as "//" inside a URL path.
 // The scheme is bounded so that a long run of letters and dots cannot make the search quadratic.
 const urlUserInfo = /(?:\b([a-z][a-z\d+.-]{0,31}:\/\/)|(?<![^\s"'`(<[{=,;])(\/\/))[^\s/?#]*@/gi;
+// The same inside a query parameter, percent-encoded once: "://" is %3A%2F%2F, "@" is %40, and
+// the encoded "/", "?" and "#" or a raw "&" end the authority.
+const encodedUrlUserInfo =
+  /(?:\b([a-z][a-z\d+.-]{0,31}%3A%2F%2F)|(?<=[=&?])(%2F%2F))(?:(?!%2F|%3F|%23)[^\s/?#&])*%40/gi;
 const privateEnvKey = /password|token|secret|key|login/i;
 // Variants of longer values are found without a regular expression: one built from them can
 // exceed the engine limit. The limit applies to the value, not to its longer encoded forms.
@@ -41,29 +45,50 @@ function uniqueByLength(values: readonly string[]) {
 }
 
 /**
- * Replaces the values ignoring case without a regular expression. Lower-casing keeps the length
- * of almost every string, and then positions match; if it does not and a value is present, the
- * whole text is hidden.
+ * Folds the case of each UTF-16 unit on its own, as a case-insensitive regular expression does.
+ * Unlike String#toLowerCase on the whole text, the result does not depend on neighbouring letters
+ * (Greek final sigma) and never changes the length, so an exact occurrence stays one after folding.
  */
+function foldCase(text: string) {
+  // ASCII has no context rules or length changes: lower-case it in one call.
+  if (/^[\x00-\x7f]*$/.test(text)) return text.toLowerCase();
+  let folded = "";
+  for (let index = 0; index < text.length; index += 1) {
+    const unit = text.charAt(index);
+    const upper = unit.toUpperCase();
+    const single = upper.length === 1 ? upper : unit;
+    const lower = single.toLowerCase();
+    folded += lower.length === 1 ? lower : single;
+  }
+  return folded;
+}
+
+/** Replaces the values ignoring case without a regular expression. */
 function replaceIgnoringCase(text: string, values: readonly string[]) {
   let result = text;
-  let lower = result.toLowerCase();
+  let folded = foldCase(result);
+  const foldedHidden = foldCase(hidden);
   for (const value of values) {
-    const needle = value.toLowerCase();
-    let index = lower.indexOf(needle);
+    const needle = foldCase(value);
+    let index = folded.indexOf(needle);
     if (index < 0) continue;
-    if (lower.length !== result.length) return hidden;
     let replaced = "";
+    let replacedFolded = "";
     let from = 0;
     while (index >= 0) {
       replaced += result.slice(from, index) + hidden;
+      replacedFolded += folded.slice(from, index) + foldedHidden;
       from = index + needle.length;
-      index = lower.indexOf(needle, from);
+      index = folded.indexOf(needle, from);
     }
     result = replaced + result.slice(from);
-    lower = result.toLowerCase();
+    folded = replacedFolded + folded.slice(from);
   }
   return result;
+}
+
+function stripUrlCredentials(text: string) {
+  return text.replace(urlUserInfo, "$1$2").replace(encodedUrlUserInfo, "$1$2");
 }
 
 function buildPattern(values: readonly string[]) {
@@ -93,7 +118,7 @@ export function createRedactor(secrets: Iterable<string>): (text: string) => str
     const pattern = buildPattern(short);
     return (text) => {
       try {
-        if (pattern === null) return replaceIgnoringCase(text, all).replace(urlUserInfo, "$1$2");
+        if (pattern === null) return stripUrlCredentials(replaceIgnoringCase(text, all));
         const withoutLong = replaceIgnoringCase(text, long);
         let cleaned = withoutLong;
         if (pattern) {
@@ -103,7 +128,7 @@ export function createRedactor(secrets: Iterable<string>): (text: string) => str
             cleaned = replaceIgnoringCase(withoutLong, short);
           }
         }
-        return cleaned.replace(urlUserInfo, "$1$2");
+        return stripUrlCredentials(cleaned);
       } catch {
         return hidden;
       }

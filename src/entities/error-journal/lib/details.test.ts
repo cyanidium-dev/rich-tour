@@ -264,3 +264,33 @@ it("keeps no details when the search for protected values does not finish in its
     }),
   ).toEqual({ message: "[не прочитано]" });
 });
+
+it("finds a long value ending in a Greek sigma when a letter follows it in the text", () => {
+  const secret = `${"α".repeat(300)}Σ`;
+  const actual = journalErrorDetails({ message: `echo ${secret}β and ${secret.toLowerCase()}` }, [
+    secret,
+  ]);
+  expect(actual.message).toBe("echo [приховано]β and [приховано]");
+});
+
+it("keeps no details when a chain of causes is deeper than the discovery limit", () => {
+  let error: object = { message: "deepest" };
+  for (let level = 0; level < 70; level += 1) error = { message: `level ${level}`, cause: error };
+  expect(journalErrorDetails(error)).toEqual({ message: "[не прочитано]" });
+});
+
+it("drops credentials of a URL percent-encoded in a query parameter and keeps other values", () => {
+  const nested = encodeURIComponent("https://url-user:url-pass@crm.example.invalid/x?y=1");
+  const message = [
+    `https://example.invalid/login?next=${nested}&email=fixture%40example.invalid`,
+    "https://example.invalid/?u=%2F%2Furl-user%3Aurl-pass%40crm.example.invalid%2Fx",
+    "https://example.invalid/?q=fixture%40example.invalid%2Fx",
+  ].join(" | ");
+  expect(journalErrorDetails({ message }).message).toBe(
+    [
+      `https://example.invalid/login?next=https%3A%2F%2Fcrm.example.invalid%2Fx%3Fy%3D1&email=fixture%40example.invalid`,
+      "https://example.invalid/?u=%2F%2Fcrm.example.invalid%2Fx",
+      "https://example.invalid/?q=fixture%40example.invalid%2Fx",
+    ].join(" | "),
+  );
+});

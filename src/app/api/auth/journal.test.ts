@@ -328,6 +328,18 @@ it.each([
   expect(event).not.toContain(signupPassword);
 });
 
+it("hides an exact long signup password ending in a Greek sigma when a letter follows it", async () => {
+  const typed = `${signupPassword}${"α".repeat(300)}Σ`;
+  await check(
+    signup(
+      send({ ...signupForm, password: typed, city: `${typed}β`, phone: "invalid-fixture-phone" }),
+    ),
+    400,
+    "VALIDATION_FAILED",
+  );
+  expect(JSON.stringify(spies.record.mock.calls)).not.toContain(signupPassword);
+});
+
 it("omits a login account ID that equals the typed password", async () => {
   vi.mocked(getAgentByEmail).mockResolvedValue(agent);
   spies.rateLimit.mockResolvedValue(false);

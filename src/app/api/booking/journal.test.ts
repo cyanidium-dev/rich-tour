@@ -153,6 +153,30 @@ it("leaves visitor input alone where a private setting is shorter than 8 charact
   expect(event("BOOKING_VALIDATION_FAILED")).toMatchObject({ details: { form: { travelers } } });
 });
 
+it("leaves out a request ID equal to a private setting from the entry and from the log", async () => {
+  const setting = "00000000-0000-4000-8000-0000000000ff";
+  vi.stubEnv("CRM_FIXTURE_TOKEN", setting);
+  spies.departure.mockRejectedValue(new Error("fixture departure failure"));
+  const response = await POST(send({ ...booking, requestId: setting }));
+  expect(response.status).toBe(502);
+  const recorded = event("BOOKING_DEPARTURE_CHECK_FAILED");
+  expect(recorded).not.toHaveProperty("requestId");
+  expect(JSON.stringify(recorded)).not.toContain(setting);
+  expect(console.error).toHaveBeenCalledWith("Booking [приховано]: BOOKING_DEPARTURE_CHECK_FAILED");
+  expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain(setting);
+});
+
+it("hides a private setting in the departure date copied from the form into the details", async () => {
+  vi.stubEnv("CRM_FIXTURE_SECRET", booking.date);
+  spies.order.mockRejectedValue(new Error("fixture order failure"));
+  const response = await POST(send(booking));
+  expect(response.status).toBe(502);
+  const recorded = event("BOOKING_CRM_FAILED");
+  expect(recorded).toHaveProperty("details.departure.date", "[приховано]");
+  expect(recorded).toHaveProperty("requestId", requestId);
+  expect(JSON.stringify(recorded)).not.toContain(booking.date);
+});
+
 it("records unavailable departures without creating a CRM order", async () => {
   spies.departure.mockResolvedValue(null);
   const response = await POST(send(booking));

@@ -129,11 +129,12 @@ export function journalErrorDetails(
       return { axios, response, endpointValue, data };
     }
 
-    function discoverChain(value: unknown, crmCause: boolean) {
+    // Continues the count of the shown chain: the depth limit covers the whole chain of causes.
+    function discoverChain(value: unknown, startDepth: number, crmCause: boolean) {
       const visited = new WeakSet<object>();
       let current = value;
       let isCrm = crmCause;
-      for (let depth = 0; current && typeof current === "object"; depth += 1) {
+      for (let depth = startDepth; current && typeof current === "object"; depth += 1) {
         if (visited.has(current)) return;
         visitForDiscovery(depth);
         visited.add(current);
@@ -182,7 +183,7 @@ export function journalErrorDetails(
       if (value === unreadable) return notRead;
       if (depth > 8) {
         // Not shown, but a deeper cause can hold a value that a shown message repeats.
-        discoverChain(value, crmCause);
+        discoverChain(value, depth, crmCause);
         return nested;
       }
       if (typeof value === "string") return cleanText(value);
