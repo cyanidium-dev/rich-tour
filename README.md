@@ -20,11 +20,15 @@ AES-256-GCM отдельным ключом, выведенным из `USER_DAT
 | `webhook` | `WEBHOOK_NOT_CONFIGURED`, `WEBHOOK_BAD_SIGNATURE`, `WEBHOOK_WRONG_DATASET`, `WEBHOOK_INVALID_PAYLOAD` |
 | `callback` | `CALLBACK_UNAVAILABLE`, `CALLBACK_SEND_FAILED` |
 
-По киевскому времени действуют два дневных лимита. Группа `external` хранит до
-100 событий входа, регистрации и смены пароля, вызовов cron без авторизации,
-неверных подписей webhook, ошибок чтения тела до проверки подписи, ошибок проверки
-формы бронирования и недоступных выездов. Группа `process` хранит до 50 событий,
-включая ошибки сервера, успешные бронирования, ошибки CRM и обратного звонка.
+По киевскому времени действуют два дневных лимита, группа определяется тем, кто может
+вызвать событие. Группа `external` (до 100 в день) — то, что посторонний вызывает без
+секрета и без верной заявки: все коды входа, регистрации и смены пароля, кроме
+`*_SERVER_ERROR`; `BOOKING_VALIDATION_FAILED`, `BOOKING_DEPARTURE_UNAVAILABLE`;
+`CRON_UNAUTHORIZED`; `WEBHOOK_BAD_SIGNATURE`; `WEBHOOK_INVALID_PAYLOAD` до проверки
+подписи. Группа `process` (до 50 в день) — все остальные коды: все `*_SERVER_ERROR`,
+остальные коды бронирования, включая `BOOKING_CREATED`, обратный звонок, синхронизация
+агентов, `CRON_FAILED`, `CRON_DEFERRED`, `WEBHOOK_NOT_CONFIGURED`,
+`WEBHOOK_WRONG_DATASET` и `WEBHOOK_INVALID_PAYLOAD` после проверки подписи.
 Счётчики учитывают и события сверх лимита. При первом превышении в группе за день
 пишется `Error journal daily limit reached: <группа>`.
 
@@ -34,8 +38,9 @@ AES-256-GCM отдельным ключом, выведенным из `USER_DAT
 при наличии и причину сбоя. Ошибки проверки выезда, авторизации бронирования
 и CRM пишут в консоль одну строку `Booking <id>: <код>`. Их подробности доступны в Studio.
 
-Vercel вызывает `/api/cron/journal-cleanup` ежедневно в 02:00 UTC с тем же
-`CRON_SECRET`, что и `/api/cron/crm-sync`. Задание удаляет записи старше 30 суток
+Vercel вызывает `/api/cron/journal-cleanup` ежедневно с тем же `CRON_SECRET`, что и
+`/api/cron/crm-sync`. В расписании указано 02:00 UTC; на плане Hobby это начало часового
+окна, в котором Vercel запускает задание. Задание удаляет записи старше 30 суток
 и счётчики за дни до даты отсечения по Киеву.
 
 ## Идентификационный код для страховки
@@ -251,8 +256,8 @@ CRM и цена (конечное число от 0), нет статусов «
 
 ## Vercel Firewall
 
-Проект на плане Vercel Hobby: в нём одно правило Rate Limit на проект. Поэтому настроено одно
-общее правило по IP для `POST /api/auth/login`, `POST /api/auth/sign-up`, `POST /api/booking`,
+Проект на плане Vercel Hobby: в нём одно правило Rate Limit на проект. Поэтому в Vercel
+настраивается одно общее правило по IP для `POST /api/auth/login`, `POST /api/auth/sign-up`, `POST /api/booking`,
 `POST /api/reviews` и `POST /api/callback`: счётчик общий для всех пяти адресов. Предпросмотр
 выезда (`/api/tour-preview`) под правило не попадает, он закрыт секретом предпросмотра.
 
