@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { FunctionComponent, ReactElement } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import {
@@ -31,7 +31,7 @@ vi.mock("@/features/tour-search", () => ({ countryOptions: () => [] }));
 // The pages are only inspected, never rendered: each widget is told apart by its function name.
 afterEach(() => vi.clearAllMocks());
 
-type Element = ReactElement<Record<string, unknown>, { name: string }>;
+type Element = ReactElement<Record<string, unknown>, FunctionComponent<Record<string, unknown>>>;
 function blocks(page: ReactElement) {
   const { children } = (page as ReactElement<{ children: Element[] }>).props;
   return Object.fromEntries(
