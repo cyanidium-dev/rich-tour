@@ -50,7 +50,8 @@ export function isBookableDepartureDay(
   now = new Date(),
 ): boolean {
   const startDate = `${month}-${String(departure.day).padStart(2, "0")}`;
-  return isOpenDepartureDay(departure) && isBookableDeparture({ ...departure, startDate }, now);
+  // The date is compared first, as before: the departure state is checked once, after it.
+  return !!departure.departureId && isBookableDeparture({ ...departure, startDate }, now);
 }
 
 export function getBookingDepartureOptions(

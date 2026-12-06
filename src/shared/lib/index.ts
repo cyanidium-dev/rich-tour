@@ -2,7 +2,7 @@ export { cn } from "./cn";
 export { getDayWord } from "./getDayWord";
 export { formatErrorDetails } from "./errorDetails";
 export { formatDate } from "./formatDate";
-export { cropRect, rectParameter } from "./sanity-image/cropRect";
+export { cropRect, isUsableCrop, rectParameter } from "./sanity-image/cropRect";
 export { sanityCdnUrl } from "./sanity-image/cdnUrl";
 export type { PortableTextBlock } from "./portable-text";
 export type { EncryptedUserPayload } from "./user-encryption";

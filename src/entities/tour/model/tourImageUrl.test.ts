@@ -70,4 +70,17 @@ describe("tourImageUrl", () => {
       ),
     ).toThrow("Unreadable crop");
   });
+
+  it("returns the source for an unusable crop without reading the URL, like the original", () => {
+    let reads = 0;
+    const source = {
+      toString() {
+        reads += 1;
+        return "https://cdn.sanity.io/images/a-10x10.jpg";
+      },
+    } as unknown as string;
+    const crop = { left: 1, top: 0, right: 0, bottom: 0 };
+    expect(tourImageUrl({ url: source, displayCrops: { wide: crop } }, "wide")).toBe(source);
+    expect(reads).toBe(0);
+  });
 });

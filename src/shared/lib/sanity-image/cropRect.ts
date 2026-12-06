@@ -12,6 +12,16 @@ function isCropSide(side: number | null | undefined): side is number {
   return typeof side === "number" && Number.isFinite(side) && side >= 0 && side < 1;
 }
 
+/** Every side is a share of the image from 0 up to, not including, 1. */
+export function isUsableCrop(crop: ImageCropSides): boolean {
+  return (
+    isCropSide(crop.left) &&
+    isCropSide(crop.top) &&
+    isCropSide(crop.right) &&
+    isCropSide(crop.bottom)
+  );
+}
+
 /**
  * The pixel rectangle left after cutting each side's share of the image, as the Sanity CDN `rect`
  * parameter expects it; undefined for an unusable crop.
