@@ -41,11 +41,12 @@ it("shows an image from the hotel description and skips one without a file", () 
         },
         { _type: "image", _key: "empty" },
       ]}
-      imageSizes="(max-width: 1023px) 100vw, 548px"
+      imageSizes="(max-width: 767px) 100vw, 300px"
     />,
   );
   expect(html.match(/<img /g)).toHaveLength(1);
   expect(html).toContain('alt="Басейн"');
-  expect(html).toContain('sizes="(max-width: 1023px) 100vw, 548px"');
+  // The column width comes from the caller: Hotels.test.tsx and HotelModalContent.test.tsx.
+  expect(html).toContain('sizes="(max-width: 767px) 100vw, 300px"');
   expect(html).toContain(encodeURIComponent(url));
 });

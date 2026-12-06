@@ -21,6 +21,8 @@ import type {
 type Item<T> = NonNullable<T> extends ReadonlyArray<infer I> ? I : never;
 type RichTextImage<T> = Extract<Item<T>, { _type: "image" }>;
 
+type TextBlock = Extract<Item<BlockContent>, { _type: "block" }>;
+
 type ProjectedImage = {
   asset: {
     url: string;
@@ -107,7 +109,15 @@ describe("generated Sanity types", () => {
     >();
     expectTypeOf<TourToDate["includes"]>().toEqualTypeOf<ListBlockContent | undefined>();
     expectTypeOf<TourToDate["unincludes"]>().toEqualTypeOf<ListBlockContent | undefined>();
-    expectTypeOf<RichTextImage<ListBlockContent>>().toBeNever();
+  });
+
+  it("make the text type without images an array of the rich text block only", () => {
+    // Equality also refuses `any`, `never`, `null` and any second member, whatever its `_type`.
+    expectTypeOf<ListBlockContent>().toEqualTypeOf<Array<TextBlock>>();
+    expectTypeOf<TextBlock["_type"]>().toEqualTypeOf<"block">();
+    expectTypeOf<TextBlock["style"]>().toEqualTypeOf<
+      "normal" | "h1" | "h2" | "h3" | "h4" | "blockquote" | undefined
+    >();
   });
 
   it("give rich text and hotel description images the alt field", () => {
