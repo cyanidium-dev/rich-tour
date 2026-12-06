@@ -57,17 +57,26 @@ type BookingJournalDetails = Omit<
 type BookingFailureCode =
   "BOOKING_DEPARTURE_CHECK_FAILED" | "BOOKING_AUTH_FAILED" | "BOOKING_CRM_FAILED";
 
-function bookingJournalForm(form: object): object {
-  const redact = privateSettingsRedactor();
+type Redact = (text: string) => string;
+
+/** Hides the site's private settings in every key and string of parsed JSON. */
+function redactJson(value: unknown, redact: Redact): unknown {
+  if (typeof value === "string") return redact(value);
+  if (Array.isArray(value)) return value.map((item: unknown) => redactJson(item, redact));
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.keys(value).map((key) => [redact(key), redactJson(Reflect.get(value, key), redact)]),
+  );
+}
+
+function bookingJournalForm(form: object, redact: Redact): object {
   const json = JSON.stringify(form, (key, value: unknown) =>
     /^(website|config|headers|request)$/i.test(key) ||
     /token|password|secret|authorization|cookie|api.?key/i.test(key)
       ? undefined
-      : typeof value === "string"
-        ? redact(value)
-        : value,
+      : value,
   );
-  const payload: unknown = JSON.parse(json);
+  const payload = redactJson(JSON.parse(json), redact);
   return payload && typeof payload === "object" ? payload : {};
 }
 
@@ -95,6 +104,8 @@ export async function POST(req: Request) {
     data: BookingJournalDetails = {},
     cause?: unknown,
   ) {
+    // One cleaning for the form and for every value taken from it into its own field.
+    const redact = privateSettingsRedactor();
     recordJournalEvent({
       category: "booking",
       code,
@@ -102,12 +113,12 @@ export async function POST(req: Request) {
       ...(email ? { emailIdentities: [email] } : {}),
       details: {
         ...data,
-        ...(typeof tourId === "string" && tourId ? { tourId } : {}),
+        ...(typeof tourId === "string" && tourId ? { tourId: redact(tourId) } : {}),
         get request() {
           return requestContext(req);
         },
         get form() {
-          return bookingJournalForm(form);
+          return bookingJournalForm(form, redact);
         },
         get error() {
           return cause === undefined ? undefined : journalErrorDetails(cause);

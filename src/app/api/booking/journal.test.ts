@@ -129,6 +129,30 @@ it("hides the site's private settings in the strings of a recorded booking form"
   expect(JSON.stringify(recorded)).not.toContain("env-fixture-crm-value");
 });
 
+it("hides a private setting in the tour ID and in form keys as in the form values", async () => {
+  vi.stubEnv("CRM_FIXTURE_TOKEN", "env-fixture-crm-value");
+  const response = await POST(
+    send({
+      ...booking,
+      tourId: "env-fixture-crm-value",
+      date: "",
+      "env-fixture-crm-value": "fixture",
+    }),
+  );
+  expect(response.status).toBe(400);
+  const recorded = event("BOOKING_VALIDATION_FAILED");
+  expect(recorded).toHaveProperty("details.tourId", "[приховано]");
+  expect(JSON.stringify(recorded)).not.toContain("env-fixture-crm-value");
+});
+
+it("leaves visitor input alone where a private setting is shorter than 8 characters", async () => {
+  vi.stubEnv("CRM_FIXTURE_LOGIN", "Ivan");
+  const travelers = [{ ...traveler, surname: "Ivanenko" }];
+  const response = await POST(send({ ...booking, date: "", travelers }));
+  expect(response.status).toBe(400);
+  expect(event("BOOKING_VALIDATION_FAILED")).toMatchObject({ details: { form: { travelers } } });
+});
+
 it("records unavailable departures without creating a CRM order", async () => {
   spies.departure.mockResolvedValue(null);
   const response = await POST(send(booking));

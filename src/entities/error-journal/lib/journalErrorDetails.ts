@@ -9,6 +9,10 @@ const repeated = "[повторне посилання]";
 const secretKey = /token|password|secret|authorization|cookie|api.?key/i;
 const privateRequestKey = /^(config|headers|request)$/i;
 const urlCredentials = /^((?:[a-z][a-z\d+.-]*:)?\/\/)([^/?#]*@)/i;
+const discoveryDepth = 64;
+const discoveryNodes = 50_000;
+
+class IncompleteDiscovery extends Error {}
 
 function getKeys(value: object) {
   try {
@@ -46,25 +50,41 @@ export function journalErrorDetails(
         );
     }
 
+    // Discovery reaches deeper than the shown details, within a budget. Past it the details are not
+    // kept at all: a shown message could repeat a value that was not found.
+    let discoveredNodes = 0;
+    function visitForDiscovery(depth: number) {
+      discoveredNodes += 1;
+      if (depth > discoveryDepth || discoveredNodes > discoveryNodes)
+        throw new IncompleteDiscovery();
+    }
+
+    function addHeaderValue(value: unknown) {
+      if (typeof value !== "string" || !value) return;
+      secrets.add(value);
+      const bearer = /^Bearer\s+(.+)$/i.exec(value)?.[1];
+      if (bearer) secrets.add(bearer);
+    }
+
     function headersSecrets(headers: unknown) {
       if (!headers || typeof headers !== "object") return;
       for (const key of getKeys(headers) ?? []) {
         if (!secretKey.test(key)) continue;
         const value = readProperty(headers, key);
-        if (typeof value !== "string" || !value) continue;
-        secrets.add(value);
-        const bearer = /^Bearer\s+(.+)$/i.exec(value)?.[1];
-        if (bearer) secrets.add(bearer);
+        if (Array.isArray(value)) collectLeaves(value, 0, new WeakSet<object>());
+        else addHeaderValue(value);
       }
     }
 
     function collectCredentials(value: unknown, depth: number, visited: WeakSet<object>) {
-      if (depth > 8 || value === null || typeof value !== "object" || visited.has(value)) return;
+      if (value === null || typeof value !== "object" || visited.has(value)) return;
+      visitForDiscovery(depth);
       visited.add(value);
       for (const key of getKeys(value) ?? []) {
         if (privateRequestKey.test(key)) continue;
         const field = readProperty(value, key);
-        if (secretKey.test(key)) collectLeaves(field, depth + 1, visited);
+        // A secret key gets its own visits: an ordinary key may have reached the same object first.
+        if (secretKey.test(key)) collectLeaves(field, depth + 1, new WeakSet<object>());
         else collectCredentials(field, depth + 1, visited);
       }
     }
@@ -72,13 +92,56 @@ export function journalErrorDetails(
     // Every string under a secret key is a credential, however deeply it is nested.
     function collectLeaves(value: unknown, depth: number, visited: WeakSet<object>) {
       if (typeof value === "string") {
-        if (value) secrets.add(value);
+        addHeaderValue(value);
         return;
       }
-      if (depth > 8 || value === null || typeof value !== "object" || visited.has(value)) return;
+      if (value === null || typeof value !== "object" || visited.has(value)) return;
+      visitForDiscovery(depth);
       visited.add(value);
       for (const key of getKeys(value) ?? [])
         collectLeaves(readProperty(value, key), depth + 1, visited);
+    }
+
+    /** Collects the credentials of one error and returns what its details are built from. */
+    function collectFrom(value: object, crmCause: boolean) {
+      const axios = readProperty(value, "isAxiosError") === true;
+      const response = readProperty(value, "response");
+      const config = axios ? readProperty(value, "config") : undefined;
+      headersSecrets(readProperty(config, "headers"));
+      const endpointValue =
+        (axios ? readProperty(config, "url") : undefined) ?? readProperty(value, "endpoint");
+      if (typeof endpointValue === "string") {
+        const credentials = urlCredentials.exec(endpointValue)?.[2]?.slice(0, -1);
+        if (credentials) {
+          for (const credential of credentials.split(":")) {
+            if (credential) secrets.add(credential);
+          }
+        }
+      }
+      const data = axios
+        ? response === unreadable
+          ? unreadable
+          : readProperty(response, "data")
+        : crmCause
+          ? response
+          : undefined;
+      collectCredentials(data, 0, new WeakSet<object>());
+      return { axios, response, endpointValue, data };
+    }
+
+    function discoverChain(value: unknown, crmCause: boolean) {
+      const visited = new WeakSet<object>();
+      let current = value;
+      let isCrm = crmCause;
+      for (let depth = 0; current && typeof current === "object"; depth += 1) {
+        if (visited.has(current)) return;
+        visitForDiscovery(depth);
+        visited.add(current);
+        collectFrom(current, isCrm);
+        const cause = readProperty(current, "cause");
+        isCrm = typeof readProperty(cause, "endpoint") === "string";
+        current = cause;
+      }
     }
 
     function serialize(value: unknown, depth: number): unknown {
@@ -117,34 +180,17 @@ export function journalErrorDetails(
       crmCause = false,
     ): JournalErrorDetails | string {
       if (value === unreadable) return notRead;
-      if (depth > 8) return nested;
+      if (depth > 8) {
+        // Not shown, but a deeper cause can hold a value that a shown message repeats.
+        discoverChain(value, crmCause);
+        return nested;
+      }
       if (typeof value === "string") return cleanText(value);
       if (!value || typeof value !== "object") return {};
       if (seen.has(value)) return repeated;
       seen.add(value);
 
-      const axios = readProperty(value, "isAxiosError") === true;
-      const response = readProperty(value, "response");
-      const config = axios ? readProperty(value, "config") : undefined;
-      headersSecrets(readProperty(config, "headers"));
-      const endpointValue =
-        (axios ? readProperty(config, "url") : undefined) ?? readProperty(value, "endpoint");
-      if (typeof endpointValue === "string") {
-        const credentials = urlCredentials.exec(endpointValue)?.[2]?.slice(0, -1);
-        if (credentials) {
-          for (const credential of credentials.split(":")) {
-            if (credential) secrets.add(credential);
-          }
-        }
-      }
-      const data = axios
-        ? response === unreadable
-          ? unreadable
-          : readProperty(response, "data")
-        : crmCause
-          ? response
-          : undefined;
-      collectCredentials(data, depth, new WeakSet<object>());
+      const { axios, response, endpointValue, data } = collectFrom(value, crmCause);
       const cause = readProperty(value, "cause");
       const causeDetails =
         cause === undefined

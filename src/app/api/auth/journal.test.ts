@@ -300,6 +300,34 @@ it("hides a signup password in a field that carries it URL-encoded in another le
   });
 });
 
+it.each([
+  {
+    label: "a short password with a URL form over 256 characters, lower-case hex",
+    typed: `${"п".repeat(50)}${signupPassword}`,
+    leak: (typed: string) => encodeURIComponent(typed).toLowerCase(),
+  },
+  {
+    label: "a password over 256 characters in another letter case",
+    typed: `${"Пароль".repeat(50)}${signupPassword}`,
+    leak: (typed: string) =>
+      [...typed]
+        .map((letter) =>
+          letter === letter.toUpperCase() ? letter.toLowerCase() : letter.toUpperCase(),
+        )
+        .join(""),
+  },
+])("hides $label in a signup field", async ({ typed, leak }) => {
+  const leaked = leak(typed);
+  await check(
+    signup(send({ ...signupForm, password: typed, city: leaked, phone: "invalid-fixture-phone" })),
+    400,
+    "VALIDATION_FAILED",
+  );
+  const event = JSON.stringify(spies.record.mock.calls).toLowerCase();
+  expect(event).not.toContain(leaked.toLowerCase());
+  expect(event).not.toContain(signupPassword);
+});
+
 it("omits a login account ID that equals the typed password", async () => {
   vi.mocked(getAgentByEmail).mockResolvedValue(agent);
   spies.rateLimit.mockResolvedValue(false);

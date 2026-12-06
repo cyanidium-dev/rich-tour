@@ -200,3 +200,67 @@ it.each([
   ]);
   expect(actual.message).toBe("echo [приховано] [приховано]");
 });
+
+it("keeps a URL path with // and an email, and still drops credentials of a standalone address", () => {
+  const message = [
+    "https://example.invalid/archive//fixture@example.invalid/file",
+    "see //url-user:url-pass@example.invalid/path",
+    'href="//url-user:url-pass@example.invalid"',
+  ].join(" | ");
+  expect(journalErrorDetails({ message }).message).toBe(
+    [
+      "https://example.invalid/archive//fixture@example.invalid/file",
+      "see //example.invalid/path",
+      'href="//example.invalid"',
+    ].join(" | "),
+  );
+});
+
+it("finds a value under a secret key when an ordinary key reached the same object first", () => {
+  const shared = { value: "alias-secret-fixture" };
+  const actual = journalErrorDetails({
+    isAxiosError: true,
+    message: "CRM echoed alias-secret-fixture",
+    response: { status: 400, data: { ordinary: shared, token: shared } },
+  });
+  expect(JSON.stringify(actual)).not.toContain("alias-secret-fixture");
+});
+
+it("finds values below the shown depth: in response data and in a deep cause", () => {
+  let data: object = { apiKey: "deep-data-fixture" };
+  for (let level = 0; level < 12; level += 1) data = { level: data };
+  let cause: object = {
+    isAxiosError: true,
+    message: "deepest",
+    config: { headers: { Authorization: "Bearer deep-header-fixture" } },
+  };
+  for (let level = 0; level < 12; level += 1) cause = { message: `level ${level}`, cause };
+  const actual = journalErrorDetails({
+    isAxiosError: true,
+    message: "echo deep-data-fixture and deep-header-fixture",
+    response: { status: 400, data },
+    cause,
+  });
+  expect(actual.message).toBe("echo [приховано] and [приховано]");
+  expect(JSON.stringify(actual)).not.toMatch(/deep-(data|header)-fixture/);
+});
+
+it("collects string values of an array-valued protected header", () => {
+  const actual = journalErrorDetails({
+    isAxiosError: true,
+    message: "echo array-token-fixture",
+    config: { headers: { Authorization: ["Bearer array-token-fixture"] } },
+  });
+  expect(actual.message).toBe("echo [приховано]");
+});
+
+it("keeps no details when the search for protected values does not finish in its budget", () => {
+  const data = Array.from({ length: 60_000 }, (_, index) => ({ index }));
+  expect(
+    journalErrorDetails({
+      isAxiosError: true,
+      message: "fixture",
+      response: { status: 400, data },
+    }),
+  ).toEqual({ message: "[не прочитано]" });
+});
