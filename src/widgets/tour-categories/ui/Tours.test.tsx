@@ -21,6 +21,7 @@ vi.mock("./ToursListMob", () => ({ default: () => null }));
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.restoreAllMocks();
 });
 
 const category = { title: "Категорія", image: null };
@@ -35,4 +36,11 @@ it.each([undefined, null, "\n"])("shows the page's own tours intro for %j", asyn
   vi.mocked(getMainTourCategories).mockResolvedValue([category] as never);
   render(await Tours({ text }));
   expect(screen.getByText(toursFallback.text)).toBeTruthy();
+});
+
+it("hides the block when the categories fail", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.mocked(getMainTourCategories).mockRejectedValue(new Error("Sanity is down"));
+  expect(await Tours({ text: "Вступ" })).toBeNull();
+  expect(log).toHaveBeenCalledOnce();
 });

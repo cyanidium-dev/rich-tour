@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { sanityClient } from "@/shared/api/server";
+import { OPTIONAL_READ_DEADLINE_MS as PAGE_CONTENT_DEADLINE_MS } from "@/shared/lib";
 
 import {
   aboutPageQuery,
@@ -10,14 +11,7 @@ import {
   homePageQuery,
   stepPageQuery,
 } from "./pageQueries";
-import {
-  getAboutPage,
-  getContactsPage,
-  getCorporatePage,
-  getHomePage,
-  getStepPage,
-  PAGE_CONTENT_DEADLINE_MS,
-} from "./pages";
+import { getAboutPage, getContactsPage, getCorporatePage, getHomePage, getStepPage } from "./pages";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/shared/api/sanity/client", () => ({ default: { fetch: vi.fn() } }));
@@ -110,7 +104,7 @@ it.each(pages)(
     await vi.advanceTimersByTimeAsync(1);
     expect(await result).toBeNull();
     expect(log).toHaveBeenCalledExactlyOnceWith(
-      `Page content "${name}" took longer than 3000 ms; showing the page's own content.`,
+      `Page content "${name}" took longer than 3000 ms; the page is shown without it.`,
     );
     expect(vi.getTimerCount()).toBe(0);
   },

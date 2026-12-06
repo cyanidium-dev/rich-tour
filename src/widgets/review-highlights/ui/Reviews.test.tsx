@@ -20,6 +20,7 @@ vi.mock("@/widgets/review-highlights/ui/ReviewsSwiperMob", () => ({ default: () 
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.restoreAllMocks();
 });
 
 it("shows the reviews intro from Sanity", async () => {
@@ -32,4 +33,17 @@ it.each([undefined, null, ""])("shows the page's own reviews intro for %j", asyn
   vi.mocked(getReviews).mockResolvedValue([]);
   render(await Reviews({ text }));
   expect(screen.getByText(reviewsFallback.text)).toBeTruthy();
+});
+
+it("hides the block when the reviews fail", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.mocked(getReviews).mockRejectedValue(new Error("Sanity is down"));
+  expect(await Reviews({ text: "Вступ" })).toBeNull();
+  expect(log).toHaveBeenCalledOnce();
+});
+
+it("keeps the block without reviews when there are none", async () => {
+  vi.mocked(getReviews).mockResolvedValue([]);
+  render(await Reviews({ text: "Вступ" }));
+  expect(screen.getByText("Вступ")).toBeTruthy();
 });

@@ -1,3 +1,4 @@
+import { readOptional } from "@/shared/lib";
 import { Container } from "@/shared/ui";
 import { getPromotionTours } from "@/entities/tour/server";
 
@@ -8,7 +9,7 @@ import PromotionTitle from "./PromotionTitle";
 const SECTION_ID = "promotion-tours-list";
 
 export default async function Promotion() {
-  const tours = await getPromotionTours();
+  const tours = await readOptional("Promotion tours", () => getPromotionTours(), null);
 
   if (!tours || !tours.length) return null;
 

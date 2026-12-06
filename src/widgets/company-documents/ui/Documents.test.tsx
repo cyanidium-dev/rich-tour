@@ -12,9 +12,13 @@ const data = vi.hoisted(() => ({
     allDocuments: { asset: { url: string } | null } | null;
   },
   settingsError: null as Error | null,
+  documentsError: null as Error | null,
 }));
 vi.mock("@/entities/site-content/server", () => ({
-  getDocuments: async () => data.documents,
+  getDocuments: async () => {
+    if (data.documentsError) throw data.documentsError;
+    return data.documents;
+  },
   getSiteSettings: async () => {
     if (data.settingsError) throw data.settingsError;
     return data.settings;
@@ -37,6 +41,7 @@ beforeEach(() => {
   ];
   data.settings = null;
   data.settingsError = null;
+  data.documentsError = null;
 });
 
 async function render() {
@@ -89,5 +94,15 @@ it("shows no section without documents even when site settings cannot be loaded"
   data.documents = [];
   data.settingsError = new Error("Sanity unavailable");
   expect(await render()).toBe("");
+  log.mockRestore();
+});
+
+it("hides the section when the documents cannot be loaded", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  data.documentsError = new Error("Sanity unavailable");
+  data.settings = settings({ asset: { url: "https://cdn.sanity.io/files/all.zip" } });
+  expect(await render()).toBe("");
+  expect(log).toHaveBeenCalledOnce();
+  expect(log.mock.calls[0]?.[0]).toBe("Documents could not be loaded:");
   log.mockRestore();
 });

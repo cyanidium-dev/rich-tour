@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { pageText } from "@/shared/lib";
+import { pageText, readOptional } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, listVariants } from "@/shared/ui";
 import { tourImageUrl } from "@/entities/tour";
 import { getMainTourCategories } from "@/entities/tour/server";
@@ -12,7 +12,11 @@ import AnimatedArrowMob from "./AnimatedArrowMob";
 import ToursListMob from "./ToursListMob";
 
 export default async function Tours({ text }: { text?: string | null | undefined }) {
-  const mainTourCategories = await getMainTourCategories();
+  const mainTourCategories = await readOptional(
+    "Main tour categories",
+    () => getMainTourCategories(),
+    null,
+  );
   if (!mainTourCategories || !mainTourCategories?.length) {
     return null;
   }

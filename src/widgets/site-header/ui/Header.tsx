@@ -1,3 +1,4 @@
+import { readOptional } from "@/shared/lib";
 import { AnimatedWrapper } from "@/shared/ui";
 import { getAuthUser } from "@/entities/session/server";
 import { hasSmartTours } from "@/entities/tour/server";
@@ -5,7 +6,12 @@ import HeaderDesk from "@/widgets/site-header/ui/HeaderDesk";
 import HeaderMob from "@/widgets/site-header/ui/HeaderMob";
 
 export default async function Header() {
-  const [user, showSmartTours] = await Promise.all([getAuthUser(), hasSmartTours()]);
+  // The header is on every page: without the user it shows the sign-in link, without the flag it
+  // hides the SMART tours item.
+  const [user, showSmartTours] = await Promise.all([
+    readOptional("Signed-in user", () => getAuthUser(), null),
+    readOptional("SMART tours flag", () => hasSmartTours(), false),
+  ]);
 
   const isAuthenticated = Boolean(user);
   const role = user?.role;

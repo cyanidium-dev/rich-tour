@@ -20,6 +20,7 @@ vi.mock("./TeamSwiperMob", () => ({ default: () => null }));
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.restoreAllMocks();
 });
 
 const member = {
@@ -42,4 +43,11 @@ it.each([undefined, null, " "])("shows the page's own team intro for %j", async 
   vi.mocked(getTeam).mockResolvedValue([member]);
   render(await Team({ text }));
   expect(screen.getByText(teamFallback.text)).toBeTruthy();
+});
+
+it("hides the block when the team fails", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.mocked(getTeam).mockRejectedValue(new Error("Sanity is down"));
+  expect(await Team({ text: "Вступ" })).toBeNull();
+  expect(log).toHaveBeenCalledOnce();
 });

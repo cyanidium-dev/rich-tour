@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { pageText } from "@/shared/lib";
+import { pageText, readOptional } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
 import ReviewsListDesk from "@/widgets/review-highlights/ui/ReviewsListDesk";
@@ -12,7 +12,9 @@ import balloonsImage from "../assets/home/reviews/balloons.webp";
 import { reviewsFallback } from "../model/content";
 
 export default async function Reviews({ text }: { text?: string | null | undefined }) {
-  const reviews = await getReviews(true);
+  const reviews = await readOptional("Reviews", () => getReviews(true), null);
+  // Without the reviews the whole block is hidden.
+  if (!reviews) return null;
 
   return (
     <section className="mb-[68px] md:mb-[180px]">

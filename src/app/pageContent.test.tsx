@@ -10,6 +10,7 @@ import {
   getStepPage,
 } from "@/entities/site-content/server";
 import { getCountries } from "@/entities/tour/server";
+import { countryOptions } from "@/features/tour-search";
 
 import AboutPage from "./about/page";
 import ContactsPage from "./contacts/page";
@@ -27,9 +28,12 @@ vi.mock("@/entities/site-content/server", () => ({
   getStepPage: vi.fn(),
 }));
 vi.mock("@/entities/tour/server", () => ({ getCountries: vi.fn() }));
-vi.mock("@/features/tour-search", () => ({ countryOptions: () => [] }));
+vi.mock("@/features/tour-search", () => ({ countryOptions: vi.fn(() => []) }));
 // The pages are only inspected, never rendered: each widget is told apart by its function name.
-afterEach(() => vi.clearAllMocks());
+afterEach(() => {
+  vi.clearAllMocks();
+  vi.restoreAllMocks();
+});
 
 type Element = ReactElement<Record<string, unknown>, FunctionComponent<Record<string, unknown>>>;
 function blocks(page: ReactElement) {
@@ -106,4 +110,29 @@ it("passes the contacts, corporate and STEP page blocks", async () => {
   const step = { cta: { title: "s" } };
   vi.mocked(getStepPage).mockResolvedValue(step as never);
   expect((await StepPage()).props).toEqual({ content: step });
+});
+
+it("shows the home page with an empty country list when countries fail", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.mocked(getCountries).mockRejectedValue(new Error("Sanity is down"));
+  vi.mocked(getHomePage).mockResolvedValue(home as never);
+  expect(Object.keys(blocks(await Home()))).toContain("Hero");
+  expect(countryOptions).toHaveBeenCalledExactlyOnceWith([]);
+  expect(log).toHaveBeenCalledExactlyOnceWith(
+    "Countries could not be loaded:",
+    expect.stringContaining("Sanity is down"),
+  );
+});
+
+it("shows the contacts page without contacts when the settings fail", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.mocked(getSiteContacts).mockRejectedValue(new Error("Sanity is down"));
+  vi.mocked(getContactsPage).mockResolvedValue(null);
+  const page = (await ContactsPage()) as ReactElement<{ children: Element[] }>;
+  const info = page.props.children.find(({ type }) => type.name === "ContactsInfo");
+  expect(info?.props.contacts).toBeNull();
+  expect(log).toHaveBeenCalledExactlyOnceWith(
+    "Site contacts could not be loaded:",
+    expect.stringContaining("Sanity is down"),
+  );
 });

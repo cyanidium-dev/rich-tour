@@ -1,6 +1,7 @@
 export { cn } from "./cn";
 export { getDayWord } from "./getDayWord";
 export { formatErrorDetails } from "./errorDetails";
+export { OPTIONAL_READ_DEADLINE_MS, readOptional } from "./optional-read/readOptional";
 export { formatDate } from "./formatDate";
 export { cropRect, isUsableCrop, rectParameter } from "./sanity-image/cropRect";
 export { sanityCdnUrl } from "./sanity-image/cdnUrl";

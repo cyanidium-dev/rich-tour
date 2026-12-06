@@ -1,3 +1,4 @@
+import { readOptional } from "@/shared/lib";
 import { getHomePage } from "@/entities/site-content/server";
 import { getCountries } from "@/entities/tour/server";
 import { countryOptions } from "@/features/tour-search";
@@ -11,7 +12,11 @@ import { Tours } from "@/widgets/tour-categories/server";
 import { Hero } from "@/widgets/tour-search-hero";
 
 export default async function Home() {
-  const [countries, content] = await Promise.all([getCountries(), getHomePage()]);
+  const [countries, content] = await Promise.all([
+    // Without countries the search shows an empty country list.
+    readOptional("Countries", () => getCountries(), []),
+    getHomePage(),
+  ]);
   const countrySearchOptions = countryOptions(countries);
 
   return (

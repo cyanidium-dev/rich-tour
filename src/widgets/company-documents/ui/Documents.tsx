@@ -1,4 +1,4 @@
-import { formatErrorDetails } from "@/shared/lib";
+import { readOptional } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getDocuments, getSiteSettings } from "@/entities/site-content/server";
 
@@ -9,16 +9,16 @@ import DocumentsTitle from "./DocumentsTitle";
 
 /** The button is optional: without settings the carousel is still shown, as before the button. */
 async function loadAllDocumentsUrl(): Promise<string | undefined> {
-  try {
-    return documentsDownloadUrl((await getSiteSettings())?.allDocuments?.asset?.url);
-  } catch (error) {
-    console.error("Documents file could not be loaded:", formatErrorDetails(error));
-    return undefined;
-  }
+  const settings = await readOptional("Documents file", () => getSiteSettings(), null);
+  return documentsDownloadUrl(settings?.allDocuments?.asset?.url);
 }
 
 export default async function Documents() {
-  const [documents, allDocumentsUrl] = await Promise.all([getDocuments(), loadAllDocumentsUrl()]);
+  const [documents, allDocumentsUrl] = await Promise.all([
+    // Without documents the whole block is hidden.
+    readOptional("Documents", () => getDocuments(), []),
+    loadAllDocumentsUrl(),
+  ]);
   const items = toDocumentItems(documents);
   if (!items.length) {
     return null;

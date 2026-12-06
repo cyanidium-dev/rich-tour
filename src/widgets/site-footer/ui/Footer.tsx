@@ -1,3 +1,4 @@
+import { readOptional } from "@/shared/lib";
 import { Container, LogoLink } from "@/shared/ui";
 import { Socials } from "@/entities/site-content";
 import { getSiteContacts } from "@/entities/site-content/server";
@@ -8,7 +9,8 @@ import Map from "@/widgets/site-footer/ui/Map";
 import Schedule from "@/widgets/site-footer/ui/Schedule";
 
 export default async function Footer() {
-  const contacts = await getSiteContacts();
+  // Without settings the footer keeps its logo and callback form, without contacts.
+  const contacts = await readOptional("Site contacts", () => getSiteContacts(), null);
   return (
     <footer className="w-dvw overflow-hidden bg-black">
       <FooterAnimation>
