@@ -23,6 +23,9 @@ it.each([
   "http://cdn.sanity.io/files/all.zip",
   "https://files.example.invalid/all.pdf",
   "https://cdn.sanity.io.example.invalid/files/all.zip",
+  "https://cdn.sanity.io/",
+  "https://cdn.sanity.io/images/project/production/a-10x10.jpg",
+  "https://fixture@cdn.sanity.io/files/all.zip",
   "not a url",
 ])("has no link for %j", (value) => {
   expect(documentsDownloadUrl(value)).toBeUndefined();
