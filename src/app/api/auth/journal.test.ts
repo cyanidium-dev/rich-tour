@@ -328,6 +328,21 @@ it.each([
   expect(event).not.toContain(signupPassword);
 });
 
+it("hides a whole signup password that contains a URL with credentials", async () => {
+  const typed = `${signupPassword}-https://url-user:url-pass@crm.example.invalid/x`;
+  await check(
+    signup(send({ ...signupForm, password: typed, city: typed, phone: "invalid-fixture-phone" })),
+    400,
+    "VALIDATION_FAILED",
+  );
+  recorded("signup", "SIGNUP_VALIDATION_FAILED", {
+    ...form,
+    city: "[приховано]",
+    phone: "invalid-fixture-phone",
+    fields: ["phone", "password"],
+  });
+});
+
 it("hides an exact long signup password ending in a Greek sigma when a letter follows it", async () => {
   const typed = `${signupPassword}${"α".repeat(300)}Σ`;
   await check(

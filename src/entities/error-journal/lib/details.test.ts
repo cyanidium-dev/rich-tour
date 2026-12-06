@@ -308,6 +308,62 @@ it("drops credentials of a URL whose scheme follows a percent-encoded character"
   );
 });
 
+it.each([
+  {
+    label: "a URL with credentials",
+    value: "fixture-prefix-https://url-user:url-pass@crm.example.invalid",
+  },
+  {
+    label: "a scheme-relative URL",
+    value: "fixture-prefix //url-user:url-pass@crm.example.invalid",
+  },
+  { label: "an '@' and a ':'", value: "fixture-prefix https://a:b@c" },
+])("hides a whole protected value that contains $label", ({ value }) => {
+  const actual = journalErrorDetails({ message: `before ${value}/x after` }, [value]).message;
+  expect(actual).toBe("before [приховано]/x after");
+});
+
+it("hides a protected value that crosses URL credentials and still drops the rest of them", () => {
+  const actual = journalErrorDetails(
+    { message: "https://url-user:fixture-crossing-value@crm.example.invalid/x" },
+    ["fixture-crossing-value@crm"],
+  ).message;
+  expect(actual).toBe("https://[приховано].example.invalid/x");
+});
+
+it("drops credentials of a nested URL after a leading space written as '+' or '%20'", () => {
+  const message = [
+    "https://example.invalid/?next=+https%3A%2F%2Furl-user%3Aurl-pass%40crm.example.invalid%2Fx",
+    "https://example.invalid/?next=+https://url-user:url-pass@crm.example.invalid/x",
+    "https://example.invalid/?next=+%2F%2Furl-user%3Aurl-pass%40crm.example.invalid%2Fx",
+    "https://example.invalid/?next=%20%2F%2Furl-user%3Aurl-pass%40crm.example.invalid%2Fx",
+    "https://example.invalid/?next=+//url-user:url-pass@crm.example.invalid/x",
+    "https://example.invalid/?next=%20//url-user:url-pass@crm.example.invalid/x",
+    "svn+ssh://url-user@crm.example.invalid/x",
+  ].join(" | ");
+  expect(journalErrorDetails({ message }).message).toBe(
+    [
+      "https://example.invalid/?next=+https%3A%2F%2Fcrm.example.invalid%2Fx",
+      "https://example.invalid/?next=+https://crm.example.invalid/x",
+      "https://example.invalid/?next=+%2F%2Fcrm.example.invalid%2Fx",
+      "https://example.invalid/?next=%20%2F%2Fcrm.example.invalid%2Fx",
+      "https://example.invalid/?next=+//crm.example.invalid/x",
+      "https://example.invalid/?next=%20//crm.example.invalid/x",
+      "svn+ssh://crm.example.invalid/x",
+    ].join(" | "),
+  );
+});
+
+it("keeps ordinary values next to '+' and '//'", () => {
+  const message = [
+    "fixture+tag@example.invalid",
+    "https://example.invalid/a+b//c@d",
+    "https://example.invalid/?q=a+b%40c&r=1+%2F%2Fpath",
+    "C++ //comment",
+  ].join(" | ");
+  expect(journalErrorDetails({ message }).message).toBe(message);
+});
+
 it("drops URL credentials before a hidden value can break the URL apart", () => {
   const actual = journalErrorDetails(
     {

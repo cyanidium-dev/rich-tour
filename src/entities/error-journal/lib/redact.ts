@@ -1,14 +1,15 @@
 const hidden = "[приховано]";
 // Authority up to the last "@" before the path: a URL parser takes that one as the host separator.
-// A scheme starts after a character that cannot be part of it or after a percent-encoded one
-// ("%20https://…"). A scheme-relative address counts only at the start of a word, not as "//"
-// inside a URL path. The scheme is bounded so that the search cannot become quadratic.
+// A scheme starts after a character that cannot be part of it, after a percent-encoded one or
+// after "+" (a leading space in a query value: "%20https://…", "+https://…"). A scheme-relative
+// address counts only at the start of a word, also after such a space, not as "//" inside a URL
+// path. The scheme is bounded so that the search cannot become quadratic.
 const urlUserInfo =
-  /(?:(?:(?<![a-z\d+.-])|(?<=%[0-9a-f]{2}))([a-z][a-z\d+.-]{0,31}:\/\/)|(?<![^\s"'`(<[{=,;])(\/\/))[^\s/?#]*@/gi;
+  /(?:(?:(?<![a-z\d+.-])|(?<=%[0-9a-f]{2}|\+))([a-z][a-z\d+.-]{0,31}:\/\/)|(?<=(?:^|[\s"'`(<[{=,;])(?:\+|%20)*)(\/\/))[^\s/?#]*@/gi;
 // The same inside a query parameter, percent-encoded once: "://" is %3A%2F%2F, "@" is %40, and
 // the encoded "/", "?" and "#" or a raw "&" end the authority.
 const encodedUrlUserInfo =
-  /(?:(?:(?<![a-z\d+.-])|(?<=%[0-9a-f]{2}))([a-z][a-z\d+.-]{0,31}%3A%2F%2F)|(?<=[=&?])(%2F%2F))(?:(?!%2F|%3F|%23)[^\s/?#&])*%40/gi;
+  /(?:(?:(?<![a-z\d+.-])|(?<=%[0-9a-f]{2}|\+))([a-z][a-z\d+.-]{0,31}%3A%2F%2F)|(?<=[=&?](?:\+|%20)*)(%2F%2F))(?:(?!%2F|%3F|%23)[^\s/?#&])*%40/gi;
 const privateEnvKey = /password|token|secret|key|login/i;
 // Variants of longer values are found without a regular expression: one built from them can
 // exceed the engine limit. The limit applies to the value, not to its longer encoded forms.
@@ -65,32 +66,74 @@ function foldCase(text: string) {
   return folded;
 }
 
-/** Replaces the values ignoring case without a regular expression. */
-function replaceIgnoringCase(text: string, values: readonly string[]) {
-  let result = text;
-  let folded = foldCase(result);
-  const foldedHidden = foldCase(hidden);
+/** A part of the text: a protected value (`value`) or URL credentials only. */
+type Span = { start: number; end: number; value: boolean };
+
+/** Occurrences of the values ignoring case, found without a regular expression. */
+function literalSpans(folded: string, values: readonly string[]): Span[] {
+  const spans: Span[] = [];
   for (const value of values) {
     const needle = foldCase(value);
-    let index = folded.indexOf(needle);
-    if (index < 0) continue;
-    let replaced = "";
-    let replacedFolded = "";
-    let from = 0;
-    while (index >= 0) {
-      replaced += result.slice(from, index) + hidden;
-      replacedFolded += folded.slice(from, index) + foldedHidden;
-      from = index + needle.length;
-      index = folded.indexOf(needle, from);
+    for (
+      let index = folded.indexOf(needle);
+      index >= 0;
+      index = folded.indexOf(needle, index + needle.length)
+    ) {
+      spans.push({ start: index, end: index + needle.length, value: true });
     }
-    result = replaced + result.slice(from);
-    folded = replacedFolded + folded.slice(from);
   }
-  return result;
+  return spans;
+}
+
+function patternSpans(text: string, pattern: RegExp): Span[] {
+  return Array.from(text.matchAll(pattern), (match) => {
+    const start = match.index ?? 0;
+    return { start, end: start + match[0].length, value: true };
+  });
+}
+
+/** The credentials part of every URL, without its scheme or "//". */
+function credentialSpans(text: string): Span[] {
+  return [urlUserInfo, encodedUrlUserInfo].flatMap((pattern) =>
+    Array.from(text.matchAll(pattern), (match) => {
+      const start = (match.index ?? 0) + (match[1] ?? match[2] ?? "").length;
+      return { start, end: (match.index ?? 0) + match[0].length, value: false };
+    }),
+  );
+}
+
+/**
+ * Overlapping spans are joined. A joined span that holds a protected value is hidden whole, so a
+ * value that contains or crosses URL credentials leaves no part of it; credentials alone are
+ * removed.
+ */
+function applySpans(text: string, spans: readonly Span[]) {
+  const sorted = [...spans].sort((left, right) => left.start - right.start);
+  let result = "";
+  let from = 0;
+  let current: Span | undefined;
+  const flush = (span: Span) => {
+    result += text.slice(from, span.start) + (span.value ? hidden : "");
+    from = span.end;
+  };
+  for (const span of sorted) {
+    if (current && span.start < current.end) {
+      current = {
+        start: current.start,
+        end: Math.max(current.end, span.end),
+        value: current.value || span.value,
+      };
+      continue;
+    }
+    if (current) flush(current);
+    current = span;
+  }
+  if (current) flush(current);
+  return result + text.slice(from);
 }
 
 function stripUrlCredentials(text: string) {
-  return text.replace(urlUserInfo, "$1$2").replace(encodedUrlUserInfo, "$1$2");
+  return applySpans(text, credentialSpans(text));
 }
 
 function buildPattern(values: readonly string[]) {
@@ -120,21 +163,25 @@ export function createRedactor(secrets: Iterable<string>): (text: string) => str
     const pattern = buildPattern(short);
     return (text) => {
       try {
-        // URL credentials go first, while the URL is intact: a hidden value inside a URL (its
-        // scheme, for example) would stop it from being recognised. Then once more, for any URL
-        // that the replacements put together.
-        const input = stripUrlCredentials(text);
-        if (pattern === null) return stripUrlCredentials(replaceIgnoringCase(input, all));
-        const withoutLong = replaceIgnoringCase(input, long);
-        let cleaned = withoutLong;
-        if (pattern) {
-          try {
-            cleaned = withoutLong.replace(pattern, hidden);
-          } catch {
-            cleaned = replaceIgnoringCase(withoutLong, short);
+        // Protected values and URL credentials are both found in the original text: hiding one
+        // first could cut the other apart (a value equal to the scheme hides the URL; removed
+        // credentials inside a value leave the rest of it).
+        let folded: string | undefined;
+        const foldedText = () => (folded ??= foldCase(text));
+        const spans = credentialSpans(text);
+        if (pattern === null) spans.push(...literalSpans(foldedText(), all));
+        else {
+          if (long.length) spans.push(...literalSpans(foldedText(), long));
+          if (pattern) {
+            try {
+              spans.push(...patternSpans(text, pattern));
+            } catch {
+              spans.push(...literalSpans(foldedText(), short));
+            }
           }
         }
-        return stripUrlCredentials(cleaned);
+        // Once more for a URL that the joined text may form.
+        return stripUrlCredentials(applySpans(text, spans));
       } catch {
         return hidden;
       }
