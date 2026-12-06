@@ -230,6 +230,26 @@ it.each([
   },
 );
 
+it("leaves a signup email that contains the password without a search index", async () => {
+  const leaked = `${signupPassword}@example.com`;
+  await check(
+    signup(send({ ...signupForm, email: leaked, phone: "invalid-fixture-phone" })),
+    400,
+    "VALIDATION_FAILED",
+  );
+  expect(spies.record).toHaveBeenCalledExactlyOnceWith({
+    category: "signup",
+    code: "SIGNUP_VALIDATION_FAILED",
+    details: {
+      ...form,
+      email: "[приховано]@example.com",
+      phone: "invalid-fixture-phone",
+      fields: ["phone"],
+      request: browser,
+    },
+  });
+});
+
 it.each([true, false])("records duplicate signup for pre-check=%s", async (existing) => {
   vi.mocked(identityExists).mockResolvedValue(existing);
   vi.mocked(createAgentUser).mockRejectedValue({ statusCode: 409 });

@@ -16,7 +16,7 @@ const registrationFields = [
   "site",
 ] as const;
 
-function readFormString(form: unknown, key: string): string | undefined {
+export function readFormString(form: unknown, key: string): string | undefined {
   try {
     if (!form || typeof form !== "object" || !Object.hasOwn(form, key)) return undefined;
     const value: unknown = Reflect.get(form, key);

@@ -19,6 +19,7 @@ import {
   formSecrets,
   invalidFields,
   journalIdentity,
+  readFormString,
   registrationJournalFields,
 } from "./authJournal";
 
@@ -33,7 +34,8 @@ export async function handleSignUp(req: Request) {
 
   const secrets = formSecrets(json, ["password"]);
   const journalForm = registrationJournalFields(json, secrets);
-  const identity = journalIdentity(journalForm.email, secrets);
+  // Check the email as typed: a masked copy would index a different address.
+  const identity = journalIdentity(readFormString(json, "email"), secrets);
   protectJournalSecrets(req, secrets, identity);
   function record(code: JournalCode<"signup">, fields?: string[]) {
     recordJournalEvent({
