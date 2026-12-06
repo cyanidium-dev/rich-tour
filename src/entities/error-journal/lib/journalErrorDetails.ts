@@ -1,5 +1,6 @@
 import type { JournalErrorDetails } from "../model/details";
 import { readHttpStatus, readProperty, unreadable } from "./readProperty";
+import { createRedactor } from "./redact";
 
 const hidden = "[приховано]";
 const notRead = "[не прочитано]";
@@ -29,19 +30,16 @@ export function journalErrorDetails(
     }
     const seen = new WeakSet<object>();
 
+    let redact = createRedactor(secrets);
+    let redactedCount = secrets.size;
+
     function cleanText(value: string) {
-      let text = value;
-      for (const secret of secrets) {
-        for (const variant of new Set([
-          secret,
-          secret.toUpperCase(),
-          secret.toLowerCase(),
-          encodeURIComponent(secret),
-        ])) {
-          text = text.split(variant).join(hidden);
-        }
+      // Credentials found while walking the error extend the set; rebuild the pattern then.
+      if (secrets.size !== redactedCount) {
+        redact = createRedactor(secrets);
+        redactedCount = secrets.size;
       }
-      return text
+      return redact(value)
         .replace(/\bBearer\s+[^\s"'<>]+/gi, `Bearer ${hidden}`)
         .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+\b/g, hidden)
         .replace(

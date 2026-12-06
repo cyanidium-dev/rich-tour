@@ -1,11 +1,5 @@
 import type { JournalRequest } from "../model/details";
-
-export function redactJournalValues(text: string, secrets: readonly string[]) {
-  return secrets.reduce(
-    (value, secret) => (secret ? value.split(secret).join("[приховано]") : value),
-    text,
-  );
-}
+import { redactJournalValues } from "./redact";
 
 export function requestContext(request: Request, secrets: readonly string[] = []): JournalRequest {
   try {

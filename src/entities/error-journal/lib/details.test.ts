@@ -125,3 +125,31 @@ it("trims large details deterministically to valid JSON of at most 200,000 chara
   expect(payload.id).toBe("fixture");
   expect(truncateJournalDetails({ id: "fixture" })).toBe('{"id":"fixture"}');
 });
+
+it("hides a protected value in any case, JSON-escaped or URL-encoded, and URL credentials in text", () => {
+  const secret = 'Fixture "Pass" word/ї';
+  const json = JSON.stringify(secret).slice(1, -1);
+  const encoded = encodeURIComponent(secret);
+  const message = [
+    'echoed fixture "pASS" WORD/Ї',
+    json,
+    encoded.toLowerCase(),
+    encoded.replace(/%20/g, "+"),
+    "https://url-user:url-pass@example.invalid/path",
+  ].join(" | ");
+  const actual = journalErrorDetails({ name: "FixtureError", message }, [secret]);
+  expect(actual.message).toBe(
+    "echoed [приховано] | [приховано] | [приховано] | [приховано] | https://example.invalid/path",
+  );
+  expect(JSON.stringify(actual)).not.toMatch(/pass|url-user/i);
+});
+
+it("hides a protected value in browser headers regardless of case", () => {
+  const request = new Request("https://example.invalid", {
+    headers: { "user-agent": "Fixture FIXTURE-PASSWORD browser", "x-real-ip": "198.51.100.10" },
+  });
+  expect(requestContext(request, ["fixture-password"])).toEqual({
+    ip: "198.51.100.10",
+    userAgent: "Fixture [приховано] browser",
+  });
+});
