@@ -10,6 +10,7 @@ import { getUserIdentityLookup, MissingMasterKeyError } from "@/shared/lib/serve
 
 import { kyivDay } from "../lib/kyivDay";
 import { readHttpStatus, readProperty } from "../lib/readProperty";
+import { snapshotJournalDetails } from "../lib/snapshot";
 import type { JournalCategory, JournalEvent } from "../model/events";
 import { journalCategory, journalGroup, journalLimits } from "../model/events";
 import { encryptJournalPayload } from "./crypto";
@@ -103,7 +104,7 @@ export async function writeJournalEvent(
     const category = journalCategory(readProperty(event, "category"));
     if (category) log.category = category;
     const code = readProperty(event, "code");
-    const details = readProperty(event, "details");
+    const details = snapshotJournalDetails(readProperty(event, "details"));
     const stage = readProperty(details, "stage");
     const group = category && journalGroup(category, code, stage);
     if (group && typeof code === "string") log.code = code;
@@ -116,8 +117,6 @@ export async function writeJournalEvent(
       typeof code !== "string" ||
       (rawId !== undefined && !requestId?.success) ||
       !details ||
-      typeof details !== "object" ||
-      Array.isArray(details) ||
       (category === "webhook" && stage !== "beforeSignature" && stage !== "afterSignature")
     ) {
       logFailure(log, "invalid_event");

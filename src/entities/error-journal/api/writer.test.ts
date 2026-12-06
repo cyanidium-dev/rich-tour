@@ -264,6 +264,47 @@ it("logs only the closed metadata when a category, code or request ID is malform
   expect(mocks.transaction).not.toHaveBeenCalled();
 });
 
+it.each([
+  { name: "a Date", value: new Date("2026-12-06T00:00:00Z") },
+  { name: "an object with toJSON returning a string", value: { toJSON: () => "fixture" } },
+  {
+    name: "a cycle",
+    value: (() => {
+      const cycle: Record<string, unknown> = {};
+      cycle.self = cycle;
+      return cycle;
+    })(),
+  },
+])(
+  "rejects details that do not serialize to an object ($name) before the counter",
+  async ({ value }) => {
+    await writeJournalEvent({ ...event, details: value } as unknown as JournalEvent, happenedAt);
+    logFailure("invalid_event");
+    expect(mocks.encrypt).not.toHaveBeenCalled();
+    expect(mocks.transaction).not.toHaveBeenCalled();
+  },
+);
+
+it("reads computed details once, even when they are trimmed", async () => {
+  const read = vi.fn(() => "ї".repeat(250_000));
+  const computed = {
+    ...details,
+    get message() {
+      return read();
+    },
+  };
+  await writeJournalEvent({ ...event, details: computed }, happenedAt);
+  expect(read).toHaveBeenCalledTimes(1);
+  const entry = mocks.createEntry.mock.calls[0]?.[0] as {
+    _id: string;
+    details: EncryptedJournalPayload;
+  };
+  const payload = decipher(entry._id, entry.details);
+  expect(payload).toHaveProperty("message");
+  expect(JSON.stringify(payload)).toMatch(/\[скорочено\]"/);
+  expect(JSON.stringify(payload).length).toBeLessThanOrEqual(200_000);
+});
+
 it("decrypts the same fixed compatibility vector as Studio using the site key", async () => {
   const vector = {
     entryId: "errorJournal.00000000-0000-4000-8000-000000000001",
