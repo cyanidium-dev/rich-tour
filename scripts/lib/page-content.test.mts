@@ -19,6 +19,8 @@ import {
   documentShape,
   isLocalImage,
   localImages,
+  MigrationError,
+  migrationFailure,
   pageDocuments,
   pageIds,
   withAssets,
@@ -192,4 +194,37 @@ it("checks published documents and drafts of every page", () => {
     "stepPage",
     "drafts.stepPage",
   ]);
+});
+
+it("prints the script's own error messages", () => {
+  expect(migrationFailure(new MigrationError("Page documents already exist"))).toBe(
+    "Page documents already exist",
+  );
+});
+
+it("prints only the kind of an SDK error, never its response text", () => {
+  const marker = "sk-secret-marker";
+  const error = Object.assign(new Error(`Unauthorized - token ${marker} is invalid`), {
+    name: "ClientError",
+    statusCode: 401,
+    response: { body: { message: marker } },
+  });
+  const printed = migrationFailure(error);
+  expect(printed).toBe("ClientError (HTTP 401)");
+  expect(printed).not.toContain(marker);
+});
+
+it("prints the code of a file system error without its paths", () => {
+  const error = Object.assign(new Error("EEXIST: file already exists, open 'C:\\backups\\x'"), {
+    code: "EEXIST",
+  });
+  expect(migrationFailure(error)).toBe("Error (EEXIST)");
+});
+
+it.each([
+  ["a plain error", new Error("token sk-secret-marker"), "Error"],
+  ["an odd name and code", Object.assign(new Error("x"), { name: "a b", code: "x y" }), "Error"],
+  ["not an error", "sk-secret-marker", "unknown error"],
+])("prints nothing from %s", (_, error, printed) => {
+  expect(migrationFailure(error)).toBe(printed);
 });

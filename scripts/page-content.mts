@@ -34,6 +34,8 @@ import { heroFallback as homeHero } from "../src/widgets/tour-search-hero/model/
 import {
   confirmedCount,
   localImages,
+  MigrationError,
+  migrationFailure,
   pageDocuments,
   pageIds,
   withAssets,
@@ -44,20 +46,20 @@ const backupRoot = path.resolve(root, "../../backups/stage-5g");
 
 async function main() {
   const [mode, ...flags] = process.argv.slice(2);
-  if (mode !== "plan" && mode !== "apply") throw new Error("Mode must be plan or apply");
+  if (mode !== "plan" && mode !== "apply") throw new MigrationError("Mode must be plan or apply");
   const confirmed = confirmedCount(flags);
   if (mode === "plan" && (confirmed !== undefined || flags.length)) {
-    throw new Error("plan takes no flags");
+    throw new MigrationError("plan takes no flags");
   }
   if (mode === "apply" && (confirmed === undefined || flags.length !== 1)) {
-    throw new Error("apply needs only --confirm-create-<count>");
+    throw new MigrationError("apply needs only --confirm-create-<count>");
   }
 
   const projectId = process.env.SANITY_PROJECT_ID;
   const token = process.env.SANITY_API_TOKEN;
   const dataset = process.env.SANITY_DATASET || "production";
   if (!projectId || !token || dataset !== "production") {
-    throw new Error("Invalid content dataset configuration");
+    throw new MigrationError("Invalid content dataset configuration");
   }
   const client = createClient({
     projectId,
@@ -126,9 +128,10 @@ async function main() {
   if (mode === "plan") return;
 
   if (confirmed !== documents.length) {
-    throw new Error(`Confirmation must name ${documents.length} documents`);
+    throw new MigrationError(`Confirmation must name ${documents.length} documents`);
   }
-  if (existing.length) throw new Error("Page documents already exist; nothing was written");
+  if (existing.length)
+    throw new MigrationError("Page documents already exist; nothing was written");
 
   const directory = path.join(backupRoot, new Date().toISOString().replace(/[:.]/g, "-"));
   await mkdir(directory, { recursive: true });
@@ -153,11 +156,12 @@ async function main() {
 
   // Checked again right before the write: create fails if a document appeared meanwhile.
   if ((await readExisting()).length)
-    throw new Error("Page documents appeared; nothing was created");
+    throw new MigrationError("Page documents appeared; nothing was created");
   const transaction = client.transaction();
   for (const document of withAssets(documents, assets)) {
     const { _id, _type } = document;
-    if (typeof _id !== "string" || typeof _type !== "string") throw new Error("Invalid document");
+    if (typeof _id !== "string" || typeof _type !== "string")
+      throw new MigrationError("Invalid document");
     transaction.create({ ...document, _id, _type });
   }
   const result = await transaction.commit({ visibility: "sync" });
@@ -175,16 +179,14 @@ async function main() {
       .sort()
       .join()
   ) {
-    throw new Error("Created documents do not match the plan");
+    throw new MigrationError("Created documents do not match the plan");
   }
   console.log(JSON.stringify({ created: published, assets: assets.size }));
 }
 
 main().catch((error: unknown) => {
-  // Only the message: the configuration and the token never reach the output.
-  console.error(
-    "Page content migration failed:",
-    error instanceof Error ? error.message : "unknown error",
-  );
+  // Only the script's own messages and the kind of other errors: the configuration, the token and
+  // response bodies never reach the output.
+  console.error("Page content migration failed:", migrationFailure(error));
   process.exitCode = 1;
 });

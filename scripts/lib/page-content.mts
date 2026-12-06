@@ -26,6 +26,30 @@ export type PageSources = {
 export type DraftValue = string | LocalImage | DraftValue[] | { [key: string]: DraftValue };
 export type PageDocument = { _id: string; _type: string } & { [key: string]: DraftValue };
 
+/** An error with a message written by this script: it holds no response text and no settings. */
+export class MigrationError extends Error {
+  override name = "MigrationError";
+}
+
+/**
+ * What the script prints when it fails. Its own messages are printed as they are. Other errors
+ * (the Sanity SDK, the file system) are reduced to their name, HTTP status and error code: an SDK
+ * message is built from the response body and may repeat what the request sent.
+ */
+export function migrationFailure(error: unknown): string {
+  if (error instanceof MigrationError) return error.message;
+  if (!(error instanceof Error)) return "unknown error";
+  const details: string[] = [];
+  const statusCode = "statusCode" in error ? error.statusCode : undefined;
+  const code = "code" in error ? error.code : undefined;
+  if (typeof statusCode === "number" && Number.isInteger(statusCode)) {
+    details.push(`HTTP ${String(statusCode)}`);
+  }
+  if (typeof code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/.test(code)) details.push(code);
+  const name = /^[A-Za-z]\w{0,63}$/.test(error.name) ? error.name : "Error";
+  return details.length ? `${name} (${details.join(", ")})` : name;
+}
+
 export const pageTypes = [
   "homePage",
   "aboutPage",
@@ -53,9 +77,10 @@ function draft(value: unknown, path: string, toImage: (value: unknown) => LocalI
   const image = toImage(value);
   if (image) return image;
   if (typeof value === "string") {
-    if (!value.trim()) throw new Error(`Empty text at ${path}`);
+    if (!value.trim()) throw new MigrationError(`Empty text at ${path}`);
     // A photo imported without the image loader arrives as its path and must not become a text.
-    if (/\.webp$/i.test(value)) throw new Error(`Photo without the image loader at ${path}`);
+    if (/\.webp$/i.test(value))
+      throw new MigrationError(`Photo without the image loader at ${path}`);
     return value;
   }
   if (Array.isArray(value)) {
@@ -70,7 +95,7 @@ function draft(value: unknown, path: string, toImage: (value: unknown) => LocalI
     }
     return result;
   }
-  throw new Error(`Unexpected value at ${path}`);
+  throw new MigrationError(`Unexpected value at ${path}`);
 }
 
 export function pageDocuments(
@@ -82,7 +107,7 @@ export function pageDocuments(
   const { stats, ...others } = sources.benefits;
   const benefits = copy(others, "homePage.benefits");
   if (typeof benefits !== "object" || Array.isArray(benefits) || isLocalImage(benefits)) {
-    throw new Error("Unexpected value at homePage.benefits");
+    throw new MigrationError("Unexpected value at homePage.benefits");
   }
   return [
     {
@@ -186,7 +211,7 @@ export function withAssets(
     if (typeof value === "string") return value;
     if (isLocalImage(value)) {
       const ref = assets.get(value.localFile);
-      if (!ref) throw new Error(`No asset for ${value.localFile}`);
+      if (!ref) throw new MigrationError(`No asset for ${value.localFile}`);
       return { _type: "image", asset: { _type: "reference", _ref: ref } };
     }
     if (Array.isArray(value)) return value.map(resolve);
@@ -194,7 +219,8 @@ export function withAssets(
   };
   return documents.map((document) => {
     const result = resolve(document);
-    if (typeof result !== "object" || Array.isArray(result)) throw new Error("Invalid document");
+    if (typeof result !== "object" || Array.isArray(result))
+      throw new MigrationError("Invalid document");
     return result;
   });
 }
@@ -202,11 +228,11 @@ export function withAssets(
 /** The apply flag names the number of documents it creates: --confirm-create-5. */
 export function confirmedCount(args: readonly string[]): number | undefined {
   const flags = args.filter((arg) => arg.startsWith("--confirm-create-"));
-  if (flags.length > 1) throw new Error("Pass the confirmation flag once");
+  if (flags.length > 1) throw new MigrationError("Pass the confirmation flag once");
   const [flag] = flags;
   if (flag === undefined) return undefined;
   const count = flag.slice("--confirm-create-".length);
-  if (!/^[1-9]\d*$/.test(count)) throw new Error("Invalid confirmation flag");
+  if (!/^[1-9]\d*$/.test(count)) throw new MigrationError("Invalid confirmation flag");
   return Number(count);
 }
 
