@@ -1,5 +1,43 @@
 # Rich Tour website
 
+## Журнал ошибок в Studio
+
+Сайт записывает события в `users-production` после ответа через Next.js `after()`.
+В открытых полях записи хранятся время, категория и код. Для бронирования также
+хранится UUID заявки, для события с email или логином — вычисленный HMAC для поиска.
+Подробности события, в том числе форма бронирования и ответ CRM, зашифрованы
+AES-256-GCM отдельным ключом, выведенным из `USER_DATA_MASTER_KEY`. Введённые
+пароли, токены, ключи и конфигурация запросов в журнал не записываются.
+
+| Категория | Коды |
+| --- | --- |
+| `login` | `LOGIN_WRONG_PASSWORD`, `LOGIN_UNKNOWN_USER`, `LOGIN_NO_PASSWORD`, `LOGIN_NOT_APPROVED`, `LOGIN_RATE_LIMITED`, `LOGIN_SERVER_ERROR` |
+| `signup` | `SIGNUP_VALIDATION_FAILED`, `SIGNUP_USER_EXISTS`, `SIGNUP_SERVER_ERROR` |
+| `password` | `PASSWORD_WRONG_CURRENT`, `PASSWORD_RATE_LIMITED`, `PASSWORD_INVALID_NEW`, `PASSWORD_ACCOUNT_NOT_FOUND`, `PASSWORD_SERVER_ERROR` |
+| `booking` | `BOOKING_VALIDATION_FAILED`, `BOOKING_DEPARTURE_UNAVAILABLE`, `BOOKING_DEPARTURE_CHECK_FAILED`, `BOOKING_AUTH_FAILED`, `BOOKING_CRM_FAILED`, `BOOKING_SERVER_ERROR`, `BOOKING_CREATED` |
+| `agentSync` | `AGENT_SYNC_FAILED`, `AGENT_SYNC_MANUAL_REVIEW` |
+| `cron` | `CRON_UNAUTHORIZED`, `CRON_FAILED`, `CRON_DEFERRED` |
+| `webhook` | `WEBHOOK_NOT_CONFIGURED`, `WEBHOOK_BAD_SIGNATURE`, `WEBHOOK_WRONG_DATASET`, `WEBHOOK_INVALID_PAYLOAD` |
+| `callback` | `CALLBACK_UNAVAILABLE`, `CALLBACK_SEND_FAILED` |
+
+По киевскому времени действуют два дневных лимита. Группа `external` хранит до
+100 событий входа, регистрации и смены пароля, вызовов cron без авторизации,
+неверных подписей webhook, ошибок чтения тела до проверки подписи, ошибок проверки
+формы бронирования и недоступных выездов. Группа `process` хранит до 50 событий,
+включая ошибки сервера, успешные бронирования, ошибки CRM и обратного звонка.
+Счётчики учитывают и события сверх лимита. При первом превышении в группе за день
+пишется `Error journal daily limit reached: <группа>`.
+
+Таймаут операций записи составляет 5 секунд. При сбое создания записи сайт
+повторяет создание по тому же ID один раз через секунду. При окончательном сбое
+`Error journal write failed` содержит разрешённые категорию, код, UUID заявки
+при наличии и причину сбоя. Ошибки проверки выезда, авторизации бронирования
+и CRM пишут в консоль одну строку `Booking <id>: <код>`. Их подробности доступны в Studio.
+
+Vercel вызывает `/api/cron/journal-cleanup` ежедневно в 02:00 UTC с тем же
+`CRON_SECRET`, что и `/api/cron/crm-sync`. Задание удаляет записи старше 30 суток
+и счётчики за дни до даты отсечения по Киеву.
+
 ## Идентификационный код для страховки
 
 Для застрахованных туристов от 18 лет форма требует хотя бы один РНОКПП из 10 цифр
