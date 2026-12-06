@@ -1,55 +1,17 @@
 import "server-only";
 
-import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
 import type { EncryptedUserPayload as EncryptedUserPayloadDocument } from "@/shared/api";
 import type { EncryptedUserPayload } from "@/shared/lib";
+import { getUserPayloadKey } from "@/shared/lib/server";
 
 export const USER_PAYLOAD_VERSION = 1 as const;
 
 export type { EncryptedUserPayload } from "@/shared/lib";
+export { getUserIdentityLookup, normalizeUserIdentity } from "@/shared/lib/server";
 
-const KEY_LENGTH = 32;
 const IV_LENGTH = 12;
-const KEY_SALT = Buffer.from("rich-tour/users-production/v1", "utf8");
-
-let cachedKeys: { encryption: Buffer; lookup: Buffer } | undefined;
-
-function readMasterKey() {
-  const encoded = process.env.USER_DATA_MASTER_KEY?.trim();
-
-  if (!encoded) {
-    throw new Error("USER_DATA_MASTER_KEY is required for encrypted user data");
-  }
-
-  const key = Buffer.from(encoded, "base64");
-  if (key.length !== KEY_LENGTH) {
-    throw new Error("USER_DATA_MASTER_KEY must be a base64-encoded 32-byte key");
-  }
-
-  return key;
-}
-
-function getKeys() {
-  if (cachedKeys) return cachedKeys;
-
-  const master = readMasterKey();
-  cachedKeys = {
-    encryption: Buffer.from(hkdfSync("sha256", master, KEY_SALT, "payload-encryption", KEY_LENGTH)),
-    lookup: Buffer.from(hkdfSync("sha256", master, KEY_SALT, "identity-lookup", KEY_LENGTH)),
-  };
-
-  return cachedKeys;
-}
-
-export function normalizeUserIdentity(value: string) {
-  return value.trim().toLowerCase();
-}
-
-export function getUserIdentityLookup(identity: string) {
-  const { lookup } = getKeys();
-  return createHmac("sha256", lookup).update(normalizeUserIdentity(identity), "utf8").digest("hex");
-}
 
 function publishedId(documentId: string) {
   return documentId.replace(/^drafts\./, "");
@@ -67,7 +29,7 @@ export function encryptUserPayload<T extends object>(
   documentType: "agentUser" | "agencyUser",
   payload: T,
 ): EncryptedUserPayload {
-  const { encryption } = getKeys();
+  const encryption = getUserPayloadKey();
   const iv = randomBytes(IV_LENGTH);
   const cipher = createCipheriv("aes-256-gcm", encryption, iv);
   cipher.setAAD(getAdditionalData(documentId, documentType));
@@ -95,7 +57,7 @@ export function decryptUserPayload<T extends object>(
     throw new Error(`Unsupported encrypted user payload version: ${envelope.version}`);
   }
 
-  const { encryption } = getKeys();
+  const encryption = getUserPayloadKey();
   const { iv, tag, ciphertext } = envelope;
   // Buffer.from(undefined) threw a TypeError here before; the same error type, now with a clear message.
   if (iv === undefined || tag === undefined || ciphertext === undefined) {
