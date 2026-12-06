@@ -18,3 +18,4 @@ export {
   phoneRegex,
 } from "./regex";
 export { useResponsiveValue } from "./useResponsiveValue";
+export { bookingRequestIdSchema } from "./bookingRequestId";

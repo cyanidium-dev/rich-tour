@@ -1,0 +1,127 @@
+import { afterEach, expect, it, vi } from "vitest";
+
+import { journalErrorDetails } from "./journalErrorDetails";
+import { requestContext } from "./requestContext";
+import { truncateJournalDetails } from "./truncate";
+
+afterEach(() => vi.unstubAllEnvs());
+
+it("keeps CRM response data and strips sensitive fields, URL credentials, and secret values", () => {
+  vi.stubEnv("JOURNAL_FIXTURE_API_KEY", "env-fixture-value");
+  const response = {
+    email: "fixture@example.invalid",
+    passport: "fixture-passport",
+    nested: [{ apiKey: "nested-token-fixture" }],
+    echoes: [
+      "header-token-fixture",
+      "nested-token-fixture",
+      "env-fixture-value",
+      "url-user-fixture",
+      "url-pass-fixture",
+    ],
+    config: "config-fixture",
+    headers: "headers-fixture",
+    request: "request-fixture",
+  };
+  const actual = journalErrorDetails({
+    isAxiosError: true,
+    name: "FixtureError",
+    code: "HTTP_ERROR",
+    message: "CRM echoed header-token-fixture",
+    config: {
+      url: "https://url-user-fixture:url-pass-fixture@example.invalid/order/set/?secret=query-fixture#fragment-fixture",
+      headers: { token: "header-token-fixture" },
+    },
+    response: { status: 422, data: response },
+  });
+  expect(actual).toEqual({
+    name: "FixtureError",
+    code: "HTTP_ERROR",
+    message: "CRM echoed [приховано]",
+    httpStatus: 422,
+    endpoint: "https://example.invalid/order/set/",
+    response: {
+      email: "fixture@example.invalid",
+      passport: "fixture-passport",
+      nested: [{ apiKey: "[приховано]" }],
+      echoes: Array(5).fill("[приховано]"),
+    },
+  });
+
+  const cause = {
+    endpoint: "order/set/",
+    response: { errorArray: ["fixture@example.invalid"], currentPassword: "auth-marker-fixture" },
+  };
+  expect(journalErrorDetails(new Error("CRM refused the order", { cause })).cause).toEqual({
+    endpoint: "order/set/",
+    response: { errorArray: ["fixture@example.invalid"], currentPassword: "[приховано]" },
+  });
+});
+
+it("handles cycles, deeply nested values, invalid statuses and throwing getters", () => {
+  const body: Record<string, unknown> = {
+    get inaccessible() {
+      throw new Error("fixture-inaccessible");
+    },
+  };
+  body.cycle = body;
+  let node: unknown = "too deep";
+  for (let index = 0; index < 12; index++) node = { node };
+  body.deep = node;
+  const input = {
+    get name(): string {
+      throw new Error("fixture-error-name");
+    },
+    isAxiosError: true,
+    response: { status: "422", data: body },
+  };
+  const value = journalErrorDetails(input);
+  expect(value.name).toBe("[не прочитано]");
+  expect(value.httpStatus).toBeUndefined();
+  expect(value.response).toMatchObject({
+    inaccessible: "[не прочитано]",
+    cycle: "[повторне посилання]",
+  });
+  expect(JSON.stringify(value)).toContain("[вкладені дані скорочено]");
+  expect(JSON.stringify(value)).not.toContain("too deep");
+});
+
+it("uses x-real-ip, falls back to the first forwarded address, and bounds the browser details", () => {
+  const request = (headers: HeadersInit) => new Request("https://example.invalid", { headers });
+  expect(
+    requestContext(
+      request({
+        "x-real-ip": "198.51.100.10",
+        "x-forwarded-for": "192.0.2.1, 192.0.2.2",
+        "user-agent": "Fixture browser",
+      }),
+    ),
+  ).toEqual({ ip: "198.51.100.10", userAgent: "Fixture browser" });
+  expect(requestContext(request({ "x-forwarded-for": "192.0.2.1, 192.0.2.2" }))).toEqual({
+    ip: "192.0.2.1",
+  });
+  expect(requestContext(request({}))).toEqual({});
+  expect(
+    requestContext(request({ "x-real-ip": "x".repeat(65), "user-agent": "y".repeat(301) })),
+  ).toEqual({ ip: "x".repeat(64), userAgent: "y".repeat(300) });
+});
+
+it("trims large details deterministically to valid JSON of at most 200,000 characters", () => {
+  const details = {
+    form: { message: '"'.repeat(220_000) },
+    error: { response: "ї".repeat(200_001) },
+    id: "fixture",
+  };
+  const serialized = truncateJournalDetails(details);
+  expect(serialized).toBe(truncateJournalDetails(details));
+  expect(serialized.length).toBeLessThanOrEqual(200_000);
+  const payload = JSON.parse(serialized) as {
+    form: { message: string };
+    error: { response: string };
+    id: string;
+  };
+  expect(payload.form.message).toMatch(/\[скорочено\]$/);
+  expect(payload.error.response).toMatch(/\[скорочено\]$/);
+  expect(payload.id).toBe("fixture");
+  expect(truncateJournalDetails({ id: "fixture" })).toBe('{"id":"fixture"}');
+});

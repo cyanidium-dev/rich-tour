@@ -1,10 +1,12 @@
 import { z } from "zod";
 
+import { bookingRequestIdSchema } from "@/shared/lib";
+
 import { needsInsuranceCode, validateInsuranceTravelers } from "./insurance";
 import { bookingSchema, travelerBase, validateTraveler } from "./schemas";
 import { validateUniquePassports } from "./uniquePassports";
 
-export const bookingRequestIdSchema = z.string().uuid();
+export { bookingRequestIdSchema } from "@/shared/lib";
 
 // Preserve extra payload fields and numeric form-value casting.
 const castString = (value: unknown) =>
