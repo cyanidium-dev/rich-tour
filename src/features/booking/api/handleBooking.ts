@@ -4,7 +4,12 @@ import "server-only";
 
 import type { ZodIssue } from "zod";
 
-import { formatErrorDetails } from "@/shared/lib";
+import type { JournalCode, JournalEvent } from "@/entities/error-journal";
+import {
+  journalErrorDetails,
+  recordJournalEvent,
+  requestContext,
+} from "@/entities/error-journal/server";
 import { getAuthUser } from "@/entities/session/server";
 
 import type { BookingRequest } from "../model/bookingRequest";
@@ -44,6 +49,24 @@ function bookingValidationFields(issues: ZodIssue[]) {
     .map((issue) => issue.message);
 }
 
+type BookingJournalDetails = Omit<
+  JournalEvent<"booking">["details"],
+  "request" | "form" | "tourId" | "error"
+>;
+type BookingFailureCode =
+  "BOOKING_DEPARTURE_CHECK_FAILED" | "BOOKING_AUTH_FAILED" | "BOOKING_CRM_FAILED";
+
+function bookingJournalForm(form: object): object {
+  const json = JSON.stringify(form, (key, value: unknown) =>
+    /^(website|config|headers|request)$/i.test(key) ||
+    /token|password|secret|authorization|cookie|api.?key/i.test(key)
+      ? undefined
+      : value,
+  );
+  const payload: unknown = JSON.parse(json);
+  return payload && typeof payload === "object" ? payload : {};
+}
+
 export async function POST(req: Request) {
   let rawBody: unknown;
   try {
@@ -59,39 +82,56 @@ export async function POST(req: Request) {
   }
   const requestId = "requestId" in rawBody ? rawBody.requestId : undefined;
   const tourId = "tourId" in rawBody ? rawBody.tourId : undefined;
-  if (!bookingRequestIdSchema.safeParse(requestId).success || !tourId) {
+  const checkedId = bookingRequestIdSchema.safeParse(requestId);
+  const email = "email" in rawBody && typeof rawBody.email === "string" ? rawBody.email : undefined;
+
+  function record(
+    code: JournalCode<"booking">,
+    form: object,
+    data: BookingJournalDetails = {},
+    cause?: unknown,
+  ) {
+    recordJournalEvent({
+      category: "booking",
+      code,
+      ...(checkedId.success ? { requestId: checkedId.data } : {}),
+      ...(email ? { emailIdentities: [email] } : {}),
+      details: {
+        ...data,
+        ...(typeof tourId === "string" && tourId ? { tourId } : {}),
+        get request() {
+          return requestContext(req);
+        },
+        get form() {
+          return bookingJournalForm(form);
+        },
+        get error() {
+          return cause === undefined ? undefined : journalErrorDetails(cause);
+        },
+      },
+    });
+  }
+
+  if (!checkedId.success || !tourId) {
+    record("BOOKING_VALIDATION_FAILED", rawBody);
     return NextResponse.json({ error: "MISSING_BOOKING_IDENTIFIERS" }, { status: 400 });
   }
   const result = bookingRequestSchema.safeParse(rawBody);
   if (!result.success) {
-    return NextResponse.json(
-      { error: "VALIDATION_FAILED", fields: bookingValidationFields(result.error.issues) },
-      { status: 400 },
-    );
+    const fields = bookingValidationFields(result.error.issues);
+    record("BOOKING_VALIDATION_FAILED", rawBody, { fields });
+    return NextResponse.json({ error: "VALIDATION_FAILED", fields }, { status: 400 });
   }
   const body: BookingRequest = result.data;
-  const sensitiveValues = [
-    body.email,
-    body.phone,
-    body.companyName,
-    body.message,
-    ...body.travelers.flatMap((traveler) => Object.values(traveler)),
-    ...Object.entries(process.env)
-      .filter(
-        ([key]) => !key.startsWith("NEXT_PUBLIC_") && /password|token|secret|key|login/i.test(key),
-      )
-      .map(([, value]) => value),
-  ]
-    .filter((value): value is string => typeof value === "string" && value.length > 0)
-    .flatMap((value) => [
-      value,
-      /^\d{2}\.\d{2}\.\d{4}$/.test(value) ? value.split(".").reverse().join("-") : value,
-      /^\+?[\d\s()-]{10,}$/.test(value) ? value.replace(/\D/g, "") : value,
-    ]);
-  const failure = (error: string, stage: string, cause: unknown, status = 502) => {
-    console.error(
-      `Booking ${body.requestId}: Етап: ${stage}\n${formatErrorDetails(cause, sensitiveValues)}`,
-    );
+  const failure = (
+    code: BookingFailureCode,
+    error: string,
+    data: BookingJournalDetails,
+    cause: unknown,
+    status = 502,
+  ) => {
+    record(code, body, data, cause);
+    console.error(`Booking ${body.requestId}: ${code}`);
     return NextResponse.json(
       {
         error,
@@ -104,9 +144,15 @@ export async function POST(req: Request) {
   try {
     departure = await resolveBookingDeparture(body);
   } catch (error) {
-    return failure("Не вдалося перевірити виїзд. Спробуйте ще раз.", "Перевірка виїзду", error);
+    return failure(
+      "BOOKING_DEPARTURE_CHECK_FAILED",
+      "Не вдалося перевірити виїзд. Спробуйте ще раз.",
+      { stage: "Перевірка виїзду" },
+      error,
+    );
   }
   if (!departure) {
+    record("BOOKING_DEPARTURE_UNAVAILABLE", body);
     return NextResponse.json(
       {
         error:
@@ -115,10 +161,15 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
+  const journalData: BookingJournalDetails = {
+    departure: { crmNumber: departure.crmNumber, date: body.date },
+  };
   let stage = "Визначення користувача";
   let crmStarted = false;
   try {
     const auth = await getAuthUser();
+    if (typeof auth?.crmId === "string" || typeof auth?.crmId === "number")
+      journalData.agentCrmId = auth.crmId;
     stage = "Створення туристів у CRM (включно з отриманням токена)";
     crmStarted = true;
     const crmTravelerIds = await sendTravelersToCrm(body.travelers, body.requestId);
@@ -138,11 +189,13 @@ export async function POST(req: Request) {
       phone: body.phone,
       crmUserId: auth?.crmId ? Number(auth.crmId) : null,
     });
+    record("BOOKING_CREATED", body, { ...journalData, crmOrderId, crmTravelerIds });
     return NextResponse.json({ status: "ok", crmOrderId });
   } catch (error) {
     return failure(
+      crmStarted ? "BOOKING_CRM_FAILED" : "BOOKING_AUTH_FAILED",
       crmStarted ? "CRM_BOOKING_FAILED" : "BOOKING_AUTH_FAILED",
-      stage,
+      { ...journalData, stage },
       error,
       crmStarted ? 502 : 500,
     );
