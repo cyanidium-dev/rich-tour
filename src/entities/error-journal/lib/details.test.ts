@@ -153,3 +153,50 @@ it("hides a protected value in browser headers regardless of case", () => {
     userAgent: "Fixture [приховано] browser",
   });
 });
+
+it("drops URL credentials up to the host separator, also with several @ and without a scheme", () => {
+  const message = [
+    "https://url-user:url@pass@example.invalid/path",
+    "//url-user:url-pass@example.invalid/path",
+    "mailto:fixture@example.invalid",
+    "https://example.invalid/?email=fixture@example.invalid",
+  ].join(" | ");
+  expect(journalErrorDetails({ message }).message).toBe(
+    [
+      "https://example.invalid/path",
+      "//example.invalid/path",
+      "mailto:fixture@example.invalid",
+      "https://example.invalid/?email=fixture@example.invalid",
+    ].join(" | "),
+  );
+});
+
+it("collects every string under a secret key, however deeply it is nested", () => {
+  const actual = journalErrorDetails({
+    message: "outer",
+    cause: {
+      message: "CRM echoed nested-secret-fixture",
+      endpoint: "https://crm.example.invalid/api",
+      httpStatus: 400,
+      response: { token: { value: ["nested-secret-fixture"] }, note: "nested-secret-fixture" },
+    },
+  });
+  expect(JSON.stringify(actual)).not.toContain("nested-secret-fixture");
+  expect(actual.cause).toMatchObject({
+    message: "CRM echoed [приховано]",
+    response: { token: "[приховано]", note: "[приховано]" },
+  });
+});
+
+it.each([
+  { label: "a lone UTF-16 surrogate", secret: "\uD800fixture-secret" },
+  { label: "a 100 000-letter value", secret: `fixture-secret${"ї".repeat(100_000)}` },
+  { label: "10 000 values", secret: "fixture-secret", extra: 10_000 },
+])("never throws for $label and still hides it", ({ secret, extra = 0 }) => {
+  const others = Array.from({ length: extra }, (_, index) => `fixture-other-${index}`);
+  const actual = journalErrorDetails({ message: `echo ${secret} ${secret.toUpperCase()}` }, [
+    secret,
+    ...others,
+  ]);
+  expect(actual.message).toBe("echo [приховано] [приховано]");
+});

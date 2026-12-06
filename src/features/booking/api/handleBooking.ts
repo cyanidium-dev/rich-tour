@@ -7,6 +7,7 @@ import type { ZodIssue } from "zod";
 import type { JournalCode, JournalEvent } from "@/entities/error-journal";
 import {
   journalErrorDetails,
+  privateSettingsRedactor,
   recordJournalEvent,
   requestContext,
 } from "@/entities/error-journal/server";
@@ -57,11 +58,14 @@ type BookingFailureCode =
   "BOOKING_DEPARTURE_CHECK_FAILED" | "BOOKING_AUTH_FAILED" | "BOOKING_CRM_FAILED";
 
 function bookingJournalForm(form: object): object {
+  const redact = privateSettingsRedactor();
   const json = JSON.stringify(form, (key, value: unknown) =>
     /^(website|config|headers|request)$/i.test(key) ||
     /token|password|secret|authorization|cookie|api.?key/i.test(key)
       ? undefined
-      : value,
+      : typeof value === "string"
+        ? redact(value)
+        : value,
   );
   const payload: unknown = JSON.parse(json);
   return payload && typeof payload === "object" ? payload : {};

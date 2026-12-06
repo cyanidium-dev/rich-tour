@@ -53,7 +53,9 @@ export function withServerErrorJournal<T>(
         ...event,
         ...(context?.identity ? { emailIdentities: [context.identity] } : {}),
       });
-      throw error;
+      // Next logs what it receives, and the original may carry the typed values (a request URL in
+      // a Sanity error, for example). Its details stay in the encrypted journal entry.
+      throw new Error(event.code);
     } finally {
       contexts.delete(request);
     }

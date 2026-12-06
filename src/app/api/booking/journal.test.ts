@@ -85,6 +85,7 @@ afterEach(() => {
   for (const value of [email, phone, passport, "marker-crm-token", "fixture-message"])
     expect(logs).not.toContain(value);
   vi.useRealTimers();
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -115,6 +116,18 @@ it.each([
     expect(JSON.stringify(recorded)).not.toMatch(/website|headers|marker-crm-token/);
   },
 );
+
+it("hides the site's private settings in the strings of a recorded booking form", async () => {
+  vi.stubEnv("CRM_FIXTURE_TOKEN", "env-fixture-crm-value");
+  const response = await POST(
+    send({ ...booking, date: "", message: "pasted env-fixture-crm-value by mistake" }),
+  );
+  expect(response.status).toBe(400);
+  const recorded = event("BOOKING_VALIDATION_FAILED");
+  expect(recorded).toHaveProperty("details.form.message", "pasted [приховано] by mistake");
+  expect(recorded).toMatchObject({ details: { form: { email, travelers: [traveler] } } });
+  expect(JSON.stringify(recorded)).not.toContain("env-fixture-crm-value");
+});
 
 it("records unavailable departures without creating a CRM order", async () => {
   spies.departure.mockResolvedValue(null);
@@ -177,7 +190,7 @@ it("records booked travelers and the CRM order number with the complete form", a
   });
 });
 
-it("records unexpected booking exceptions and rethrows the same error", async () => {
+it("records unexpected booking exceptions and throws a new error carrying only the code", async () => {
   const failure = new Error("fixture-body-read");
   const request = send(booking);
   vi.spyOn(request, "json").mockResolvedValue({
@@ -185,7 +198,11 @@ it("records unexpected booking exceptions and rethrows the same error", async ()
       throw failure;
     },
   });
-  await expect(POST(request)).rejects.toBe(failure);
+  const thrown: unknown = await POST(request).catch((error: unknown) => error);
+  expect(thrown).toBeInstanceOf(Error);
+  expect(thrown).not.toBe(failure);
+  expect(thrown).toHaveProperty("message", "BOOKING_SERVER_ERROR");
+  expect(thrown).not.toHaveProperty("cause");
   expect(event("BOOKING_SERVER_ERROR")).toHaveProperty(
     "details.error.message",
     "fixture-body-read",

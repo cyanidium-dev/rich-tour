@@ -250,6 +250,80 @@ it("leaves a signup email that contains the password without a search index", as
   });
 });
 
+it.each([
+  { label: "a lone UTF-16 surrogate", typed: `\uD800${signupPassword}`, fields: ["phone"] },
+  {
+    label: "100 000 Cyrillic letters",
+    typed: `${signupPassword}${"ї".repeat(100_000)}`,
+    fields: ["phone", "city", "password"],
+  },
+])("keeps the signup validation answer for a password with $label", async ({ typed, fields }) => {
+  await check(
+    signup(
+      send({
+        ...signupForm,
+        password: typed,
+        city: `Київ ${typed}`,
+        phone: "invalid-fixture-phone",
+      }),
+    ),
+    400,
+    "VALIDATION_FAILED",
+  );
+  recorded("signup", "SIGNUP_VALIDATION_FAILED", {
+    ...form,
+    city: "Київ [приховано]",
+    phone: "invalid-fixture-phone",
+    fields,
+  });
+});
+
+it("hides a signup password in a field that carries it URL-encoded in another letter case", async () => {
+  const typed = `Пароль-${signupPassword}`;
+  await check(
+    signup(
+      send({
+        ...signupForm,
+        password: typed,
+        site: `https://example.invalid/?p=${encodeURIComponent(typed.toUpperCase())}`,
+        phone: "invalid-fixture-phone",
+      }),
+    ),
+    400,
+    "VALIDATION_FAILED",
+  );
+  recorded("signup", "SIGNUP_VALIDATION_FAILED", {
+    ...form,
+    site: "https://example.invalid/?p=[приховано]",
+    phone: "invalid-fixture-phone",
+    fields: ["phone"],
+  });
+});
+
+it("omits a login account ID that equals the typed password", async () => {
+  vi.mocked(getAgentByEmail).mockResolvedValue(agent);
+  spies.rateLimit.mockResolvedValue(false);
+  spies.compare.mockResolvedValue(false);
+  await check(login(send({ email, password: agent._id })), 401, "Невірний email або пароль.");
+  recorded("login", "LOGIN_WRONG_PASSWORD", {
+    accountType: "agent",
+    isApproved: true,
+    identity: email,
+  });
+});
+
+it.each([
+  { field: "currentPassword", body: { ...passwordForm, currentPassword: agent._id } },
+  { field: "password", body: { ...passwordForm, password: agent._id } },
+])("omits a password-change account ID that equals the typed $field", async ({ body }) => {
+  vi.mocked(getAuthUser).mockResolvedValue(role);
+  vi.mocked(getAgentById).mockResolvedValue(agent);
+  spies.rateLimit.mockResolvedValue(false);
+  spies.compare.mockResolvedValue(false);
+  await check(password(send(body)), 400, "Невірний поточний пароль");
+  recorded("password", "PASSWORD_WRONG_CURRENT", { identity: email, role: "agent" });
+});
+
 it.each([true, false])("records duplicate signup for pre-check=%s", async (existing) => {
   vi.mocked(identityExists).mockResolvedValue(existing);
   vi.mocked(createAgentUser).mockRejectedValue({ statusCode: 409 });
@@ -338,12 +412,16 @@ it.each([
     marker: currentPassword,
   },
 ])(
-  "records $code and leaves the original failure for Next",
+  "records $code and gives Next a new error carrying only the code",
   async ({ route, method, body, category, code, marker }) => {
     const error = new Error(`repository error ${marker}`);
     vi.mocked(getAuthUser).mockResolvedValue(role);
     vi.mocked(method).mockRejectedValue(error);
-    await expect(route(send(body))).rejects.toBe(error);
+    const thrown: unknown = await route(send(body)).catch((failure: unknown) => failure);
+    expect(thrown).toBeInstanceOf(Error);
+    expect(thrown).not.toBe(error);
+    expect(thrown).toHaveProperty("message", code);
+    expect(thrown).not.toHaveProperty("cause");
     recorded(category, code, { error: { name: "Error", message: "repository error [приховано]" } });
   },
 );

@@ -13,7 +13,7 @@ import { getAgencyByLogin, getAgentByEmail } from "@/entities/user/server";
 
 import { loginRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
-import { journalIdentity } from "./authJournal";
+import { journalIdentity, journalValue } from "./authJournal";
 import { createAuthResponse } from "./createAuthResponse";
 
 const dummyPasswordHash = bcrypt.hashSync("rich-tour-dummy-login-comparison", 10);
@@ -37,6 +37,10 @@ export async function handleLogin(req: Request) {
   const secrets = [password];
   const identity = journalIdentity(email, secrets);
   protectJournalSecrets(req, secrets, identity);
+  function journalUserId(userId: string) {
+    const value = journalValue(userId, secrets);
+    return value ? { userId: value } : {};
+  }
   function record(
     code: JournalCode<"login">,
     account?: Omit<JournalEvent<"login">["details"], "request" | "identity">,
@@ -65,7 +69,7 @@ export async function handleLogin(req: Request) {
     const passwordHash = agentUser.password?.hash;
     const account = {
       accountType: "agent" as const,
-      userId: agentUser._id,
+      ...journalUserId(agentUser._id),
       ...(typeof agentUser.isApproved === "boolean" ? { isApproved: agentUser.isApproved } : {}),
     };
 
@@ -97,7 +101,7 @@ export async function handleLogin(req: Request) {
 
   if (agencyUser) {
     const passwordHash = agencyUser.password?.hash;
-    const account = { accountType: "agency" as const, userId: agencyUser._id };
+    const account = { accountType: "agency" as const, ...journalUserId(agencyUser._id) };
 
     if (!passwordHash) {
       await bcrypt.compare(password, dummyPasswordHash);

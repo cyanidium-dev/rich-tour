@@ -19,7 +19,7 @@ import {
 
 import { changePasswordRequestSchema } from "../model/schemas";
 import { isAccountRateLimited, LOGIN_RATE_LIMIT_MESSAGE } from "./accountRateLimit";
-import { formSecrets, invalidFields, journalIdentity } from "./authJournal";
+import { formSecrets, invalidFields, journalIdentity, journalValue } from "./authJournal";
 import { createAuthResponse, type AuthAccount } from "./createAuthResponse";
 
 export async function handleChangePassword(req: Request) {
@@ -38,7 +38,8 @@ export async function handleChangePassword(req: Request) {
   }
 
   const secrets = formSecrets(body, ["currentPassword", "password"]);
-  const { role, sub: userId } = user;
+  const { role } = user;
+  const userId = journalValue(user.sub, secrets);
   let eventIdentity = journalIdentity(user.role === "agency" ? user.login : user.email, secrets);
   protectJournalSecrets(req, secrets, eventIdentity);
   function record(code: JournalCode<"password">, fields?: string[]) {
@@ -49,7 +50,7 @@ export async function handleChangePassword(req: Request) {
       details: {
         ...(eventIdentity ? { identity: eventIdentity } : {}),
         role,
-        userId,
+        ...(userId ? { userId } : {}),
         ...(fields ? { fields } : {}),
         request: requestContext(req, secrets),
       },

@@ -45,7 +45,7 @@ it.each([
   { category: "password", code: "PASSWORD_SERVER_ERROR" },
   { category: "booking", code: "BOOKING_SERVER_ERROR" },
 ] as const)(
-  "records $code, removes protected values and throws the original exception",
+  "records $code, removes protected values and throws a new error carrying only the code",
   async ({ category, code }) => {
     const error = new Error("Request failed with fixture-password-marker");
     const request = new Request("https://example.invalid", {
@@ -55,7 +55,12 @@ it.each([
       protectJournalSecrets(request, ["fixture-password-marker"]);
       return Promise.reject(error);
     });
-    await expect(wrapped(request)).rejects.toBe(error);
+    const thrown: unknown = await wrapped(request).catch((failure: unknown) => failure);
+    expect(thrown).toBeInstanceOf(Error);
+    expect(thrown).not.toBe(error);
+    expect(thrown).toHaveProperty("message", code);
+    expect(thrown).not.toHaveProperty("cause");
+    expect(String((thrown as Error).stack)).not.toContain("fixture-password-marker");
     expect(after).toHaveBeenCalledOnce();
     const task = vi.mocked(after).mock.calls[0]?.[0];
     if (typeof task !== "function") throw new Error("after callback missing");

@@ -58,3 +58,8 @@ export function journalIdentity(identity: string | undefined, secrets: readonly 
   const secure = redactJournalValues(normalized, secrets.map(normalizeUserIdentity));
   return normalized && secure === normalized ? normalized : undefined;
 }
+
+/** The value itself, or nothing when it contains one of the entered secrets in any form. */
+export function journalValue(value: string, secrets: readonly string[]) {
+  return redactJournalValues(value, secrets) === value ? value : undefined;
+}

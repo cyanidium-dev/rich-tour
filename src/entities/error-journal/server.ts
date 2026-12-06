@@ -4,5 +4,5 @@ export { deleteExpiredJournal } from "./api/cleanup";
 export { recordJournalEvent } from "./api/record";
 export { protectJournalSecrets, withServerErrorJournal } from "./api/serverErrorJournal";
 export { journalErrorDetails } from "./lib/journalErrorDetails";
-export { redactJournalValues } from "./lib/redact";
+export { privateSettingsRedactor, redactJournalValues } from "./lib/redact";
 export { requestContext } from "./lib/requestContext";

@@ -1,13 +1,12 @@
 import type { JournalErrorDetails } from "../model/details";
 import { readHttpStatus, readProperty, unreadable } from "./readProperty";
-import { createRedactor } from "./redact";
+import { createRedactor, privateEnvSecrets } from "./redact";
 
 const hidden = "[приховано]";
 const notRead = "[не прочитано]";
 const nested = "[вкладені дані скорочено]";
 const repeated = "[повторне посилання]";
 const secretKey = /token|password|secret|authorization|cookie|api.?key/i;
-const privateEnvKey = /password|token|secret|key|login/i;
 const privateRequestKey = /^(config|headers|request)$/i;
 const urlCredentials = /^((?:[a-z][a-z\d+.-]*:)?\/\/)([^/?#]*@)/i;
 
@@ -24,10 +23,9 @@ export function journalErrorDetails(
   extraSecrets: readonly string[] = [],
 ): JournalErrorDetails {
   try {
-    const secrets = new Set(extraSecrets.filter((value) => value.length > 0));
-    for (const [key, value] of Object.entries(process.env)) {
-      if (value && !key.startsWith("NEXT_PUBLIC_") && privateEnvKey.test(key)) secrets.add(value);
-    }
+    const secrets = new Set(
+      [...extraSecrets, ...privateEnvSecrets()].filter((value) => value.length > 0),
+    );
     const seen = new WeakSet<object>();
 
     let redact = createRedactor(secrets);
@@ -66,12 +64,21 @@ export function journalErrorDetails(
       for (const key of getKeys(value) ?? []) {
         if (privateRequestKey.test(key)) continue;
         const field = readProperty(value, key);
-        if (secretKey.test(key)) {
-          if (typeof field === "string" && field) secrets.add(field);
-        } else {
-          collectCredentials(field, depth + 1, visited);
-        }
+        if (secretKey.test(key)) collectLeaves(field, depth + 1, visited);
+        else collectCredentials(field, depth + 1, visited);
       }
+    }
+
+    // Every string under a secret key is a credential, however deeply it is nested.
+    function collectLeaves(value: unknown, depth: number, visited: WeakSet<object>) {
+      if (typeof value === "string") {
+        if (value) secrets.add(value);
+        return;
+      }
+      if (depth > 8 || value === null || typeof value !== "object" || visited.has(value)) return;
+      visited.add(value);
+      for (const key of getKeys(value) ?? [])
+        collectLeaves(readProperty(value, key), depth + 1, visited);
     }
 
     function serialize(value: unknown, depth: number): unknown {
