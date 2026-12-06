@@ -4,6 +4,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { formatErrorDetails } from "@/shared/lib";
+import {
+  journalErrorDetails,
+  recordJournalEvent,
+  requestContext,
+} from "@/entities/error-journal/server";
 import { getSiteContacts } from "@/entities/site-content/server";
 
 import { callBackValidation } from "../model/schema";
@@ -147,12 +152,12 @@ function isHoneypot(body: unknown) {
   );
 }
 
-async function loadRecipient(): Promise<string | undefined> {
+async function loadRecipient(): Promise<{ recipient: string | undefined; error?: unknown }> {
   try {
-    return (await getSiteContacts())?.email?.trim() || undefined;
+    return { recipient: (await getSiteContacts())?.email?.trim() || undefined };
   } catch (error) {
     console.error("Callback recipient could not be loaded:", formatErrorDetails(error));
-    return undefined;
+    return { recipient: undefined, error };
   }
 }
 
@@ -170,23 +175,45 @@ export async function submitCallbackRequest(request: Request): Promise<NextRespo
   const parsed = callBackValidation().safeParse(body);
   if (!parsed.success) return failure("VALIDATION_FAILED", 400);
 
-  const recipient = await loadRecipient();
+  const { name, phone, message } = parsed.data;
+  const details = { name, phone, message, request: requestContext(request) };
+  const { recipient, error } = await loadRecipient();
   if (!recipient) {
     console.error("Callback email is not configured: recipient");
+    recordJournalEvent({
+      category: "callback",
+      code: "CALLBACK_UNAVAILABLE",
+      details: {
+        ...details,
+        missing: "recipient",
+        get error() {
+          return error === undefined ? undefined : journalErrorDetails(error);
+        },
+      },
+    });
     return failure("CALLBACK_UNAVAILABLE", 503);
   }
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("Callback email is not configured: RESEND_API_KEY");
+    recordJournalEvent({
+      category: "callback",
+      code: "CALLBACK_UNAVAILABLE",
+      details: { ...details, missing: "RESEND_API_KEY" },
+    });
     return failure("CALLBACK_UNAVAILABLE", 503);
   }
   const from = process.env.CALLBACK_EMAIL_FROM;
   if (!from) {
     console.error("Callback email is not configured: CALLBACK_EMAIL_FROM");
+    recordJournalEvent({
+      category: "callback",
+      code: "CALLBACK_UNAVAILABLE",
+      details: { ...details, missing: "CALLBACK_EMAIL_FROM" },
+    });
     return failure("CALLBACK_UNAVAILABLE", 503);
   }
 
-  const { name, phone, message } = parsed.data;
   const text = [
     `Ім'я: ${name}`,
     `Телефон: ${phone}`,
@@ -209,6 +236,11 @@ export async function submitCallbackRequest(request: Request): Promise<NextRespo
   }
   if (sendFailure) {
     console.error("Callback email failed:", JSON.stringify(sendFailure));
+    recordJournalEvent({
+      category: "callback",
+      code: "CALLBACK_SEND_FAILED",
+      details: { ...details, ...sendFailure },
+    });
     return failure("CALLBACK_SEND_FAILED", 503);
   }
 
