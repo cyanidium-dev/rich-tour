@@ -201,7 +201,7 @@ it("does not log the exception name or a cause code outside the network list", a
 
 it.each([
   [
-    "its cause",
+    "the cause",
     () => {
       const error = new TypeError("fetch failed");
       Object.defineProperty(error, "cause", {
@@ -213,7 +213,7 @@ it.each([
     },
   ],
   [
-    "its name",
+    "the name",
     () => {
       const error = new TypeError("fetch failed");
       Object.defineProperty(error, "name", {
@@ -224,7 +224,7 @@ it.each([
       return error;
     },
   ],
-])("still answers 503 when the exception's %s cannot be read", async (_, make) => {
+])("still answers 503 when %s of the exception cannot be read", async (_, make) => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   fetchMock.mockRejectedValue(make());
   const response = await send(valid);
