@@ -1,15 +1,21 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
+import type { HomePageContent } from "@/entities/site-content";
 import { getSmartTours } from "@/entities/tour/server";
 
-import smartBgImage from "../assets/home/smart/smartBg.webp";
+import { smartToursFallback as fallback } from "../model/content";
 import AnimatedArrow from "./AnimatedArrow";
 import SmartToursSwiper from "./SmartToursSwiper";
 
 const SECTION_ID = "smart-tours";
 
-export default async function SmartTours() {
+export default async function SmartTours({
+  content,
+}: {
+  content?: HomePageContent["smartTours"] | undefined;
+}) {
   const tours = await getSmartTours();
   if (!tours.length) return null;
 
@@ -28,7 +34,7 @@ export default async function SmartTours() {
           className="relative h-[408px] w-full overflow-hidden rounded-xl py-9 text-white md:mr-5 md:h-[332px] md:w-[325px] xl:h-[408px] xl:w-[455px]"
         >
           <Image
-            src={smartBgImage}
+            src={pageImage(content?.image, fallback.image)}
             alt="background"
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
@@ -37,11 +43,10 @@ export default async function SmartTours() {
 
           <div className="absolute top-[-164px] left-[calc(50%-163px)] -z-10 h-[341px] w-[326px] rounded-full bg-main xl:top-[-214px] xl:left-[calc(50%-227.5px)] xl:h-[455px] xl:w-[455px]"></div>
           <h2 className="mx-auto mb-[147px] max-w-[143px] text-center text-36med md:mb-[73px] xl:mb-[119px] xl:max-w-[257px] xl:text-48med">
-            SMART тури
+            {pageText(content?.title, fallback.title)}
           </h2>
           <p className="mx-auto max-w-[221px] text-center text-16reg xl:max-w-[342px] xl:text-20reg">
-            це концепція сучасного туризму, поєднує інноваційний підхід, індивідуальний сервіс та
-            вигідні умови.
+            {pageText(content?.text, fallback.text)}
           </p>
         </AnimatedWrapper>
         <div className="hidden md:block md:w-[calc(100%-345px)] xl:w-[calc(100%-475px)]">

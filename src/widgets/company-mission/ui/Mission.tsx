@@ -1,18 +1,19 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { AboutPageContent } from "@/entities/site-content";
 
-import { mission } from "../model/content";
+import { missionFallback } from "../model/content";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
 
-export default function Mission() {
-  if (!mission) {
-    return null;
-  }
-
-  const { title, description, content } = mission;
-  const { partOne, partTwo } = content;
+export default function Mission({
+  content,
+}: {
+  content?: AboutPageContent["mission"] | undefined;
+}) {
+  const fallback = missionFallback;
 
   return (
     <section className="section-spacing">
@@ -24,14 +25,14 @@ export default function Mission() {
           animation={fadeInAnimation({ x: -30 })}
           className="mb-4 text-center text-36med xl:text-40med"
         >
-          {title}
+          {pageText(content?.title, fallback.title)}
         </AnimatedWrapper>
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ x: 30 })}
           className="mx-auto mb-[60px] max-w-[301px] text-center text-16reg xl:mb-16 xl:max-w-[353px] xl:text-18reg"
         >
-          {description}
+          {pageText(content?.text, fallback.text)}
         </AnimatedWrapper>
         <div className="flex flex-col gap-x-5 gap-y-12 md:flex-row">
           <div className="md:w-[45%] xl:w-[40.6%]">
@@ -40,15 +41,15 @@ export default function Mission() {
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
               className="mb-8"
             >
-              {partOne?.text}
+              {pageText(content?.first?.text, fallback.first.text)}
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
               className="relative h-[184px] w-full overflow-hidden rounded-xl"
             >
               <Image
-                src={partOne?.image?.url}
-                alt={partOne?.image?.alt}
+                src={pageImage(content?.first?.image, fallback.first.image)}
+                alt="sea"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -61,15 +62,15 @@ export default function Mission() {
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
               className="lg:max-w-[478px]"
             >
-              {partTwo?.text}
+              {pageText(content?.second?.text, fallback.second.text)}
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
               className="relative h-[222px] w-full overflow-hidden rounded-xl"
             >
               <Image
-                src={partTwo?.image?.url}
-                alt={partTwo?.image?.alt}
+                src={pageImage(content?.second?.image, fallback.second.image)}
+                alt="airplane"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover object-right md:object-[center_22%]"

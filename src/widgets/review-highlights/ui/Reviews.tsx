@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
 import { getReviews } from "@/entities/review/server";
 import ReviewsListDesk from "@/widgets/review-highlights/ui/ReviewsListDesk";
@@ -8,8 +9,9 @@ import ReviewsSwiperMob from "@/widgets/review-highlights/ui/ReviewsSwiperMob";
 
 import arrowImage from "../assets/home/reviews/arrow.svg";
 import balloonsImage from "../assets/home/reviews/balloons.webp";
+import { reviewsFallback } from "../model/content";
 
-export default async function Reviews() {
+export default async function Reviews({ text }: { text?: string | null | undefined }) {
   const reviews = await getReviews(true);
 
   return (
@@ -43,9 +45,7 @@ export default async function Reviews() {
             as="p"
             className="mb-[52px] xl:mb-8 xl:max-w-[550px]"
           >
-            Ми пишаємося тим, що наші клієнти залишаються задоволеними своїми подорожами. Читайте
-            відгуки реальних людей, які вже скористалися нашими послугами, і переконайтеся, що ваш
-            відпочинок у надійних руках!
+            {pageText(text, reviewsFallback.text)}
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}

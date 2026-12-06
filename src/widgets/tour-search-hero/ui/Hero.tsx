@@ -1,17 +1,24 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { HomePageContent } from "@/entities/site-content";
 import { SearchForm } from "@/features/tour-search";
 import type { SearchOption } from "@/features/tour-search";
 
-import bgImage from "../assets/home/hero/bgImage.webp";
+import { heroFallback } from "../model/content";
 import AnimatedArrow from "./AnimatedArrow";
 
-export default function Hero({ countries }: { countries: SearchOption[] }) {
+type HeroProps = {
+  countries: SearchOption[];
+  content?: HomePageContent["hero"] | undefined;
+};
+
+export default function Hero({ countries, content }: HeroProps) {
   return (
     <section className="relative section-spacing overflow-hidden">
       <Image
-        src={bgImage}
+        src={pageImage(content?.image, heroFallback.image)}
         alt="background"
         fill
         priority
@@ -25,15 +32,14 @@ export default function Hero({ countries }: { countries: SearchOption[] }) {
           animation={fadeInAnimation({ x: -30 })}
           className="mx-auto mb-[110px] max-w-[283px] text-center text-14reg text-white md:max-w-[548px] xl:mb-[89px] xl:text-16reg"
         >
-          Ми підберемо для вас ідеальний тур: пляжний релакс, захоплюючі екскурсії, або яскраві
-          пригоди. Плануйте подорож легко та комфортно разом із професіоналами.
+          {pageText(content?.title, heroFallback.title)}
         </AnimatedWrapper>
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ x: 30 })}
           className="mx-auto mb-[70px] max-w-[259px] text-center text-32med text-white uppercase md:max-w-[692px] xl:mb-[88px] xl:text-48med"
         >
-          Відпочинок вашої мрії ближче, ніж здається
+          {pageText(content?.text, heroFallback.text)}
         </AnimatedWrapper>
 
         <SearchForm countries={countries} />

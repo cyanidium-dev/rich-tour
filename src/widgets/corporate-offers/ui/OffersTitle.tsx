@@ -1,6 +1,9 @@
+import { pageText } from "@/shared/lib";
 import { AnimatedWrapper, ArrowHeadIcon, fadeInAnimation } from "@/shared/ui";
 
-export default function OffersTitle() {
+import { offersFallback } from "../model/content";
+
+export default function OffersTitle({ title }: { title?: string | null | undefined }) {
   return (
     <div className="mb-16 flex w-screen items-center justify-center gap-x-7 xl:mb-[43px] xl:gap-x-12">
       <AnimatedWrapper
@@ -14,7 +17,7 @@ export default function OffersTitle() {
         animation={fadeInAnimation({ y: 30 })}
         className="max-w-[228px] text-center text-32med xl:max-w-[438px] xl:text-40med"
       >
-        Що ми пропонуємо?
+        {pageText(title, offersFallback.title)}
       </AnimatedWrapper>
       <AnimatedWrapper
         animation={fadeInAnimation({ x: 30, delay: 0.4 })}

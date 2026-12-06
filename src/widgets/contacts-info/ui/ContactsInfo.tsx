@@ -1,18 +1,22 @@
 import Image from "next/image";
 
+import { pageImage } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
-import type { SiteContacts } from "@/entities/site-content";
+import type { ContactsPageContent, SiteContacts } from "@/entities/site-content";
 
-import imageOne from "../assets/contacts/contactsInfo/imageOne.webp";
-import imageThree from "../assets/contacts/contactsInfo/imageThree.webp";
-import imageTwo from "../assets/contacts/contactsInfo/imageTwo.webp";
+import { galleryFallback as fallback } from "../model/content";
 import Address from "./Address";
 import AnimatedArrow from "./AnimatedArrow";
 import Email from "./Email";
 import Phones from "./Phones";
 import SocialList from "./SocialList";
 
-export default function ContactsInfo({ contacts }: { contacts: SiteContacts | null }) {
+type ContactsInfoProps = {
+  contacts: SiteContacts | null;
+  gallery?: ContactsPageContent["gallery"] | undefined;
+};
+
+export default function ContactsInfo({ contacts, gallery }: ContactsInfoProps) {
   return (
     <section className="section-spacing">
       <Container className="relative">
@@ -37,7 +41,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             className="relative h-[229px] w-full overflow-hidden rounded-xl lg:aspect-[265/398] lg:h-auto lg:w-[calc(25%-15px)]"
           >
             <Image
-              src={imageOne}
+              src={pageImage(gallery?.first, fallback.first)}
               alt="mountain road"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -50,7 +54,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
           >
             <div className="relative hidden overflow-hidden rounded-xl lg:block lg:aspect-[311/253] xl:aspect-[360/253]">
               <Image
-                src={imageThree}
+                src={pageImage(gallery?.third, fallback.third)}
                 alt="mountains"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -66,7 +70,7 @@ export default function ContactsInfo({ contacts }: { contacts: SiteContacts | nu
             <SocialList contacts={contacts} />
             <div className="relative h-[229px] w-full overflow-hidden rounded-xl lg:h-[209px]">
               <Image
-                src={imageTwo}
+                src={pageImage(gallery?.second, fallback.second)}
                 alt="european town"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

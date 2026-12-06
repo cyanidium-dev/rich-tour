@@ -1,14 +1,16 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { ContactsPageContent } from "@/entities/site-content";
 
-import bgImage from "../assets/contacts/hero/bgImage.webp";
+import { heroFallback } from "../model/content";
 
-export default function Hero() {
+export default function Hero({ content }: { content?: ContactsPageContent["hero"] | undefined }) {
   return (
     <section className="relative section-spacing">
       <Image
-        src={bgImage}
+        src={pageImage(content?.image, heroFallback.image)}
         alt="background"
         fill
         priority
@@ -21,15 +23,14 @@ export default function Hero() {
           animation={fadeInAnimation({ y: 30 })}
           className="mb-[272px] text-center text-40med uppercase xl:mb-[243px] xl:text-48med"
         >
-          Контакти
+          {pageText(content?.title, heroFallback.title)}
         </AnimatedWrapper>
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ y: 30, delay: 0.4 })}
           className="mx-auto max-w-[283px] text-center text-14reg md:max-w-[428px] xl:text-16reg"
         >
-          Ми завжди раді вам допомогти! Зв’яжіться з нами будь-яким зручним для вас способом, щоб
-          отримати консультацію, забронювати подорож або організувати захід вашої мрії.
+          {pageText(content?.text, heroFallback.text)}
         </AnimatedWrapper>
       </Container>
     </section>

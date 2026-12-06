@@ -1,4 +1,5 @@
 export type {
+  AboutPageQueryResult,
   AgencyByIdQueryResult,
   AgentByIdQueryResult,
   AgentUser as AgentUserDocument,
@@ -10,8 +11,12 @@ export type {
   AllDocQueryResult,
   AllTeamQueryResult,
   BasicToursQueryResult,
+  ContactsPageQueryResult,
+  CorporatePageQueryResult,
+  HomePageQueryResult,
   MainTourCategoriesQueryResult,
   PreviewTourDepartureQueryResult,
   SiteContactsQueryResult,
+  StepPageQueryResult,
   TourPageQueryResult,
 } from "./sanity/sanity.types";

@@ -6,7 +6,7 @@ import TeamInfo from "./TeamInfo";
 import TeamListDesk from "./TeamListDesk";
 import TeamSwiperMob from "./TeamSwiperMob";
 
-export default async function Team() {
+export default async function Team({ text }: { text?: string | null | undefined }) {
   const teamMembers = toTeamMembers(await getTeam());
 
   if (!teamMembers.length) {
@@ -15,7 +15,7 @@ export default async function Team() {
 
   return (
     <section className="section-spacing">
-      <TeamInfo />
+      <TeamInfo text={text} />
       <Container>
         <TeamListDesk teamMembers={teamMembers} />
       </Container>

@@ -1,14 +1,19 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { HomePageContent } from "@/entities/site-content";
 
-import imageFirst from "../assets/home/benefits/imageFirst.webp";
-import imageSecond from "../assets/home/benefits/imageSecond.webp";
-import imageThird from "../assets/home/benefits/imageThird.webp";
+import { benefitsFallback as fallback } from "../model/content";
+import { benefitStats } from "../model/stats";
 import AnimatedArrow from "./AnimatedArrow";
 import BenefitsList from "./BenefitsList";
 
-export default function Benefits() {
+export default function Benefits({
+  content,
+}: {
+  content?: HomePageContent["benefits"] | undefined;
+}) {
   return (
     <section className="relative section-spacing">
       <AnimatedArrow />
@@ -18,25 +23,25 @@ export default function Benefits() {
             animation={fadeInAnimation({ y: 30 })}
             className="mb-7 md:mb-12 lg:mb-[44px] xl:mb-7"
           >
-            <Image src={imageFirst} alt="man with luggage" width={910} height={690} />
+            <Image src={pageImage(content?.image, fallback.image)} alt="man with luggage" />
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
             as="h2"
             className="mb-[14px] max-w-[269px] text-36med xl:mb-5 xl:max-w-[389px] xl:text-48med"
           >
-            Чому обирають нас
+            {pageText(content?.title, fallback.title)}
           </AnimatedWrapper>
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.4 })}
             as="p"
             className="max-w-[269px] text-14reg xl:max-w-[455px] xl:text-20reg"
           >
-            Обираючи нас, ви обираєте якісний сервіс, комфорт та незабутні враження!
+            {pageText(content?.text, fallback.text)}
           </AnimatedWrapper>
         </div>
         <div className="md:w-[57.6%]">
-          <BenefitsList />
+          <BenefitsList benefits={benefitStats(content?.stats, fallback.stats)} />
           <AnimatedWrapper
             animation={fadeInAnimation({ y: 30, delay: 0.8 })}
             className="rounded-xl p-5 shadow-benefits xl:py-[22px]"
@@ -44,19 +49,16 @@ export default function Benefits() {
             <div className="items-center gap-5 md:flex">
               <div className="mb-5 h-[94px] w-full overflow-hidden rounded-md md:mb-0 md:min-h-full md:w-[56px] lg:w-[146px]">
                 <Image
-                  src={imageSecond}
+                  src={pageImage(content?.card?.image, fallback.card.image)}
                   alt="sea"
-                  width={570}
-                  height={188}
                   className="h-full w-full object-cover"
                 />
               </div>
               <div className="lg:w-[calc(100%-166px] w-[calc(100%-76px)]">
-                <h3 className="mb-2 text-20med text-main xl:text-24med">Експертність у туризмі</h3>
-                <p className="text-14light">
-                  Наші досвідчені фахівці розробляють унікальні маршрути, враховуючи всі ваші
-                  побажання та інтереси. Ми знаємо, як зробити вашу подорож незабутньою!
-                </p>
+                <h3 className="mb-2 text-20med text-main xl:text-24med">
+                  {pageText(content?.card?.title, fallback.card.title)}
+                </h3>
+                <p className="text-14light">{pageText(content?.card?.text, fallback.card.text)}</p>
               </div>
             </div>
           </AnimatedWrapper>
@@ -64,7 +66,7 @@ export default function Benefits() {
             animation={fadeInAnimation({ y: 30, delay: 1.2 })}
             className="mt-5 hidden md:block"
           >
-            <Image src={imageThird} alt="airplane" width={1290} height={428} />
+            <Image src={pageImage(content?.imageWide, fallback.imageWide)} alt="airplane" />
           </AnimatedWrapper>
         </div>
       </Container>

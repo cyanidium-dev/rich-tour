@@ -1,4 +1,5 @@
 import { Container } from "@/shared/ui";
+import type { StepPageContent } from "@/entities/site-content";
 import StepHeader from "@/widgets/step-guide/ui/StepHeader";
 
 import AnimatedArrowTop from "./AnimatedArrowTop";
@@ -7,7 +8,7 @@ import NewHorizons from "./NewHorizons";
 
 const SECTION_ID = "step";
 
-export default function Step() {
+export default function Step({ content }: { content?: StepPageContent | null | undefined }) {
   return (
     <section
       id={SECTION_ID}
@@ -16,8 +17,8 @@ export default function Step() {
       <StepHeader />
       <Container className="relative flex flex-col gap-x-5 gap-y-10 md:flex-row">
         <AnimatedArrowTop />
-        <Cta />
-        <NewHorizons />
+        <Cta content={content?.cta} />
+        <NewHorizons content={content?.newHorizons} />
       </Container>
     </section>
   );

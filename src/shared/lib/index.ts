@@ -4,6 +4,8 @@ export { formatErrorDetails } from "./errorDetails";
 export { formatDate } from "./formatDate";
 export { cropRect, isUsableCrop, rectParameter } from "./sanity-image/cropRect";
 export { sanityCdnUrl } from "./sanity-image/cdnUrl";
+export { pageImage, pageText } from "./page-content/pageContent";
+export type { PageImageSource } from "./page-content/pageContent";
 export type { PortableTextBlock } from "./portable-text";
 export type { EncryptedUserPayload } from "./user-encryption";
 export { getUserDisplayFields } from "./user-display";

@@ -1,7 +1,11 @@
 import { STEP_URL } from "@/shared/config";
+import { pageText } from "@/shared/lib";
 import { AnimatedWrapper, fadeInAnimation, MainButton } from "@/shared/ui";
+import type { StepPageContent } from "@/entities/site-content";
 
-export default function Cta() {
+import { ctaFallback } from "../model/content";
+
+export default function Cta({ content }: { content?: StepPageContent["cta"] | undefined }) {
   return (
     <AnimatedWrapper
       animation={fadeInAnimation({ y: 30, delay: 0.4 })}
@@ -9,7 +13,7 @@ export default function Cta() {
     >
       <div className="items-center gap-x-5 px-7 py-7 sm:flex md:flex-col md:items-start md:px-6 lg:px-7">
         <p className="mx-auto mb-[22px] text-center text-24med sm:mx-0 sm:mb-0 sm:text-left md:mb-[22px]">
-          Мрієте про ідеальну подорож? Ми допоможемо!
+          {pageText(content?.title, ctaFallback.title)}
         </p>
         <a href={STEP_URL} target="_blank" rel="noopener noreferrer">
           <MainButton

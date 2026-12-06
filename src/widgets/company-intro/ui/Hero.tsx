@@ -1,16 +1,18 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { AboutPageContent } from "@/entities/site-content";
 
-import bgImage from "../assets/about/hero/bgImage.webp";
+import { heroFallback } from "../model/content";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
 
-export default function Hero() {
+export default function Hero({ content }: { content?: AboutPageContent["hero"] | undefined }) {
   return (
     <section className="relative section-spacing overflow-hidden text-white">
       <Image
-        src={bgImage}
+        src={pageImage(content?.image, heroFallback.image)}
         alt="background"
         fill
         priority
@@ -23,16 +25,14 @@ export default function Hero() {
           animation={fadeInAnimation({ x: -30 })}
           className="mb-[255px] text-center text-40med uppercase xl:mb-[212px] xl:text-48med"
         >
-          Про нас
+          {pageText(content?.title, heroFallback.title)}
         </AnimatedWrapper>
         <AnimatedWrapper
           as="p"
           animation={fadeInAnimation({ x: 30, delay: 0.4 })}
           className="mx-auto max-w-[283px] text-center text-14reg sm:max-w-[430px] xl:text-16reg"
         >
-          Ласкаво просимо до нашого туристичного оператора! Ми спеціалізуємося на розробці та
-          реалізації автобусних турів, створюючи унікальні подорожі, які запам&apos;ятаються вам на
-          все життя.
+          {pageText(content?.text, heroFallback.text)}
         </AnimatedWrapper>
         <AnimatedArrowMob />
         <AnimatedArrowDesk />

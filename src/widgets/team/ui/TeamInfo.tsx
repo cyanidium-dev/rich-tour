@@ -1,10 +1,12 @@
 import Image from "next/image";
 
+import { pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
 
 import bgImage from "../assets/about/team/bgImage.webp";
+import { teamFallback } from "../model/content";
 
-export default function TeamInfo() {
+export default function TeamInfo({ text }: { text?: string | null | undefined }) {
   return (
     <AnimatedWrapper
       animation={fadeInAnimation({ y: 30 })}
@@ -35,9 +37,7 @@ export default function TeamInfo() {
           animation={fadeInAnimation({ y: 30, delay: 1.2 })}
           className="mx-auto max-w-[327px] text-center text-16reg text-white xl:max-w-[516px]"
         >
-          Наша команда складається з професіоналів з багаторічним досвідом у сфері туризму, які щиро
-          закохані у свою справу. Ми ретельно підбираємо маршрути, щоб ви могли насолоджуватися
-          красою природи, культурною спадщиною та незабутніми моментами в кожній поїздці.
+          {pageText(text, teamFallback.text)}
         </AnimatedWrapper>
       </Container>
     </AnimatedWrapper>

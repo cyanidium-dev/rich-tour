@@ -1,3 +1,4 @@
+import { getHomePage } from "@/entities/site-content/server";
 import { getCountries } from "@/entities/tour/server";
 import { countryOptions } from "@/features/tour-search";
 import { Benefits } from "@/widgets/company-benefits";
@@ -10,19 +11,19 @@ import { Tours } from "@/widgets/tour-categories/server";
 import { Hero } from "@/widgets/tour-search-hero";
 
 export default async function Home() {
-  const countries = await getCountries();
+  const [countries, content] = await Promise.all([getCountries(), getHomePage()]);
   const countrySearchOptions = countryOptions(countries);
 
   return (
     <>
-      <Hero countries={countrySearchOptions} />
-      <Tours />
+      <Hero countries={countrySearchOptions} content={content?.hero} />
+      <Tours text={content?.tours?.text} />
       <Promotion />
-      <Benefits />
-      <SmartTours />
-      <Reviews />
+      <Benefits content={content?.benefits} />
+      <SmartTours content={content?.smartTours} />
+      <Reviews text={content?.reviews?.text} />
       <Faq />
-      <CorporateService />
+      <CorporateService content={content?.corporateService} />
     </>
   );
 }

@@ -63,6 +63,22 @@ it("maps every public document type to its cached data and routes", () => {
   expect(getInvalidationForType("agentUser")).toBeUndefined();
   expect(getInvalidationForType("currencyRateCache")).toBeUndefined();
 });
+it.each([
+  ["homePage", "home-page", ["/", "/about"]],
+  ["aboutPage", "about-page", ["/about"]],
+  ["contactsPage", "contacts-page", ["/contacts"]],
+  ["corporatePage", "corporate-page", ["/corporate"]],
+  ["stepPage", "step-page", ["/step"]],
+])("expires the %s content and its pages after a signed webhook", async (type, tag, paths) => {
+  expect(getInvalidationForType(type)).toEqual({
+    tags: [tag],
+    paths: paths.map((path) => ({ path })),
+  });
+  expect((await POST(await signedRequest(JSON.stringify({ _type: type })))).status).toBe(200);
+  expect(revalidateTag).toHaveBeenCalledExactlyOnceWith(tag, { expire: 0 });
+  for (const path of paths) expect(revalidatePath).toHaveBeenCalledWith(path, undefined);
+  expect(revalidatePath).toHaveBeenCalledTimes(paths.length);
+});
 it("expires both site settings and currency after a signed settings webhook", async () => {
   expect(getInvalidationForType("siteSettings")).toHaveProperty("tags", [
     "site-settings",

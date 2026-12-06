@@ -1,15 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, listVariants } from "@/shared/ui";
 import { tourImageUrl } from "@/entities/tour";
 import { getMainTourCategories } from "@/entities/tour/server";
 
+import { toursFallback } from "../model/content";
 import AnimatedArrowDesk from "./AnimatedArrowDesk";
 import AnimatedArrowMob from "./AnimatedArrowMob";
 import ToursListMob from "./ToursListMob";
 
-export default async function Tours() {
+export default async function Tours({ text }: { text?: string | null | undefined }) {
   const mainTourCategories = await getMainTourCategories();
   if (!mainTourCategories || !mainTourCategories?.length) {
     return null;
@@ -36,8 +38,7 @@ export default async function Tours() {
               animation={fadeInAnimation({ y: 30 })}
               className="md:w-[calc(50%-10px)] md:max-w-[265px] md:text-12light lg:mt-[9px] lg:text-14light xl:text-16light"
             >
-              Ми створили тури для кожного, хто прагне відкрити світ: від романтичних прогулянок до
-              захопливих пригод. Обирайте напрямок та вирушайте в подорож мрії!
+              {pageText(text, toursFallback.text)}
             </AnimatedWrapper>
           </div>
           <AnimatedWrapper

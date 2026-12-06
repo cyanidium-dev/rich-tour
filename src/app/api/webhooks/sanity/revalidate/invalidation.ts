@@ -29,6 +29,12 @@ const invalidationByType: Record<string, Invalidation> = {
     tags: [SANITY_CACHE_TAGS.siteSettings, SANITY_CACHE_TAGS.currency],
     paths: [{ path: "/" }, { path: "/contacts" }, { path: "/agent" }],
   },
+  // The reviews intro on the home page document is also shown on /about.
+  homePage: { tags: [SANITY_CACHE_TAGS.homePage], paths: [{ path: "/" }, { path: "/about" }] },
+  aboutPage: { tags: [SANITY_CACHE_TAGS.aboutPage], paths: [{ path: "/about" }] },
+  contactsPage: { tags: [SANITY_CACHE_TAGS.contactsPage], paths: [{ path: "/contacts" }] },
+  corporatePage: { tags: [SANITY_CACHE_TAGS.corporatePage], paths: [{ path: "/corporate" }] },
+  stepPage: { tags: [SANITY_CACHE_TAGS.stepPage], paths: [{ path: "/step" }] },
 };
 
 export function getInvalidationForType(documentType: string): Invalidation | undefined {

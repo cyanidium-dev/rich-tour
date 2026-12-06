@@ -1,12 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation, MainButton } from "@/shared/ui";
+import type { HomePageContent } from "@/entities/site-content";
 
-import corporateBgImage from "../assets/home/corporate/corporateBg.webp";
+import { corporateServiceFallback as fallback } from "../model/content";
 import AnimatedArrow from "./AnimatedArrow";
 
-export default function CorporateService() {
+export default function CorporateService({
+  content,
+}: {
+  content?: HomePageContent["corporateService"] | undefined;
+}) {
   return (
     <section className="section-spacing text-white">
       <Container>
@@ -15,10 +21,8 @@ export default function CorporateService() {
           className="relative overflow-hidden rounded-xl"
         >
           <Image
-            src={corporateBgImage}
+            src={pageImage(content?.image, fallback.image)}
             alt="background"
-            width={2240}
-            height={966}
             className="absolute top-0 left-0 -z-10 h-full w-full object-cover"
           />
           <AnimatedArrow />
@@ -28,14 +32,14 @@ export default function CorporateService() {
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
               className="mb-1 text-center text-16reg xl:text-24reg"
             >
-              Корпоративне обслуговування
+              {pageText(content?.subtitle, fallback.subtitle)}
             </AnimatedWrapper>
             <AnimatedWrapper
               as="p"
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
               className="mx-auto mb-8 max-w-[514px] text-center text-32med xl:mb-7 xl:max-w-[867px] xl:text-48med"
             >
-              Ваша поїздка — наша турбота!
+              {pageText(content?.title, fallback.title)}
             </AnimatedWrapper>
             <AnimatedWrapper animation={fadeInAnimation({ y: 30, delay: 0.8 })}>
               <Link href="/corporate">
@@ -52,9 +56,7 @@ export default function CorporateService() {
               as="p"
               className="mx-auto max-w-[545px] text-center text-14reg xl:text-16reg"
             >
-              Rich Tour пропонує професійні рішення для корпоративних клієнтів. Ми знаємо, як
-              важливо забезпечити комфорт, ефективність та бездоганну організацію для вашого
-              бізнесу.
+              {pageText(content?.text, fallback.text)}
             </AnimatedWrapper>
           </div>
         </AnimatedWrapper>

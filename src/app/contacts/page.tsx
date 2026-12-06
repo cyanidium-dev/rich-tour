@@ -1,13 +1,13 @@
-import { getSiteContacts } from "@/entities/site-content/server";
+import { getContactsPage, getSiteContacts } from "@/entities/site-content/server";
 import { ContactsInfo } from "@/widgets/contacts-info";
 import { ContactsIntro as Hero } from "@/widgets/contacts-intro";
 
 export default async function ContactsPage() {
-  const contacts = await getSiteContacts();
+  const [contacts, content] = await Promise.all([getSiteContacts(), getContactsPage()]);
   return (
     <>
-      <Hero />
-      <ContactsInfo contacts={contacts} />
+      <Hero content={content?.hero} />
+      <ContactsInfo contacts={contacts} gallery={content?.gallery} />
     </>
   );
 }

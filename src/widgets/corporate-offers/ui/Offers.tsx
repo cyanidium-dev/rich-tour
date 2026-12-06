@@ -1,16 +1,21 @@
 import { Container } from "@/shared/ui";
+import type { CorporatePageContent } from "@/entities/site-content";
 
 import OffersListDesk from "./OffersListDesk";
 import OffersListMob from "./OffersListMob";
 import OffersTitle from "./OffersTitle";
 
-export default function Offers() {
+export default function Offers({
+  content,
+}: {
+  content?: CorporatePageContent["offers"] | undefined;
+}) {
   return (
     <section className="section-spacing">
-      <OffersTitle />
+      <OffersTitle title={content?.title} />
       <Container>
-        <OffersListMob />
-        <OffersListDesk />
+        <OffersListMob offers={content} />
+        <OffersListDesk offers={content} />
       </Container>
     </section>
   );

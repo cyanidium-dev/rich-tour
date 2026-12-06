@@ -2,12 +2,10 @@ import Image from "next/image";
 
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 
-import imageFourDesk from "../assets/corporate/offers/imageFourDesk.webp";
-import imageOneDesk from "../assets/corporate/offers/imageOneDesk.webp";
-import imageThreeDesk from "../assets/corporate/offers/imageThreeDesk.webp";
-import imageTwoDesk from "../assets/corporate/offers/imageTwoDesk.webp";
+import { corporateOffers, type OffersSource } from "../model/offers";
 
-export default function OffersListDesk() {
+export default function OffersListDesk({ offers }: { offers: OffersSource }) {
+  const { first, second, third, fourth } = corporateOffers(offers);
   return (
     <div className="hidden gap-5 md:flex">
       {/* Ліва колонка: велике зображення з круглим червоним блоком */}
@@ -16,14 +14,12 @@ export default function OffersListDesk() {
         className="relative flex aspect-[360/484] w-[calc(33%-10px)] items-end overflow-hidden rounded-xl p-5 lg:p-8"
       >
         <Image
-          src={imageOneDesk}
+          src={first.image}
           alt="background"
           fill
           className="absolute top-0 left-0 -z-10 object-cover"
         />
-        <p className="max-w-[194px] text-20med text-white xl:text-24med">
-          Корпоративні тури та тімбілдинги
-        </p>
+        <p className="max-w-[194px] text-20med text-white xl:text-24med">{first.title}</p>
         <div className="absolute bottom-[-128px] left-[-38px] -z-10 aspect-[1/1] w-[270px] rounded-full bg-main lg:w-[320px]"></div>
       </AnimatedWrapper>
 
@@ -34,14 +30,12 @@ export default function OffersListDesk() {
           className="relative flex aspect-[740/194] items-end overflow-hidden rounded-xl p-5 lg:p-8"
         >
           <Image
-            src={imageTwoDesk}
+            src={second.image}
             alt="background"
             fill
             className="absolute top-0 left-0 -z-10 object-cover"
           />
-          <p className="max-w-[332px] text-20med text-white xl:text-24med">
-            Участь у виставках та конференціях
-          </p>
+          <p className="max-w-[332px] text-20med text-white xl:text-24med">{second.title}</p>
         </AnimatedWrapper>
 
         <AnimatedWrapper
@@ -51,28 +45,24 @@ export default function OffersListDesk() {
           {/* Нижній середній блок */}
           <div className="relative flex aspect-[360/264] w-[calc(50%-10px)] items-end overflow-hidden rounded-xl p-5 lg:p-8">
             <Image
-              src={imageFourDesk}
+              src={fourth.image}
               alt="background"
               fill
               className="absolute top-0 left-0 -z-10 object-cover"
             />
-            <p className="max-w-[211px] text-20med text-white xl:text-24med">
-              Індивідуальний підхід
-            </p>
+            <p className="max-w-[211px] text-20med text-white xl:text-24med">{fourth.title}</p>
           </div>
 
           {/* Нижній правий блок з круглим червоним текстом */}
           <div className="relative aspect-[360/264] w-[calc(50%-10px)] overflow-hidden rounded-xl p-5 lg:p-8">
             <Image
-              src={imageThreeDesk}
+              src={third.image}
               alt="background"
               fill
               className="absolute top-0 left-0 -z-10 object-cover"
             />
             <div className="absolute top-[-140px] left-[-56px] -z-10 aspect-[1/1] w-[270px] rounded-full bg-main lg:w-[320px]"></div>
-            <p className="max-w-[158px] text-20med text-white xl:text-24med">
-              Організація ділових подорожей
-            </p>
+            <p className="max-w-[158px] text-20med text-white xl:text-24med">{third.title}</p>
           </div>
         </AnimatedWrapper>
       </div>

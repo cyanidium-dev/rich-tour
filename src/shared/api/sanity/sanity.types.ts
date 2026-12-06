@@ -695,6 +695,289 @@ export type Review = {
   verified?: boolean;
 };
 
+export type StepPage = {
+  _id: string;
+  _type: "stepPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  cta?: {
+    title: string;
+  };
+  newHorizons?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+};
+
+export type CorporatePage = {
+  _id: string;
+  _type: "corporatePage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+  offers?: {
+    title: string;
+    first?: {
+      title: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+      imageMobile: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+    second?: {
+      title: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+      imageMobile: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+    third?: {
+      title: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+      imageMobile: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+    fourth?: {
+      title: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+      imageMobile: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+  };
+};
+
+export type ContactsPage = {
+  _id: string;
+  _type: "contactsPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+  gallery?: {
+    first: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    second: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    third: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+};
+
+export type AboutPage = {
+  _id: string;
+  _type: "aboutPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+  mission?: {
+    title: string;
+    text: string;
+    first?: {
+      text: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+    second?: {
+      text: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+  };
+  team?: {
+    text: string;
+  };
+};
+
+export type HomePage = {
+  _id: string;
+  _type: "homePage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+  tours?: {
+    text: string;
+  };
+  benefits?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    stats: Array<{
+      value: string;
+      label: string;
+      _type: "stat";
+      _key: string;
+    }>;
+    card?: {
+      title: string;
+      text: string;
+      image: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+    };
+    imageWide: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+  smartTours?: {
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+  reviews?: {
+    text: string;
+  };
+  corporateService?: {
+    subtitle: string;
+    title: string;
+    text: string;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+  };
+};
+
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
@@ -862,6 +1145,11 @@ export type AllSanitySchemaTypes =
   | Team
   | Faq
   | Review
+  | StepPage
+  | CorporatePage
+  | ContactsPage
+  | AboutPage
+  | HomePage
   | SiteSettings
   | ErrorJournalEntry
   | EncryptedJournalPayload
@@ -945,6 +1233,369 @@ export type AllReviewsQueryResult = Array<{
   text: string;
   _createdAt: string;
 }>;
+
+// Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
+// Variable: homePageQuery
+// Query: *[_id == "homePage" && _type == "homePage"][0]{  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },  tours { text },  benefits {    title,    text,    image { asset->{ url, metadata { dimensions { width, height } } } },    stats[] { value, label },    card { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },    imageWide { asset->{ url, metadata { dimensions { width, height } } } }  },  smartTours { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },  reviews { text },  corporateService {    subtitle,    title,    text,    image { asset->{ url, metadata { dimensions { width, height } } } }  }}
+export type HomePageQueryResult = {
+  hero: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+  tours: {
+    text: string;
+  } | null;
+  benefits: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+    stats: Array<{
+      value: string;
+      label: string;
+    }>;
+    card: {
+      title: string;
+      text: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+    imageWide: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+  smartTours: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+  reviews: {
+    text: string;
+  } | null;
+  corporateService: {
+    subtitle: string;
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+} | null;
+
+// Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
+// Variable: aboutPageQuery
+// Query: *[_id == "aboutPage" && _type == "aboutPage"][0]{  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },  mission {    title,    text,    first { text, image { asset->{ url, metadata { dimensions { width, height } } } } },    second { text, image { asset->{ url, metadata { dimensions { width, height } } } } }  },  team { text }}
+export type AboutPageQueryResult = {
+  hero: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+  mission: {
+    title: string;
+    text: string;
+    first: {
+      text: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+    second: {
+      text: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+  } | null;
+  team: {
+    text: string;
+  } | null;
+} | null;
+
+// Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
+// Variable: contactsPageQuery
+// Query: *[_id == "contactsPage" && _type == "contactsPage"][0]{  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },  gallery {    first { asset->{ url, metadata { dimensions { width, height } } } },    second { asset->{ url, metadata { dimensions { width, height } } } },    third { asset->{ url, metadata { dimensions { width, height } } } }  }}
+export type ContactsPageQueryResult = {
+  hero: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+  gallery: {
+    first: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+    second: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+    third: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+} | null;
+
+// Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
+// Variable: corporatePageQuery
+// Query: *[_id == "corporatePage" && _type == "corporatePage"][0]{  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },  offers {    title,    first {      title,      image { asset->{ url, metadata { dimensions { width, height } } } },      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }    },    second {      title,      image { asset->{ url, metadata { dimensions { width, height } } } },      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }    },    third {      title,      image { asset->{ url, metadata { dimensions { width, height } } } },      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }    },    fourth {      title,      image { asset->{ url, metadata { dimensions { width, height } } } },      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }    }  }}
+export type CorporatePageQueryResult = {
+  hero: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+  offers: {
+    title: string;
+    first: {
+      title: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+      imageMobile: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+    second: {
+      title: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+      imageMobile: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+    third: {
+      title: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+      imageMobile: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+    fourth: {
+      title: string;
+      image: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+      imageMobile: {
+        asset: {
+          url: string;
+          metadata: {
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+      };
+    } | null;
+  } | null;
+} | null;
+
+// Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
+// Variable: stepPageQuery
+// Query: *[_id == "stepPage" && _type == "stepPage"][0]{  cta { title },  newHorizons {    title,    text,    image { asset->{ url, metadata { dimensions { width, height } } } }  }}
+export type StepPageQueryResult = {
+  cta: {
+    title: string;
+  } | null;
+  newHorizons: {
+    title: string;
+    text: string;
+    image: {
+      asset: {
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+    };
+  } | null;
+} | null;
 
 // Source: ../rich-tour/src/entities/site-content/api/queries.ts
 // Variable: allFaqQuery
@@ -2841,6 +3492,11 @@ declare global {
     '*[_type == "errorJournalDay" && day < $cutoffDay]': ExpiredJournalDaysQueryResult;
     '*[_type == "review" && verified == true] | order(_createdAt desc)[0...3] {\n  _id,\n  name,\n  text,\n  _createdAt,\n}': LastReviewsQueryResult;
     '*[_type == "review" && verified == true] | order(_createdAt desc) {\n  _id,\n  name,\n  text,\n  _createdAt,\n}': AllReviewsQueryResult;
+    '*[_id == "homePage" && _type == "homePage"][0]{\n  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n  tours { text },\n  benefits {\n    title,\n    text,\n    image { asset->{ url, metadata { dimensions { width, height } } } },\n    stats[] { value, label },\n    card { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n    imageWide { asset->{ url, metadata { dimensions { width, height } } } }\n  },\n  smartTours { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n  reviews { text },\n  corporateService {\n    subtitle,\n    title,\n    text,\n    image { asset->{ url, metadata { dimensions { width, height } } } }\n  }\n}': HomePageQueryResult;
+    '*[_id == "aboutPage" && _type == "aboutPage"][0]{\n  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n  mission {\n    title,\n    text,\n    first { text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n    second { text, image { asset->{ url, metadata { dimensions { width, height } } } } }\n  },\n  team { text }\n}': AboutPageQueryResult;
+    '*[_id == "contactsPage" && _type == "contactsPage"][0]{\n  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n  gallery {\n    first { asset->{ url, metadata { dimensions { width, height } } } },\n    second { asset->{ url, metadata { dimensions { width, height } } } },\n    third { asset->{ url, metadata { dimensions { width, height } } } }\n  }\n}': ContactsPageQueryResult;
+    '*[_id == "corporatePage" && _type == "corporatePage"][0]{\n  hero { title, text, image { asset->{ url, metadata { dimensions { width, height } } } } },\n  offers {\n    title,\n    first {\n      title,\n      image { asset->{ url, metadata { dimensions { width, height } } } },\n      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }\n    },\n    second {\n      title,\n      image { asset->{ url, metadata { dimensions { width, height } } } },\n      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }\n    },\n    third {\n      title,\n      image { asset->{ url, metadata { dimensions { width, height } } } },\n      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }\n    },\n    fourth {\n      title,\n      image { asset->{ url, metadata { dimensions { width, height } } } },\n      imageMobile { asset->{ url, metadata { dimensions { width, height } } } }\n    }\n  }\n}': CorporatePageQueryResult;
+    '*[_id == "stepPage" && _type == "stepPage"][0]{\n  cta { title },\n  newHorizons {\n    title,\n    text,\n    image { asset->{ url, metadata { dimensions { width, height } } } }\n  }\n}': StepPageQueryResult;
     '*[_type == "faq"] | order(_updatedAt desc, _id asc) {\n  _id,\n  title,\n  text,\n}': AllFaqQueryResult;
     '*[_type == "doc"] | order(publishedAt desc) {\n  _id,\n  name,\n  doc {\n    asset->{\n      url\n    }\n  }\n}': AllDocQueryResult;
     '*[_type == "team"] | order(_updatedAt desc, _id asc) {\n  _id,\n  name,\n  role,\n  instagram,\n  telegram,\n  tiktok,\n  photo {\n    asset->{\n      url\n    }\n  }\n}': AllTeamQueryResult;

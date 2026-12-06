@@ -1,15 +1,17 @@
 import Image from "next/image";
 
+import { pageImage, pageText } from "@/shared/lib";
 import { AnimatedWrapper, Container, fadeInAnimation } from "@/shared/ui";
+import type { CorporatePageContent } from "@/entities/site-content";
 
-import bgImage from "../assets/corporate/hero/bgImage.webp";
+import { heroFallback } from "../model/content";
 import AnimatedArrow from "./AnimatedArrow";
 
-export default function Hero() {
+export default function Hero({ content }: { content?: CorporatePageContent["hero"] | undefined }) {
   return (
     <section className="relative section-spacing overflow-hidden">
       <Image
-        src={bgImage}
+        src={pageImage(content?.image, heroFallback.image)}
         alt="background"
         fill
         priority
@@ -22,17 +24,14 @@ export default function Hero() {
           animation={fadeInAnimation({ x: -30 })}
           className="mx-auto mb-[192px] max-w-[334px] text-center text-32med uppercase xl:mb-[233px] xl:max-w-[513px] xl:text-40med"
         >
-          Корпоративне обслуговування
+          {pageText(content?.title, heroFallback.title)}
         </AnimatedWrapper>
         <AnimatedWrapper
           animation={fadeInAnimation({ x: 30, delay: 0.6 })}
           as="p"
           className="mx-auto max-w-[303px] text-center text-14reg md:max-w-[476px] xl:text-16reg"
         >
-          Ваш бізнес заслуговує найкращих рішень, коли йдеться про подорожі. Наша команда
-          професіоналів готова забезпечити повний спектр послуг для корпоративних клієнтів,
-          створюючи комфорт і зручність на кожному етапі організації ваших ділових та мотиваційних
-          поїздок.
+          {pageText(content?.text, heroFallback.text)}
         </AnimatedWrapper>
         <AnimatedArrow />
       </Container>
