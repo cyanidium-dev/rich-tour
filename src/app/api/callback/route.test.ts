@@ -127,7 +127,7 @@ it.each([
       fetchMock.mockRejectedValue(
         new TypeError(`fetch failed for ${name}`, { cause: { code: "ECONNRESET" } }),
       ),
-    { reason: "network", errorName: "TypeError", causeCode: "ECONNRESET" },
+    { reason: "network", causeCode: "ECONNRESET" },
   ],
   [
     "a timeout",
@@ -172,11 +172,72 @@ it("keeps short, trimmed and unmasked request values that Resend echoes out of t
     expect(text).not.toContain(value);
 });
 
-it("does not log a provider error code of an unexpected form", async () => {
+// A request on the name "Olena" with the note "CALLBACKNOTE" (both fictional): values that fit
+// the code fields by form must still stay out of the log.
+const codeShaped = { ...valid, name: "Olena", message: "CALLBACKNOTE" };
+
+it.each([
+  ["a lowercase echo of the name", { name: "olena" }],
+  ["the name as given", { name: "Olena" }],
+  ["the note", { name: "CALLBACKNOTE" }],
+  ["a code-like value outside the Resend list", { name: "olena_callbacknote" }],
+])("does not log %s in the Resend error code", async (_, body) => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
-  fetchMock.mockResolvedValue(new Response(JSON.stringify({ name: name }), { status: 422 }));
-  await send(valid);
+  fetchMock.mockResolvedValue(new Response(JSON.stringify(body), { status: 422 }));
+  expect((await send(codeShaped)).status).toBe(503);
   expect(logged(log)).toBe('Callback email failed: {"reason":"response","status":422}');
+});
+
+it("does not log the exception name or a cause code outside the network list", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const error = new Error("CALLBACKNOTE Olena", { cause: { code: "CALLBACKNOTE" } });
+  error.name = "Olena";
+  fetchMock.mockRejectedValue(error);
+  const response = await send(codeShaped);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_SEND_FAILED" });
+  expect(logged(log)).toBe('Callback email failed: {"reason":"network"}');
+});
+
+it.each([
+  [
+    "its cause",
+    () => {
+      const error = new TypeError("fetch failed");
+      Object.defineProperty(error, "cause", {
+        get() {
+          throw new Error("unreadable cause");
+        },
+      });
+      return error;
+    },
+  ],
+  [
+    "its name",
+    () => {
+      const error = new TypeError("fetch failed");
+      Object.defineProperty(error, "name", {
+        get() {
+          throw new Error("unreadable name");
+        },
+      });
+      return error;
+    },
+  ],
+])("still answers 503 when the exception's %s cannot be read", async (_, make) => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockRejectedValue(make());
+  const response = await send(valid);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "CALLBACK_SEND_FAILED" });
+  expect(log.mock.calls).toEqual([["Callback email failed:", '{"reason":"network"}']]);
+});
+
+it("still answers 503 when the Resend error body cannot be read", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockResolvedValue(new Response("not json", { status: 500 }));
+  expect((await send(valid)).status).toBe(503);
+  expect(logged(log)).toBe('Callback email failed: {"reason":"response","status":500}');
 });
 
 it("limits the Resend request to 10 seconds", async () => {

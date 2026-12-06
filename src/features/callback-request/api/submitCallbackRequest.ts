@@ -28,34 +28,97 @@ function formatKyivDateTime(date: Date): string {
   return `${part("day")}.${part("month")}.${part("year")} ${part("hour")}:${part("minute")}`;
 }
 
-// Only fixed-format codes reach the log: provider messages and exception texts may quote the
-// request in any form (trimmed, without the phone mask, shortened), which no redaction can catch.
-const providerErrorSchema = z.object({ name: z.string().regex(/^[a-z_]{1,64}$/) });
-const errorCauseSchema = z.object({
-  cause: z.object({ code: z.string().regex(/^[A-Z_]{1,64}$/) }),
-});
+// Only codes from these closed lists reach the log. Provider messages, exception texts and any
+// other string a response or exception carries may quote the request in any form, so a pattern
+// check is not enough: even a code-shaped value can be an echoed name.
+// Error names from https://resend.com/docs/api-reference/errors.
+const RESEND_ERROR_CODES: ReadonlySet<string> = new Set([
+  "application_error",
+  "concurrent_idempotent_requests",
+  "daily_quota_exceeded",
+  "daily_search_quota_exceeded",
+  "dns_lookup_failed",
+  "email_above_quota",
+  "forge_not_enabled",
+  "forge_unavailable",
+  "invalid_attachment",
+  "invalid_idempotency_key",
+  "invalid_idempotent_request",
+  "invalid_parameter",
+  "invalid_permission",
+  "method_not_allowed",
+  "missing_api_key",
+  "missing_required_field",
+  "missing_required_parameter",
+  "monthly_quota_exceeded",
+  "not_found",
+  "rate_limit_exceeded",
+  "resource_locked",
+  "restricted_api_key",
+  "return_path_unavailable",
+  "service_unavailable",
+  "suspended_api_key",
+  "validation_error",
+]);
+// Connection failures that Node's fetch reports in `error.cause.code`.
+const NETWORK_CAUSE_CODES: ReadonlySet<string> = new Set([
+  "CERT_HAS_EXPIRED",
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "ENOTFOUND",
+  "EPIPE",
+  "ETIMEDOUT",
+  "ERR_TLS_CERT_ALTNAME_INVALID",
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "UND_ERR_BODY_TIMEOUT",
+  "UND_ERR_CLOSED",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_SOCKET",
+]);
+
+const providerErrorSchema = z.object({ name: z.string() });
+const errorCauseSchema = z.object({ cause: z.object({ code: z.string() }) });
 
 type SendFailure =
   | { reason: "response"; status: number; providerError?: string }
   | { reason: "timeout" }
-  | { reason: "network"; errorName: string; causeCode?: string };
+  | { reason: "network"; causeCode?: string };
 
-async function responseFailure(response: Response): Promise<SendFailure> {
-  const body: unknown = await response.json().catch(() => undefined);
-  const provider = providerErrorSchema.safeParse(body);
-  return provider.success
-    ? { reason: "response", status: response.status, providerError: provider.data.name }
-    : { reason: "response", status: response.status };
+function knownCode(value: string, codes: ReadonlySet<string>): string | undefined {
+  return codes.has(value) ? value : undefined;
 }
 
+async function responseFailure(response: Response): Promise<SendFailure> {
+  const { status } = response;
+  try {
+    const provider = providerErrorSchema.safeParse(await response.json());
+    const providerError = provider.success
+      ? knownCode(provider.data.name, RESEND_ERROR_CODES)
+      : undefined;
+    return providerError
+      ? { reason: "response", status, providerError }
+      : { reason: "response", status };
+  } catch {
+    return { reason: "response", status };
+  }
+}
+
+/** Never throws: an exception whose details cannot be read still gets a category. */
 function thrownFailure(error: unknown): SendFailure {
-  if (error instanceof Error && error.name === "TimeoutError") return { reason: "timeout" };
-  const errorName =
-    error instanceof Error && /^[A-Za-z]{1,64}$/.test(error.name) ? error.name : "unknown";
-  const cause = errorCauseSchema.safeParse(error);
-  return cause.success
-    ? { reason: "network", errorName, causeCode: cause.data.cause.code }
-    : { reason: "network", errorName };
+  try {
+    if (error instanceof Error && error.name === "TimeoutError") return { reason: "timeout" };
+    const cause = errorCauseSchema.safeParse(error);
+    const causeCode = cause.success
+      ? knownCode(cause.data.cause.code, NETWORK_CAUSE_CODES)
+      : undefined;
+    return causeCode ? { reason: "network", causeCode } : { reason: "network" };
+  } catch {
+    return { reason: "network" };
+  }
 }
 
 function failure(error: string, status: number) {
