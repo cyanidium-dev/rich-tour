@@ -177,6 +177,40 @@ it("hides a private setting in the departure date copied from the form into the 
   expect(JSON.stringify(recorded)).not.toContain(booking.date);
 });
 
+it.each([
+  { code: "BOOKING_VALIDATION_FAILED", status: 400, failing: false },
+  { code: "BOOKING_SERVER_ERROR", status: 500, failing: true },
+])("hides a private setting in the User-Agent of $code", async ({ code, status, failing }) => {
+  vi.stubEnv("CRM_FIXTURE_TOKEN", "env-fixture-crm-value");
+  const request = new Request("https://example.invalid/api/booking", {
+    method: "POST",
+    body: JSON.stringify({ ...booking, date: "" }),
+    headers: {
+      "x-real-ip": browser.ip,
+      "user-agent": "fixture browser env-fixture-crm-value",
+    },
+  });
+  if (failing) {
+    vi.spyOn(request, "json").mockResolvedValue({
+      get website() {
+        throw new Error("fixture-body-read");
+      },
+    });
+  }
+  const outcome = await POST(request).then(
+    (response) => response.status,
+    () => 500,
+  );
+  expect(outcome).toBe(status);
+  expect(spies.record).toHaveBeenCalledOnce();
+  const recorded = spies.record.mock.calls[0]?.[0];
+  expect(recorded).toMatchObject({
+    code,
+    details: { request: { ip: browser.ip, userAgent: "fixture browser [приховано]" } },
+  });
+  expect(JSON.stringify(recorded)).not.toContain("env-fixture-crm-value");
+});
+
 it("records unavailable departures without creating a CRM order", async () => {
   spies.departure.mockResolvedValue(null);
   const response = await POST(send(booking));

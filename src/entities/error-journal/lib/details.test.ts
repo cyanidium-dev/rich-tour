@@ -294,3 +294,29 @@ it("drops credentials of a URL percent-encoded in a query parameter and keeps ot
     ].join(" | "),
   );
 });
+
+it("drops credentials of a URL whose scheme follows a percent-encoded character", () => {
+  const message = [
+    "https://example.invalid/?next=%20https%3A%2F%2Furl-user%3Aurl-pass%40crm.example.invalid%2Fx",
+    "https://example.invalid/?next=%20https://url-user:url-pass@crm.example.invalid/x",
+  ].join(" | ");
+  expect(journalErrorDetails({ message }).message).toBe(
+    [
+      "https://example.invalid/?next=%20https%3A%2F%2Fcrm.example.invalid%2Fx",
+      "https://example.invalid/?next=%20https://crm.example.invalid/x",
+    ].join(" | "),
+  );
+});
+
+it("drops URL credentials before a hidden value can break the URL apart", () => {
+  const actual = journalErrorDetails(
+    {
+      message: [
+        "https://url-user:url-pass@crm.example.invalid/x",
+        `https://example.invalid/?u=${encodeURIComponent("https://url-user:url-pass@crm.example.invalid")}`,
+      ].join(" | "),
+    },
+    ["https"],
+  );
+  expect(actual.message).not.toMatch(/url-user|url-pass/);
+});

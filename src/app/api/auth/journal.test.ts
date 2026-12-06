@@ -340,6 +340,29 @@ it("hides an exact long signup password ending in a Greek sigma when a letter fo
   expect(JSON.stringify(spies.record.mock.calls)).not.toContain(signupPassword);
 });
 
+it("hides a private setting in the User-Agent of a login event", async () => {
+  vi.stubEnv("CRM_FIXTURE_TOKEN", "env-fixture-crm-value");
+  vi.mocked(getAgentByEmail).mockResolvedValue(null);
+  vi.mocked(getAgencyByLogin).mockResolvedValue(null);
+  spies.rateLimit.mockResolvedValue(false);
+  spies.compare.mockResolvedValue(false);
+  const request = new Request("https://example.invalid/api", {
+    method: "POST",
+    body: JSON.stringify({ email, password: loginPassword }),
+    headers: { "x-real-ip": browser.ip, "user-agent": "fixture browser env-fixture-crm-value" },
+  });
+  await check(login(request), 401, "Невірний email або пароль.");
+  expect(spies.record).toHaveBeenCalledWith(
+    expect.objectContaining({
+      code: "LOGIN_UNKNOWN_USER",
+      details: {
+        identity: email,
+        request: { ...browser, userAgent: "fixture browser [приховано]" },
+      },
+    }),
+  );
+});
+
 it("omits a login account ID that equals the typed password", async () => {
   vi.mocked(getAgentByEmail).mockResolvedValue(agent);
   spies.rateLimit.mockResolvedValue(false);

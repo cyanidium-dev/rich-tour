@@ -1,12 +1,14 @@
 const hidden = "[приховано]";
 // Authority up to the last "@" before the path: a URL parser takes that one as the host separator.
-// A scheme-relative address counts only at the start of a word, not as "//" inside a URL path.
-// The scheme is bounded so that a long run of letters and dots cannot make the search quadratic.
-const urlUserInfo = /(?:\b([a-z][a-z\d+.-]{0,31}:\/\/)|(?<![^\s"'`(<[{=,;])(\/\/))[^\s/?#]*@/gi;
+// A scheme starts after a character that cannot be part of it or after a percent-encoded one
+// ("%20https://…"). A scheme-relative address counts only at the start of a word, not as "//"
+// inside a URL path. The scheme is bounded so that the search cannot become quadratic.
+const urlUserInfo =
+  /(?:(?:(?<![a-z\d+.-])|(?<=%[0-9a-f]{2}))([a-z][a-z\d+.-]{0,31}:\/\/)|(?<![^\s"'`(<[{=,;])(\/\/))[^\s/?#]*@/gi;
 // The same inside a query parameter, percent-encoded once: "://" is %3A%2F%2F, "@" is %40, and
 // the encoded "/", "?" and "#" or a raw "&" end the authority.
 const encodedUrlUserInfo =
-  /(?:\b([a-z][a-z\d+.-]{0,31}%3A%2F%2F)|(?<=[=&?])(%2F%2F))(?:(?!%2F|%3F|%23)[^\s/?#&])*%40/gi;
+  /(?:(?:(?<![a-z\d+.-])|(?<=%[0-9a-f]{2}))([a-z][a-z\d+.-]{0,31}%3A%2F%2F)|(?<=[=&?])(%2F%2F))(?:(?!%2F|%3F|%23)[^\s/?#&])*%40/gi;
 const privateEnvKey = /password|token|secret|key|login/i;
 // Variants of longer values are found without a regular expression: one built from them can
 // exceed the engine limit. The limit applies to the value, not to its longer encoded forms.
@@ -118,8 +120,12 @@ export function createRedactor(secrets: Iterable<string>): (text: string) => str
     const pattern = buildPattern(short);
     return (text) => {
       try {
-        if (pattern === null) return stripUrlCredentials(replaceIgnoringCase(text, all));
-        const withoutLong = replaceIgnoringCase(text, long);
+        // URL credentials go first, while the URL is intact: a hidden value inside a URL (its
+        // scheme, for example) would stop it from being recognised. Then once more, for any URL
+        // that the replacements put together.
+        const input = stripUrlCredentials(text);
+        if (pattern === null) return stripUrlCredentials(replaceIgnoringCase(input, all));
+        const withoutLong = replaceIgnoringCase(input, long);
         let cleaned = withoutLong;
         if (pattern) {
           try {
@@ -150,11 +156,14 @@ export function privateEnvSecrets(): string[] {
 }
 
 /**
- * Hides the site's private settings of 8 characters or more wherever they occur in visitor input.
- * Shorter ones are left out there: they can be part of an ordinary word.
+ * The site's private settings hidden in visitor input: those of 8 characters or more. Shorter ones
+ * are left out there: they can be part of an ordinary word.
  */
+export function privateSettingValues() {
+  return privateEnvSecrets().filter((value) => value.length >= formSettingMinLength);
+}
+
+/** Hides the private settings of `privateSettingValues` wherever they occur in a text. */
 export function privateSettingsRedactor() {
-  return createRedactor(
-    privateEnvSecrets().filter((value) => value.length >= formSettingMinLength),
-  );
+  return createRedactor(privateSettingValues());
 }
