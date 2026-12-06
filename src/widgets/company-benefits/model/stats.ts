@@ -1,13 +1,17 @@
+import { pageText } from "@/shared/lib";
+
 export type BenefitStat = { value: string; description: string };
 
-type StatSource = { value?: string | null; label?: string | null } | null | undefined;
+// Sanity data is external: a field may hold another type than the generated types say.
+type StatSource = { value?: unknown; label?: unknown } | null | undefined;
 
 // The counter animates up to the leading number and shows the rest after it (14+).
+// The same rule as the value field in Studio, applied to the value as stored, without trimming.
 const statValue = /^\d{1,6}\D*$/;
 
 /**
- * Three counters, each from Sanity when its value is a number with an optional suffix and its label
- * is not blank, otherwise the page's own counter at that place.
+ * Three counters. At each place the value comes from Sanity when it is a number with an optional
+ * suffix and the label when it is not blank; otherwise that field is the page's own.
  */
 export function benefitStats(
   stats: readonly StatSource[] | null | undefined,
@@ -15,10 +19,11 @@ export function benefitStats(
 ): BenefitStat[] {
   return fallback.map((own, index) => {
     const stat = stats?.[index];
-    const value = stat?.value?.trim();
+    const value = stat?.value;
     const label = stat?.label;
-    return value && statValue.test(value) && typeof label === "string" && label.trim()
-      ? { value, description: label }
-      : { value: own.value, description: own.label };
+    return {
+      value: typeof value === "string" && statValue.test(value) ? value : own.value,
+      description: pageText(typeof label === "string" ? label : undefined, own.label),
+    };
   });
 }

@@ -10,7 +10,14 @@ import {
   homePageQuery,
   stepPageQuery,
 } from "./pageQueries";
-import { getAboutPage, getContactsPage, getCorporatePage, getHomePage, getStepPage } from "./pages";
+import {
+  getAboutPage,
+  getContactsPage,
+  getCorporatePage,
+  getHomePage,
+  getStepPage,
+  PAGE_CONTENT_DEADLINE_MS,
+} from "./pages";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/shared/api/sanity/client", () => ({ default: { fetch: vi.fn() } }));
@@ -18,6 +25,7 @@ afterEach(() => {
   vi.clearAllMocks();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 const pages = [
@@ -79,5 +87,47 @@ it("passes on the errors Next.js uses to control rendering", async () => {
   }
   vi.mocked(sanityClient.fetch).mockRejectedValue(control);
   await expect(getHomePage()).rejects.toBe(control);
+  expect(log).not.toHaveBeenCalled();
+});
+
+it("waits three seconds at most", () => {
+  expect(PAGE_CONTENT_DEADLINE_MS).toBe(3000);
+});
+
+it.each(pages)(
+  "shows the page's own content when $name is slower than the deadline",
+  async ({ name, run }) => {
+    vi.useFakeTimers();
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(sanityClient.fetch).mockReturnValue(new Promise(() => undefined) as never);
+    let settled = false;
+    const result = run().then((value) => {
+      settled = true;
+      return value;
+    });
+    await vi.advanceTimersByTimeAsync(PAGE_CONTENT_DEADLINE_MS - 1);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await result).toBeNull();
+    expect(log).toHaveBeenCalledExactlyOnceWith(
+      `Page content "${name}" took longer than 3000 ms; showing the page's own content.`,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+  },
+);
+
+it("returns content that arrives before the deadline and clears the timer", async () => {
+  vi.useFakeTimers();
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  const value = { fixture: true };
+  vi.mocked(sanityClient.fetch).mockReturnValue(
+    new Promise((resolve) =>
+      setTimeout(() => resolve(value), PAGE_CONTENT_DEADLINE_MS - 1),
+    ) as never,
+  );
+  const result = getStepPage();
+  await vi.advanceTimersByTimeAsync(PAGE_CONTENT_DEADLINE_MS - 1);
+  expect(await result).toBe(value);
+  expect(vi.getTimerCount()).toBe(0);
   expect(log).not.toHaveBeenCalled();
 });

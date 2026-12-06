@@ -701,10 +701,10 @@ export type StepPage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  cta?: {
+  cta: {
     title: string;
   };
-  newHorizons?: {
+  newHorizons: {
     title: string;
     text: string;
     image: {
@@ -723,7 +723,7 @@ export type CorporatePage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  hero?: {
+  hero: {
     title: string;
     text: string;
     image: {
@@ -734,9 +734,9 @@ export type CorporatePage = {
       _type: "image";
     };
   };
-  offers?: {
+  offers: {
     title: string;
-    first?: {
+    first: {
       title: string;
       image: {
         asset?: SanityImageAssetReference;
@@ -753,7 +753,7 @@ export type CorporatePage = {
         _type: "image";
       };
     };
-    second?: {
+    second: {
       title: string;
       image: {
         asset?: SanityImageAssetReference;
@@ -770,7 +770,7 @@ export type CorporatePage = {
         _type: "image";
       };
     };
-    third?: {
+    third: {
       title: string;
       image: {
         asset?: SanityImageAssetReference;
@@ -787,7 +787,7 @@ export type CorporatePage = {
         _type: "image";
       };
     };
-    fourth?: {
+    fourth: {
       title: string;
       image: {
         asset?: SanityImageAssetReference;
@@ -813,7 +813,7 @@ export type ContactsPage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  hero?: {
+  hero: {
     title: string;
     text: string;
     image: {
@@ -824,7 +824,7 @@ export type ContactsPage = {
       _type: "image";
     };
   };
-  gallery?: {
+  gallery: {
     first: {
       asset?: SanityImageAssetReference;
       media?: unknown;
@@ -855,7 +855,7 @@ export type AboutPage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  hero?: {
+  hero: {
     title: string;
     text: string;
     image: {
@@ -866,10 +866,10 @@ export type AboutPage = {
       _type: "image";
     };
   };
-  mission?: {
+  mission: {
     title: string;
     text: string;
-    first?: {
+    first: {
       text: string;
       image: {
         asset?: SanityImageAssetReference;
@@ -879,7 +879,7 @@ export type AboutPage = {
         _type: "image";
       };
     };
-    second?: {
+    second: {
       text: string;
       image: {
         asset?: SanityImageAssetReference;
@@ -890,7 +890,7 @@ export type AboutPage = {
       };
     };
   };
-  team?: {
+  team: {
     text: string;
   };
 };
@@ -901,7 +901,7 @@ export type HomePage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  hero?: {
+  hero: {
     title: string;
     text: string;
     image: {
@@ -912,10 +912,10 @@ export type HomePage = {
       _type: "image";
     };
   };
-  tours?: {
+  tours: {
     text: string;
   };
-  benefits?: {
+  benefits: {
     title: string;
     text: string;
     image: {
@@ -931,7 +931,7 @@ export type HomePage = {
       _type: "stat";
       _key: string;
     }>;
-    card?: {
+    card: {
       title: string;
       text: string;
       image: {
@@ -950,7 +950,7 @@ export type HomePage = {
       _type: "image";
     };
   };
-  smartTours?: {
+  smartTours: {
     title: string;
     text: string;
     image: {
@@ -961,10 +961,10 @@ export type HomePage = {
       _type: "image";
     };
   };
-  reviews?: {
+  reviews: {
     text: string;
   };
-  corporateService?: {
+  corporateService: {
     subtitle: string;
     title: string;
     text: string;
@@ -1252,10 +1252,10 @@ export type HomePageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
   tours: {
     text: string;
-  } | null;
+  };
   benefits: {
     title: string;
     text: string;
@@ -1288,7 +1288,7 @@ export type HomePageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
+    };
     imageWide: {
       asset: {
         url: string;
@@ -1300,7 +1300,7 @@ export type HomePageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
   smartTours: {
     title: string;
     text: string;
@@ -1315,10 +1315,10 @@ export type HomePageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
   reviews: {
     text: string;
-  } | null;
+  };
   corporateService: {
     subtitle: string;
     title: string;
@@ -1334,7 +1334,7 @@ export type HomePageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
 } | null;
 
 // Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
@@ -1355,7 +1355,7 @@ export type AboutPageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
   mission: {
     title: string;
     text: string;
@@ -1372,7 +1372,7 @@ export type AboutPageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
+    };
     second: {
       text: string;
       image: {
@@ -1386,11 +1386,11 @@ export type AboutPageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
-  } | null;
+    };
+  };
   team: {
     text: string;
-  } | null;
+  };
 } | null;
 
 // Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
@@ -1411,7 +1411,7 @@ export type ContactsPageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
   gallery: {
     first: {
       asset: {
@@ -1446,7 +1446,7 @@ export type ContactsPageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
 } | null;
 
 // Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
@@ -1467,7 +1467,7 @@ export type CorporatePageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
   offers: {
     title: string;
     first: {
@@ -1494,7 +1494,7 @@ export type CorporatePageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
+    };
     second: {
       title: string;
       image: {
@@ -1519,7 +1519,7 @@ export type CorporatePageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
+    };
     third: {
       title: string;
       image: {
@@ -1544,7 +1544,7 @@ export type CorporatePageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
+    };
     fourth: {
       title: string;
       image: {
@@ -1569,8 +1569,8 @@ export type CorporatePageQueryResult = {
           } | null;
         } | null;
       };
-    } | null;
-  } | null;
+    };
+  };
 } | null;
 
 // Source: ../rich-tour/src/entities/site-content/api/pageQueries.ts
@@ -1579,7 +1579,7 @@ export type CorporatePageQueryResult = {
 export type StepPageQueryResult = {
   cta: {
     title: string;
-  } | null;
+  };
   newHorizons: {
     title: string;
     text: string;
@@ -1594,7 +1594,7 @@ export type StepPageQueryResult = {
         } | null;
       } | null;
     };
-  } | null;
+  };
 } | null;
 
 // Source: ../rich-tour/src/entities/site-content/api/queries.ts

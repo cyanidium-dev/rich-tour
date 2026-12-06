@@ -14,9 +14,12 @@ it.each([null, undefined, "", "   \n\t"])("falls back when the text is %j", (val
   expect(pageText(value, "Запасний")).toBe("Запасний");
 });
 
-it("falls back when the text is not a string", () => {
-  expect(pageText(42 as never, "Запасний")).toBe("Запасний");
-});
+it.each([42, true, ["Текст"], { text: "Текст" }])(
+  "falls back when the text is not a string: %j",
+  (value) => {
+    expect(pageText(value, "Запасний")).toBe("Запасний");
+  },
+);
 
 it("turns a Sanity CDN photo into static image data with its size", () => {
   expect(pageImage(asset(" https://cdn.sanity.io/images/p/d/a-1200x800.webp "), fallback)).toEqual({
@@ -30,6 +33,8 @@ it.each([
   ["no photo", null],
   ["no asset", { asset: null }],
   ["no URL", asset(null)],
+  ["a number for the URL", asset(17)],
+  ["an object for the URL", asset({ href: "https://cdn.sanity.io/a.webp" })],
   ["another host", asset("https://example.com/a.webp")],
   ["plain HTTP", asset("http://cdn.sanity.io/images/a.webp")],
   ["credentials", asset("https://user:pass@cdn.sanity.io/images/a.webp")],
