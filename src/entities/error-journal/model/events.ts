@@ -89,7 +89,7 @@ type DetailsByCategory = {
     attempts: number;
     status: "failed" | "manualReview";
     reason: string;
-    error?: JournalErrorDetails;
+    error?: JournalErrorDetails | undefined;
   };
   cron: {
     job: "crm-sync" | "journal-cleanup";

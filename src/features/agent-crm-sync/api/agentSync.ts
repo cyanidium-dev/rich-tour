@@ -3,6 +3,7 @@ import "server-only";
 import { isAxiosError } from "axios";
 
 import { sanityUsersClient as usersClient } from "@/shared/api/users-server";
+import { journalErrorDetails, recordJournalEvent } from "@/entities/error-journal/server";
 import { getAgentById, updateAgentUser } from "@/entities/user/server";
 
 import { CrmIdentityConflictError, findAgentCrmId } from "./findAgentCrmIdByEmail";
@@ -19,27 +20,42 @@ const LOCK_MS = 5 * 60 * 1000;
 const RETRY_DAYS = [1, 2, 4, 7, 7] as const;
 
 function getErrorDetails(error: unknown) {
-  if (error instanceof CrmIdentityConflictError) {
-    return {
-      code: "CRM_IDENTITY_CONFLICT",
-      message: "Multiple CRM contacts match this agent",
-      isPermanent: true,
-    };
-  }
+  try {
+    if (error instanceof CrmIdentityConflictError) {
+      return {
+        code: "CRM_IDENTITY_CONFLICT",
+        journalCode: "CRM_IDENTITY_CONFLICT",
+        message: "Multiple CRM contacts match this agent",
+        isPermanent: true,
+      };
+    }
 
-  if (isAxiosError(error)) {
-    const status = error.response?.status;
-    return {
-      code: status ? `CRM_HTTP_${status}` : "CRM_NETWORK_ERROR",
-      message: status
-        ? `CRM request failed with status ${status}`
-        : "CRM request failed because of a network error",
-      isPermanent: status !== undefined && [400, 401, 403, 404, 422].includes(status),
-    };
+    if (isAxiosError(error)) {
+      const observed: unknown = error.response?.status;
+      const status =
+        typeof observed === "number" || typeof observed === "string" ? observed : undefined;
+      const isHttpStatus =
+        typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599;
+      return {
+        code: status ? `CRM_HTTP_${status}` : "CRM_NETWORK_ERROR",
+        journalCode: isHttpStatus
+          ? `CRM_HTTP_${status}`
+          : observed === undefined
+            ? "CRM_NETWORK_ERROR"
+            : "CRM_SYNC_ERROR",
+        message: status
+          ? `CRM request failed with status ${status}`
+          : "CRM request failed because of a network error",
+        isPermanent: typeof status === "number" && [400, 401, 403, 404, 422].includes(status),
+      };
+    }
+  } catch {
+    // A substituted error can have unreadable fields.
   }
 
   return {
     code: "CRM_SYNC_ERROR",
+    journalCode: "CRM_SYNC_ERROR",
     message: "CRM synchronization failed",
     isPermanent: false,
   };
@@ -68,6 +84,30 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
     return { status: "skipped", reason: "SYNC_IN_PROGRESS" };
   }
 
+  const { _id, email } = agent;
+  function record(
+    status: "failed" | "manualReview",
+    attempts: number,
+    reason: string,
+    error?: unknown,
+  ) {
+    recordJournalEvent({
+      category: "agentSync",
+      code: status === "manualReview" ? "AGENT_SYNC_MANUAL_REVIEW" : "AGENT_SYNC_FAILED",
+      ...(email ? { emailIdentities: [email] } : {}),
+      details: {
+        agentId: _id,
+        ...(email ? { email } : {}),
+        attempts,
+        status,
+        reason,
+        get error() {
+          return error === undefined ? undefined : journalErrorDetails(error);
+        },
+      },
+    });
+  }
+
   if (!agent.email || !agent.phone || !agent.companyName) {
     await usersClient
       .patch(agent._id)
@@ -85,6 +125,7 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
       ...current,
       crmLastErrorMessage: "Required CRM synchronization fields are missing",
     }));
+    record("manualReview", agent.crmSync?.attempts ?? 0, "MISSING_REQUIRED_FIELDS");
     return { status: "manualReview", reason: "MISSING_REQUIRED_FIELDS" };
   }
 
@@ -174,6 +215,7 @@ export async function syncAgentToCrm(agentId: string): Promise<AgentSyncResult> 
       })
       .commit();
 
+    record(status, attempts, details.journalCode, error);
     return { status, reason: details.code };
   }
 }
