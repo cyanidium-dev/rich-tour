@@ -733,6 +733,41 @@ export type SiteSettings = {
   };
 };
 
+export type ErrorJournalEntry = {
+  _id: string;
+  _type: "errorJournalEntry";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  occurredAt: string;
+  category:
+    "login" | "signup" | "password" | "booking" | "agentSync" | "cron" | "webhook" | "callback";
+  code: string;
+  requestId?: string;
+  emailLookups?: Array<string>;
+  details: EncryptedJournalPayload;
+};
+
+export type EncryptedJournalPayload = {
+  _type: "encryptedJournalPayload";
+  version: number;
+  iv: string;
+  ciphertext: string;
+  tag: string;
+};
+
+export type ErrorJournalDay = {
+  _id: string;
+  _type: "errorJournalDay";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  day: string;
+  group: "external" | "process";
+  limit: number;
+  count: number;
+};
+
 export type AgencyUser = {
   _id: string;
   _type: "agencyUser";
@@ -828,6 +863,9 @@ export type AllSanitySchemaTypes =
   | Faq
   | Review
   | SiteSettings
+  | ErrorJournalEntry
+  | EncryptedJournalPayload
+  | ErrorJournalDay
   | AgencyUser
   | EncryptedUserPayload
   | AgencyUserReference
