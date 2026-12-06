@@ -104,6 +104,7 @@ it.each([
   ["a URL that does not parse", "cdn.sanity.io/images/a.jpg"],
   ["another host", "https://image.example.invalid/a-1000x500.jpg"],
   ["plain HTTP", "http://cdn.sanity.io/images/project/production/image-fixture-1000x500.jpg"],
+  ["credentials in the address", "https://fixture:fixture@cdn.sanity.io/images/a-1000x500.jpg"],
 ])("skips an image block with %s, which next/image would refuse", (_, address) => {
   const block = image({
     asset: { url: address, metadata: { dimensions: { width: 1000, height: 500 } } },
@@ -117,4 +118,23 @@ it("trims the Sanity CDN URL", () => {
     asset: { url: ` ${url} `, metadata: { dimensions: { width: 1000, height: 500 } } },
   });
   expect(richTextImageSource(block)?.src).toBe(url);
+});
+
+// Next's image optimizer refuses a source URL longer than 3072 characters.
+const longUrl = (length: number) => `${url}?v=${"a".repeat(length - url.length - 3)}`;
+
+it("keeps a Sanity CDN URL of the longest length next/image accepts", () => {
+  const block = image({
+    asset: { url: longUrl(3072), metadata: { dimensions: { width: 1000, height: 500 } } },
+  });
+  expect(richTextImageSource(block)?.src).toHaveLength(3072);
+});
+
+it("skips an image whose URL the crop makes longer than next/image accepts", () => {
+  const block = image({
+    asset: { url: longUrl(3072), metadata: { dimensions: { width: 1000, height: 500 } } },
+    crop: { left: 0.1, top: 0.2, right: 0.3, bottom: 0 },
+  });
+  expect(richTextImageSource(block)).toBeUndefined();
+  expect(renderToStaticMarkup(<RichTextImage value={block} sizes="100vw" />)).toBe("");
 });

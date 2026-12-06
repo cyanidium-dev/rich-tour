@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { z } from "zod";
 
-import { cropRect, rectParameter } from "@/shared/lib";
+import { cropRect, rectParameter, sanityCdnUrl } from "@/shared/lib";
 
 const cropSide = z.number().nullish();
 const richTextImageSchema = z.object({
@@ -15,6 +15,9 @@ const richTextImageSchema = z.object({
   }),
 });
 
+// Next's image optimizer refuses a source URL longer than this ("url" parameter is too long).
+const MAX_IMAGE_URL_LENGTH = 3072;
+
 export type RichTextImageSource = { src: string; width: number; height: number; alt: string };
 
 /**
@@ -25,17 +28,18 @@ export function richTextImageSource(value: unknown): RichTextImageSource | undef
   const parsed = richTextImageSchema.safeParse(value);
   if (!parsed.success) return undefined;
   const { alt, crop, asset } = parsed.data;
-  const address = asset.url.trim();
   // next.config.ts allows remote images only over HTTPS from the Sanity CDN; others would fail.
-  if (!URL.canParse(address)) return undefined;
-  const url = new URL(address);
-  if (url.protocol !== "https:" || url.hostname !== "cdn.sanity.io") return undefined;
+  const url = sanityCdnUrl(asset.url);
+  if (!url) return undefined;
   const { width, height } = asset.metadata.dimensions;
-  const text = alt?.trim() ?? "";
   const rect = cropRect(width, height, crop);
-  if (!rect) return { src: url.toString(), width, height, alt: text };
-  url.searchParams.set("rect", rectParameter(rect));
-  return { src: url.toString(), width: rect.width, height: rect.height, alt: text };
+  if (rect) url.searchParams.set("rect", rectParameter(rect));
+  const src = url.toString();
+  if (src.length > MAX_IMAGE_URL_LENGTH) return undefined;
+  const text = alt?.trim() ?? "";
+  return rect
+    ? { src, width: rect.width, height: rect.height, alt: text }
+    : { src, width, height, alt: text };
 }
 
 export default function RichTextImage({ value, sizes }: { value: unknown; sizes: string }) {

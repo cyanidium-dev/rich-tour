@@ -8,9 +8,9 @@ it("asks the Sanity CDN to download the file under its original name", () => {
   );
 });
 
-it("keeps another HTTPS address as it is", () => {
-  expect(documentsDownloadUrl("https://files.example.invalid/all.pdf")).toBe(
-    "https://files.example.invalid/all.pdf",
+it("replaces an existing download name and keeps other parameters", () => {
+  expect(documentsDownloadUrl("https://cdn.sanity.io/files/all.zip?dl=old.zip&v=2")).toBe(
+    "https://cdn.sanity.io/files/all.zip?dl=&v=2",
   );
 });
 
@@ -21,6 +21,8 @@ it.each([
   "   ",
   "/files/all.zip",
   "http://cdn.sanity.io/files/all.zip",
+  "https://files.example.invalid/all.pdf",
+  "https://cdn.sanity.io.example.invalid/files/all.zip",
   "not a url",
 ])("has no link for %j", (value) => {
   expect(documentsDownloadUrl(value)).toBeUndefined();

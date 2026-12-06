@@ -1,12 +1,13 @@
+import { sanityCdnUrl } from "@/shared/lib";
+
 /**
- * The documents file link: a trimmed absolute HTTPS URL. Sanity's CDN serves a file as an
- * attachment when the `dl` parameter is present; an empty value keeps the original file name.
+ * The documents file link, only for a file on the Sanity CDN: the CDN serves it as an attachment
+ * when the `dl` parameter is present, and an empty value keeps the original file name. Another
+ * host could open the file in a tab instead, so it gets no link.
  */
 export function documentsDownloadUrl(value: string | null | undefined): string | undefined {
-  const address = value?.trim();
-  if (!address || !URL.canParse(address)) return undefined;
-  const url = new URL(address);
-  if (url.protocol !== "https:") return undefined;
-  if (url.hostname === "cdn.sanity.io") url.searchParams.set("dl", "");
+  const url = sanityCdnUrl(value);
+  if (!url) return undefined;
+  url.searchParams.set("dl", "");
   return url.toString();
 }
