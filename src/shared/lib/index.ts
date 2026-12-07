@@ -22,4 +22,5 @@ export {
   phoneRegex,
 } from "./regex";
 export { useResponsiveValue } from "./useResponsiveValue";
+export { useClientValue } from "./useClientValue";
 export { bookingRequestIdSchema } from "./bookingRequestId";

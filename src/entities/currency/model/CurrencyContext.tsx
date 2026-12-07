@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { z } from "zod";
 
+import { useClientValue } from "@/shared/lib";
+
 import { CURRENCY_REFRESH_MS, isValidRate } from "./rate";
 
 type Currency = "EUR" | "USD";
@@ -26,16 +28,43 @@ const SELECTED_STORAGE_KEY = "selected_currency";
 const RATE_STORAGE_KEY = "last_eur_uah_rate";
 const USD_RATE_STORAGE_KEY = "last_usd_uah_rate";
 
+function storedRate(key: string) {
+  try {
+    const value = Number(localStorage.getItem(key));
+    return isValidRate(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const readStoredEurRate = () => storedRate(RATE_STORAGE_KEY);
+const readStoredUsdRate = () => storedRate(USD_RATE_STORAGE_KEY);
+
+function readStoredCurrency() {
+  try {
+    const value = localStorage.getItem(SELECTED_STORAGE_KEY);
+    return value === "EUR" || value === "USD" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export function CurrencyProvider({ children }: { children: ReactNode }) {
-  const [preferred, setPreferred] = useState<Currency>("EUR");
-  const [rate, setRate] = useState<number | null>(null);
-  const [usdRate, setUsdRate] = useState<number | null>(null);
+  const savedRate = useClientValue(readStoredEurRate, null);
+  const savedUsdRate = useClientValue(readStoredUsdRate, null);
+  const savedCurrency = useClientValue(readStoredCurrency, null);
+  const [chosen, setChosen] = useState<Currency | null>(null);
+  const [fetchedRate, setRate] = useState<number | null>(null);
+  const [fetchedUsdRate, setUsdRate] = useState<number | null>(null);
+  const preferred = chosen ?? savedCurrency ?? "EUR";
+  const rate = fetchedRate ?? savedRate;
+  const usdRate = fetchedUsdRate ?? savedUsdRate;
   const [loading, setLoading] = useState(true);
   const selected = preferred === "USD" && isValidRate(rate) && isValidRate(usdRate) ? "USD" : "EUR";
 
   const setSelected = (currency: Currency) => {
     if (currency === "USD" && (!isValidRate(rate) || !isValidRate(usdRate))) return;
-    setPreferred(currency);
+    setChosen(currency);
     try {
       localStorage.setItem(SELECTED_STORAGE_KEY, currency);
     } catch {
@@ -45,17 +74,6 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    try {
-      const storedRate = Number(localStorage.getItem(RATE_STORAGE_KEY));
-      if (isValidRate(storedRate)) setRate(storedRate);
-      const storedUsdRate = Number(localStorage.getItem(USD_RATE_STORAGE_KEY));
-      if (isValidRate(storedUsdRate)) setUsdRate(storedUsdRate);
-      const storedCurrency = localStorage.getItem(SELECTED_STORAGE_KEY);
-      if (storedCurrency === "EUR" || storedCurrency === "USD") setPreferred(storedCurrency);
-    } catch {
-      // The server-backed rate can still be loaded without browser storage.
-    }
-
     const refreshRate = async () => {
       try {
         const response = await fetch("/api/currency", { cache: "no-store" });
