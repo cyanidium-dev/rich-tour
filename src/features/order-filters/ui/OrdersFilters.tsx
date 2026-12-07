@@ -11,7 +11,7 @@ import {
 } from "@heroui/react";
 import { CalendarDate } from "@internationalized/date";
 import { useFilter } from "@react-aria/i18n";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm, useWatch, type FieldPath, type FieldPathValue } from "react-hook-form";
 
 import { SelectIcon } from "@/shared/ui";
@@ -62,13 +62,14 @@ function FilterComboBox({
   placeholder: string;
 }) {
   const { startsWith } = useFilter({ sensitivity: "base" });
-  const [inputValue, setInputValue] = useState(
-    options.find((item) => item.key === selectedKey)?.label ?? "",
-  );
+  const selectedLabel = options.find((item) => item.key === selectedKey)?.label ?? "";
+  const [selection, setSelection] = useState({ key: selectedKey, label: selectedLabel });
+  const [inputValue, setInputValue] = useState(selectedLabel);
 
-  useEffect(() => {
-    setInputValue(options.find((item) => item.key === selectedKey)?.label ?? "");
-  }, [options, selectedKey]);
+  if (selection.key !== selectedKey || selection.label !== selectedLabel) {
+    setSelection({ key: selectedKey, label: selectedLabel });
+    setInputValue(selectedLabel);
+  }
 
   return (
     <ComboBox

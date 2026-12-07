@@ -25,6 +25,63 @@ it("applies search text immediately, including empty and one-character values", 
   expect(onChange).toHaveBeenLastCalledWith(filters);
 });
 
+const noFilters: OrdersFiltersState = {
+  search: "",
+  agentId: null,
+  status: null,
+  hasDebt: null,
+  period: { from: null, to: null },
+};
+
+const agentOptions = [
+  { id: "agent-a", name: "First agent" },
+  { id: "agent-b", name: "Second agent" },
+];
+
+function agentFilter(agentId: string | null, agents = agentOptions) {
+  return (
+    <OrdersFilters
+      filters={{ ...noFilters, agentId }}
+      onChange={vi.fn()}
+      showAgentFilter
+      agentOptions={agents}
+    />
+  );
+}
+
+it("preserves typed agent text when equivalent options are rebuilt", () => {
+  const { rerender } = render(agentFilter(null));
+  const input = screen.getByPlaceholderText("Обрати агента");
+  fireEvent.change(input, { target: { value: "Sec" } });
+  expect(input).toHaveProperty("value", "Sec");
+
+  rerender(
+    agentFilter(
+      null,
+      agentOptions.map((agent) => ({ ...agent })),
+    ),
+  );
+  expect(input).toHaveProperty("value", "Sec");
+});
+
+it("shows the label when an agent is selected externally", () => {
+  const { rerender } = render(agentFilter("agent-a"));
+  const input = screen.getByPlaceholderText("Обрати агента");
+  expect(input).toHaveProperty("value", "First agent");
+
+  rerender(agentFilter("agent-b"));
+  expect(input).toHaveProperty("value", "Second agent");
+});
+
+it("clears the agent field when the external selection is reset", () => {
+  const { rerender } = render(agentFilter("agent-a"));
+  const input = screen.getByPlaceholderText("Обрати агента");
+  expect(input).toHaveProperty("value", "First agent");
+
+  rerender(agentFilter(null));
+  expect(input).toHaveProperty("value", "");
+});
+
 it("applies and clears a selected status without a submit action", () => {
   const onChange = vi.fn();
   const filters: OrdersFiltersState = {
