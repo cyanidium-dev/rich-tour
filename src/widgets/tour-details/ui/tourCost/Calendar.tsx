@@ -49,8 +49,7 @@ function CalendarDayButton(props: DayButtonProps) {
 
 export default function Calendar({ isLogin, tour, preview = false, ...userData }: CalendarProps) {
   const [selected, setSelected] = useState<Date>();
-  const [openBookingFlag, setOpenBookingFlag] = useState(false);
-  const [bookingDate, setBookingDate] = useState<string | null>(null);
+  const [bookingRequest, setBookingRequest] = useState<{ id: number; date: string }>();
   const [tooltipMonth, setTooltipMonth] = useState("");
   const defaultClassNames = getDefaultClassNames();
   const router = useRouter();
@@ -83,22 +82,23 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
 
   const tourDepartures = tour.tourDepartures;
 
-  useEffect(() => {
-    if (preview) return;
-    const requestedBookingDate = searchParams.get("book");
-    if (requestedBookingDate) {
-      setBookingDate(requestedBookingDate);
-      setOpenBookingFlag(true);
-    }
-  }, [searchParams, preview]);
+  const requestBooking = (date: string) => {
+    setBookingRequest((current) => ({ id: (current?.id ?? 0) + 1, date }));
+  };
+  const requestedBookingDate = preview ? null : searchParams.get("book");
+  const [seenBookingDate, setSeenBookingDate] = useState<string | null>(null);
+  if (requestedBookingDate !== seenBookingDate) {
+    setSeenBookingDate(requestedBookingDate);
+    if (requestedBookingDate) requestBooking(requestedBookingDate);
+  }
 
-  const clearBookingParam = () => {
-    setOpenBookingFlag(false);
-    if (!searchParams.has("book")) return;
-    const params = new URLSearchParams(searchParams.toString());
+  const query = searchParams.toString();
+  useEffect(() => {
+    if (!requestedBookingDate) return;
+    const params = new URLSearchParams(query);
     params.delete("book");
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  };
+  }, [requestedBookingDate, query, pathname, router]);
 
   const calendarClassNamesLoggedIn = {
     month_caption: "px-2 py-[18px] text-14med",
@@ -147,14 +147,13 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
               openBooking: (dateStr, departureId) => {
                 if (preview) return;
                 if (departureId !== tour.selectedDepartureId) {
-                  const params = new URLSearchParams(searchParams.toString());
+                  const params = new URLSearchParams(query);
                   params.set("departure", departureId);
                   params.set("book", dateStr);
                   router.push(`${pathname}?${params.toString()}`, { scroll: false });
                   return;
                 }
-                setBookingDate(dateStr);
-                setOpenBookingFlag(true);
+                requestBooking(dateStr);
               },
             }}
           >
@@ -190,11 +189,10 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
       {!preview && (
         <BookingWithButton
           {...userData}
-          initialDate={bookingDate}
+          initialDate={bookingRequest?.date ?? null}
           buttonStyles="w-full h-12 text-14med"
           tour={tour}
-          forceOpen={openBookingFlag}
-          onForceOpenHandled={clearBookingParam}
+          openRequest={bookingRequest?.id}
         />
       )}
     </div>

@@ -2,6 +2,7 @@
 
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { useLayoutEffect } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import type { Tour } from "@/entities/tour";
@@ -12,6 +13,7 @@ const navigation = vi.hoisted(() => ({
   push: vi.fn(),
   replace: vi.fn(),
   params: new URLSearchParams(),
+  bookingCommit: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({
   useRouter: () => navigation,
@@ -25,8 +27,22 @@ vi.mock("@/shared/ui/animation/AnimatedWrapper", () => ({
   default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock("@/features/booking/ui/BookingWithButton", () => ({
-  default: ({ forceOpen }: { forceOpen?: boolean }) =>
-    forceOpen ? <div role="dialog">Бронювання</div> : null,
+  default: function BookingFixture({
+    openRequest,
+    initialDate,
+  }: {
+    openRequest?: number;
+    initialDate: string | null;
+  }) {
+    useLayoutEffect(() => {
+      navigation.bookingCommit(openRequest, initialDate);
+    }, [openRequest, initialDate]);
+    return openRequest === undefined ? null : (
+      <div role="dialog" data-request={openRequest}>
+        {initialDate}
+      </div>
+    );
+  },
 }));
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element -- тест подменяет next/image обычным img
@@ -40,6 +56,8 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  navigation.params.delete("book");
+  navigation.params.delete("departure");
   vi.useRealTimers();
 });
 
@@ -73,6 +91,62 @@ const tour: Tour = {
     ],
   },
 };
+
+function calendar(preview = false) {
+  return (
+    <Calendar
+      tour={tour}
+      isLogin={false}
+      preview={preview}
+      companyName={undefined}
+      email={undefined}
+      phone={undefined}
+    />
+  );
+}
+
+it("opens a URL booking on the first commit and removes only book", () => {
+  navigation.params.set("departure", tour.id);
+  navigation.params.set("book", "04.06.2027");
+  render(calendar());
+
+  expect(navigation.bookingCommit).toHaveBeenNthCalledWith(1, 1, "04.06.2027");
+  expect(screen.getByRole("dialog").textContent).toBe("04.06.2027");
+  expect(navigation.replace).toHaveBeenCalledExactlyOnceWith(
+    `/tours/${tour.slug}?departure=${tour.id}`,
+    { scroll: false },
+  );
+});
+
+it("opens another request when the same book value reappears", () => {
+  navigation.params.set("book", "04.06.2027");
+  const { rerender } = render(calendar());
+  expect(screen.getByRole("dialog").getAttribute("data-request")).toBe("1");
+  navigation.params.delete("book");
+  rerender(calendar());
+  navigation.params.set("book", "04.06.2027");
+  rerender(calendar());
+
+  expect(screen.getByRole("dialog").getAttribute("data-request")).toBe("2");
+  expect(navigation.replace).toHaveBeenCalledTimes(2);
+});
+
+it("ignores book requests in preview", () => {
+  navigation.params.set("book", "04.06.2027");
+  render(calendar(true));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(navigation.replace).not.toHaveBeenCalled();
+});
+
+it("requests a fresh booking when the same date is clicked twice", () => {
+  render(calendar());
+  const date = screen.getByRole("button", { name: /4-е Червня.*389/i });
+  fireEvent.click(date);
+  expect(screen.getByRole("dialog").getAttribute("data-request")).toBe("1");
+  fireEvent.click(date);
+  expect(screen.getByRole("dialog").getAttribute("data-request")).toBe("2");
+  expect(screen.getByRole("dialog").textContent).toBe("04.06.2027");
+});
 
 it("opens the June 4 departure details after navigating the real calendar", async () => {
   render(

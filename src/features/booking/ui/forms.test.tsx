@@ -190,18 +190,16 @@ it("restores the clicked calendar date when reopening the same departure after c
   const p = {
     tour: bookingTour,
     initialDate: "20.12.2026",
-    forceOpen: true,
-    onForceOpenHandled: vi.fn(),
+    openRequest: 1,
     companyName: "",
     email: "",
     phone: "",
   };
   const { getByLabelText, rerender } = render(<BookingWithButton {...p} />);
   expect((getByLabelText("Дата туру") as HTMLSelectElement).value).toBe("second");
-  rerender(<BookingWithButton {...p} forceOpen={false} />);
   fireEvent.change(getByLabelText("Дата туру"), { target: { value: "third" } });
   expect((getByLabelText("Дата туру") as HTMLSelectElement).value).toBe("third");
-  rerender(<BookingWithButton {...p} />);
+  rerender(<BookingWithButton {...p} openRequest={2} />);
   expect((getByLabelText("Дата туру") as HTMLSelectElement).value).toBe("second");
 });
 
