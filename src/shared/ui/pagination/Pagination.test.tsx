@@ -2,7 +2,10 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
+
+import { useResponsiveValue } from "@/shared/lib";
 
 import Pagination from "./Pagination";
 
@@ -101,4 +104,47 @@ it("remounts page content when returning from a short last page", async () => {
     "19",
     "20",
   ]);
+});
+
+function useFivePerPage() {
+  return 5;
+}
+
+function useMeasuredPageSize() {
+  return useResponsiveValue(10, [{ minWidth: 0, value: 5 }]);
+}
+
+function page(useItemsPerPage = useFivePerPage) {
+  return (
+    <Pagination
+      items={Array.from({ length: 25 }, (_, index) => index + 1)}
+      scrollTargetId="missing"
+      useItemsPerPage={useItemsPerPage}
+      renderItems={(items) => <span data-testid="page-items">{items.join(",")}</span>}
+    />
+  );
+}
+
+it("renders the new page when the URL changes", () => {
+  const { rerender } = render(page());
+  expect(screen.getByTestId("page-items").textContent).toBe("21,22,23,24,25");
+  (useSearchParams() as unknown as URLSearchParams).set("page", "2");
+  rerender(page());
+  expect(screen.getByTestId("page-items").textContent).toBe("6,7,8,9,10");
+});
+
+it("renders the last page and corrects an out-of-range URL", () => {
+  (useSearchParams() as unknown as URLSearchParams).set("page", "9");
+  render(page());
+  expect(screen.getByTestId("page-items").textContent).toBe("21,22,23,24,25");
+  expect(useRouter().replace).toHaveBeenCalledWith("/reviews?page=5", { scroll: false });
+});
+
+it("does not correct a valid URL using the server page size during hydration", () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(page(useMeasuredPageSize));
+  expect(container.querySelector('[data-testid="page-items"]')?.textContent).toBe("21,22,23,24,25");
+  const { getByTestId } = render(page(useMeasuredPageSize), { hydrate: true, container });
+  expect(getByTestId("page-items").textContent).toBe("21,22,23,24,25");
+  expect(useRouter().replace).not.toHaveBeenCalled();
 });

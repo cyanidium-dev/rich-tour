@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
-import { cn } from "@/shared/lib";
+import { cn, useClientValue } from "@/shared/lib";
 
 import AnimatedWrapper from "../animation/AnimatedWrapper";
 import { fadeInAnimation } from "../animation/animationVariants";
@@ -19,6 +19,8 @@ type PaginationProps<T> = {
   className?: string;
 };
 
+const readHasMeasuredPageSize = () => true;
+
 export default function Pagination<T>({
   items,
   renderItems,
@@ -31,30 +33,26 @@ export default function Pagination<T>({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const query = searchParams.toString();
   const pageFromQuery = Number(searchParams.get("page")) || 1;
+  const [renderedQuery, setRenderedQuery] = useState(query);
   const [currentPage, setCurrentPage] = useState(pageFromQuery);
+  if (renderedQuery !== query) {
+    setRenderedQuery(query);
+    setCurrentPage(pageFromQuery);
+  }
 
   const itemsPerPage = useItemsPerPage();
-  const [hasMeasuredPageSize, setHasMeasuredPageSize] = useState(false);
+  const hasMeasuredPageSize = useClientValue(readHasMeasuredPageSize, false);
   const totalPages = Math.max(1, Math.ceil(items.length / itemsPerPage));
 
   useEffect(() => {
-    setHasMeasuredPageSize(true);
-  }, []);
-
-  useEffect(() => {
-    const nextPage = Number(searchParams.get("page")) || 1;
-    setCurrentPage(nextPage);
-  }, [searchParams]);
-
-  useEffect(() => {
     if (hasMeasuredPageSize && currentPage > totalPages) {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(query);
       params.set("page", totalPages.toString());
-      setCurrentPage(totalPages);
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     }
-  }, [currentPage, hasMeasuredPageSize, totalPages, pathname, router, searchParams]);
+  }, [currentPage, hasMeasuredPageSize, totalPages, pathname, router, query]);
 
   const safeCurrentPage = Math.min(currentPage, totalPages);
 
@@ -89,7 +87,7 @@ export default function Pagination<T>({
 
     setCurrentPage(page);
 
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(query);
     params.set("page", page.toString());
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
 

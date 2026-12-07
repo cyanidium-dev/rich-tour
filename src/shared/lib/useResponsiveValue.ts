@@ -1,25 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type ResponsiveValueRule = {
   minWidth: number;
   value: number;
 };
 
-// Rules are stable and ordered from the largest minimum width to the smallest.
+function subscribeToResize(onResize: () => void) {
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}
+
+// Rules are ordered from the largest minimum width to the smallest.
 export function useResponsiveValue(initialValue: number, rules: readonly ResponsiveValueRule[]) {
-  const [value, setValue] = useState(initialValue);
-
-  useEffect(() => {
-    const updateValue = () => {
-      setValue(rules.find((rule) => window.innerWidth >= rule.minWidth)?.value ?? initialValue);
-    };
-
-    updateValue();
-    window.addEventListener("resize", updateValue);
-    return () => window.removeEventListener("resize", updateValue);
-  }, [initialValue, rules]);
-
-  return value;
+  return useSyncExternalStore(
+    subscribeToResize,
+    () => rules.find((rule) => window.innerWidth >= rule.minWidth)?.value ?? initialValue,
+    () => initialValue,
+  );
 }

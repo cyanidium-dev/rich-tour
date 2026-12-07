@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, renderHook } from "@testing-library/react";
+import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -22,16 +22,26 @@ afterEach(() => {
   setWidth(originalWidth);
 });
 
-it("returns the initial value before the first effect", () => {
+it("uses the initial value during hydration and the measured value on client mount", () => {
   setWidth(375);
   const rendered: number[] = [];
-  const { result } = renderHook(() => {
+  function Probe() {
     const value = useResponsiveValue(99, rules);
     rendered.push(value);
-    return value;
-  });
+    return <span>{value}</span>;
+  }
+
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<Probe />);
+  rendered.length = 0;
+  const hydrated = render(<Probe />, { hydrate: true, container });
   expect(rendered[0]).toBe(99);
-  expect(result.current).toBe(3);
+  expect(container.textContent).toBe("3");
+  hydrated.unmount();
+
+  rendered.length = 0;
+  render(<Probe />);
+  expect(rendered[0]).toBe(3);
 });
 
 it("renders the initial value on the server", () => {
