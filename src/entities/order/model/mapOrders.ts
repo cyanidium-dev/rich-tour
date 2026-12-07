@@ -118,6 +118,6 @@ export const transformOrders = (result: CrmOrder[]): OrderTableRow[] => {
           commission: parseAmount(product.customfields?.Komisiya?.value),
           withoutCommission: parseAmount(product.customfields?.dosplatibezkomisi?.value),
         },
-      })) || [],
+      })) ?? [],
   }));
 };

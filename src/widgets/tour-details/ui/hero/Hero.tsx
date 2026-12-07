@@ -21,7 +21,7 @@ export default function Hero({
   ...userData
 }: HeroProps) {
   const { title, duration, heroImages, programUpload } = tour;
-  const hasLowerImages = Boolean(heroImages.left || heroImages.right);
+  const hasLowerImages = Boolean(heroImages.left ?? heroImages.right);
 
   return (
     <section className="section-spacing pt-6 xl:pt-[18px]">

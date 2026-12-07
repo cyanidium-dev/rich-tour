@@ -225,7 +225,7 @@ export default function OrdersFilters({
             </DateField.Input>
           </DateField.InputContainer>
           <DateField.Suffix className="shrink-0">
-            {(values.period.from || values.period.to) && (
+            {(values.period.from ?? values.period.to) && (
               <button
                 type="button"
                 aria-label="Очистити період"

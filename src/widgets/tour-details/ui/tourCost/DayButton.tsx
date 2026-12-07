@@ -46,7 +46,7 @@ export default function DayButton(props: BtnProps) {
   const tooltip = useDepartureTooltip();
   const pricing = dayData ? getDeparturePricing(dayData) : undefined;
 
-  const status = pricing?.status || [];
+  const status = pricing?.status ?? [];
   const price = pricing?.price;
   const hasPrice = price !== undefined;
   const priceText = hasPrice ? formatCalendarPrice(price, currency, convert) : "";

@@ -4,6 +4,10 @@ import nextTypeScript from "eslint-config-next/typescript";
 import { defineConfig } from "eslint/config";
 
 const typedRules = {
+  "@typescript-eslint/prefer-nullish-coalescing": [
+    "error",
+    { ignorePrimitives: { string: true, number: true, boolean: true, bigint: true } },
+  ],
   "@typescript-eslint/no-floating-promises": "error",
   "@typescript-eslint/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }],
   "@typescript-eslint/await-thenable": "error",
