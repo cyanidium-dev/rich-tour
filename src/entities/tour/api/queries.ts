@@ -115,7 +115,6 @@ availability,
  hotels[]{
     title,
     stars,
-    price,
     shortDescription${hotelDescriptionProjection},
     fullDescription${hotelDescriptionProjection},
     gallery[]{
@@ -146,7 +145,6 @@ costTallImage { "url": asset->url, displayCrops },
 const calendarPricingProjection = `
     earlyBookingPrice,
     earlyBookingUntil,
-    hotels[]{title, stars, price, earlyBookingPrice, placementDescription},
 `;
 
 export const tourDatesQuery =
@@ -225,7 +223,6 @@ export const tourPageQuery = defineQuery(`*[_type == "tour-basic" && slug.curren
     hotels[]{
       title,
       stars,
-      price,
       shortDescription${hotelDescriptionProjection},
       fullDescription${hotelDescriptionProjection},
       gallery[]{ "url": asset->url, displayCrops }
@@ -273,7 +270,7 @@ export const previewTourDepartureQuery = defineQuery(`*[_type == "tour-to-date" 
   specialPrice,
   tourInRecruitment,
   hotels[]{
-    title, stars, price, earlyBookingPrice, placementDescription,
+    title, stars,
     shortDescription${hotelDescriptionProjection},
     fullDescription${hotelDescriptionProjection},
     gallery[]{ "url": asset->url, displayCrops }

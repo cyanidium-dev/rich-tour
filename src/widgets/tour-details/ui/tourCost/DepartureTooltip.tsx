@@ -187,24 +187,20 @@ export function DepartureDetails({
             );
           })}
       </ul>
-      {pricing.options.length > 0 && (
+      {pricing.price !== undefined && (
         <div className={styles.options}>
-          {pricing.options.map((option, index) => (
-            <div key={index} className={styles.option}>
-              <p className={styles.title}>
-                {option.title}
-                {option.stars ? ` ${option.stars}★` : ""}
-              </p>
-              <p className={styles.prices}>
-                {option.discounted && <del>{price(option.regularPrice)}</del>}
-                <strong className={cn(option.discounted ? styles.discount : undefined)}>
-                  {price(option.price)}
-                </strong>
-              </p>
-              <p className={styles.perPerson}>за одну людину</p>
-              {option.placementDescription && <p>{option.placementDescription}</p>}
-            </div>
-          ))}
+          <div className={styles.option}>
+            <p className={styles.title}>Вартість туру</p>
+            <p className={styles.prices}>
+              {pricing.discounted && pricing.regularPrice !== undefined && (
+                <del>{price(pricing.regularPrice)}</del>
+              )}
+              <strong className={cn(pricing.discounted ? styles.discount : undefined)}>
+                {price(pricing.price)}
+              </strong>
+            </p>
+            <p className={styles.perPerson}>за одну людину</p>
+          </div>
         </div>
       )}
     </>

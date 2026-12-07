@@ -17,47 +17,23 @@ export function getDeparturePricing(departure: TourDepartureDay, now = new Date(
   const until = departure.earlyBookingUntil;
   const inTime = isDate(until) && kyivDay.format(now) <= until;
   const discount = departure.status.includes("discount");
-  const hasEarlyPrice =
-    departure.earlyBookingPrice != null ||
-    departure.hotels?.some((hotel) => hotel.earlyBookingPrice != null);
-  const showDiscount = discount && (inTime || (!until && !hasEarlyPrice));
-  const hotels = (departure.hotels ?? []).filter((hotel) => isPrice(hotel.price));
-  const options = (
-    hotels.length
-      ? hotels
-      : [
-          {
-            title: "Вартість туру",
-            price: departure.price,
-            earlyBookingPrice: departure.earlyBookingPrice,
-            stars: undefined,
-            placementDescription: undefined,
-          },
-        ]
-  ).flatMap((option) => {
-    if (!isPrice(option.price)) return [];
-    const early =
-      discount &&
-      inTime &&
-      isPrice(option.earlyBookingPrice) &&
-      option.earlyBookingPrice < option.price
-        ? option.earlyBookingPrice
-        : undefined;
-    return [
-      {
-        ...option,
-        price: early ?? option.price,
-        regularPrice: option.price,
-        discounted: early !== undefined,
-      },
-    ];
-  });
+  const showDiscount = discount && (inTime || (!until && departure.earlyBookingPrice == null));
+  const regularPrice = isPrice(departure.price) ? departure.price : undefined;
+  const early =
+    regularPrice !== undefined &&
+    discount &&
+    inTime &&
+    isPrice(departure.earlyBookingPrice) &&
+    departure.earlyBookingPrice < regularPrice
+      ? departure.earlyBookingPrice
+      : undefined;
 
   return {
-    price: options.length ? Math.min(...options.map((option) => option.price)) : undefined,
+    price: early ?? regularPrice,
+    regularPrice,
+    discounted: early !== undefined,
     status: departure.status.filter((status) => status !== "discount" || showDiscount),
     earlyBookingUntil: showDiscount && isDate(until) ? until : undefined,
-    options,
   };
 }
 

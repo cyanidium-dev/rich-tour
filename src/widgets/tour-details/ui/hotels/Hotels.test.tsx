@@ -3,9 +3,6 @@ import { expect, it, vi } from "vitest";
 
 import Hotels from "./Hotels";
 
-vi.mock("@/entities/currency", () => ({
-  useCurrency: () => ({ convert: (price: number) => price, selected: "USD" }),
-}));
 // The window has its own text column; this test is about the page.
 vi.mock("./HotelModal", () => ({ default: () => null }));
 
@@ -14,7 +11,6 @@ it("sizes a short description image by the hotel text column of the page", () =>
   const html = renderToStaticMarkup(
     <Hotels
       title="Hotel Dolores"
-      price={500}
       gallery={["/one.jpg"]}
       fullDescription={[]}
       shortDescription={[

@@ -22,6 +22,30 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+// Hotel prices left in old data must not reach the calendar.
+function departureDay(day: number, status: string[]) {
+  const withOldHotelPrices = {
+    day,
+    price: 300,
+    earlyBookingPrice: 250,
+    earlyBookingUntil: "2027-04-30",
+    status,
+    departureId: `date-${day}`,
+    crmNumber: `123${day}`,
+    hotels: [
+      {
+        title: "Tayhan",
+        stars: 3,
+        price: 270,
+        earlyBookingPrice: 211,
+        placementDescription: "Стандарт",
+      },
+      { title: "Інший готель", price: 227 },
+    ],
+  };
+  return withOldHotelPrices;
+}
+
 function fixture({
   preview = false,
   currency = "EUR",
@@ -50,29 +74,7 @@ function fixture({
             readOnly={preview}
             currency={currency}
             convert={(amount) => (currency === "USD" ? amount * 1.115 : amount)}
-            tourDepartures={{
-              "2027-05": [
-                {
-                  day,
-                  price: 300,
-                  earlyBookingPrice: 250,
-                  earlyBookingUntil: "2027-04-30",
-                  status,
-                  departureId: `date-${day}`,
-                  crmNumber: `123${day}`,
-                  hotels: [
-                    {
-                      title: "Tayhan",
-                      stars: 3,
-                      price: 270,
-                      earlyBookingPrice: 211,
-                      placementDescription: "Стандарт",
-                    },
-                    { title: "Інший готель", price: 227 },
-                  ],
-                },
-              ],
-            }}
+            tourDepartures={{ "2027-05": [departureDay(day, status)] }}
             openBooking={book}
           />
         ))}
@@ -88,9 +90,9 @@ function fixture({
   };
 }
 
-it("shows separate status explanations and hotel prices on hover, with no booking button", () => {
+it("shows separate status explanations and the tour price on hover, with no booking button", () => {
   const { first, book } = fixture();
-  expect(first.textContent).toContain("211€");
+  expect(first.textContent).toContain("250€");
   fireEvent.mouseEnter(first);
   const tooltip = screen.getByRole("tooltip");
   expect(within(tooltip).getByText("Гарантований виїзд")).toBeTruthy();
@@ -98,12 +100,12 @@ it("shows separate status explanations and hotel prices on hover, with no bookin
   expect(
     within(tooltip).getByText("Діє знижка раннього бронювання до 30.04.2027 включно"),
   ).toBeTruthy();
-  expect(within(tooltip).getByText("Tayhan 3★")).toBeTruthy();
-  expect(within(tooltip).getByText("Стандарт")).toBeTruthy();
-  expect(within(tooltip).getByText("270€").tagName).toBe("DEL");
-  expect(within(tooltip).getByText("211€")).toBeTruthy();
-  expect(within(tooltip).getByText("227€")).toBeTruthy();
-  expect(within(tooltip).queryByText("300€")).toBeNull();
+  expect(within(tooltip).getByText("Вартість туру")).toBeTruthy();
+  expect(within(tooltip).getByText("300€").tagName).toBe("DEL");
+  expect(within(tooltip).getByText("250€")).toBeTruthy();
+  for (const hotelText of [/Tayhan/, /Стандарт/, /211€/, /227€/, /270€/]) {
+    expect(within(tooltip).queryByText(hotelText)).toBeNull();
+  }
   expect(within(tooltip).queryByRole("button")).toBeNull();
   expect(document.getElementById(first.getAttribute("aria-describedby")!)).toBeTruthy();
   expect(book).not.toHaveBeenCalled();
@@ -177,12 +179,11 @@ it("closes details when navigating to another month", () => {
 
 it("uses the same currency conversion in the cell and all tooltip prices", () => {
   const { first } = fixture({ currency: "USD" });
-  expect(first.textContent).toContain("236$");
+  expect(first.textContent).toContain("279$");
   fireEvent.mouseEnter(first);
   const tooltip = screen.getByRole("tooltip");
-  expect(within(tooltip).getByText("236$")).toBeTruthy();
-  expect(within(tooltip).getByText("302$")).toBeTruthy();
-  expect(within(tooltip).getByText("254$")).toBeTruthy();
+  expect(within(tooltip).getByText("279$")).toBeTruthy();
+  expect(within(tooltip).getByText("335$")).toBeTruthy();
 });
 
 it.each(["noSeats", "noDeparture"])("never books unavailable dates (%s)", (status) => {

@@ -20,14 +20,14 @@ describe("calendar presentation prices", () => {
     expect(result.price).toBe(250);
     expect(result.status).toContain("discount");
     expect(result.earlyBookingUntil).toBe("2026-10-27");
-    expect(result.options[0]).toMatchObject({ price: 250, regularPrice: 300, discounted: true });
+    expect(result).toMatchObject({ price: 250, regularPrice: 300, discounted: true });
   });
 
   it("returns to regular prices at midnight in Kyiv and hides the expired badge", () => {
     const result = getDeparturePricing(departure, new Date("2026-10-27T22:00:00Z"));
     expect(result.price).toBe(300);
     expect(result.status).toEqual(["available", "guaranteed", "hot"]);
-    expect(result.options[0]!.discounted).toBe(false);
+    expect(result.discounted).toBe(false);
   });
 
   it("never applies a stored early price when the flag is disabled", () => {
@@ -57,79 +57,24 @@ describe("calendar presentation prices", () => {
     );
     expect(result.status).toContain("discount");
     expect(result.price).toBe(300);
-    expect(result.options[0]!.discounted).toBe(false);
-  });
-
-  it("takes the smallest effective hotel price and never mixes in the departure price", () => {
-    const source = {
-      ...departure,
-      earlyBookingPrice: 10,
-      hotels: [
-        {
-          title: "Tayhan",
-          stars: 3,
-          price: 270,
-          earlyBookingPrice: 211,
-          placementDescription: "Стандарт",
-        },
-        { title: "Hotel 4", price: 227 },
-      ],
-    };
-    const snapshot = structuredClone(source);
-    const result = getDeparturePricing(source, before);
-    expect(result.price).toBe(211);
-    expect(result.options).toHaveLength(2);
-    expect(result.options[0]).toMatchObject({
-      title: "Tayhan",
-      stars: 3,
-      placementDescription: "Стандарт",
-      discounted: true,
-    });
-    expect(result.options[1]).toMatchObject({ price: 227, discounted: false });
-    expect(source).toEqual(snapshot);
-    expect(getDeparturePricing(source, new Date("2026-10-28T12:00:00Z")).price).toBe(227);
+    expect(result.discounted).toBe(false);
   });
 
   it("supports zero prices and unpriced drafts", () => {
     expect(getDeparturePricing({ ...departure, earlyBookingPrice: 0 }, before).price).toBe(0);
-    expect(getDeparturePricing({ ...departure, price: undefined }, before).options).toEqual([]);
-    expect(
-      getDeparturePricing({ ...departure, hotels: [{ title: "Free", price: 0 }] }, before).price,
-    ).toBe(0);
+    expect(getDeparturePricing({ ...departure, price: 0 }, before).price).toBe(0);
+    expect(getDeparturePricing({ ...departure, price: undefined }, before)).toMatchObject({
+      price: undefined,
+      regularPrice: undefined,
+      discounted: false,
+    });
   });
 });
 
 it("reads empty Sanity values (null) like missing ones", () => {
-  const empty = {
-    ...departure,
-    earlyBookingPrice: undefined,
-    earlyBookingUntil: undefined,
-    hotels: [
-      { title: "Hotel", price: 300, earlyBookingPrice: undefined, placementDescription: undefined },
-    ],
-  };
-  const fromSanity = {
-    ...departure,
-    earlyBookingPrice: null,
-    earlyBookingUntil: null,
-    hotels: [{ title: "Hotel", price: 300, earlyBookingPrice: null, placementDescription: null }],
-  };
-  const expected = getDeparturePricing(empty, before);
+  const empty = { ...departure, earlyBookingPrice: undefined, earlyBookingUntil: undefined };
+  const fromSanity = { ...departure, earlyBookingPrice: null, earlyBookingUntil: null };
   const actual = getDeparturePricing(fromSanity, before);
-  expect({
-    ...actual,
-    options: actual.options.map(({ price, regularPrice, discounted }) => ({
-      price,
-      regularPrice,
-      discounted,
-    })),
-  }).toEqual({
-    ...expected,
-    options: expected.options.map(({ price, regularPrice, discounted }) => ({
-      price,
-      regularPrice,
-      discounted,
-    })),
-  });
+  expect(actual).toEqual(getDeparturePricing(empty, before));
   expect(actual.earlyBookingUntil).toBeUndefined();
 });

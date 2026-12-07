@@ -99,22 +99,6 @@ function mapDepartures(departures: Departure[]): TourDepartures {
       price: departure.price,
       earlyBookingPrice: departure.earlyBookingPrice,
       earlyBookingUntil: departure.earlyBookingUntil,
-      hotels: (departure.hotels ?? []).flatMap((hotel) =>
-        hotel.title &&
-        typeof hotel.price === "number" &&
-        Number.isFinite(hotel.price) &&
-        hotel.price >= 0
-          ? [
-              {
-                title: hotel.title,
-                stars: hotel.stars ?? undefined,
-                price: hotel.price,
-                earlyBookingPrice: hotel.earlyBookingPrice,
-                placementDescription: hotel.placementDescription,
-              },
-            ]
-          : [],
-      ),
       status,
       crmNumber: departure.crmNumber,
       departureId: departure._id,
@@ -128,8 +112,6 @@ function mapDepartures(departures: Departure[]): TourDepartures {
 function mapHotel(hotel: Hotel): TourHotel | undefined {
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- A Sanity hotel entry can be incomplete or absent.
   if (!hotel?.title) return undefined;
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older Sanity hotels can omit the price.
-  if (hotel.price === undefined) return undefined;
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Sanity hotel document can omit the gallery.
   const galleryVariants = (hotel.gallery ?? []).flatMap((image) => {
     const feature = tourImageUrl(image, "feature");
@@ -147,7 +129,6 @@ function mapHotel(hotel: Hotel): TourHotel | undefined {
   return {
     title: hotel.title,
     ...(hotel.stars != null ? { stars: hotel.stars } : {}),
-    price: hotel.price,
     shortDescription: hotel.shortDescription ?? [],
     fullDescription: hotel.fullDescription ?? [],
     gallery: galleryVariants.map((image) => image.feature),

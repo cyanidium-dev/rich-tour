@@ -28,15 +28,6 @@ export type InspirationItem = {
     | undefined;
 };
 
-export type CalendarHotelPrice = {
-  title: string;
-  stars?: number | undefined;
-  price: number;
-  // Sanity returns null for an empty value; departure pricing reads null and undefined alike.
-  earlyBookingPrice?: (number | null) | undefined;
-  placementDescription?: (string | null) | undefined;
-};
-
 export type TourDepartureDay = {
   day: number;
   price?: number | undefined;
@@ -46,7 +37,6 @@ export type TourDepartureDay = {
   // Sanity returns null for an empty value; departure pricing reads null and undefined alike.
   earlyBookingPrice?: (number | null) | undefined;
   earlyBookingUntil?: (string | null) | undefined;
-  hotels?: CalendarHotelPrice[];
 };
 
 export type TourDepartures = {
@@ -82,7 +72,6 @@ export type HotelDescriptionBlock = PortableTextBlock | HotelVideoBlock;
 export type TourHotel = {
   title: string;
   stars?: number | undefined;
-  price: number;
   shortDescription: HotelDescriptionBlock[];
   fullDescription: HotelDescriptionBlock[];
   gallery: string[];

@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type TouchEvent } from "react";
 
 import { cn } from "@/shared/lib";
 import { ArrowInCircleIcon, Container } from "@/shared/ui";
-import { useCurrency } from "@/entities/currency";
 import { hotelDescriptionVideos, type TourHotel } from "@/entities/tour";
 
 import HotelModal from "./HotelModal";
@@ -36,8 +35,6 @@ function HotelCard({
   onDetails: () => void;
   onVideos: () => void;
 }) {
-  const { convert, selected: currency } = useCurrency();
-
   return (
     <article className="flex h-full min-h-[390px] flex-col overflow-hidden rounded-xl bg-white shadow-card">
       <div className="relative h-[150px] shrink-0 overflow-hidden">
@@ -57,9 +54,6 @@ function HotelCard({
         </h3>
         <p className="mt-5 line-clamp-5 text-[14px] leading-[1.3] text-black/85">
           {getSummary(hotel)}
-        </p>
-        <p className="mt-auto pt-6 text-[14px] font-semibold text-black">
-          від {convert(hotel.price)} {currency === "EUR" ? "€" : "$"}
         </p>
         {hotelDescriptionVideos(hotel.shortDescription).length > 0 && (
           <button

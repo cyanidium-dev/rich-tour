@@ -6,7 +6,6 @@ import { useCallback, useState } from "react";
 
 import { cn } from "@/shared/lib";
 import { Container, MainButton } from "@/shared/ui";
-import { useCurrency } from "@/entities/currency";
 import type { TourHotel } from "@/entities/tour";
 
 import AnimatedSwitch from "./AnimatedSwitch";
@@ -18,13 +17,11 @@ import HotelsTitle from "./HotelsTitle";
 export default function Hotels({
   title,
   stars,
-  price,
   fullDescription,
   shortDescription,
   gallery,
   galleryVariants,
 }: TourHotel) {
-  const { convert, selected: currency } = useCurrency();
   const [isPopUpShown, setIsPopUpShown] = useState(false);
   const togglePopUp = useCallback(() => setIsPopUpShown((prevState) => !prevState), []);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -74,12 +71,6 @@ export default function Hotels({
                 />
               </AnimatedSwitch>
             </AnimatePresence>
-            <div className="absolute top-[-232px] right-[-150px] z-10 aspect-[1.15/1] w-[257px] rounded-full bg-main text-white lg:top-[-100px] lg:right-[-30px]">
-              <p className="absolute bottom-[50px] text-[22px] font-medium lg:right-[40px]">
-                {" "}
-                від {convert(price)} {currency === "EUR" ? "€" : "$"}
-              </p>
-            </div>
           </div>
         </div>
 

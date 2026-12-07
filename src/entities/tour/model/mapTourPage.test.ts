@@ -18,7 +18,6 @@ const emptyDeparture = {
   price: 0,
   earlyBookingPrice: null,
   earlyBookingUntil: null,
-  hotels: null,
   availability: null,
   guaranteed: null,
   hot: null,
@@ -56,11 +55,9 @@ const emptySelected = {
   inspiration: null,
 } satisfies Omit<SelectedDeparture, "_id">;
 
-function hotel(fields: Partial<PreviewHotel> & Pick<PreviewHotel, "title" | "price">) {
+function hotel(fields: Partial<PreviewHotel> & Pick<PreviewHotel, "title">) {
   return {
     stars: null,
-    earlyBookingPrice: null,
-    placementDescription: null,
     shortDescription: null,
     fullDescription: null,
     gallery: [],
@@ -130,31 +127,24 @@ const raw = {
     heroMainImage: image("departure.jpg"),
     benefits: [block("Benefit"), block("Detail", 2)],
     includes: [block(" Included ")],
-    hotels: [hotel({ title: "Hotel", stars: 4, price: 200, gallery: [image("hotel.jpg")] })],
+    hotels: [hotel({ title: "Hotel", stars: 4, gallery: [image("hotel.jpg")] })],
   },
 } satisfies TourPageSource;
 
 describe("mapTourPage", () => {
-  it("maps compact calendar hotel prices for every departure and prefers current preview data", () => {
+  it("maps the departure price without hotels to the calendar and prefers current preview data", () => {
     const departure = preview({
       ...raw.departures[0]!,
       discount: true,
       earlyBookingPrice: 750,
       earlyBookingUntil: "2027-04-30",
       hotels: [
-        hotel({
-          title: "Tayhan",
-          stars: 3,
-          price: 800,
-          earlyBookingPrice: 700,
-          placementDescription: "Двомісний стандарт",
-          gallery: [image("not-needed-in-calendar.jpg")],
-        }),
+        hotel({ title: "Tayhan", stars: 3, gallery: [image("not-needed-in-calendar.jpg")] }),
       ],
     });
     const publicTour = mapTourPage({ ...raw, departures: [departure] });
     const previewTour = mapTourPreview({ ...departure, basicTour }, [
-      { ...departure, earlyBookingPrice: 799, hotels: [] },
+      { ...departure, earlyBookingPrice: 799 },
     ])?.tour;
     for (const tour of [publicTour, previewTour]) {
       const calendar = tour!.tourDepartures["2027-05"]![0]!;
@@ -162,17 +152,8 @@ describe("mapTourPage", () => {
         price: 800,
         earlyBookingPrice: 750,
         earlyBookingUntil: "2027-04-30",
-        hotels: [
-          {
-            title: "Tayhan",
-            stars: 3,
-            price: 800,
-            earlyBookingPrice: 700,
-            placementDescription: "Двомісний стандарт",
-          },
-        ],
       });
-      expect(calendar.hotels?.[0]).not.toHaveProperty("gallery");
+      expect(calendar).not.toHaveProperty("hotels");
     }
   });
 
@@ -217,7 +198,6 @@ describe("mapTourPage", () => {
         hotels: [
           hotel({
             title: "Hotel",
-            price: 200,
             gallery: [{ url, displayCrops: { feature: left, card: right, modal: left } }],
           }),
         ],
@@ -340,7 +320,6 @@ describe("mapTourPage", () => {
           hotel({
             title: "Unrated hotel",
             stars,
-            price: 200,
             gallery: [image("hotel.jpg")],
           } as PreviewHotel),
         ],
@@ -348,8 +327,25 @@ describe("mapTourPage", () => {
     });
 
     expect(tour?.hotels).toHaveLength(1);
-    expect(tour?.hotels?.[0]).toMatchObject({ title: "Unrated hotel", price: 200 });
+    expect(tour?.hotels?.[0]).toMatchObject({ title: "Unrated hotel" });
     expect(tour?.hotels?.[0]).not.toHaveProperty("stars");
+  });
+
+  it("keeps a hotel without a price, even when old data still has one", () => {
+    const withOldPrice = {
+      ...hotel({ title: "Hotel", gallery: [image("hotel.jpg")] }),
+      price: 200,
+    };
+    const tour = mapTourPage({
+      ...raw,
+      selectedDeparture: {
+        ...raw.selectedDeparture,
+        hotels: [hotel({ title: "Unpriced hotel", gallery: [image("hotel.jpg")] }), withOldPrice],
+      },
+    });
+
+    expect(tour?.hotels?.map((item) => item.title)).toEqual(["Unpriced hotel", "Hotel"]);
+    expect(tour?.hotels?.[1]).not.toHaveProperty("price");
   });
 });
 
@@ -381,7 +377,6 @@ it("renders an incomplete preview without a basic tour or CRM number", () => {
 it("preserves hotel videos and their resolved file assets in both public and preview mappings", () => {
   const videoHotel = hotel({
     title: "Hotel",
-    price: 200,
     gallery: [image("hotel.jpg")],
     shortDescription: [{ _type: "hotelYoutube", _key: "youtube", videoId: "dQw4w9WgXcQ" }],
     fullDescription: [

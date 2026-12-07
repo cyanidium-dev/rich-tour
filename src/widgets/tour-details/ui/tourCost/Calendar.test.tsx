@@ -83,7 +83,6 @@ const tour: Tour = {
       {
         day: 4,
         price: 389,
-        hotels: [{ title: "The Silk Design Hotel ***", stars: 3, price: 389 }],
         status: ["available", "guaranteed", "hot", "discount", "specialPrice", "tourInRecruitment"],
         crmNumber: "00000",
         departureId: "63dcaa31-d573-4e2d-a0ee-282a5fc783bd",
@@ -175,7 +174,7 @@ it("opens the June 4 departure details after navigating the real calendar", asyn
   fireEvent.mouseEnter(button);
   const tooltip = screen.getByRole("tooltip");
   expect(within(tooltip).getByText("Гарантований виїзд")).toBeTruthy();
-  expect(within(tooltip).getByText("The Silk Design Hotel *** 3★")).toBeTruthy();
+  expect(within(tooltip).getByText("Вартість туру")).toBeTruthy();
   expect(within(tooltip).getByText("389€")).toBeTruthy();
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(button);

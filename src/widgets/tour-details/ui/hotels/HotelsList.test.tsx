@@ -8,17 +8,10 @@ import type { TourHotel } from "@/entities/tour";
 import Hotels from "./Hotels";
 import HotelsList from "./HotelsList";
 
-const currency = vi.hoisted(() => ({ selected: "EUR" }));
 const scrollIntoView = vi.fn();
 
 vi.mock("next/image", () => ({
   default: ({ alt }: { alt: string }) => <span role="img" aria-label={alt} />,
-}));
-vi.mock("@/entities/currency/model/CurrencyContext", () => ({
-  useCurrency: () => ({
-    selected: currency.selected,
-    convert: (price: number) => (currency.selected === "EUR" ? price : price * 1.2),
-  }),
 }));
 vi.mock("./HotelsTitle", () => ({ default: () => <h2>Інформація про готелі</h2> }));
 vi.mock("./HotelModalContent", () => ({
@@ -45,7 +38,6 @@ function makeHotels(count: number): TourHotel[] {
   return Array.from({ length: count }, (_, index) => ({
     title: `Hotel ${index + 1}`,
     stars: 3,
-    price: 600,
     shortDescription: [{ _type: "block", children: [{ text: `Опис ${index + 1}` }] }],
     fullDescription: [],
     gallery: [`/hotel-${index + 1}.jpg`],
@@ -59,7 +51,6 @@ beforeEach(() => {
     value: scrollIntoView,
   });
   scrollIntoView.mockClear();
-  currency.selected = "EUR";
 });
 afterEach(cleanup);
 
@@ -98,13 +89,12 @@ it("paginates five hotels and recalculates the current page after a resize", () 
   expect(screen.getAllByRole("button", { name: /^Сторінка готелів \d/ })).toHaveLength(5);
 });
 
-it("supports swiping on phones and shows the selected currency", () => {
+it("supports swiping on phones", () => {
   window.innerWidth = 390;
   const hotels = makeHotels(2);
-  const view = render(<HotelsList hotels={hotels} />);
+  render(<HotelsList hotels={hotels} />);
 
   expect(screen.getAllByRole("article")).toHaveLength(1);
-  expect(screen.getByText("від 600 €")).toBeTruthy();
   const grid = screen.getByRole("article").parentElement;
   if (!grid) throw new Error("Hotel grid is missing");
   fireEvent.touchStart(grid, { touches: [{ clientX: 250, clientY: 100 }] });
@@ -112,10 +102,18 @@ it("supports swiping on phones and shows the selected currency", () => {
   expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
   expect(scrollIntoView.mock.contexts[0]).toBe(grid);
   expect(screen.getByRole("heading", { name: "Hotel 2 3★" })).toBeTruthy();
+});
 
-  currency.selected = "USD";
-  view.rerender(<HotelsList hotels={hotels} />);
-  expect(screen.getByText("від 720 $")).toBeTruthy();
+it("shows no hotel price in the single hotel and the hotel cards", () => {
+  // Hotel prices left in old data must not reach the page.
+  const hotels = makeHotels(2).map((hotel) => ({ ...hotel, price: 600 }));
+
+  const single = render(<Hotels {...hotels[0]!} />);
+  expect(single.container.textContent).not.toMatch(/від|600|€/);
+  single.unmount();
+
+  const list = render(<HotelsList hotels={hotels} />);
+  expect(list.container.textContent).not.toMatch(/від|600|€/);
 });
 
 it("scrolls to the new hotel when a page is selected on a phone", () => {
