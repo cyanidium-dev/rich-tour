@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import axios from "axios";
 import React from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 
 import {
@@ -62,6 +63,14 @@ it("restores only the remembered email and removes it when unchecked", async () 
   expect(fields(container).remember.checked).toBe(true);
   fireEvent.click(fields(container).remember);
   expect(getRememberedCredentials()).toBeNull();
+  expect(fields(container).remember.checked).toBe(false);
+});
+
+it("renders an empty email and an unchecked box on the server when an email is stored", () => {
+  saveRememberedCredentials({ email: "fixture@example.invalid" });
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<LoginForm {...callbacks()} />);
+  expect(fields(container).email.value).toBe("");
   expect(fields(container).remember.checked).toBe(false);
 });
 

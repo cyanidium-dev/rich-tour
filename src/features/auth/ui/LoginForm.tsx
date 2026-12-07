@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { useClientValue } from "@/shared/lib";
 import { CustomizedInput, SubmitButton } from "@/shared/ui";
 
 import {
@@ -20,6 +21,7 @@ import { loginSchema } from "../model/schemas";
 export type ValuesLoginFormType = z.input<typeof loginSchema>;
 
 const loginResponseSchema = z.object({ role: z.unknown().optional() });
+const readRememberedEmail = () => getRememberedCredentials()?.email ?? null;
 
 type LoginFormProps = {
   setIsError: Dispatch<SetStateAction<boolean>>;
@@ -39,7 +41,9 @@ export default function LoginForm({
   variant = "red",
 }: LoginFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const rememberedEmail = useClientValue(readRememberedEmail, null);
+  const [rememberChoice, setRememberChoice] = useState<boolean | null>(null);
+  const rememberMe = rememberChoice ?? rememberedEmail !== null;
 
   const initialValues: ValuesLoginFormType = {
     email: "",
@@ -57,15 +61,11 @@ export default function LoginForm({
   } = methods;
 
   useEffect(() => {
-    const saved = getRememberedCredentials();
-    if (saved) {
-      reset({ email: saved.email, password: "" });
-      setRememberMe(true);
-    }
-  }, [reset]);
+    if (rememberedEmail !== null) reset({ email: rememberedEmail, password: "" });
+  }, [rememberedEmail, reset]);
 
   const handleRememberMeChange = (checked: boolean) => {
-    setRememberMe(checked);
+    setRememberChoice(checked);
     if (!checked) clearRememberedCredentials();
   };
 
