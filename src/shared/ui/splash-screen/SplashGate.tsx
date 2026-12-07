@@ -3,47 +3,36 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
+import { useClientValue } from "@/shared/lib";
+
 const LottieSplashScreen = dynamic(() => import("./LottieSplashScreen"), {
   ssr: false,
 });
 
+function readSplashMode() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "skip";
+  return sessionStorage.getItem("splashPlayed") ? "skip" : "play";
+}
+
 export default function SplashGate({ children }: { children: React.ReactNode }) {
-  const [showSplash, setShowSplash] = useState(false);
-  const [showContent, setShowContent] = useState(false);
+  const mode = useClientValue(readSplashMode, "pending");
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShowContent(true);
-      return;
-    }
-
-    const alreadyPlayed = sessionStorage.getItem("splashPlayed");
-
-    if (alreadyPlayed) {
-      setShowContent(true);
-      return;
-    }
-
-    setShowSplash(true);
-
+    if (mode !== "play") return;
     const timer = setTimeout(() => {
       sessionStorage.setItem("splashPlayed", "true");
-      setShowSplash(false);
-      setShowContent(true);
+      setFinished(true);
     }, 2200);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, []);
+    return () => clearTimeout(timer);
+  }, [mode]);
 
   return (
     <>
-      <LottieSplashScreen visible={showSplash} />
-
+      <LottieSplashScreen visible={mode === "play" && !finished} />
       <div
         style={{
-          display: showContent ? "block" : "none",
+          display: mode === "skip" || finished ? "block" : "none",
         }}
       >
         {children}
