@@ -1,5 +1,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
+import { loadPage } from "@/shared/lib";
 import { AnimatedWrapper, fadeInAnimation } from "@/shared/ui";
 import { clearRememberedCredentials } from "@/features/auth";
 
@@ -41,7 +42,7 @@ export default function TabMenu({ activeTab, variant = "agent" }: TabMenuProps) 
           credentials: "include",
         });
       } finally {
-        window.location.href = "/";
+        loadPage("/");
       }
       return;
     }
