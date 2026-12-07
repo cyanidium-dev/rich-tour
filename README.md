@@ -411,6 +411,20 @@ HTML/RSC/BODY, отдаваемые браузеру; для него обяза
 Проверка `check:server-only` учитывает деструктуризацию `process.env`, доступ
 по вычисляемому ключу и чтение всего объекта окружения.
 
+ESLint проверяет типы выражений. `@typescript-eslint/no-unnecessary-condition`
+допускает `while (true)` с опцией `allowConstantLoopConditions: "only-allowed-literals"`.
+`@typescript-eslint/prefer-nullish-coalescing` предлагает `??` для подстановки по
+`null` и `undefined`. Опция `ignorePrimitives` сохраняет условия для строк,
+чисел, булевых значений и `bigint`, где важна проверка на истинность. Если тип
+скрывает возможное значение из внешнего источника, сохраните проверку и укажите
+источник и причину в `// eslint-disable-next-line <правило> -- <причина>`.
+
+Правила React `react-hooks/refs`, `react-hooks/set-state-in-effect` и
+`react-hooks/static-components` проверяют доступ к ref во время отрисовки,
+синхронную запись состояния в эффектах и стабильность компонентов.
+`useClientValue` из `@/shared/lib` читает примитивы через `useSyncExternalStore`
+и возвращает переданное начальное значение на сервере и при гидратации.
+
 При коммите Husky и lint-staged форматируют добавленные в индекс файлы через Prettier.
 Перед push хуки запускают `npm run format:check` и `npm run lint` без изменения файлов.
 Если push отклонён, выполните `npm run format` или исправьте замечания линтера,
