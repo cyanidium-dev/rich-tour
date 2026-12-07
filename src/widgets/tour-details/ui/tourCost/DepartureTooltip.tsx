@@ -92,8 +92,6 @@ export function DepartureTooltipProvider({
     };
   }, [close]);
 
-  useEffect(() => close(), [resetKey, close]);
-
   // Month navigation must dismiss details even when the same DOM cell is reused.
   const visible =
     details &&

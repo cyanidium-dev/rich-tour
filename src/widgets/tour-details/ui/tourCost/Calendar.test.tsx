@@ -148,6 +148,16 @@ it("requests a fresh booking when the same date is clicked twice", () => {
   expect(screen.getByRole("dialog").textContent).toBe("04.06.2027");
 });
 
+it("closes departure details when the real calendar changes month", () => {
+  render(calendar());
+  const date = screen.getByRole("button", { name: /4-е Червня.*389/i });
+  fireEvent.mouseEnter(date);
+  expect(screen.getByRole("tooltip")).toBeTruthy();
+
+  fireEvent.click(screen.getByRole("button", { name: /наступного місяця/i }));
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});
+
 it("opens the June 4 departure details after navigating the real calendar", async () => {
   render(
     <Calendar

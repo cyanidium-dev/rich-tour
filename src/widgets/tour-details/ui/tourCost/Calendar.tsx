@@ -26,7 +26,7 @@ import type { Tour } from "@/entities/tour";
 
 import styles from "./Calendar.module.css";
 import { isBookableDay } from "./calendarDates";
-import { DepartureTooltipProvider } from "./DepartureTooltip";
+import { DepartureTooltipProvider, useDepartureTooltip } from "./DepartureTooltip";
 
 type CalendarProps = {
   isLogin: boolean;
@@ -45,6 +45,19 @@ function CalendarDayButton(props: DayButtonProps) {
   const config = useContext(CalendarDayContext);
   if (!config) throw new Error("CalendarDayButton requires CalendarDayContext");
   return <DayButton {...props} {...config} />;
+}
+
+function TourDayPicker(props: ComponentProps<typeof DayPicker>) {
+  const tooltip = useDepartureTooltip();
+  return (
+    <DayPicker
+      {...props}
+      onMonthChange={(month) => {
+        tooltip?.close();
+        props.onMonthChange?.(month);
+      }}
+    />
+  );
 }
 
 export default function Calendar({ isLogin, tour, preview = false, ...userData }: CalendarProps) {
@@ -157,7 +170,7 @@ export default function Calendar({ isLogin, tour, preview = false, ...userData }
               },
             }}
           >
-            <DayPicker
+            <TourDayPicker
               animate
               mode="single"
               locale={customUk}
