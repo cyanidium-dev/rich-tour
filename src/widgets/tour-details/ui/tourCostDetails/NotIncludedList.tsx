@@ -9,7 +9,7 @@ type NotIncludedListProps = {
 };
 
 export default function NotIncludedList({ notIncludedInCost, fullWidth }: NotIncludedListProps) {
-  if (!notIncludedInCost || !notIncludedInCost.length) return null;
+  if (!notIncludedInCost.length) return null;
 
   return (
     <div className={cn(fullWidth ? "w-full" : "md:w-1/2 md:pl-10 xl:pl-[102px]")}>

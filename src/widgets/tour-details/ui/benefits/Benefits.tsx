@@ -15,8 +15,6 @@ type BenefitsProps = {
 export default function Benefits({ tour }: BenefitsProps) {
   const { benefits } = tour;
 
-  if (!benefits) return null;
-
   const { image, list } = benefits;
 
   return (

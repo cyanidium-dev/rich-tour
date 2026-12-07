@@ -15,7 +15,7 @@ export default function Program({ tour }: ProgramProps) {
     <section className="mb-[125px] xl:mb-[180px]">
       <Container>
         <ProgramTitle />
-        <ProgramList programList={program?.list} />
+        <ProgramList programList={program.list} />
       </Container>
     </section>
   );

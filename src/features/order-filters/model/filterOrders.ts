@@ -10,13 +10,7 @@ function toTimeStart(value: unknown): number | null {
     return Number.isNaN(time) ? null : time;
   }
 
-  if (
-    typeof value === "object" &&
-    value !== null &&
-    "year" in value &&
-    "month" in value &&
-    "day" in value
-  ) {
+  if (typeof value === "object" && "year" in value && "month" in value && "day" in value) {
     const date = new Date(
       Number(value.year),
       Number(value.month) - 1,
@@ -41,13 +35,7 @@ function toTimeEnd(value: unknown): number | null {
     return Number.isNaN(time) ? null : time;
   }
 
-  if (
-    typeof value === "object" &&
-    value !== null &&
-    "year" in value &&
-    "month" in value &&
-    "day" in value
-  ) {
+  if (typeof value === "object" && "year" in value && "month" in value && "day" in value) {
     const date = new Date(
       Number(value.year),
       Number(value.month) - 1,

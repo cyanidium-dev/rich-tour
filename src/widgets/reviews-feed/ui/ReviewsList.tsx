@@ -10,7 +10,7 @@ import { useReviewsItemsPerPage } from "../model/useReviewsItemsPerPage";
 const SECTION_ID = "review-page-reviews";
 
 export default function ReviewsList({ items }: { items: Review[] }) {
-  if (!items || !items.length) {
+  if (!items.length) {
     return null;
   }
 

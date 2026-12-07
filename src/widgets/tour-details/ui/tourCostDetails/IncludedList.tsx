@@ -9,7 +9,7 @@ type IncludedListProps = {
 };
 
 export default function IncludedList({ includedInCost, fullWidth }: IncludedListProps) {
-  if (!includedInCost || !includedInCost.length) return null;
+  if (!includedInCost.length) return null;
 
   return (
     <div

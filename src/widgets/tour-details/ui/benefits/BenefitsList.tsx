@@ -8,7 +8,7 @@ type BenefitsListProps = {
 };
 
 export default function BenefitsList({ list }: BenefitsListProps) {
-  if (!list || !list.length) return null;
+  if (!list.length) return null;
 
   return (
     <AnimatedWrapper

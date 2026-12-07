@@ -31,8 +31,8 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
     <div className="relative flex h-full min-h-[450px] w-full max-w-[325px] flex-col overflow-hidden rounded-xl bg-white shadow-card md:min-h-0 md:max-w-[226px] lg:max-w-[228px] xl:max-w-[265px]">
       <div className="absolute top-0 left-0 aspect-[325/346] w-full md:aspect-[265/314]">
         <Image
-          src={photo?.url}
-          alt={photo?.alt}
+          src={photo.url}
+          alt={photo.alt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover"
@@ -46,17 +46,17 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
           {role}
         </p>
       </div>
-      {!socialList || !socialList.length ? null : (
+      {!socialList.length ? null : (
         <ul className="relative z-10 flex items-center justify-center gap-x-4 rounded-b-xl bg-main py-2">
           {socialList.map((social, idx) => (
             <li key={idx}>
               <a
-                href={social?.link}
+                href={social.link}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 className="block size-7 text-white transition duration-300 ease-in-out focus-visible:text-black active:text-black xl:hover:text-black"
               >
-                {social?.icon}
+                {social.icon}
               </a>
             </li>
           ))}

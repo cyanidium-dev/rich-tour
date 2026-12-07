@@ -78,7 +78,7 @@ function mapProgramSections(sections: ProgramSection[] | null): TourProgramListI
 function mapDepartures(departures: Departure[]): TourDepartures {
   const result: TourDepartures = {};
 
-  for (const departure of departures ?? []) {
+  for (const departure of departures) {
     const startDate = departure.dateRange?.startDate;
     if (!startDate || !departure.crmNumber) continue;
 
@@ -240,9 +240,9 @@ export function mapTourPreview(departure: TourPreviewDeparture, departures: Depa
     ...item,
     crmNumber: item.crmNumber || previewCrmNumber,
   });
-  const allDepartures = (departures ?? []).some((item) => item._id === departure._id)
-    ? (departures ?? []).map((item) => withCrm(item._id === departure._id ? departure : item))
-    : [...(departures ?? []).map(withCrm), withCrm(departure)];
+  const allDepartures = departures.some((item) => item._id === departure._id)
+    ? departures.map((item) => withCrm(item._id === departure._id ? departure : item))
+    : [...departures.map(withCrm), withCrm(departure)];
   const mapped = mapTourPage({
     title: basic?.title || departure.title || "Назву туру ще не додано",
     slug: { current: basic?.slug?.current || "" },

@@ -12,7 +12,7 @@ type InspirationListMobProps = {
 };
 
 export default function InspirationListMob({ inspiration }: InspirationListMobProps) {
-  if (!inspiration || !inspiration.length) return null;
+  if (!inspiration.length) return null;
 
   return (
     <div className="mb-[42px] text-14semi text-white md:text-20semi lg:hidden xl:mb-16">

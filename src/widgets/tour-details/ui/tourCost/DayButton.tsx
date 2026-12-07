@@ -110,7 +110,7 @@ export default function DayButton(props: BtnProps) {
       }}
       onClick={(e) => {
         tooltip?.close();
-        if (!readOnly && !isDisabled && dayData) {
+        if (!readOnly && !isDisabled) {
           buttonProps.onClick?.(e);
           openBooking?.(formatBookingDate(date), dayData.departureId);
         }

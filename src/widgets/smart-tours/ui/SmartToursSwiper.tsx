@@ -16,7 +16,7 @@ export default function SmartToursSwiper({
 }: {
   toursList: TourShortInfo[] | null | undefined;
 }) {
-  if (!toursList || !toursList?.length) {
+  if (!toursList || !toursList.length) {
     return null;
   }
 

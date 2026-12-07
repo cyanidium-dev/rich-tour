@@ -89,7 +89,7 @@ function literalSpans(folded: string, values: readonly string[]): Span[] {
 
 function patternSpans(text: string, pattern: RegExp): Span[] {
   return Array.from(text.matchAll(pattern), (match) => {
-    const start = match.index ?? 0;
+    const start = match.index;
     return { start, end: start + match[0].length, value: true };
   });
 }
@@ -98,8 +98,8 @@ function patternSpans(text: string, pattern: RegExp): Span[] {
 function credentialSpans(text: string): Span[] {
   return [urlUserInfo, encodedUrlUserInfo].flatMap((pattern) =>
     Array.from(text.matchAll(pattern), (match) => {
-      const start = (match.index ?? 0) + (match[1] ?? match[2] ?? "").length;
-      return { start, end: (match.index ?? 0) + match[0].length, value: false };
+      const start = match.index + (match[1] ?? match[2] ?? "").length;
+      return { start, end: match.index + match[0].length, value: false };
     }),
   );
 }

@@ -41,7 +41,7 @@ export default function BurgerMenu({
           exit="exit"
           variants={burgerMenuVariants}
           className={cn(
-            isHeaderMenuOpened && "no-doc-scroll",
+            "no-doc-scroll",
             "absolute top-[68px] right-0 z-50 h-[calc(100dvh-68px)] w-[100vw] overflow-y-auto bg-white py-4 sm:py-10 lg:hidden",
           )}
         >

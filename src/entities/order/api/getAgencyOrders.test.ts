@@ -26,7 +26,7 @@ it("limits seven agents to three concurrent requests and preserves agent group o
   });
   const result = await getAgencyOrders("fixture-agency");
   expect(peak).toBe(3);
-  expect(result.orders.map((order) => order.agent?.id)).toEqual(
+  expect(result.orders.map((order) => order.agent.id)).toEqual(
     Array.from({ length: 7 }, (_, index) => `agent-${index}`),
   );
   expect(result.orders.map((order) => order.id)).toEqual([1, 2, 3, 4, 5, 6, 7]);

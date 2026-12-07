@@ -172,7 +172,7 @@ describe("mapTourPage", () => {
           },
         ],
       });
-      expect(calendar?.hotels?.[0]).not.toHaveProperty("gallery");
+      expect(calendar.hotels?.[0]).not.toHaveProperty("gallery");
     }
   });
 

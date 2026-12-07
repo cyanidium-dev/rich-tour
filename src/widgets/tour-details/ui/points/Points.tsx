@@ -19,7 +19,7 @@ type PointsProps = {
 export default function Points({ tour }: PointsProps) {
   const { points } = tour;
 
-  if (!points || !points?.length) return null;
+  if (!points.length) return null;
 
   return (
     <section className="mb-[74px] xl:mb-[145px]">

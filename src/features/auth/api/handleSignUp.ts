@@ -70,26 +70,17 @@ export async function handleSignUp(req: Request) {
     return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
   }
 
-  const email = body.email?.trim().toLowerCase();
-  const companyName = body.companyName?.trim();
-  const legalCompanyName = body.legalCompanyName?.trim();
-  const phone = body.phone?.trim();
-  const edrpou = body.edrpou?.trim();
-  const city = body.city?.trim();
+  const email = body.email.trim().toLowerCase();
+  const companyName = body.companyName.trim();
+  const legalCompanyName = body.legalCompanyName.trim();
+  const phone = body.phone.trim();
+  const edrpou = body.edrpou.trim();
+  const city = body.city.trim();
   const taxForm = body.taxForm;
   const password = body.password;
   const site = body.site?.trim() || undefined;
 
-  if (
-    !email ||
-    !companyName ||
-    !legalCompanyName ||
-    !phone ||
-    !edrpou ||
-    !city ||
-    !taxForm ||
-    !password
-  ) {
+  if (!email || !companyName || !legalCompanyName || !phone || !edrpou || !city || !password) {
     const required = {
       email,
       companyName,

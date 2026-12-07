@@ -4,7 +4,7 @@ import { AnimatedListItem, AnimatedWrapper, listVariants, Loader } from "@/share
 import { ReviewCard, type Review } from "@/entities/review";
 
 export default async function ReviewsListDesk({ items }: { items: Review[] }) {
-  if (!items || !items.length) {
+  if (!items.length) {
     return null;
   }
 

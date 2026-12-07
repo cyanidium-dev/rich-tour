@@ -105,7 +105,7 @@ export default function BookingForm({
           {(methods.formState.touchedFields.travelersQty || methods.formState.isSubmitted) &&
             methods.formState.errors.travelersQty && (
               <p className="mt-1 ml-2 text-9reg text-red">
-                {methods.formState.errors.travelersQty?.message}
+                {methods.formState.errors.travelersQty.message}
               </p>
             )}
           <PassengerSection fields={fields} remove={remove} />

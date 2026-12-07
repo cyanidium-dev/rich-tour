@@ -56,7 +56,7 @@ export const transformOrders = (result: CrmOrder[]): OrderTableRow[] => {
     orderNumber: `#${item.id}`,
     tourTitle: item.customfields?.Nazvaturu?.value || "",
     daysQuantity:
-      item.customfields?.Dataturut?.value && item.customfields?.Datazakinchennyaturu?.value
+      item.customfields?.Dataturut?.value && item.customfields.Datazakinchennyaturu?.value
         ? getDaysQuantity(
             item.customfields.Dataturut.value,
             item.customfields.Datazakinchennyaturu.value,

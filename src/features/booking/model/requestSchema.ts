@@ -58,7 +58,7 @@ export const bookingRequestSchema = bookingSchema
   })
   .passthrough()
   .superRefine((value, ctx) => {
-    if (value.travelersQty !== null && value.travelersQty !== value.travelers.length) {
+    if (value.travelersQty !== value.travelers.length) {
       ctx.addIssue({
         code: "custom",
         path: ["travelersQty"],

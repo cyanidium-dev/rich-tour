@@ -17,7 +17,7 @@ export default async function Tours({ text }: { text?: string | null | undefined
     () => getMainTourCategories(),
     null,
   );
-  if (!mainTourCategories || !mainTourCategories?.length) {
+  if (!mainTourCategories || !mainTourCategories.length) {
     return null;
   }
 
