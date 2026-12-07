@@ -71,6 +71,34 @@ it("checks bracket access and ignores comments and string literals", async () =>
 });
 
 it.each([
+  ["const { PRIVATE_FIXTURE } = process.env", "PRIVATE_FIXTURE"],
+  ["const { PRIVATE_FIXTURE: alias } = process.env", "PRIVATE_FIXTURE"],
+  ['const { "PRIVATE_FIXTURE": alias } = process.env', "PRIVATE_FIXTURE"],
+  ["const { ...rest } = process.env", "process.env (whole object)"],
+  ["const { [name]: value } = process.env", "process.env (whole object)"],
+  ["const x = process.env[name]", "process.env (whole object)"],
+  ["const x = Object.entries(process.env)", "process.env (whole object)"],
+  ["const env = process.env", "process.env (whole object)"],
+])("checks private environment in %s", async (source, reason) => {
+  const root = await fixture({
+    "private.ts": source,
+    "Client.tsx": '"use client"; import "./private";',
+  });
+  expect((await checkServerOnly(root)).violations).toEqual([
+    `Client/server boundary: Client.tsx -> private.ts: reads private environment: ${reason}`,
+    `private.ts: missing import "server-only" for ${reason}`,
+  ]);
+});
+
+it("allows destructured public names and marked whole environment reads", async () => {
+  const root = await fixture({
+    "public.ts": "const { NODE_ENV, NEXT_PUBLIC_A } = process.env",
+    "marked.ts": 'import "server-only"; const env = process.env',
+  });
+  expect((await checkServerOnly(root)).violations).toEqual([]);
+});
+
+it.each([
   ['import "server-only"; export const x = 1;', 'imports "server-only"'],
   [
     'import "server-only"; export const x = process.env.PRIVATE_FIXTURE;',

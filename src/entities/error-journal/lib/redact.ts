@@ -1,3 +1,5 @@
+import "server-only";
+
 const hidden = "[приховано]";
 // Authority up to the last "@" before the path: a URL parser takes that one as the host separator.
 // A scheme starts after a character that cannot be part of it, after a percent-encoded one or

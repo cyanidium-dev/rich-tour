@@ -4,6 +4,8 @@ import { journalErrorDetails } from "./journalErrorDetails";
 import { requestContext } from "./requestContext";
 import { truncateJournalDetails } from "./truncate";
 
+vi.mock("server-only", () => ({}));
+
 afterEach(() => vi.unstubAllEnvs());
 
 it("keeps CRM response data and strips sensitive fields, URL credentials, and secret values", () => {

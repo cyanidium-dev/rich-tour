@@ -14,27 +14,47 @@ async function walk(directory: string): Promise<string[]> {
   }
   return files;
 }
-function envName(node: ts.Node): string | undefined {
-  const parent =
-    ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)
-      ? node.expression
-      : undefined;
-  if (
-    !parent ||
-    !ts.isPropertyAccessExpression(parent) ||
-    parent.name.text !== "env" ||
-    !ts.isIdentifier(parent.expression) ||
-    parent.expression.text !== "process"
+const wholeEnvironment = "process.env (whole object)";
+
+function isProcessEnv(node: ts.Node): node is ts.PropertyAccessExpression {
+  return (
+    ts.isPropertyAccessExpression(node) &&
+    node.name.text === "env" &&
+    ts.isIdentifier(node.expression) &&
+    node.expression.text === "process"
+  );
+}
+
+function envNames(node: ts.PropertyAccessExpression): string[] {
+  let use: ts.Expression = node;
+  while (
+    ts.isParenthesizedExpression(use.parent) ||
+    ts.isNonNullExpression(use.parent) ||
+    ts.isAsExpression(use.parent) ||
+    ts.isSatisfiesExpression(use.parent) ||
+    ts.isTypeAssertionExpression(use.parent)
   )
-    return;
-  if (ts.isPropertyAccessExpression(node)) return node.name.text;
+    use = use.parent;
+  const parent = use.parent;
+  if (ts.isPropertyAccessExpression(parent) && parent.expression === use) return [parent.name.text];
   if (
-    ts.isElementAccessExpression(node) &&
-    node.argumentExpression &&
-    ts.isStringLiteral(node.argumentExpression)
+    ts.isElementAccessExpression(parent) &&
+    parent.expression === use &&
+    ts.isStringLiteral(parent.argumentExpression)
   )
-    return node.argumentExpression.text;
-  return undefined;
+    return [parent.argumentExpression.text];
+  if (
+    ts.isVariableDeclaration(parent) &&
+    parent.initializer === use &&
+    ts.isObjectBindingPattern(parent.name)
+  ) {
+    return parent.name.elements.map(({ dotDotDotToken, name, propertyName = name }) =>
+      !dotDotDotToken && (ts.isIdentifier(propertyName) || ts.isStringLiteral(propertyName))
+        ? propertyName.text
+        : wholeEnvironment,
+    );
+  }
+  return [wholeEnvironment];
 }
 function runtimeImports(ast: ts.SourceFile) {
   const imports: string[] = [];
@@ -79,8 +99,10 @@ function runtimeImports(ast: ts.SourceFile) {
 function privateEnvNames(ast: ts.SourceFile) {
   const names = new Set<string>();
   const visit = (node: ts.Node) => {
-    const name = envName(node);
-    if (name && name !== "NODE_ENV" && !name.startsWith("NEXT_PUBLIC_")) names.add(name);
+    if (isProcessEnv(node)) {
+      for (const name of envNames(node))
+        if (name !== "NODE_ENV" && !name.startsWith("NEXT_PUBLIC_")) names.add(name);
+    }
     ts.forEachChild(node, visit);
   };
   visit(ast);

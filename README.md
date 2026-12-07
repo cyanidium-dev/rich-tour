@@ -408,6 +408,8 @@ npm run users:reset-flag:apply
 каталог заново. `check:server-only` проверяет границы серверного кода, а
 `check:client-secrets` после build проверяет все статические файлы и предсобранные
 HTML/RSC/BODY, отдаваемые браузеру; для него обязателен `.env.local`.
+Проверка `check:server-only` учитывает деструктуризацию `process.env`, доступ
+по вычисляемому ключу и чтение всего объекта окружения.
 
 При коммите Husky и lint-staged форматируют добавленные в индекс файлы через Prettier.
 Перед push хуки запускают `npm run format:check` и `npm run lint` без изменения файлов.
