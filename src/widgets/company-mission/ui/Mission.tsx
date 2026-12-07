@@ -41,13 +41,17 @@ export default function Mission({
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
               className="mb-8"
             >
-              {pageText(content?.first?.text, fallback.first.text)}
+              {
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The first mission block can be missing from an older Sanity page document.
+                pageText(content?.first?.text, fallback.first.text)
+              }
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: -30, delay: 0.4 })}
               className="relative h-[184px] w-full overflow-hidden rounded-xl"
             >
               <Image
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The first mission block can be missing from an older Sanity page document.
                 src={pageImage(content?.first?.image, fallback.first.image)}
                 alt="sea"
                 fill
@@ -62,13 +66,17 @@ export default function Mission({
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
               className="lg:max-w-[478px]"
             >
-              {pageText(content?.second?.text, fallback.second.text)}
+              {
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The second mission block can be missing from an older Sanity page document.
+                pageText(content?.second?.text, fallback.second.text)
+              }
             </AnimatedWrapper>
             <AnimatedWrapper
               animation={fadeInAnimation({ x: 30, delay: 0.4 })}
               className="relative h-[222px] w-full overflow-hidden rounded-xl"
             >
               <Image
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The second mission block can be missing from an older Sanity page document.
                 src={pageImage(content?.second?.image, fallback.second.image)}
                 alt="airplane"
                 fill

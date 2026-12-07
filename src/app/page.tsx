@@ -22,11 +22,17 @@ export default async function Home() {
   return (
     <>
       <Hero countries={countrySearchOptions} content={content?.hero} />
-      <Tours text={content?.tours?.text} />
+      <Tours
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The tours block may be missing from an older Sanity page document.
+        text={content?.tours?.text}
+      />
       <Promotion />
       <Benefits content={content?.benefits} />
       <SmartTours content={content?.smartTours} />
-      <Reviews text={content?.reviews?.text} />
+      <Reviews
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The reviews block may be missing from an older Sanity page document.
+        text={content?.reviews?.text}
+      />
       <Faq />
       <CorporateService content={content?.corporateService} />
     </>

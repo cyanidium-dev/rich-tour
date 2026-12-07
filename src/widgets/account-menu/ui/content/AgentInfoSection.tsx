@@ -13,6 +13,7 @@ export default function AgentInfoSection({ user }: { user: AgentProfile }) {
         edrpou: user.edrpou,
         city: user.city,
         site: user.site ?? "",
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older Sanity agent profiles can omit the tax form.
         taxForm: user.taxForm ?? "",
       }}
     />

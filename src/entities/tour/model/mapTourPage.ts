@@ -126,7 +126,11 @@ function mapDepartures(departures: Departure[]): TourDepartures {
 }
 
 function mapHotel(hotel: Hotel): TourHotel | undefined {
-  if (!hotel?.title || hotel.price === undefined) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- A Sanity hotel entry can be incomplete or absent.
+  if (!hotel?.title) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older Sanity hotels can omit the price.
+  if (hotel.price === undefined) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Sanity hotel document can omit the gallery.
   const galleryVariants = (hotel.gallery ?? []).flatMap((image) => {
     const feature = tourImageUrl(image, "feature");
     if (!feature) return [];
@@ -154,6 +158,7 @@ function mapHotel(hotel: Hotel): TourHotel | undefined {
 function mapInspiration(items: SelectedDeparture["inspiration"]): InspirationItem[] {
   return (items ?? []).map((item, index) => ({
     text: item.description || item.title || "",
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Sanity inspiration item may be missing its image.
     images: item.image?.url
       ? [
           {
@@ -245,6 +250,7 @@ export function mapTourPreview(departure: TourPreviewDeparture, departures: Depa
     : [...departures.map(withCrm), withCrm(departure)];
   const mapped = mapTourPage({
     title: basic?.title || departure.title || "Назву туру ще не додано",
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- A Sanity draft may be missing its slug.
     slug: { current: basic?.slug?.current || "" },
     description: basic?.description || "",
     duration: basic?.duration || 0,
@@ -262,6 +268,7 @@ export function mapTourPreview(departure: TourPreviewDeparture, departures: Depa
       basic: !basic,
       date: !departure.dateRange?.startDate,
       crm: !departure.crmNumber,
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- A Sanity departure draft may be missing its price.
       price: departure.price === undefined,
     },
   };

@@ -12,9 +12,15 @@ export default async function AboutPage() {
     <>
       <Hero content={content?.hero} />
       <Mission content={content?.mission} />
-      <Team text={content?.team?.text} />
+      <Team
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The team block may be missing from an older Sanity page document.
+        text={content?.team?.text}
+      />
       <Documents />
-      <Reviews text={home?.reviews?.text} />
+      <Reviews
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The reviews block may be missing from an older Sanity page document.
+        text={home?.reviews?.text}
+      />
     </>
   );
 }

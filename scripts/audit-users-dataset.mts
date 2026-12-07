@@ -151,6 +151,7 @@ for (const document of documents) {
     } catch {
       report.invalidDisplaySources += 1;
     }
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The audit counts older decrypted records with a missing password pair.
     if (!payload.password?.plain || !payload.password?.hash) {
       report.missingPasswordPairs += 1;
     } else if (!/^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(payload.password.hash)) {

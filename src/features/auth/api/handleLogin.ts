@@ -66,6 +66,7 @@ export async function handleLogin(req: Request) {
   const agentUser = await getAgentByEmail(email);
 
   if (agentUser) {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older decrypted user records may be missing the password pair.
     const passwordHash = agentUser.password?.hash;
     const account = {
       accountType: "agent" as const,
@@ -100,6 +101,7 @@ export async function handleLogin(req: Request) {
   const agencyUser = await getAgencyByLogin(email);
 
   if (agencyUser) {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older decrypted user records may be missing the password pair.
     const passwordHash = agencyUser.password?.hash;
     const account = { accountType: "agency" as const, ...journalUserId(agencyUser._id) };
 

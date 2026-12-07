@@ -37,6 +37,7 @@ export function useOrders(apiUrl: string, mode: OrdersMode) {
         console.error("Failed to load agent orders:", error);
         const isCrmIdMissing =
           axios.isAxiosError<{ error?: unknown }>(error) &&
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Axios response body may be null or text despite its generic type.
           error.response?.data?.error === "CRM_ID_MISSING";
 
         setLoadError(isCrmIdMissing ? "crm-id-missing" : "fetch-failed");

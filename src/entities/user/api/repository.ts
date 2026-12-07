@@ -64,6 +64,7 @@ function decryptAgent(document: AgentDocument): AgentUser {
   );
   const openFields = Object.fromEntries(
     agentOpenFieldNames
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older Sanity agent documents can omit open profile fields.
       .filter((name) => document[name] !== undefined)
       .map((name) => [name, document[name]]),
   );

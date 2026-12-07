@@ -154,6 +154,7 @@ function isHoneypot(body: unknown) {
 
 async function loadRecipient(): Promise<{ recipient: string | undefined; error?: unknown }> {
   try {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Sanity contacts document may be missing its configured email.
     return { recipient: (await getSiteContacts())?.email?.trim() || undefined };
   } catch (error) {
     console.error("Callback recipient could not be loaded:", formatErrorDetails(error));

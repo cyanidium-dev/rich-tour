@@ -74,6 +74,7 @@ export function formatErrorDetails(error: unknown, sensitiveValues: string[] = [
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- JSON.stringify returns undefined for a missing top-level value.
   const result = JSON.stringify(serialize(error, 0), null, 2) ?? "Невідома помилка";
   const limit = 24000;
   return result.length > limit ? `${result.slice(0, limit)}\n[довгу відповідь скорочено]` : result;

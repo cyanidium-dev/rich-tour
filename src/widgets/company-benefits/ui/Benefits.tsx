@@ -49,6 +49,7 @@ export default function Benefits({
             <div className="items-center gap-5 md:flex">
               <div className="mb-5 h-[94px] w-full overflow-hidden rounded-md md:mb-0 md:min-h-full md:w-[56px] lg:w-[146px]">
                 <Image
+                  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The benefits card can be missing from an older Sanity page document.
                   src={pageImage(content?.card?.image, fallback.card.image)}
                   alt="sea"
                   className="h-full w-full object-cover"
@@ -56,9 +57,17 @@ export default function Benefits({
               </div>
               <div className="lg:w-[calc(100%-166px] w-[calc(100%-76px)]">
                 <h3 className="mb-2 text-20med text-main xl:text-24med">
-                  {pageText(content?.card?.title, fallback.card.title)}
+                  {
+                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The benefits card can be missing from an older Sanity page document.
+                    pageText(content?.card?.title, fallback.card.title)
+                  }
                 </h3>
-                <p className="text-14light">{pageText(content?.card?.text, fallback.card.text)}</p>
+                <p className="text-14light">
+                  {
+                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The benefits card can be missing from an older Sanity page document.
+                    pageText(content?.card?.text, fallback.card.text)
+                  }
+                </p>
               </div>
             </div>
           </AnimatedWrapper>

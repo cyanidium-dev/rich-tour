@@ -90,6 +90,7 @@ export async function handleChangePassword(req: Request) {
     record("PASSWORD_RATE_LIMITED");
     return NextResponse.json({ error: LOGIN_RATE_LIMIT_MESSAGE }, { status: 429 });
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older decrypted user records may be missing the password pair.
   if (!current.password?.hash || !(await bcrypt.compare(currentPassword, current.password.hash))) {
     record("PASSWORD_WRONG_CURRENT");
     return NextResponse.json({ error: "Невірний поточний пароль" }, { status: 400 });

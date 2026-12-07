@@ -4,6 +4,10 @@ import nextTypeScript from "eslint-config-next/typescript";
 import { defineConfig } from "eslint/config";
 
 const typedRules = {
+  "@typescript-eslint/no-unnecessary-condition": [
+    "error",
+    { allowConstantLoopConditions: "only-allowed-literals" },
+  ],
   "@typescript-eslint/prefer-nullish-coalescing": [
     "error",
     { ignorePrimitives: { string: true, number: true, boolean: true, bigint: true } },

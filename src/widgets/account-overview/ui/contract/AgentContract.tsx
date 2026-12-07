@@ -5,6 +5,7 @@ import { getSiteContacts, getSiteSettings } from "@/entities/site-content/server
 /** Without contacts the block keeps its contract links and points agents to a manager. */
 async function loadContractEmail(): Promise<string | undefined> {
   try {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Sanity contacts document may be missing its configured email.
     return (await getSiteContacts())?.email?.trim() || undefined;
   } catch (error) {
     console.error("Contract email could not be loaded:", formatErrorDetails(error));

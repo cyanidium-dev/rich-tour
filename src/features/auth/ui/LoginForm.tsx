@@ -96,6 +96,7 @@ export default function LoginForm({
         axios.isAxiosError(error) && error.response?.status === 429
           ? "Забагато спроб входу. Спробуйте ще раз через 10 хвилин."
           : axios.isAxiosError<{ error?: unknown }>(error) &&
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The Axios response body may be null or text despite its generic type.
               typeof error.response?.data?.error === "string"
             ? error.response.data.error
             : error instanceof Error

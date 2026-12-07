@@ -22,6 +22,7 @@ export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
     if (
       !user ||
       user.isApproved !== true ||
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older decrypted user records may be missing the password pair.
       !user.password?.hash ||
       passwordFingerprint(user.password.hash) !== session.pwv
     )
@@ -29,6 +30,7 @@ export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
     return { sub: user._id, role: "agent", crmId: user.crmId, email: user.email, rm: session.rm };
   }
   const user = await getAgencyById(session.sub);
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Older decrypted user records may be missing the password pair.
   if (!user || !user.password?.hash || passwordFingerprint(user.password.hash) !== session.pwv)
     return null;
   return { sub: user._id, role: "agency", login: user.login, rm: session.rm };
