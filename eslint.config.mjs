@@ -67,7 +67,7 @@ export default defineConfig([
       ],
       "react-hooks/refs": "error",
       "react-hooks/set-state-in-effect": "error",
-      "react-hooks/static-components": "off",
+      "react-hooks/static-components": "error",
     },
   },
   {

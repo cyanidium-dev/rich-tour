@@ -7,6 +7,7 @@ export type { InputMask } from "./form-fields";
 export { default as CloseModalIcon } from "./CloseModalIcon";
 export type { IconProps } from "./icon-types";
 export { default as AnimatedWrapper } from "./animation/AnimatedWrapper";
+export { motionTags, type MotionTag } from "./animation/motionTags";
 export { default as AnimatedListItem } from "./animation/AnimatedListItem";
 export { fadeInAnimation, listVariants, listItemVariants } from "./animation/animationVariants";
 export { default as SplashGate } from "./splash-screen/SplashGate";

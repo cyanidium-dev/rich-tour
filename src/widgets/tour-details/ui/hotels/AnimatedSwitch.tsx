@@ -1,12 +1,12 @@
 "use client";
 
 import type { Variants } from "framer-motion";
-import { motion } from "framer-motion";
-import type { ElementType, PropsWithChildren } from "react";
-import { useMemo } from "react";
+import type { PropsWithChildren } from "react";
+
+import { motionTags, type MotionTag } from "@/shared/ui";
 
 type AnimatedSwitchProps = {
-  as?: ElementType;
+  as?: MotionTag;
   className?: string;
   animation?: Variants;
 } & PropsWithChildren;
@@ -18,12 +18,12 @@ const defaultSwap: Variants = {
 };
 
 export default function AnimatedSwitch({
-  as: Component = "div",
+  as = "div",
   className = "",
   animation = defaultSwap,
   children,
 }: AnimatedSwitchProps) {
-  const MotionComponent = useMemo(() => motion.create(Component), [Component]);
+  const MotionComponent = motionTags[as];
 
   return (
     <MotionComponent
