@@ -58,7 +58,8 @@ export const bookingRequestSchema = bookingSchema
   })
   .passthrough()
   .superRefine((value, ctx) => {
-    if (value.travelersQty !== value.travelers.length) {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Zod can pass null from an invalid request to this refinement after reporting a non-fatal issue.
+    if (value.travelersQty !== null && value.travelersQty !== value.travelers.length) {
       ctx.addIssue({
         code: "custom",
         path: ["travelersQty"],
