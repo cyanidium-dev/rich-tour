@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 
+import { ScriptError } from "./script-error.mts";
 import type { EncryptedEnvelope, EncryptedPayload, UserPayload } from "./user-types.mts";
 
 export const USER_PAYLOAD_VERSION = 1;
@@ -8,10 +9,10 @@ const KEY_SALT = Buffer.from("rich-tour/users-production/v1", "utf8");
 
 function readMasterKey() {
   const encoded = process.env.USER_DATA_MASTER_KEY?.trim();
-  if (!encoded) throw new Error("USER_DATA_MASTER_KEY is required");
+  if (!encoded) throw new ScriptError("USER_DATA_MASTER_KEY is required");
   const key = Buffer.from(encoded, "base64");
   if (key.length !== KEY_LENGTH) {
-    throw new Error("USER_DATA_MASTER_KEY must be a base64-encoded 32-byte key");
+    throw new ScriptError("USER_DATA_MASTER_KEY must be a base64-encoded 32-byte key");
   }
   return key;
 }
@@ -62,7 +63,7 @@ export function decryptPayload(
   envelope: EncryptedEnvelope | undefined,
 ): UserPayload {
   if (envelope?.version !== USER_PAYLOAD_VERSION) {
-    throw new Error("Unsupported encrypted user payload version");
+    throw new ScriptError("Unsupported encrypted user payload version");
   }
   const decipher = createDecipheriv(
     "aes-256-gcm",

@@ -9,6 +9,7 @@ import {
   resetFlagConfirmation,
   summarizeResetFlagRemoval,
 } from "./lib/password-reset-flag.mts";
+import { ScriptError, scriptFailure } from "./lib/script-error.mts";
 import { decryptPayload, encryptPayload } from "./lib/user-crypto.mts";
 import type { UserDocument } from "./lib/user-types.mts";
 import { readEnvelope, readUserDocuments } from "./user-documents.mts";
@@ -19,7 +20,7 @@ async function main() {
   const token = process.env.SANITY_API_TOKEN;
   const dataset = process.env.SANITY_USERS_DATASET || "users-production";
   if (!projectId || !token || dataset !== "users-production")
-    throw new Error("Invalid user dataset configuration");
+    throw new ScriptError("Invalid user dataset configuration");
   const client = createClient({
     projectId,
     dataset,
@@ -69,7 +70,7 @@ async function main() {
     async ({ document, payload }) => {
       // applyResetFlagRemoval has already rejected a plan with a missing revision.
       const revision = document._rev;
-      if (!revision) throw new Error("Document revision is required");
+      if (!revision) throw new ScriptError("Document revision is required");
       await client
         .patch(document._id)
         .ifRevisionId(revision)
@@ -78,13 +79,11 @@ async function main() {
     },
   );
   const remaining = prepare(await read());
-  if (remaining.length) throw new Error("Legacy flags remain after removal");
+  if (remaining.length) throw new ScriptError("Legacy flags remain after removal");
   console.log("Verified: all user payloads are readable and no legacy reset flags remain.");
 }
 
-main().catch(() => {
-  console.error(
-    "Password reset flag operation failed; no user data is included in this diagnostic. Check configuration, connectivity, confirmation count and revisions.",
-  );
+main().catch((error) => {
+  console.error(`Password reset flag operation failed: ${scriptFailure(error)}`);
   process.exitCode = 1;
 });

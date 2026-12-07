@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { ScriptError } from "./lib/script-error.mts";
 import type { EncryptedEnvelope } from "./lib/user-types.mts";
 
 // A raw users-production document. Only the fields the scripts rely on are checked: the audit
@@ -18,7 +19,7 @@ const isRawUserDocument = (value: unknown): value is RawUserDocument =>
 /** Returns the fetched documents themselves, not parsed copies, once each has the checked fields. */
 export function readUserDocuments(value: unknown): RawUserDocument[] {
   if (!Array.isArray(value) || !value.every(isRawUserDocument)) {
-    throw new Error("Unexpected user documents");
+    throw new ScriptError("Unexpected user documents");
   }
   return value;
 }

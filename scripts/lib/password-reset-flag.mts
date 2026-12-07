@@ -1,3 +1,4 @@
+import { ScriptError } from "./script-error.mts";
 import type { UserDocument, UserPayload } from "./user-types.mts";
 
 export const hasLegacyPasswordResetFlag = (payload: UserPayload) =>
@@ -33,7 +34,9 @@ export function resetFlagConfirmation(args: string[]): number | undefined {
   const match =
     args.length === 1 && argument !== undefined && /^--confirm-remove-(0|[1-9]\d*)$/.exec(argument);
   if (!match || !Number.isSafeInteger(Number(match[1]))) {
-    throw new Error("Use plan mode without arguments or --confirm-remove-N with an exact count");
+    throw new ScriptError(
+      "Use plan mode without arguments or --confirm-remove-N with an exact count",
+    );
   }
   return Number(match[1]);
 }
@@ -45,8 +48,9 @@ export async function applyResetFlagRemoval(
   patch: (item: ResetFlagRemoval) => Promise<void>,
 ) {
   if (plan.length !== confirmedCount)
-    throw new Error("Password reset flag count does not match confirmation");
-  if (plan.some(({ document }) => !document._rev)) throw new Error("Document revision is required");
+    throw new ScriptError("Password reset flag count does not match confirmation");
+  if (plan.some(({ document }) => !document._rev))
+    throw new ScriptError("Document revision is required");
   await backup(plan.map(({ document }) => document));
   for (const item of plan) await patch(item);
 }
