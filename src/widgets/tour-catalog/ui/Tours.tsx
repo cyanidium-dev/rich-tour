@@ -18,9 +18,16 @@ export default function Tours({
   tours: TourShortInfo[];
 }) {
   const searchParams = useSearchParams();
+  const categoriesWithTours = useMemo(
+    () =>
+      categories.filter((item) =>
+        tours.some((tour) => tour.categories?.some((category) => category._ref === item._id)),
+      ),
+    [categories, tours],
+  );
   const requestedCategory = searchParams.get("category") ?? "all";
   const initialCategoryId =
-    categories.find((item) => item.title === requestedCategory)?._id ?? "all";
+    categoriesWithTours.find((item) => item.title === requestedCategory)?._id ?? "all";
   const [activeCategoryId, setActiveCategoryId] = useState(initialCategoryId);
 
   const filteredTours = useMemo(
@@ -44,7 +51,7 @@ export default function Tours({
           Тури
         </AnimatedWrapper>
         <TabMenu
-          categories={categories}
+          categories={categoriesWithTours}
           activeCategoryId={activeCategoryId}
           onChange={setActiveCategoryId}
         />
